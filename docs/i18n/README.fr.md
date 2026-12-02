@@ -2,9 +2,9 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
@@ -43,7 +43,7 @@ Vos sessions restent sur le téléphone, sans location mensuelle de machine dist
 
 <br/>
 
-[Démos](#demo) &nbsp;·&nbsp; [Pourquoi Sol Next](#why) &nbsp;·&nbsp; [Captures](#screens) &nbsp;·&nbsp; [Fonctions](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Version](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Démos](#demo) &nbsp;·&nbsp; [Pourquoi Sol Next](#why) &nbsp;·&nbsp; [Captures](#screens) &nbsp;·&nbsp; [Fonctions](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Version](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -69,7 +69,7 @@ Vos sessions restent sur le téléphone, sans location mensuelle de machine dist
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, en direct</h3>
-      <p><sub>· Accueil Warm Sakura Love & Peace et icône du renard rose<br/>· Flash Mini-App Studio qui génère et exécute une app autonome<br/>· Jusqu'à 4 écrans virtuels 1080p simultanés<br/>· Sélecteur de 36 langues avec recherche et miroir RTL<br/>· Connecteurs WeChat / Feishu / Telegram / WhatsApp<br/>· Entrée UNICEF sur l'accueil et centre de quota solidaire de ¥5.00</sub></p>
+      <p><sub>· Accueil Warm Sakura Sol Next et icône du renard rose<br/>· Flash Mini-App Studio qui génère et exécute une app autonome<br/>· Jusqu'à 4 écrans virtuels 1080p simultanés<br/>· Sélecteur de 36 langues avec recherche et miroir RTL<br/>· Connecteurs WeChat / Feishu / Telegram / WhatsApp<br/>· Entrée UNICEF sur l'accueil et centre de quota solidaire de ¥5.00</sub></p>
     </td>
   </tr>
 </table>
@@ -104,7 +104,7 @@ Vos sessions restent sur le téléphone, sans location mensuelle de machine dist
 <p align="center"><sub>Gauche : accueil Warm Sakura et changement de 36 langues · Centre : Flash Mini-App Studio · Droite : une mini-app générée en plein écran.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Gauche : entrée UNICEF sur l'accueil · Centre : sélecteur de 36 langues avec miroir RTL · Droite : quota initial de ¥5.00 et bourses de calcul gratuites.</sub></p>
 
@@ -130,9 +130,8 @@ Les tâches courantes se poursuivent seules. Seuls un paiement, un virement ou l
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next est fait pour les gens ordinaires du monde entier, pas pour une région ou un écosystème.
 
 - Thèmes Warm Sakura clair et sombre, validés pour la lecture prolongée, avec le renard rose comme marque du produit.
@@ -148,7 +147,7 @@ Sol Next est fait pour les gens ordinaires du monde entier, pas pour une région
 <a name="release"></a>
 ## Version
 
-- Version actuelle : Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS et iOS non pris en charge.
+- Version actuelle : Sol Next 0.3.0 · Android 10–17 · HarmonyOS et iOS non pris en charge.
 - Les liens de téléchargement seront actifs à la publication des fichiers. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [APK universel](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [Page de la version](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - Auteur et contact solidaire : 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -159,5 +158,5 @@ Sol Next est fait pour les gens ordinaires du monde entier, pas pour une région
 <br/>
 
 <div align="center">
-  <sub>Fait avec soin pour toutes les personnes sur Terre. · Love & Peace.</sub>
+  <sub>Fait avec soin pour toutes les personnes sur Terre.</sub>
 </div>

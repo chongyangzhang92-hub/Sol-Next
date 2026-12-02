@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · Produktivitas ponsel di saku dan agen otonom untuk semua orang di Bumi.
+### Sol Next · Produktivitas ponsel di saku dan agen otonom untuk semua orang di Bumi.
 
 Sol Next membaca layar dan mengoperasikan aplikasi sungguhan. Hingga empat ponsel virtual 1080p yang terpisah bekerja di latar belakang sementara layar utama tetap bisa dipakai.
 
@@ -33,7 +33,7 @@ Sol Next membaca layar dan mengoperasikan aplikasi sungguhan. Hingga empat ponse
 
 <br/>
 
-[Demo langsung](#demo) &nbsp;·&nbsp; [Mengapa Sol Next](#why) &nbsp;·&nbsp; [Tangkapan layar](#screens) &nbsp;·&nbsp; [Kemampuan](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Rilis](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Demo langsung](#demo) &nbsp;·&nbsp; [Mengapa Sol Next](#why) &nbsp;·&nbsp; [Tangkapan layar](#screens) &nbsp;·&nbsp; [Kemampuan](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Rilis](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Sol Next membaca layar dan mengoperasikan aplikasi sungguhan. Hingga empat ponse
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, langsung</h3>
-      <p><sub>· Beranda Warm Sakura Love & Peace dan ikon rubah merah muda<br/>· Flash Mini-App Studio membuat dan menjalankan aplikasi mandiri<br/>· Hingga 4 layar virtual 1080p bersamaan<br/>· Pemilih 36 bahasa dengan pencarian dan pencerminan RTL<br/>· Konektor WeChat / Feishu / Telegram / WhatsApp<br/>· Entri UNICEF di Beranda dan pusat kuota kesejahteraan ¥5.00</sub></p>
+      <p><sub>· Beranda Warm Sakura Sol Next dan ikon rubah merah muda<br/>· Flash Mini-App Studio membuat dan menjalankan aplikasi mandiri<br/>· Hingga 4 layar virtual 1080p bersamaan<br/>· Pemilih 36 bahasa dengan pencarian dan pencerminan RTL<br/>· Konektor WeChat / Feishu / Telegram / WhatsApp<br/>· Entri UNICEF di Beranda dan pusat kuota kesejahteraan ¥5.00</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Banyak agen ponsel tampak mengesankan dalam demo lalu runtuh dalam satu hari ker
 <p align="center"><sub>Kiri: Beranda Warm Sakura dengan pergantian 36 bahasa · Tengah: Flash Mini-App Studio · Kanan: mini-app hasil generasi berjalan layar penuh.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Kiri: entri UNICEF di Beranda · Tengah: pemilih 36 bahasa dengan pencerminan RTL · Kanan: kuota awal ¥5.00 dan hibah komputasi gratis.</sub></p>
 
@@ -120,9 +120,8 @@ Tugas biasa berjalan otomatis. Geser untuk mengonfirmasi hanya saat membayar, me
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next dibuat untuk orang biasa di mana saja, bukan untuk satu wilayah atau ekosistem.
 
 - Tema Warm Sakura terang dan gelap, teruji untuk membaca lama, dengan rubah merah muda sebagai tanda produk.
@@ -138,7 +137,7 @@ Sol Next dibuat untuk orang biasa di mana saja, bukan untuk satu wilayah atau ek
 <a name="release"></a>
 ## Rilis
 
-- Versi saat ini: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS dan iOS tidak didukung.
+- Versi saat ini: Sol Next 0.3.0 · Android 10–17 · HarmonyOS dan iOS tidak didukung.
 - Tautan unduhan tersedia setelah paket dipublikasikan. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - Penulis dan kontak kesejahteraan: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Sol Next dibuat untuk orang biasa di mana saja, bukan untuk satu wilayah atau ek
 <br/>
 
 <div align="center">
-  <sub>Dibuat dengan hati-hati untuk semua orang di Bumi. · Love & Peace.</sub>
+  <sub>Dibuat dengan hati-hati untuk semua orang di Bumi.</sub>
 </div>

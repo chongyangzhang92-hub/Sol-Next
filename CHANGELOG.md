@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0] · 爱与和平 (Love & Peace)
+## [0.3.0] — Universal Game Engine, Ultra-Fast Task Mastery & Android 10–17
 
 本版面向 **Android 10–17**。Sol Next 可在同一台手机上打开最多四部独立、硬件加速的 1080p 后台虚拟手机，一边跨应用办事或运行游戏，一边把主屏留给你。
 

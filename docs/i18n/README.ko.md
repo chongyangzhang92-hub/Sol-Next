@@ -2,9 +2,9 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
@@ -43,7 +43,7 @@ Sol Next v0.3.0은 Android 10–17용으로 100% 자체 개발한 온디바이�
 
 <br/>
 
-[라이브 데모](#demo) &nbsp;·&nbsp; [Sol Next를 선택하는 이유](#why) &nbsp;·&nbsp; [스크린샷](#screens) &nbsp;·&nbsp; [전체 기능](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [릴리스](#release) &nbsp;·&nbsp; [English](../../README.md)
+[라이브 데모](#demo) &nbsp;·&nbsp; [Sol Next를 선택하는 이유](#why) &nbsp;·&nbsp; [스크린샷](#screens) &nbsp;·&nbsp; [전체 기능](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [릴리스](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -69,7 +69,7 @@ Sol Next v0.3.0은 Android 10–17용으로 100% 자체 개발한 온디바이�
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0 실제 화면</h3>
-      <p><sub>· Love & Peace 따뜻한 사쿠라 홈과 핑크 여우 아이콘<br/>· Flash 미니앱 스튜디오에서 한 문장으로 독립 앱 생성·실행<br/>· 최대 4개의 1080p 가상 화면 동시 실행<br/>· 36개 언어 검색 전환과 RTL 미러링<br/>· WeChat / Feishu / Telegram / WhatsApp 4채널 연결<br/>· 홈의 UNICEF 입구와 ¥5.00 공익 쿼터</sub></p>
+      <p><sub> 따뜻한 사쿠라 홈과 핑크 여우 아이콘<br/>· Flash 미니앱 스튜디오에서 한 문장으로 독립 앱 생성·실행<br/>· 최대 4개의 1080p 가상 화면 동시 실행<br/>· 36개 언어 검색 전환과 RTL 미러링<br/>· WeChat / Feishu / Telegram / WhatsApp 4채널 연결<br/>· 홈의 UNICEF 입구와 ¥5.00 공익 쿼터</sub></p>
     </td>
   </tr>
 </table>
@@ -104,7 +104,7 @@ Sol Next v0.3.0은 Android 10–17용으로 100% 자체 개발한 온디바이�
 <p align="center"><sub>왼쪽: 따뜻한 사쿠라 홈과 36개 언어 전환 · 가운데: Flash 미니앱 스튜디오 · 오른쪽: 생성된 미니앱 전체 화면 실행.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>왼쪽: 홈의 UNICEF 아동 지원 입구 · 가운데: 36개 언어 검색과 RTL 미러링 · 오른쪽: ¥5.00 공익 쿼터와 무료 컴퓨트 신청.</sub></p>
 
@@ -130,9 +130,8 @@ Sol Next v0.3.0은 Android 10–17용으로 100% 자체 개발한 온디바이�
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next는 특정 지역이나 생태계가 아니라 전 세계 평범한 사람들을 위해 만들어졌습니다.
 
 - 오래 읽어도 편한 따뜻한 사쿠라 라이트/다크 테마와 핑크 여우 제품 마크.
@@ -148,7 +147,7 @@ Sol Next는 특정 지역이나 생태계가 아니라 전 세계 평범한 사�
 <a name="release"></a>
 ## 릴리스
 
-- 현재 버전: Sol Next 0.3.0(Love & Peace) · Android 10–17 · HarmonyOS와 iOS는 지원하지 않습니다.
+- 현재 버전: Sol Next 0.3.0 · Android 10–17 · HarmonyOS와 iOS는 지원하지 않습니다.
 - 공개 배포 후 아래 링크에서 설치 파일을 받을 수 있습니다. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [범용 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [릴리스 페이지](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - 작성자 및 지원 문의: 重阳(Chongyang) · chongyangzhang92@gmail.com
 
@@ -159,5 +158,5 @@ Sol Next는 특정 지역이나 생태계가 아니라 전 세계 평범한 사�
 <br/>
 
 <div align="center">
-  <sub>지구상 모든 사람을 위해 정성껏 만들었습니다. · Love & Peace.</sub>
+  <sub>지구상 모든 사람을 위해 정성껏 만들었습니다.</sub>
 </div>

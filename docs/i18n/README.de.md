@@ -2,9 +2,9 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
@@ -43,7 +43,7 @@ Deine App-Sitzungen bleiben auf dem Gerät. Die monatliche Cloud-Telefonmiete en
 
 <br/>
 
-[Live-Demos](#demo) &nbsp;·&nbsp; [Warum Sol Next](#why) &nbsp;·&nbsp; [Screenshots](#screens) &nbsp;·&nbsp; [Funktionen](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Release](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Live-Demos](#demo) &nbsp;·&nbsp; [Warum Sol Next](#why) &nbsp;·&nbsp; [Screenshots](#screens) &nbsp;·&nbsp; [Funktionen](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Release](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -104,7 +104,7 @@ Deine App-Sitzungen bleiben auf dem Gerät. Die monatliche Cloud-Telefonmiete en
 <p align="center"><sub>Links: Warm-Sakura-Start mit 36-Sprachen-Wechsel · Mitte: Flash-Mini-App-Studio · Rechts: eine erzeugte Mini-App im Vollbild.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Links: UNICEF-Kinderhilfe-Einstieg auf dem Start · Mitte: 36-Sprachen-Suche mit RTL-Spiegelung · Rechts: ¥5.00-Startkontingent und kostenlose Rechenzeit.</sub></p>
 
@@ -130,9 +130,8 @@ Normale Aufgaben laufen selbstständig. Nur Zahlungen, Überweisungen und der Ka
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next ist für gewöhnliche Menschen überall auf der Welt gemacht, nicht für eine Region oder ein Ökosystem.
 
 - Warme Sakura-Hell- und Dunkelthemen, für langes Lesen geprüft, mit dem rosa Fuchs als Produktzeichen.
@@ -148,7 +147,7 @@ Sol Next ist für gewöhnliche Menschen überall auf der Welt gemacht, nicht fü
 <a name="release"></a>
 ## Release
 
-- Aktuelle Version: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS und iOS werden nicht unterstützt.
+- Aktuelle Version: Sol Next 0.3.0 · Android 10–17 · HarmonyOS und iOS werden nicht unterstützt.
 - Die Downloadlinks werden mit der Veröffentlichung der Pakete verfügbar. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universelles APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [Versionsseite](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - Autor und Gemeinwohl-Kontakt: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -159,5 +158,5 @@ Sol Next ist für gewöhnliche Menschen überall auf der Welt gemacht, nicht fü
 <br/>
 
 <div align="center">
-  <sub>Mit Sorgfalt für alle Menschen auf der Erde gemacht. · Love & Peace.</sub>
+  <sub>Mit Sorgfalt für alle Menschen auf der Erde gemacht.</sub>
 </div>

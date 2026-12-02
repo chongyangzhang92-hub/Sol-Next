@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · Produktibidad sa mobile sa bulsa at isang autonomous na ahente para sa lahat sa Daigdig.
+### Sol Next · Produktibidad sa mobile sa bulsa at isang autonomous na ahente para sa lahat sa Daigdig.
 
 Binabasa ng Sol Next ang screen at kumikilos sa mga tunay na app. Hanggang apat na magkakahiwalay na 1080p na virtual phone ang gumagana sa background habang ginagamit mo ang pangunahing screen.
 
@@ -33,7 +33,7 @@ Binabasa ng Sol Next ang screen at kumikilos sa mga tunay na app. Hanggang apat 
 
 <br/>
 
-[Mga live demo](#demo) &nbsp;·&nbsp; [Bakit Sol Next](#why) &nbsp;·&nbsp; [Mga screenshot](#screens) &nbsp;·&nbsp; [Kakayahan](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Release](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Mga live demo](#demo) &nbsp;·&nbsp; [Bakit Sol Next](#why) &nbsp;·&nbsp; [Mga screenshot](#screens) &nbsp;·&nbsp; [Kakayahan](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Release](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Binabasa ng Sol Next ang screen at kumikilos sa mga tunay na app. Hanggang apat 
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, live</h3>
-      <p><sub>· Warm Sakura Love & Peace home at pink na icon ng fox<br/>· Flash Mini-App Studio gumagawa at nagpapatakbo ng standalone app<br/>· Hanggang 4 na 1080p virtual screen nang sabay<br/>· Mairesearch na 36-wika selector na may RTL mirroring<br/>· WeChat / Feishu / Telegram / WhatsApp connectors<br/>· UNICEF entry sa Home at ¥5.00 welfare quota hub</sub></p>
+      <p><sub>· Warm Sakura Sol Next home at pink na icon ng fox<br/>· Flash Mini-App Studio gumagawa at nagpapatakbo ng standalone app<br/>· Hanggang 4 na 1080p virtual screen nang sabay<br/>· Mairesearch na 36-wika selector na may RTL mirroring<br/>· WeChat / Feishu / Telegram / WhatsApp connectors<br/>· UNICEF entry sa Home at ¥5.00 welfare quota hub</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Maraming phone agent ang kahanga-hanga sa demo at pagkatapos ay bumagsak sa isan
 <p align="center"><sub>Kaliwa: Warm Sakura home na may 36 wika · Gitna: Flash Mini-App Studio · Kanan: tumatakbo sa full screen ang nagawang mini-app.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Kaliwa: UNICEF entry sa Home · Gitna: 36-wika selector na may RTL mirroring · Kanan: ¥5.00 starter quota at libreng compute grant.</sub></p>
 
@@ -120,9 +120,8 @@ Kusang tumatakbo ang karaniwang gawain. Mag-slide lamang para kumpirmahin ang pa
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Ginawa ang Sol Next para sa ordinaryong tao saanman, hindi para sa isang rehiyon o ecosystem.
 
 - Nasubok na Warm Sakura light at dark theme para sa mahabang pagbasa, kasama ang pink na fox bilang tanda ng produkto.
@@ -138,7 +137,7 @@ Ginawa ang Sol Next para sa ordinaryong tao saanman, hindi para sa isang rehiyon
 <a name="release"></a>
 ## Release
 
-- Kasalukuyang bersyon: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · Hindi sinusuportahan ang HarmonyOS at iOS.
+- Kasalukuyang bersyon: Sol Next 0.3.0 · Android 10–17 · Hindi sinusuportahan ang HarmonyOS at iOS.
 - Magagamit ang mga link kapag nailathala na ang mga pakete. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - May-akda at welfare contact: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Ginawa ang Sol Next para sa ordinaryong tao saanman, hindi para sa isang rehiyon
 <br/>
 
 <div align="center">
-  <sub>Ginawa nang may pag-aalaga para sa lahat sa Daigdig. · Love & Peace.</sub>
+  <sub>Ginawa nang may pag-aalaga para sa lahat sa Daigdig.</sub>
 </div>

@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · दुनिया भर के हर व्यक्ति के लिए जेब में मोबाइल उत्पादकता और एक स्वायत्त एजेंट।
+### Sol Next · दुनिया भर के हर व्यक्ति के लिए जेब में मोबाइल उत्पादकता और एक स्वायत्त एजेंट।
 
 Sol Next स्क्रीन पढ़कर असली ऐप चलाता है। पृष्ठभूमि में चार स्वतंत्र 1080p वर्चुअल फ़ोन तक काम कर सकते हैं और मुख्य स्क्रीन आपके लिए खाली रहती है।
 
@@ -33,7 +33,7 @@ Sol Next स्क्रीन पढ़कर असली ऐप चलात�
 
 <br/>
 
-[लाइव डेमो](#demo) &nbsp;·&nbsp; [Sol Next क्यों](#why) &nbsp;·&nbsp; [स्क्रीनशॉट](#screens) &nbsp;·&nbsp; [क्षमताएँ](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [रिलीज़](#release) &nbsp;·&nbsp; [English](../../README.md)
+[लाइव डेमो](#demo) &nbsp;·&nbsp; [Sol Next क्यों](#why) &nbsp;·&nbsp; [स्क्रीनशॉट](#screens) &nbsp;·&nbsp; [क्षमताएँ](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [रिलीज़](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Sol Next स्क्रीन पढ़कर असली ऐप चलात�
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, लाइव</h3>
-      <p><sub>· Love & Peace का वॉर्म साकुरा होम और गुलाबी फ़ॉक्स आइकन<br/>· Flash Mini-App Studio एक वाक्य से स्वतंत्र ऐप बनाकर चलाता है<br/>· एक साथ अधिकतम 4 1080p वर्चुअल स्क्रीन<br/>· 36 भाषाओं का खोज-योग्य चयन और RTL मिररिंग<br/>· WeChat / Feishu / Telegram / WhatsApp कनेक्टर<br/>· होम पर UNICEF प्रवेश और ¥5.00 कल्याण कोटा केंद्र</sub></p>
+      <p><sub> का वॉर्म साकुरा होम और गुलाबी फ़ॉक्स आइकन<br/>· Flash Mini-App Studio एक वाक्य से स्वतंत्र ऐप बनाकर चलाता है<br/>· एक साथ अधिकतम 4 1080p वर्चुअल स्क्रीन<br/>· 36 भाषाओं का खोज-योग्य चयन और RTL मिररिंग<br/>· WeChat / Feishu / Telegram / WhatsApp कनेक्टर<br/>· होम पर UNICEF प्रवेश और ¥5.00 कल्याण कोटा केंद्र</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Sol Next स्क्रीन पढ़कर असली ऐप चलात�
 <p align="center"><sub>बाएँ: 36 भाषाओं वाला वॉर्म साकुरा होम · मध्य: Flash Mini-App Studio · दाएँ: बनाया गया मिनी-ऐप पूरी स्क्रीन पर।</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>बाएँ: होम पर UNICEF बाल-देखभाल प्रवेश · मध्य: 36 भाषाओं का चयन और RTL मिररिंग · दाएँ: ¥5.00 शुरुआती कोटा और मुफ़्त कंप्यूट अनुदान।</sub></p>
 
@@ -120,9 +120,8 @@ Sol Next स्क्रीन पढ़कर असली ऐप चलात�
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next दुनिया भर के आम लोगों के लिए बना है, किसी एक क्षेत्र या पारिस्थितिकी के लिए नहीं।
 
 - लंबे पठन के लिए सत्यापित वॉर्म साकुरा लाइट और डार्क थीम, उत्पाद चिह्न के रूप में गुलाबी फ़ॉक्स।
@@ -138,7 +137,7 @@ Sol Next दुनिया भर के आम लोगों के लि�
 <a name="release"></a>
 ## रिलीज़
 
-- वर्तमान संस्करण: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS और iOS समर्थित नहीं हैं।
+- वर्तमान संस्करण: Sol Next 0.3.0 · Android 10–17 · HarmonyOS और iOS समर्थित नहीं हैं।
 - पैकेज प्रकाशित होने पर डाउनलोड लिंक चालू होंगे। [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - लेखक और कल्याण संपर्क: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Sol Next दुनिया भर के आम लोगों के लि�
 <br/>
 
 <div align="center">
-  <sub>पृथ्वी के हर व्यक्ति के लिए सावधानी से बनाया गया। · Love & Peace.</sub>
+  <sub>पृथ्वी के हर व्यक्ति के लिए सावधानी से बनाया गया।</sub>
 </div>

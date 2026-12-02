@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · Produttività mobile tascabile e un agente autonomo per tutte le persone sulla Terra.
+### Sol Next · Produttività mobile tascabile e un agente autonomo per tutte le persone sulla Terra.
 
 Sol Next legge lo schermo e usa le app sul tuo telefono. Fino a quattro telefoni virtuali 1080p isolati lavorano in background mentre lo schermo principale resta libero.
 
@@ -33,7 +33,7 @@ Sol Next legge lo schermo e usa le app sul tuo telefono. Fino a quattro telefoni
 
 <br/>
 
-[Demo](#demo) &nbsp;·&nbsp; [Perché Sol Next](#why) &nbsp;·&nbsp; [Schermate](#screens) &nbsp;·&nbsp; [Funzioni](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Rilascio](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Demo](#demo) &nbsp;·&nbsp; [Perché Sol Next](#why) &nbsp;·&nbsp; [Schermate](#screens) &nbsp;·&nbsp; [Funzioni](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Rilascio](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Sol Next legge lo schermo e usa le app sul tuo telefono. Fino a quattro telefoni
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, dal vivo</h3>
-      <p><sub>· Home Warm Sakura Love & Peace e icona della volpe rosa<br/>· Flash Mini-App Studio che genera ed esegue un'app autonoma<br/>· Fino a 4 schermi virtuali 1080p simultanei<br/>· Selettore di 36 lingue con ricerca e mirroring RTL<br/>· Connettori WeChat / Feishu / Telegram / WhatsApp<br/>· Ingresso UNICEF nella Home e centro quota solidale da ¥5.00</sub></p>
+      <p><sub>· Home Warm Sakura Sol Next e icona della volpe rosa<br/>· Flash Mini-App Studio che genera ed esegue un'app autonoma<br/>· Fino a 4 schermi virtuali 1080p simultanei<br/>· Selettore di 36 lingue con ricerca e mirroring RTL<br/>· Connettori WeChat / Feishu / Telegram / WhatsApp<br/>· Ingresso UNICEF nella Home e centro quota solidale da ¥5.00</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Molti agenti per telefono impressionano nella demo e crollano in una giornata di
 <p align="center"><sub>Sinistra: Home Warm Sakura con cambio di 36 lingue · Centro: Flash Mini-App Studio · Destra: una mini-app generata a schermo intero.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Sinistra: ingresso UNICEF nella Home · Centro: selettore di 36 lingue con mirroring RTL · Destra: quota iniziale di ¥5.00 e borse di calcolo gratuite.</sub></p>
 
@@ -120,9 +120,8 @@ Le attività ordinarie procedono da sole. Solo pagamenti, bonifici e conclusione
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next è fatto per le persone comuni di tutto il mondo, non per una regione o un ecosistema.
 
 - Temi Warm Sakura chiaro e scuro, verificati per la lettura prolungata, con la volpe rosa come marchio del prodotto.
@@ -138,7 +137,7 @@ Sol Next è fatto per le persone comuni di tutto il mondo, non per una regione o
 <a name="release"></a>
 ## Rilascio
 
-- Versione attuale: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS e iOS non sono supportati.
+- Versione attuale: Sol Next 0.3.0 · Android 10–17 · HarmonyOS e iOS non sono supportati.
 - I collegamenti ai pacchetti saranno attivi al momento della pubblicazione. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - Autore e contatto solidale: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Sol Next è fatto per le persone comuni di tutto il mondo, non per una regione o
 <br/>
 
 <div align="center">
-  <sub>Fatto con cura per tutte le persone sulla Terra. · Love & Peace.</sub>
+  <sub>Fatto con cura per tutte le persone sulla Terra.</sub>
 </div>

@@ -4,10 +4,9 @@
   "name": "Sol Next",
   "version": "0.3.0",
   "softwareVersion": "0.3.0",
-  "editionTheme": "爱与和平 (Love & Peace)",
   "applicationCategory": "ProductivityApplication",
   "description": "100% self-developed on-device autonomous mobile AI OS and super companion for Android 10–17. Sol sees the screen and operates real apps and games in up to four isolated, hardware-accelerated 1080p background virtual phones while the main display stays free.",
-  "releaseStage": "v0.3.0 Official Release (Build 1005) — Love & Peace",
+  "releaseStage": "v0.3.0 Official Release (Build 1005)",
   "operatingSystem": [
     "Android 10",
     "Android 11",
@@ -38,9 +37,9 @@
   "repository": "https://github.com/chongyangzhang92-hub/Sol-Next",
   "homepage": "https://chongyangzhang92-hub.github.io/Sol-Next/",
   "corePhilosophy": {
-    "loveAndPeace": "36 interface languages with right-to-left support. Home includes a link to UNICEF child-care resources.",
     "privacyFirst": "The virtual phones run entirely on your physical handset. App sign-ins stay there, with no cloud-phone rent, ads or behavioral tracking. Choose your own standard-API endpoint or private local inference server. A remote provider receives the input needed for its request and may bill for it. The 54+ offline tools spend zero model tokens.",
-    "paymentGuard": "Ordinary app tasks run straight through. The v0.3.0 payment-only guard reserves slide-to-confirm for a real payment, transfer or checkout. A CAPTCHA returns control to you. During game play the recharge lock blocks a top-up."
+    "paymentGuard": "Ordinary app tasks run straight through. The v0.3.0 payment-only guard reserves slide-to-confirm for a real payment, transfer or checkout. A CAPTCHA returns control to you. During game play the recharge lock blocks a top-up.",
+    "globalInclusion": "36 interface languages with right-to-left support. Home includes a link to UNICEF child-care resources."
   },
   "selfDevelopedProductFeatures": [
     "Up to four hardware-accelerated 1080p virtual phones with independent background tasks, an enlarged picture-in-picture view, a multi-screen wall and manual takeover.",

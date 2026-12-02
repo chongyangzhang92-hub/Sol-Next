@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · Cebinizde mobil üretkenlik ve dünyadaki herkes için otonom bir ajan.
+### Sol Next · Cebinizde mobil üretkenlik ve dünyadaki herkes için otonom bir ajan.
 
 Sol Next ekranı okur ve gerçek uygulamaları kullanır. Siz ana ekranı kullanırken arka planda birbirinden bağımsız en fazla dört adet 1080p sanal telefon çalışır.
 
@@ -33,7 +33,7 @@ Sol Next ekranı okur ve gerçek uygulamaları kullanır. Siz ana ekranı kullan
 
 <br/>
 
-[Canlı demolar](#demo) &nbsp;·&nbsp; [Neden Sol Next](#why) &nbsp;·&nbsp; [Ekran görüntüleri](#screens) &nbsp;·&nbsp; [Yetenekler](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Sürüm](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Canlı demolar](#demo) &nbsp;·&nbsp; [Neden Sol Next](#why) &nbsp;·&nbsp; [Ekran görüntüleri](#screens) &nbsp;·&nbsp; [Yetenekler](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Sürüm](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Sol Next ekranı okur ve gerçek uygulamaları kullanır. Siz ana ekranı kullan
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, canlı</h3>
-      <p><sub>· Love & Peace Warm Sakura ana ekranı ve pembe tilki simgesi<br/>· Flash Mini-App Studio tek cümleden bağımsız uygulama üretir<br/>· Aynı anda 4 adede kadar 1080p sanal ekran<br/>· Aramalı 36 dil seçici ve RTL aynalama<br/>· WeChat / Feishu / Telegram / WhatsApp bağlayıcıları<br/>· Ana ekranda UNICEF girişi ve ¥5.00 refah kotası merkezi</sub></p>
+      <p><sub> Warm Sakura ana ekranı ve pembe tilki simgesi<br/>· Flash Mini-App Studio tek cümleden bağımsız uygulama üretir<br/>· Aynı anda 4 adede kadar 1080p sanal ekran<br/>· Aramalı 36 dil seçici ve RTL aynalama<br/>· WeChat / Feishu / Telegram / WhatsApp bağlayıcıları<br/>· Ana ekranda UNICEF girişi ve ¥5.00 refah kotası merkezi</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Sol Next ekranı okur ve gerçek uygulamaları kullanır. Siz ana ekranı kullan
 <p align="center"><sub>Sol: 36 dilli Warm Sakura ana ekranı · Orta: Flash Mini-App Studio · Sağ: üretilen mini uygulama tam ekran çalışıyor.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Sol: ana ekranda UNICEF girişi · Orta: 36 dil seçici ve RTL aynalama · Sağ: ¥5.00 başlangıç kotası ve ücretsiz hesaplama hibeleri.</sub></p>
 
@@ -120,9 +120,8 @@ Gündelik görevler otomatik ilerler. Yalnızca ödeme, para transferi veya sat�
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next tek bir bölge veya ekosistem için değil, her yerdeki sıradan insanlar için yapıldı.
 
 - Uzun okuma için doğrulanmış Warm Sakura açık ve koyu temalar, ürün işareti olarak pembe tilki.
@@ -138,7 +137,7 @@ Sol Next tek bir bölge veya ekosistem için değil, her yerdeki sıradan insanl
 <a name="release"></a>
 ## Sürüm
 
-- Geçerli sürüm: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS ve iOS desteklenmez.
+- Geçerli sürüm: Sol Next 0.3.0 · Android 10–17 · HarmonyOS ve iOS desteklenmez.
 - Paketler yayımlandığında indirme bağlantıları etkinleşir. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - Yazar ve refah iletişimi: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Sol Next tek bir bölge veya ekosistem için değil, her yerdeki sıradan insanl
 <br/>
 
 <div align="center">
-  <sub>Dünyadaki herkes için özenle yapıldı. · Love & Peace.</sub>
+  <sub>Dünyadaki herkes için özenle yapıldı.</sub>
 </div>

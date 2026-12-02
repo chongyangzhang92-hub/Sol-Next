@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · ประสิทธิภาพการทำงานบนมือถือในกระเป๋าและเอเจนต์อัตโนมัติสำหรับทุกคนบนโลก
+### Sol Next · ประสิทธิภาพการทำงานบนมือถือในกระเป๋าและเอเจนต์อัตโนมัติสำหรับทุกคนบนโลก
 
 Sol Next อ่านหน้าจอและใช้งานแอปจริง โทรศัพท์เสมือนแบบแยกอิสระความละเอียด 1080p ทำงานเบื้องหลังได้สูงสุดสี่เครื่อง คุณจึงใช้หน้าจอหลักต่อได้
 
@@ -33,7 +33,7 @@ Sol Next อ่านหน้าจอและใช้งานแอปจ�
 
 <br/>
 
-[เดโมสด](#demo) &nbsp;·&nbsp; [ทำไม Sol Next](#why) &nbsp;·&nbsp; [ภาพหน้าจอ](#screens) &nbsp;·&nbsp; [ความสามารถ](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [เผยแพร่](#release) &nbsp;·&nbsp; [English](../../README.md)
+[เดโมสด](#demo) &nbsp;·&nbsp; [ทำไม Sol Next](#why) &nbsp;·&nbsp; [ภาพหน้าจอ](#screens) &nbsp;·&nbsp; [ความสามารถ](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [เผยแพร่](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Sol Next อ่านหน้าจอและใช้งานแอปจ�
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0 สด</h3>
-      <p><sub>· หน้าแรก Warm Sakura Love & Peace และไอคอนสุนัขจิ้งจอกสีชมพู<br/>· Flash Mini-App Studio สร้างและรันแอปอิสระ<br/>· หน้าจอเสมือน 1080p สูงสุด 4 จอพร้อมกัน<br/>· ตัวเลือก 36 ภาษาพร้อมค้นหาและกระจก RTL<br/>· คอนเนกเตอร์ WeChat / Feishu / Telegram / WhatsApp<br/>· ทางเข้า UNICEF บนหน้าแรกและศูนย์โควตาสวัสดิภาพ ¥5.00</sub></p>
+      <p><sub>· หน้าแรก Warm Sakura Sol Next และไอคอนสุนัขจิ้งจอกสีชมพู<br/>· Flash Mini-App Studio สร้างและรันแอปอิสระ<br/>· หน้าจอเสมือน 1080p สูงสุด 4 จอพร้อมกัน<br/>· ตัวเลือก 36 ภาษาพร้อมค้นหาและกระจก RTL<br/>· คอนเนกเตอร์ WeChat / Feishu / Telegram / WhatsApp<br/>· ทางเข้า UNICEF บนหน้าแรกและศูนย์โควตาสวัสดิภาพ ¥5.00</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Sol Next อ่านหน้าจอและใช้งานแอปจ�
 <p align="center"><sub>ซ้าย: หน้าแรก Warm Sakura พร้อม 36 ภาษา · กลาง: Flash Mini-App Studio · ขวา: มินิแอปที่สร้างรันเต็มหน้าจอ</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>ซ้าย: ทางเข้า UNICEF บนหน้าแรก · กลาง: ตัวเลือก 36 ภาษาพร้อมกระจก RTL · ขวา: โควตาเริ่มต้น ¥5.00 และทุนคอมพิวเตอร์ฟรี</sub></p>
 
@@ -120,9 +120,8 @@ Sol Next อ่านหน้าจอและใช้งานแอปจ�
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next สร้างเพื่อคนธรรมดาทุกที่ ไม่ใช่เพื่อภูมิภาคหรือระบบนิเวศเดียว
 
 - ธีม Warm Sakura สว่างและมืดที่ผ่านการทดสอบสำหรับการอ่านนาน โดยมีสุนัขจิ้งจอกสีชมพูเป็นเครื่องหมายผลิตภัณฑ์
@@ -138,7 +137,7 @@ Sol Next สร้างเพื่อคนธรรมดาทุกที�
 <a name="release"></a>
 ## เผยแพร่
 
-- เวอร์ชันปัจจุบัน: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · ไม่รองรับ HarmonyOS และ iOS
+- เวอร์ชันปัจจุบัน: Sol Next 0.3.0 · Android 10–17 · ไม่รองรับ HarmonyOS และ iOS
 - ลิงก์ดาวน์โหลดจะใช้งานได้เมื่อเผยแพร่แพ็กเกจแล้ว [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - ผู้เขียนและผู้ติดต่อด้านสวัสดิภาพ: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Sol Next สร้างเพื่อคนธรรมดาทุกที�
 <br/>
 
 <div align="center">
-  <sub>สร้างด้วยความใส่ใจเพื่อทุกคนบนโลก · Love & Peace</sub>
+  <sub>สร้างด้วยความใส่ใจเพื่อทุกคนบนโลก</sub>
 </div>

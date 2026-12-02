@@ -2,9 +2,9 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-zh-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-zh-light.png" />
-    <img src="../media/v030/hero-love-peace-zh-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-zh-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-zh-light.png" />
+    <img src="../media/v030/hero-v030-zh-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
@@ -43,7 +43,7 @@ App 與登入狀態留在本機，免雲手機月租，模型也可自行選擇�
 
 <br/>
 
-[實機演示](#demo) &nbsp;·&nbsp; [為什麼選 Sol Next](#why) &nbsp;·&nbsp; [實機畫面](#screens) &nbsp;·&nbsp; [完整能力](#features) &nbsp;·&nbsp; [愛與和平](#love) &nbsp;·&nbsp; [版本發布](#release) &nbsp;·&nbsp; [English](../../README.md)
+[實機演示](#demo) &nbsp;·&nbsp; [為什麼選 Sol Next](#why) &nbsp;·&nbsp; [實機畫面](#screens) &nbsp;·&nbsp; [完整能力](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [版本發布](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -69,7 +69,7 @@ App 與登入狀態留在本機，免雲手機月租，模型也可自行選擇�
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0 實機畫面</h3>
-      <p><sub>· 愛與和平暖櫻首頁與粉色靈狐圖示<br/>· 閃應用工坊一句話生成並執行獨立小應用<br/>· 最多 4 個 1080p 並行虛擬螢幕<br/>· 36 種語言搜尋切換與 RTL 鏡像<br/>· 微信 / 飛書 / Telegram / WhatsApp 四通道連接<br/>· 首頁 UNICEF 入口與 ¥5.00 公益額度中心</sub></p>
+      <p><sub>暖櫻首頁與粉色靈狐圖示<br/>· 閃應用工坊一句話生成並執行獨立小應用<br/>· 最多 4 個 1080p 並行虛擬螢幕<br/>· 36 種語言搜尋切換與 RTL 鏡像<br/>· 微信 / 飛書 / Telegram / WhatsApp 四通道連接<br/>· 首頁 UNICEF 入口與 ¥5.00 公益額度中心</sub></p>
     </td>
   </tr>
 </table>
@@ -104,7 +104,7 @@ App 與登入狀態留在本機，免雲手機月租，模型也可自行選擇�
 <p align="center"><sub>左：暖櫻首頁與 36 種語言切換 · 中：閃應用工坊 · 右：生成的小應用全螢幕執行。</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>左：首頁 UNICEF 兒童關懷入口 · 中：36 種語言搜尋與 RTL 鏡像 · 右：¥5.00 公益體驗額度與免費算力申請。</sub></p>
 
@@ -130,9 +130,8 @@ App 與登入狀態留在本機，免雲手機月租，模型也可自行選擇�
 
 ---
 
-<a name="love"></a>
-## 愛與和平
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next 面向世界各地的普通人，而不是某一個地區、某一種生態。
 
 - 暖櫻淺色與深色主題，通過長時間閱讀驗證，並以粉色靈狐作為產品標誌。
@@ -148,7 +147,7 @@ Sol Next 面向世界各地的普通人，而不是某一個地區、某一種�
 <a name="release"></a>
 ## 版本發布
 
-- 目前版本：Sol Next 0.3.0（愛與和平）· Android 10–17 · 不支援 HarmonyOS 與 iOS。
+- 目前版本：Sol Next 0.3.0（Sol Next）· Android 10–17 · 不支援 HarmonyOS 與 iOS。
 - 安裝包會在本版公開發佈後開放下載。 [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [通用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [版本發佈頁](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - 作者與公益聯絡：重陽（Chongyang）· chongyangzhang92@gmail.com
 
@@ -159,5 +158,5 @@ Sol Next 面向世界各地的普通人，而不是某一個地區、某一種�
 <br/>
 
 <div align="center">
-  <sub>為地球上的每一個人認真而作。 · 愛與和平。</sub>
+  <sub>為地球上的每一個人認真而作。。</sub>
 </div>

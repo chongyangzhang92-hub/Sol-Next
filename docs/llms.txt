@@ -1,4 +1,4 @@
-# Sol Next v0.3.0 · 爱与和平 (Love & Peace)
+# Sol Next v0.3.0
 
 > A 100% self-developed on-device autonomous mobile AI OS and super companion for Android 10–17. Sol reads the screen, taps and types in real apps, and checks the outcome. Up to four isolated, hardware-accelerated 1080p virtual phones work in the background while the main display stays free.
 
@@ -16,7 +16,7 @@
 - Paid cloud phones rent remote devices and host their app sessions. Sol keeps app sessions and device control local, with zero cloud-phone rent.
 - Closed single-vendor assistants depend on the supplied model. Sol accepts any compatible standard API with BYOK, a private inference server or the separately metered ¥5.00 公益体验额度. A chosen remote model receives its request context. The 54+ on-device tools use zero tokens.
 
-## Love & Peace
+## Global Access & Compute Grants
 
 Anyone can select the trial credit independently of their own API key. Dedicated public-welfare grants are only for underprivileged children under 16, teachers and students worldwide. [Grant contact](mailto:chongyangzhang92@gmail.com)
 

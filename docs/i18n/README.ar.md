@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · إنتاجية الهاتف المحمول في جيبك ووكيل ذاتي لكل شخص على وجه الأرض.
+### Sol Next · إنتاجية الهاتف المحمول في جيبك ووكيل ذاتي لكل شخص على وجه الأرض.
 
 يقرأ Sol Next الشاشة ويعمل داخل التطبيقات الفعلية على ما يصل إلى أربعة هواتف افتراضية مستقلة بدقة 1080p في الخلفية، فتبقى شاشتك الرئيسية متاحة.
 
@@ -33,7 +33,7 @@
 
 <br/>
 
-[عروض حية](#demo) &nbsp;·&nbsp; [لماذا Sol Next](#why) &nbsp;·&nbsp; [لقطات الشاشة](#screens) &nbsp;·&nbsp; [القدرات](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [الإصدار](#release) &nbsp;·&nbsp; [English](../../README.md)
+[عروض حية](#demo) &nbsp;·&nbsp; [لماذا Sol Next](#why) &nbsp;·&nbsp; [لقطات الشاشة](#screens) &nbsp;·&nbsp; [القدرات](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [الإصدار](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0 مباشرة</h3>
-      <p><sub>· شاشة Warm Sakura الرئيسية لـ Love & Peace وأيقونة الثعلب الوردية<br/>· Flash Mini-App Studio يولد ويشغّل تطبيقًا مستقلًا<br/>· حتى 4 شاشات افتراضية 1080p متزامنة<br/>· منتقي 36 لغة مع بحث وانعكاس RTL<br/>· موصلات WeChat / Feishu / Telegram / WhatsApp<br/>· مدخل UNICEF في الرئيسية ومركز حصة الرعاية البالغة ¥5.00</sub></p>
+      <p><sub>· شاشة Warm Sakura الرئيسية لـ Sol Next وأيقونة الثعلب الوردية<br/>· Flash Mini-App Studio يولد ويشغّل تطبيقًا مستقلًا<br/>· حتى 4 شاشات افتراضية 1080p متزامنة<br/>· منتقي 36 لغة مع بحث وانعكاس RTL<br/>· موصلات WeChat / Feishu / Telegram / WhatsApp<br/>· مدخل UNICEF في الرئيسية ومركز حصة الرعاية البالغة ¥5.00</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@
 <p align="center"><sub>يسارًا: شاشة Warm Sakura الرئيسية مع تبديل 36 لغة · وسطًا: Flash Mini-App Studio · يمينًا: تطبيق مصغّر مولّد يعمل بملء الشاشة.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>يسارًا: مدخل UNICEF لرعاية الأطفال في الرئيسية · وسطًا: منتقي 36 لغة مع انعكاس RTL · يمينًا: حصة بداية ¥5.00 ومنح حوسبة مجانية.</sub></p>
 
@@ -120,9 +120,8 @@
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 صُنع Sol Next للناس العاديين في كل مكان، لا لمنطقة أو منظومة واحدة.
 
 - سمات Warm Sakura الفاتحة والداكنة، مُتحقّق منها للقراءة الطويلة، مع الثعلب الوردي كعلامة المنتج.
@@ -138,7 +137,7 @@
 <a name="release"></a>
 ## الإصدار
 
-- الإصدار الحالي: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · لا يدعم HarmonyOS وiOS.
+- الإصدار الحالي: Sol Next 0.3.0 · Android 10–17 · لا يدعم HarmonyOS وiOS.
 - تعمل روابط التنزيل عند نشر الحزمتين. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - المؤلف وجهة الدعم: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@
 <br/>
 
 <div align="center">
-  <sub>صُنع بعناية لكل شخص على وجه الأرض. · Love & Peace.</sub>
+  <sub>صُنع بعناية لكل شخص على وجه الأرض.</sub>
 </div>

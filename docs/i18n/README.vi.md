@@ -2,16 +2,16 @@
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-love-peace-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-love-peace-light.png" />
-    <img src="../media/v030/hero-love-peace-light.png" alt="Sol Next 0.3.0 — Love &amp; Peace" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="../media/v030/hero-v030-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../media/v030/hero-v030-light.png" />
+    <img src="../media/v030/hero-v030-light.png" alt="Sol Next v0.3.0" width="100%" />
   </picture>
 </a>
 
 <br/>
 <br/>
 
-### Love & Peace · Năng suất di động trong túi và tác nhân tự hành cho mọi người trên Trái Đất.
+### Sol Next · Năng suất di động trong túi và tác nhân tự hành cho mọi người trên Trái Đất.
 
 Sol Next đọc màn hình và thao tác trong ứng dụng thật. Tối đa bốn điện thoại ảo 1080p độc lập làm việc ở chế độ nền trong khi bạn tiếp tục dùng màn hình chính.
 
@@ -33,7 +33,7 @@ Sol Next đọc màn hình và thao tác trong ứng dụng thật. Tối đa b�
 
 <br/>
 
-[Demo trực tiếp](#demo) &nbsp;·&nbsp; [Vì sao Sol Next](#why) &nbsp;·&nbsp; [Ảnh chụp](#screens) &nbsp;·&nbsp; [Tính năng](#features) &nbsp;·&nbsp; [Love & Peace](#love) &nbsp;·&nbsp; [Phát hành](#release) &nbsp;·&nbsp; [English](../../README.md)
+[Demo trực tiếp](#demo) &nbsp;·&nbsp; [Vì sao Sol Next](#why) &nbsp;·&nbsp; [Ảnh chụp](#screens) &nbsp;·&nbsp; [Tính năng](#features) &nbsp;·&nbsp; [Grants](#grants) &nbsp;·&nbsp; [Phát hành](#release) &nbsp;·&nbsp; [English](../../README.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Sol Next đọc màn hình và thao tác trong ứng dụng thật. Tối đa b�
     <td width="48%" valign="top">
       <img src="../media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 live walkthrough" width="286" />
       <h3>Sol Next 0.3.0, trực tiếp</h3>
-      <p><sub>· Trang chủ Warm Sakura Love & Peace và biểu tượng cáo hồng<br/>· Flash Mini-App Studio tạo và chạy ứng dụng độc lập<br/>· Tối đa 4 màn hình ảo 1080p cùng lúc<br/>· Bộ chọn 36 ngôn ngữ có tìm kiếm và gương RTL<br/>· Kết nối WeChat / Feishu / Telegram / WhatsApp<br/>· Mục UNICEF trên Trang chủ và trung tâm hạn mức phúc lợi ¥5.00</sub></p>
+      <p><sub>· Trang chủ Warm Sakura Sol Next và biểu tượng cáo hồng<br/>· Flash Mini-App Studio tạo và chạy ứng dụng độc lập<br/>· Tối đa 4 màn hình ảo 1080p cùng lúc<br/>· Bộ chọn 36 ngôn ngữ có tìm kiếm và gương RTL<br/>· Kết nối WeChat / Feishu / Telegram / WhatsApp<br/>· Mục UNICEF trên Trang chủ và trung tâm hạn mức phúc lợi ¥5.00</sub></p>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Nhiều tác nhân trên điện thoại trông ấn tượng trong demo rồi s
 <p align="center"><sub>Trái: Trang chủ Warm Sakura với 36 ngôn ngữ · Giữa: Flash Mini-App Studio · Phải: mini-app tạo ra chạy toàn màn hình.</sub></p>
 
 <p align="center">
-  <img src="../media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
+  <img src="../media/v030/showcase-game-multiscreen.png" alt="Sol Next 0.3.0 UNICEF entry, 36-language picker, and welfare quota" width="100%" />
 </p>
 <p align="center"><sub>Trái: mục UNICEF trên Trang chủ · Giữa: bộ chọn 36 ngôn ngữ với gương RTL · Phải: hạn mức khởi đầu ¥5.00 và tài trợ máy tính miễn phí.</sub></p>
 
@@ -120,9 +120,8 @@ Tác vụ thông thường diễn ra tự động. Chỉ khi thanh toán, chuy�
 
 ---
 
-<a name="love"></a>
-## Love & Peace
-
+<a name="grants"></a>
+## Global Access & Grants
 Sol Next được làm cho những người bình thường ở bất cứ đâu, không dành riêng cho một vùng hay hệ sinh thái.
 
 - Giao diện Warm Sakura sáng và tối đã kiểm chứng cho đọc lâu, với cáo hồng làm dấu hiệu sản phẩm.
@@ -138,7 +137,7 @@ Sol Next được làm cho những người bình thường ở bất cứ đâu
 <a name="release"></a>
 ## Phát hành
 
-- Phiên bản hiện tại: Sol Next 0.3.0 (Love & Peace) · Android 10–17 · HarmonyOS và iOS không được hỗ trợ.
+- Phiên bản hiện tại: Sol Next 0.3.0 · Android 10–17 · HarmonyOS và iOS không được hỗ trợ.
 - Các liên kết tải xuống sẽ hoạt động khi gói cài đặt được công bố. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
 - Tác giả và liên hệ phúc lợi: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
@@ -149,5 +148,5 @@ Sol Next được làm cho những người bình thường ở bất cứ đâu
 <br/>
 
 <div align="center">
-  <sub>Được làm bằng sự chăm sóc cho mọi người trên Trái Đất. · Love & Peace.</sub>
+  <sub>Được làm bằng sự chăm sóc cho mọi người trên Trái Đất.</sub>
 </div>

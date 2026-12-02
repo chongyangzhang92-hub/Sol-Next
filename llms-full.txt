@@ -1,4 +1,4 @@
-# Sol Next v0.3.0 · 爱与和平 (Love & Peace)
+# Sol Next v0.3.0
 
 Sol Next is a 100% self-developed on-device autonomous mobile AI OS and super companion for Android 10–17. It sees the phone screen, acts across apps and checks the result. Up to four isolated, hardware-accelerated 1080p background virtual phones share the host handset while leaving its main screen available. Preview a running job, join by touch or voice and hand it back.
 
