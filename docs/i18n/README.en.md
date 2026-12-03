@@ -202,7 +202,20 @@ Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key
 
 ## Contributors & Pull Requests Welcome
 
-Sol Next warmly welcomes **global contributors & Pull Requests** — from Android OEM compatibility fixes and mobile game verification (including **AskTao / 《问道》**) to 36-language localization polishing, Flash Mini-App templates, and docs. Browse [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) / [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted), read [CONTRIBUTING.md](../../CONTRIBUTING.md), and join [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions)!
+Thank you to everyone building, testing, and improving **Sol Next**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.
+
+<a href="https://github.com/chongyangzhang92-hub/Sol-Next/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="Sol Next Contributors" />
+</a>
+
+| Contributor | Role & Contributions |
+| --- | --- |
+| [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub) (重阳) | Creator & Core Maintainer |
+| [**@Zockim**](https://github.com/Zockim) | Early Community Bug Reporter ([#7](https://github.com/chongyangzhang92-hub/Sol-Next/issues/7)) |
+| [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/Sol-Next/issues/11)) |
+| **Community Gamers & Testers** | Real-device **AskTao (`《问道》`)** live gameplay verification & cross-device testing |
+
+Browse [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) / [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted), read [CONTRIBUTING.md](../../CONTRIBUTING.md), and join [Discussions #13](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/13)!
 
 <details>
 <summary>v0.3.0 release banner</summary>

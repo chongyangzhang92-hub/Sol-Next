@@ -203,11 +203,22 @@ Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key
 
 ## Contributors & Pull Requests Welcome
 
-Sol Next is growing fast worldwide and **we warmly welcome global contributors & PRs**! Whether you are an Android engineer, a mobile gamer testing titles like **AskTao (`《问道》`)**, a translator, or a power user:
+Thank you to everyone helping build, test, and improve **Sol Next**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.
 
-- **Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue)** or **[`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted)** issue.
-- **High-impact PRs we love**: OEM Android 10–17 virtual-display fixes, mobile game compatibility & PiP tuning, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and documentation/tutorials.
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) and introduce yourself in [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions) — every merged PR is credited in release notes!
+<a href="https://github.com/chongyangzhang92-hub/Sol-Next/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="Sol Next Contributors" />
+</a>
+
+| Contributor | Role & Contributions |
+| --- | --- |
+| [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub) (重阳) | Creator & Core Maintainer |
+| [**@Zockim**](https://github.com/Zockim) | Early Community Bug Reporter ([#7](https://github.com/chongyangzhang92-hub/Sol-Next/issues/7) English localization feedback) |
+| [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/Sol-Next/issues/11)) |
+| **Community Gamers & Testers** | Real-device **AskTao (`《问道》`)** live gameplay verification & cross-device testing |
+
+**Want your avatar on this wall?**
+- Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) or [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted) issue — OEM Android 10–17 virtual-display fixes, mobile game profiles, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and docs PRs are warmly welcomed.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and say hello in [Discussions #13](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/13)!
 
 <details>
 <summary>v0.3.0 release banner</summary>

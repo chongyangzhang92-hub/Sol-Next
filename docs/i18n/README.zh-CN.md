@@ -201,13 +201,24 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ---
 
-## 诚邀全球贡献者与 PR 共建
+## 贡献者致谢与 PR 共建墙
 
-Sol Next 正在面向全球快速迭代，**非常欢迎全球开发者、极客玩家与社区贡献者提交 Pull Request 一起共建**！
+衷心感谢每一位参与建设、测试与反馈 **Sol Next** 的开发者与社区伙伴！所有合入 PR 的贡献者头像都会自动展示在下方实时头像墙，并在版本发布说明中公开致谢。
 
-- 直接认领 **[`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue)** 或 **[`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted)** 议题提交你的首个 PR。
-- **最欢迎的 PR 方向**：各品牌 Android 10–17 机型虚拟屏适配与缺陷修复、更多手游（如《问道》及各类 MMORPG/MOBA/卡牌手游）画中画与操作优化、36 种语言翻译润色、闪应用模板、实测文档与教程。
-- 欢迎查看 [CONTRIBUTING.md](../../CONTRIBUTING.md) 并在 [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions) 打个招呼——每一份合入的 PR 都会在正式发布说明中公开致谢！
+<a href="https://github.com/chongyangzhang92-hub/Sol-Next/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="Sol Next 贡献者头像墙" />
+</a>
+
+| 贡献者 | 贡献方向 |
+| --- | --- |
+| [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub)（重阳） | 发起人 & 核心维护者 |
+| [**@Zockim**](https://github.com/Zockim) | 早期社区缺陷反馈（[#7](https://github.com/chongyangzhang92-hub/Sol-Next/issues/7) 英文语言反馈） |
+| [**@tanbopp**](https://github.com/tanbopp) | 印尼语（`id`）本地化、`docs/i18n/` 与 RTL 排版共建贡献者（[#11](https://github.com/chongyangzhang92-hub/Sol-Next/issues/11)） |
+| **社区实测玩家** | **《问道》手游 App 版**真机后台实录验证与多机型测试 |
+
+**也想把你的头像亮在墙上？**
+- 直接认领 **[`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue)** 或 **[`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted)** 议题提交你的首个 PR（欢迎各品牌 Android 10–17 虚拟屏适配、更多手游实测优化、36 种语言润色、闪应用模板与文档教程）。
+- 查阅 [CONTRIBUTING.md](../../CONTRIBUTING.md) 并前往 [Discussions #13](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/13) 报到交流！
 
 <details>
 <summary>v0.3.0 版本横幅</summary>

@@ -86,16 +86,23 @@ enum class SolLanguage(
         fun fromCodeOrNull(raw: String?): SolLanguage? {
             val clean = raw?.trim()?.replace('_', '-')?.lowercase(Locale.ROOT) ?: return null
             if (clean.isEmpty() || clean == AUTO_CODE) return null
-            return entries.firstOrNull { it.code.equals(clean, ignoreCase = true) || it.bcp47Tag.equals(clean, ignoreCase = true) }
-                ?: when (clean) {
-                    "zh", "zh-hans", "zh-sg" -> ZH_CN
-                    "zh-hant", "zh-hk", "zh-mo" -> ZH_TW
-                    "in" -> ID
-                    "iw" -> HE
-                    "no" -> NB
-                    "fil", "fil-ph" -> TL
-                    else -> entries.firstOrNull { it.code.substringBefore('-').equals(clean.substringBefore('-'), ignoreCase = true) }
-                }
+            entries.firstOrNull {
+                it.code.equals(clean, ignoreCase = true) || it.bcp47Tag.equals(clean, ignoreCase = true)
+            }?.let { return it }
+            // Handle full regional/script/legacy BCP-47 tags (e.g. zh-Hant-HK, in-ID, iw-IL, nn-NO, fil-PH, es-419)
+            val normalized = when {
+                clean == "in" || clean.startsWith("in-") -> "id" + clean.removePrefix("in")
+                clean == "iw" || clean.startsWith("iw-") -> "he" + clean.removePrefix("iw")
+                clean == "no" || clean.startsWith("no-") -> "nb" + clean.removePrefix("no")
+                else -> clean
+            }
+            val parsed = Locale.forLanguageTag(normalized)
+            if (parsed.language.isNotBlank()) {
+                resolveFromLocale(parsed)?.let { return it }
+            }
+            return entries.firstOrNull {
+                it.code.substringBefore('-').equals(normalized.substringBefore('-'), ignoreCase = true)
+            }
         }
 
         /**
@@ -424,6 +431,11 @@ object SolI18n {
         else -> "The user's interface language is ${language.llmName} (${language.bcp47Tag}). Always reply, explain steps, and write final reports in natural ${language.llmName}, unless the user explicitly writes in another language."
     }
 
+    fun safeFormat(template: String, vararg args: Any?, locale: Locale = Locale.US): String {
+        if (args.isEmpty()) return template
+        return runCatching { String.format(locale, template, *args) }.getOrElse { template }
+    }
+
     fun formatSizeMb(bytes: Long): String {
         if (bytes <= 0L) return ""
         val mb = bytes / (1024.0 * 1024.0)
@@ -449,7 +461,8 @@ fun ProvideSolI18n(
     content: @Composable () -> Unit,
 ) {
     val configuration = LocalConfiguration.current
-    val resolved = remember(savedLanguageCode, configuration) {
+    val localeTagsKey = runCatching { configuration.locales.toLanguageTags() }.getOrDefault("")
+    val resolved = remember(savedLanguageCode, localeTagsKey) {
         SolLanguage.resolve(savedLanguageCode, configuration)
     }
     val strings = remember(resolved) { SolI18n.stringsFor(resolved) }
@@ -1275,6 +1288,7 @@ private val AR_STRINGS = EN_STRINGS.copy(
     aboutSolNext = "حول Sol Next", newVersionBadgePrefix = "جديد v",
     quickHubTitle = "المركز السريع", screenTranslate = "ترجمة الشاشة", scheduledTasks = "المهام المجدولة",
     welcomeTitle = "مرحباً بك في Sol Next", permissionsTitle = "الأذونات",
+    onboardingSkipLater = "تخطَّ الآن وادخل إلى الرئيسية ‹",
     otaPopupTitlePrefix = "إصدار جديد v", otaCurrentToLatest = "الحالي v%s ← الجديد v%s",
     otaWhatsNew = "ما الجديد في هذا الإصدار", otaLater = "لاحقاً", otaUpdateNow = "تحديث الآن", otaInstallNow = "تثبيت الآن",
     otaDownloadingBtn = "جارٍ التنزيل…", otaCheckUpdate = "التحقق من التحديثات", otaChecking = "جارٍ البحث عن تحديثات…",
@@ -1300,17 +1314,41 @@ private val HI_STRINGS = EN_STRINGS.copy(
 )
 
 private val ID_STRINGS = EN_STRINGS.copy(
-    close = "Tutup", cancel = "Batal", save = "Simpan", confirm = "Konfirmasi", delete = "Hapus", keep = "Simpan",
-    copy = "Salin", speak = "Bacakan", stop = "Berhenti", copiedToast = "Disalin ke papan klip",
-    heroTagline = "Mitra Aksi AI Anda", voicePromptIdle = "Ucapkan perintah Anda", inputPlaceholder = "Ketik perintah atau pertanyaan…",
-    newChat = "Chat Baru", tabHome = "Beranda · Suara", tabTasks = "Tugas", tabCall = "Panggilan AI", tabSettings = "Pengaturan",
-    tasksTitle = "Eksekusi Tugas", callTitle = "Panggilan AI", settingsTitle = "Pengaturan",
+    close = "Tutup", cancel = "Batal", save = "Simpan", confirm = "Konfirmasi", delete = "Hapus", keep = "Pertahankan",
+    copy = "Salin", speak = "Bacakan", stop = "Berhenti", copiedToast = "Disalin ke papan klip", collapse = "Ciutkan",
+    heroTagline = "Mitra Aksi AI Anda",
+    inCallChip = "Dalam Panggilan", virtualScreenActiveChip = "Layar Virtual Aktif",
+    taskRunningPill = "Tugas berjalan · Lihat progres ›", taskReadyPill = "Laporan siap · Ketuk untuk melihat ›",
+    voicePromptIdle = "Ucapkan perintah Anda", inputPlaceholder = "Ketik perintah atau pertanyaan…",
+    stopVoice = "Hentikan Suara", switchToText = "Gunakan Teks", bargeIn = "Ketuk untuk menyela",
+    liveTranscribing = "Transkripsi suara langsung", solSpeaking = "Sol sedang berbicara", solThinking = "Sol sedang berpikir…",
+    chatReply = "Balasan", youBadge = "Anda",
+    quickStarters = listOf("Cek baterai", "Buka Pengaturan", "Terjemahkan layar ini", "Cuaca hari ini"),
+    newChat = "Obrolan Baru", tabHome = "Beranda · Suara", tabHomeSub = "Bicara alami untuk mengendalikan ponsel",
+    tabTasks = "Tugas", tabTasksSub = "Langkah, progres, dan linimasa", tabTasksLive = "Sedang berjalan · Lihat",
+    tabCall = "Panggilan AI", tabCallSub = "AI menelepon dan mengonfirmasi untuk Anda", tabCallLive = "Panggilan berlangsung",
+    tabSettings = "Pengaturan", tabSettingsSub = "Bahasa, model, dan izin",
+    floatingCapsule = "Kapsul Mengambang", keepScreenOn = "Layar Tetap Menyala", touchGuard = "Pelindung Sentuhan",
+    recentTasks = "Tugas Terbaru", tasksTitle = "Eksekusi Tugas", noTasksTitle = "Belum ada tugas aktif",
+    goSpeakBtn = "Ucapkan Perintah", statusRunning = "Berjalan", statusStopped = "Dihentikan", statusDone = "Selesai",
+    execProgress = "Progres", taskReport = "Laporan Tugas", copyReport = "Salin Laporan", speakReport = "Bacakan",
+    callTitle = "Panggilan AI", callHistorySettings = "Riwayat / Pengaturan", callHeadlineIdle = "Panggilan AI Siap",
+    settingsTitle = "Pengaturan", sectionModel = "Konfigurasi Model", providerLabel = "Penyedia", modelLabel = "Model",
     sectionLanguage = "Bahasa / Language", languageRowLabel = "Bahasa Aplikasi", languageAutoLabel = "Ikuti Bahasa Ponsel (Otomatis)",
     languageAutoSub = "Hanya mengikuti bahasa sistem ponsel, bukan wilayah", languagePickerTitle = "Pilih Bahasa",
-    aboutSolNext = "Tentang Sol Next", permissionsTitle = "Izin",
-    otaPopupTitlePrefix = "Versi Baru v", otaWhatsNew = "Yang Baru", otaLater = "Nanti",
-    otaUpdateNow = "Perbarui Sekarang", otaInstallNow = "Pasang Sekarang", otaCheckUpdate = "Periksa Pembaruan",
-    otaUpToDatePrefix = "Sudah versi terbaru", otaStatusLabel = "Status Pembaruan", otaAcceleratedPrefix = "Akselerasi Multi-Stream",
+    sectionProtection = "Perlindungan & Konfirmasi Sensitif", sectionPrivacy = "Privasi & Keamanan",
+    personalMemoryLabel = "Memori AI Pribadi", permissionsLabel = "Izin", sectionOther = "Tentang & Pembaruan",
+    aboutSolNext = "Tentang Sol Next", newVersionBadgePrefix = "Baru v",
+    quickHubTitle = "Pusat Cepat", screenTranslate = "Terjemahan Layar", scheduledTasks = "Tugas Terjadwal",
+    welcomeTitle = "Selamat datang di Sol Next", permissionsTitle = "Izin",
+    otaPopupTitlePrefix = "Versi Baru v", otaCurrentToLatest = "Saat ini v%s → Terbaru v%s",
+    otaWhatsNew = "Yang Baru", otaLater = "Nanti", otaUpdateNow = "Perbarui Sekarang", otaInstallNow = "Pasang Sekarang",
+    otaDownloadingBtn = "Mengunduh…", otaCheckUpdate = "Periksa Pembaruan", otaChecking = "Memeriksa pembaruan…",
+    otaDownloadingPrefix = "Unduhan cepat v", otaReadyToInstall = "Terverifikasi · Ketuk untuk memasang",
+    otaUpToDatePrefix = "Sudah versi terbaru", otaAutoWifi = "Pra-unduh otomatis lewat Wi-Fi",
+    otaStatusLabel = "Status Pembaruan", otaBannerAvailable = "Versi baru v%s tersedia · Lihat catatan",
+    otaBannerDownloading = "Mengunduh v%s · %d%%", otaBannerReady = "v%s siap · Ketuk untuk memasang",
+    otaAcceleratedPrefix = "Akselerasi Multi-Alur",
 )
 
 private val VI_STRINGS = EN_STRINGS.copy(
@@ -1503,32 +1541,47 @@ private val EL_STRINGS = EN_STRINGS.copy(
 
 private val HE_STRINGS = EN_STRINGS.copy(
     close = "סגור", cancel = "ביטול", save = "שמור", confirm = "אשר", delete = "מחק", keep = "שמור",
-    copy = "העתק", speak = "הקרא", stop = "עצור", copiedToast = "הועתק ללוח",
+    copy = "העתק", speak = "הקרא", stop = "עצור", copiedToast = "הועתק ללוח", collapse = "כווץ",
     heroTagline = "שותף הפעולה החכם שלך", voicePromptIdle = "אמור את הפקודה שלך", inputPlaceholder = "הקלד פקודה או שאלה…",
+    taskRunningPill = "המשימה רצה · הצג התקדמות ‹", taskReadyPill = "הדוח מוכן · הקש לצפייה ‹",
     newChat = "שיחה חדשה", tabHome = "בית · קול", tabTasks = "משימות", tabCall = "שיחת AI", tabSettings = "הגדרות",
     tasksTitle = "ביצוע משימות", callTitle = "שיחת AI", settingsTitle = "הגדרות",
     sectionLanguage = "שפה / Language", languageRowLabel = "שפת האפליקציה", languageAutoLabel = "לפי שפת הטלפון (אוטומטי)",
     languagePickerTitle = "בחר שפה", aboutSolNext = "אודות Sol Next", permissionsTitle = "הרשאות",
+    onboardingSkipLater = "דלג לעת עתה והיכנס למסך הבית ‹",
+    otaCurrentToLatest = "נוכחי v%s ← חדש v%s", otaWhatsNew = "מה חדש בגרסה זו", otaLater = "מאוחר יותר",
+    otaUpdateNow = "עדכן עכשיו", otaInstallNow = "התקן עכשיו", otaCheckUpdate = "בדוק עדכונים",
+    otaUpToDatePrefix = "מותקנת הגרסה העדכנית ביותר", otaStatusLabel = "מצב עדכון",
 )
 
 private val FA_STRINGS = EN_STRINGS.copy(
     close = "بستن", cancel = "لغو", save = "ذخیره", confirm = "تأیید", delete = "حذف", keep = "نگه‌داشتن",
-    copy = "کپی", speak = "خواندن", stop = "توقف", copiedToast = "کپی شد",
+    copy = "کپی", speak = "خواندن", stop = "توقف", copiedToast = "کپی شد", collapse = "بستن بخش",
     heroTagline = "همراه هوشمند اجرای کارها", voicePromptIdle = "فرمان خود را بگویید", inputPlaceholder = "فرمان یا پرسش خود را بنویسید…",
+    taskRunningPill = "وظیفه در حال اجراست · مشاهده پیشرفت ‹", taskReadyPill = "گزارش آماده است · مشاهده ‹",
     newChat = "گفت‌وگوی جدید", tabHome = "خانه · صدا", tabTasks = "وظایف", tabCall = "تماس هوشمند", tabSettings = "تنظیمات",
     tasksTitle = "اجرای وظایف", callTitle = "تماس هوشمند", settingsTitle = "تنظیمات",
     sectionLanguage = "زبان / Language", languageRowLabel = "زبان برنامه", languageAutoLabel = "زبان گوشی (خودکار)",
     languagePickerTitle = "انتخاب زبان", aboutSolNext = "درباره Sol Next", permissionsTitle = "مجوزها",
+    onboardingSkipLater = "فعلاً رد شود و به صفحه اصلی برو ‹",
+    otaCurrentToLatest = "فعلی v%s ← جدید v%s", otaWhatsNew = "تغییرات جدید", otaLater = "بعداً",
+    otaUpdateNow = "به‌روزرسانی اکنون", otaInstallNow = "نصب اکنون", otaCheckUpdate = "بررسی به‌روزرسانی",
+    otaUpToDatePrefix = "نسخه جدید نصب است", otaStatusLabel = "وضعیت به‌روزرسانی",
 )
 
 private val UR_STRINGS = EN_STRINGS.copy(
     close = "بند کریں", cancel = "منسوخ", save = "محفوظ کریں", confirm = "تصدیق", delete = "حذف کریں", keep = "رکھیں",
-    copy = "کاپی", speak = "پڑھیں", stop = "روکیں", copiedToast = "کاپی ہو گیا",
+    copy = "کاپی", speak = "پڑھیں", stop = "روکیں", copiedToast = "کاپی ہو گیا", collapse = "سمیٹیں",
     heroTagline = "آپ کا AI عملی ساتھی", voicePromptIdle = "اپنا حکم بولیں", inputPlaceholder = "حکم یا سوال لکھیں…",
+    taskRunningPill = "کام جاری ہے · پیشرفت دیکھیں ‹", taskReadyPill = "رپورٹ تیار ہے · دیکھیں ‹",
     newChat = "نئی چیٹ", tabHome = "ہوم · آواز", tabTasks = "کام", tabCall = "AI کال", tabSettings = "ترتیبات",
     tasksTitle = "کام کی انجام دہی", callTitle = "AI کال", settingsTitle = "ترتیبات",
     sectionLanguage = "زبان / Language", languageRowLabel = "ایپ کی زبان", languageAutoLabel = "فون کی زبان (آٹو)",
     languagePickerTitle = "زبان منتخب کریں", aboutSolNext = "Sol Next کے بارے میں", permissionsTitle = "اجازتیں",
+    onboardingSkipLater = "ابھی چھوڑیں اور ہوم پر جائیں ‹",
+    otaCurrentToLatest = "موجودہ v%s ← نیا v%s", otaWhatsNew = "نیا کیا ہے", otaLater = "بعد میں",
+    otaUpdateNow = "ابھی اپڈیٹ کریں", otaInstallNow = "ابھی انسٹال کریں", otaCheckUpdate = "اپڈیٹ چیک کریں",
+    otaUpToDatePrefix = "تازہ ترین ورژن انسٹال ہے", otaStatusLabel = "اپڈیٹ کی صورتحال",
 )
 
 private val BN_STRINGS = EN_STRINGS.copy(
