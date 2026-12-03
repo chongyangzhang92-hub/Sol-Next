@@ -48,6 +48,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -462,11 +464,12 @@ fun SolOrbitOnboardingScreen(
                             .padding(top = 4.dp, bottom = 10.dp)
                             .testTag("orbit-onboarding-enter-after-mandatory"),
                     ) {
+                        val chevron = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "‹" else "›"
                         Text(
                             text = if (isZh) {
                                 "基础权限已全部就绪，稍后再配对后台副屏 · 立即进入 ›"
                             } else {
-                                "Required permissions ready · Pair virtual display later & Enter ›"
+                                "Required permissions ready · Pair virtual display later & Enter $chevron"
                             },
                             style = SolType.Micro.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Medium),
                             color = palette.blue,

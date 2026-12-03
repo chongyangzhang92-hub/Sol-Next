@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sol Next</string>
+    <string name="a11y_service_label">Kontrol Bantuan Sol Next</string>
+    <string name="a11y_service_desc">Membantu Anda memahami konten layar saat ini dan melakukan tindakan ponsel seperti mengetuk, menggeser, dan mengisi formulir sesuai perintah Anda.</string>
+    <string name="process_text_label">Serahkan ke Sol Next</string>
+    <string name="quick_tile_label">Sol Next</string>
+    <string name="widget_label">Mitra Suara Sol Next</string>
+</resources>
