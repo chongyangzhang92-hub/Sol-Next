@@ -200,6 +200,15 @@ Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key
 
 ---
 
+## Use Sol Next as an AI Agent Skill (Open `SKILL.md` & Agensi.io)
+
+Drive your Android 10–17 phone directly from Claude Code, Cursor, or any open-standard `SKILL.md` AI agent while your main phone display stays completely free:
+
+- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) — zero external dependencies (Python 3 standard-library local ADB controller, offline v0.3.0 SHA-256 verification, 1:1 virtual display checks, and on-device payment confirmation guardrails).
+- **Agensi.io Skill Marketplace:** Official free (**$0**) listing **`Sol Next — Background Android Agent`** (paired with optional ElevenLabs & MiniMax hosted voice briefings) is submitted and under review on [**Chongyang (Sol Next) @ Agensi.io**](https://www.agensi.io/creators/chongyang-solnext).
+
+---
+
 ## Contributors & Pull Requests Welcome
 
 Thank you to everyone building, testing, and improving **Sol Next**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.

@@ -201,6 +201,15 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ---
 
+## 作为 AI Agent Skill 调用（开放 `SKILL.md` 规范 & Agensi.io）
+
+直接从 Claude Code、Cursor 或任意支持开放 `SKILL.md` 规范的桌面 AI Agent 驱动你的 Android 10–17 真机，后台多虚拟屏干活、主屏完全不抢占：
+
+- **仓库内置官方 Skill：** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) —— 零第三方依赖（纯 Python 标准库本地 ADB 控制器、离线 `v0.3.0` SHA-256 校验、1:1 虚拟屏检查与端侧支付安全护栏）。
+- **Agensi.io Skill 商店：** 官方免费（**$0**）版本 **`Sol Next — Background Android Agent`**（已接入 ElevenLabs 与 MiniMax 托管语音简报工具）已提交上架审核，欢迎关注创作者主页：[**Chongyang (Sol Next) @ Agensi.io**](https://www.agensi.io/creators/chongyang-solnext)。
+
+---
+
 ## 贡献者致谢与 PR 共建墙
 
 衷心感谢每一位参与建设、测试与反馈 **Sol Next** 的开发者与社区伙伴！所有合入 PR 的贡献者头像都会自动展示在下方实时头像墙，并在版本发布说明中公开致谢。
