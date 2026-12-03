@@ -384,7 +384,6 @@ internal fun OrbitGlobalLanguagePickerDialog(
                         val subtitleParts = buildList {
                             add(lang.englishName)
                             if (lang.isRtl) add("RTL")
-                            if (!SolGlobalEqualityCopy.hasNativeEqualityCopy(lang)) add("EN fallback")
                         }
                         LanguageOptionRow(
                             palette = palette,

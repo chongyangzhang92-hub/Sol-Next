@@ -148,4 +148,38 @@ class SolI18nTest {
         assertEquals("v0.2.0 -> v0.3.0", SolI18n.safeFormat("v%s -> v%s", "0.2.0", "0.3.0"))
         assertEquals("Broken %d% template", SolI18n.safeFormat("Broken %d% template", 50))
     }
+
+    @Test
+    fun everyNonEnglishLanguageHasNativeHomeLoginTasksSettingsAndOtaCopy() {
+        val enCopy = SolGlobalEqualityCopy.forLanguage(SolLanguage.EN)
+        val enStrings = SolI18n.stringsFor(SolLanguage.EN)
+
+        for (lang in SolLanguage.entries) {
+            assertTrue("Expected native equality copy for $lang", SolGlobalEqualityCopy.hasNativeEqualityCopy(lang))
+            if (lang == SolLanguage.EN) continue
+
+            val gc = SolGlobalEqualityCopy.forLanguage(lang)
+            assertFalse("$lang homeGreetingMorning still English", gc.homeGreetingMorning == enCopy.homeGreetingMorning)
+            assertFalse("$lang homeGreetingAfternoon still English", gc.homeGreetingAfternoon == enCopy.homeGreetingAfternoon)
+            assertFalse("$lang homeGreetingEvening still English", gc.homeGreetingEvening == enCopy.homeGreetingEvening)
+            assertFalse("$lang homeTitleTask still English", gc.homeTitleTask == enCopy.homeTitleTask)
+            assertFalse("$lang composerHintChat still English", gc.composerHintChat == enCopy.composerHintChat)
+            assertFalse("$lang composerHintTask still English", gc.composerHintTask == enCopy.composerHintTask)
+            assertFalse("$lang loginWelcomeTitle still English", gc.loginWelcomeTitle == enCopy.loginWelcomeTitle)
+            assertFalse("$lang equalityTitle still English", gc.equalityTitle == enCopy.equalityTitle)
+            assertFalse("$lang starterChat still English", gc.starterChat == enCopy.starterChat)
+            assertFalse("$lang starterTask still English", gc.starterTask == enCopy.starterTask)
+
+            val s = SolI18n.stringsFor(lang)
+            assertFalse("$lang tabSettings still English", s.tabSettings == enStrings.tabSettings)
+            assertFalse("$lang tasksTitle still English", s.tasksTitle == enStrings.tasksTitle)
+            assertFalse("$lang statusRunning still English", s.statusRunning == enStrings.statusRunning)
+            assertFalse("$lang statusDone still English", s.statusDone == enStrings.statusDone)
+            assertFalse("$lang sectionModel still English", s.sectionModel == enStrings.sectionModel)
+            assertFalse("$lang sectionPrivacy still English", s.sectionPrivacy == enStrings.sectionPrivacy)
+            assertFalse("$lang otaUpdateNow still English", s.otaUpdateNow == enStrings.otaUpdateNow)
+            assertFalse("$lang otaBannerAvailable still English", s.otaBannerAvailable == enStrings.otaBannerAvailable)
+            assertFalse("$lang quickStarters still English", s.quickStarters == enStrings.quickStarters)
+        }
+    }
 }
