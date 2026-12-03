@@ -48,11 +48,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -269,8 +271,9 @@ internal fun SolOtaUpdateSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
+                        val versionArrow = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "←" else "→"
                         Text(
-                            text = "v${BuildConfig.VERSION_NAME} → v${info.latestVersion}",
+                            text = "v${BuildConfig.VERSION_NAME} $versionArrow v${info.latestVersion}",
                             style = SolType.Micro.copy(
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Medium,
