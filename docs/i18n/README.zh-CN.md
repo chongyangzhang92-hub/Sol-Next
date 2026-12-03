@@ -59,6 +59,14 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 真机上，眼见为实
 
+> ### 🔥 真机原速王牌实录：语音指挥后台独立屏全自动玩 **《问道》手游**
+>
+> | 后台独立虚拟屏玩《问道》（画中画实时可接管） | 画面实录亮点（未加速、无剪辑真机录屏） |
+> | :---: | :--- |
+> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="最新 2 分 21 秒原速真机实录：语音指挥《问道》清任务与竞技场实战">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4) | **最新 2 分 21 秒完整实录：一句语音「去把能做的任务都做了」→ 32+ 步连贯清日常与竞技场实战。**<br><br>• 角色已稳稳运行在右下角可拖拽横屏 `● 问道` 画中画，主屏完全不抢、照常操作<br>• 语音下达指令后自动执行 32+ 步：打开活动面板、接 NPC 对话、自动寻路、进入**竞技场**并连续挑战排名对手<br>• 内置游戏充值硬锁，全自动代玩零误充风险<br><br>**[▶ 播放 2 分 21 秒完整原片 MP4 (6.2 MB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4)** · **[国内极速直链](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
+> | [<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="真实用户录屏：三字「去做任务」后台玩《问道》跑剧情打怪">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4) | **三字指令「去做任务」→ 后台独立虚拟屏自动跑《问道》主线剧情与回合制战斗。**<br><br>**[▶ 播放《问道》实录 MP4 (849 KB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)** |
+
+
 没有影棚，没有加速，没有演员。**首推看真实用户用 Sol Next 后台全自动玩《问道》手游 App 版的原速实录——仅输入三个字「去做任务」，独立虚拟屏直接开打！**
 
 > ### 重磅真机用户实录：后台全自动畅玩《问道》手游 App 版

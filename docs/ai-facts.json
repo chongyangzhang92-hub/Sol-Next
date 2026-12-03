@@ -6,7 +6,7 @@
   "softwareVersion": "0.3.0",
   "applicationCategory": "ProductivityApplication",
   "description": "100% self-developed on-device autonomous mobile AI OS and super companion for Android 10–17. Sol sees the screen and operates real apps and games in up to four isolated, hardware-accelerated 1080p background virtual phones while the main display stays free.",
-  "releaseStage": "v0.3.1 Official Release (Build 1010)",
+  "releaseStage": "v0.3.1 Official Release (Build 1011)",
   "operatingSystem": [
     "Android 10",
     "Android 11",
@@ -193,12 +193,28 @@
     "arm64": {
       "file": "Sol-Next-v0.3.0-arm64.apk",
       "bytes": 86458737,
-      "sha256": "0cdebfd6ea6a941781e53939b56484d620d423c14c871d576f9b343b9947ad5d"
+      "sha256": "b9421ca13187c3bd73d8e60e6887ff80f15bf188f7c116aa3a9271a1a2c67bfc"
     },
     "universal": {
       "file": "Sol-Next-v0.3.0-universal.apk",
       "bytes": 150086649,
-      "sha256": "51a909e2c77687a046536e62301be0ab84aa3fb0d6129ba53854ea0a08ead7ef"
+      "sha256": "cbf4c09f453e849d837defa2ef654e56e4b127c1d597331150fe75d60e1183d3"
     }
-  }
+  },
+  "featuredDemos": [
+    {
+      "title": "New 2m21s Uncut Real-Phone Gameplay: Voice-Commanded AskTao (《问道》) Quests & Arena",
+      "mp4": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4",
+      "chinaFastMirrorMp4": "https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4",
+      "gif": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests-preview.gif",
+      "poster": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests-poster.png",
+      "durationSec": 141
+    },
+    {
+      "title": "Real-User Gameplay: AskTao (《问道》) Background Virtual Screen",
+      "mp4": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4",
+      "gif": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao-preview.gif",
+      "poster": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao-poster.png"
+    }
+  ]
 }

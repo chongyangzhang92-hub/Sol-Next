@@ -11,7 +11,7 @@
 > - Universal APK (143.1 MB · Build 1008): https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk
 > - China Accelerated ARM64 Mirror: https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.0/Sol-Next-v0.3.0-arm64.apk
 > - Live Real-User & Real-Device Demos:
->   - 🔥 **Real-User AskTao (`《问道》`) Autonomous MMORPG Gameplay (849 KB)**: https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4
+>   - 🔥 **Real-User AskTao (`《问道》`) Autonomous MMORPG Gameplay (849 KB)**: https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4 (2m21s voice-commanded quests & Arena) & https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4
 >   - 5.9s Douyin Search + 120Hz PiP (781 KB): https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4
 >   - 15-Step Taobao Top-3 Price Compare (972 KB): https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4
 >   - 0.1s Local Stats + Dual Virtual Screens (373 KB): https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4

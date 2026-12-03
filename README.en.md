@@ -59,6 +59,13 @@ Every mobile assistant promises the same thing: let it handle the boring part. T
 
 ## Watch it happen on a real phone
 
+> ### Flagship Real-Phone Gameplay: Autonomous **AskTao (`《问道》`)** Mobile MMORPG
+>
+> | Live Background MMORPG Questing & Arena (`AskTao / 《问道》`) | What You Are Seeing (Unaccelerated Real-Phone Recording) |
+> | :---: | :--- |
+> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="New 2m21s real-phone uncut demo: voice command driving 32+ autonomous AskTao quests and ranked Arena battles in background PiP">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4) | **NEW · 2m21s Uncut Voice Demo (`去把能做的任务都做了` / "Go do all available quests") → 32+ Autonomous Steps in `AskTao (《问道》)`.**<br><br>• Voice-commanded live on a real phone while `AskTao (《问道》)` stays open in the draggable bottom-right landscape PiP<br>• Runs 32+ consecutive steps autonomously: navigates activity hubs, clears NPC quests, enters the **Arena (`竞技场`)**, and challenges ranked opponents<br>• Main phone screen remains 100% free and responsive throughout the entire 2m21s run<br><br>**[▶ Watch Full 2m21s AskTao (`《问道》`) MP4 (6.2 MB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4)** · **[China Fast Mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
+
+
 No studio, no cuts, no actors. Two recordings, both from actual handsets.
 
 | 20 steps in 26.2 seconds | v0.3.0 on Android 17 — the full walkthrough |
