@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.1 (Build 1012) — 2026-12-04
+
+- **Interactive 3D Roaming Pet & Live Task Phone-Operating Animation**: Full-stage 3D living pet roaming freely across the main screen (playing soccer, dancing, coding on a holographic mini laptop, napping, drag-and-throw physics, long-press action dock) plus automatic phone-operating animation during live tasks.
+- **Model Hub Upgrade**: Authentic vector brand logos for all major providers, 1-tap connectivity + multi-vendor live balance probe, and Hybrid Subscription + API Co-Routing (*Subscription First + API Fallback*, *Smart Split*, *API First + Subscription Fallback*).
+- **Zero-Blindspot 36-Language UI & Full-Power Multilingual Capability**: Instant full-app localization across 36 languages while keeping 100% full reasoning, multi-screen parallelism, voice, and multi-script OCR power in every language.
+- **Open-Source Plugin Ecosystem, Global Square & Bump-to-Friend**: Open-source Plugin Plaza (`sol-plugin.json` v1 SDK, 1-tap install & developer submit) + mature X-style Global Square + phone-to-phone NFC / BLE Nearby / QR Bump-to-Friend.
+- **Efficiency & Privacy Toolbox**: 1-tap AI chat history migration from mainstream AI apps, local `127.0.0.1` transparent token consumption auditor, and all-app privacy & 30+ tracker SDK monitor.
+- **Built-in Official OAuth Services & Cross-Page Settings Search**: Guided official OAuth 2.1 integration (Notion, Sentry, GitHub, Cloudflare Workers AI, Linear, Figma, Supabase, Vercel, Stripe, Groq, Slack) and instant Settings Search with scroll & highlight.
+- **Core Stability**: True 4-screen simultaneous execution, Display-0 IME isolation, OEM real-time voice fixes, and multi-mirror Wi-Fi / 4G / 5G OTA updates.
+
+
 ## v0.3.1 (Latest Build)
 
 - **修复 GKD 规则导入后不生效的问题**：导入各类 GKD 订阅规则或自定义规则后即可正常生效，帮你稳定自动跳过应用开屏广告与弹窗，打开手机更清爽省心。
