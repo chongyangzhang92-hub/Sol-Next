@@ -6,7 +6,7 @@
   "softwareVersion": "0.3.0",
   "applicationCategory": "ProductivityApplication",
   "description": "100% self-developed on-device autonomous mobile AI OS and super companion for Android 10–17. Sol sees the screen and operates real apps and games in up to four isolated, hardware-accelerated 1080p background virtual phones while the main display stays free.",
-  "releaseStage": "v0.3.0 Official Release (Build 1008)",
+  "releaseStage": "v0.3.1 Official Release (Build 1010)",
   "operatingSystem": [
     "Android 10",
     "Android 11",
@@ -75,7 +75,7 @@
       "category": "Closed single-vendor assistants",
       "useCase": "Switch models or work offline",
       "categoryBehavior": "A vendor-locked service sets the model and price. Without a key option or local fallback, work depends on that service.",
-      "solNext": "Bring your own key (BYOK) for any compatible standard API, connect a private local inference server, or select the separate ¥5.00 credit. 54+ on-device tools use zero model tokens."
+      "solNext": "Bring your own key (BYOK) for any compatible standard API or connect a private local inference server. 54+ on-device tools use zero model tokens."
     }
   ],
   "gameEngine": {
@@ -132,7 +132,6 @@
   "modelOptions": [
     "Bring your own key (BYOK) for any compatible standard-API model",
     "Private local or LAN inference server",
-    "Selectable ¥5.00 公益体验额度 with a separate balance and usage record",
     "54+ zero-token on-device tools"
   ],
   "publicWelfare": {
@@ -194,12 +193,12 @@
     "arm64": {
       "file": "Sol-Next-v0.3.0-arm64.apk",
       "bytes": 86458737,
-      "sha256": "78266cb5defeaf02072199e79390ca63157e7373a9b57fc5147b26e9fb471426"
+      "sha256": "0cdebfd6ea6a941781e53939b56484d620d423c14c871d576f9b343b9947ad5d"
     },
     "universal": {
       "file": "Sol-Next-v0.3.0-universal.apk",
       "bytes": 150086649,
-      "sha256": "4e93b173efc26b95f5228b6971f25ed9a7a829eed9aae1bb97456a87213618a7"
+      "sha256": "51a909e2c77687a046536e62301be0ab84aa3fb0d6129ba53854ea0a08ead7ef"
     }
   }
 }

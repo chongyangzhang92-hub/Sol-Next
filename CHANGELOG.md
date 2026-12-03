@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.1 (Latest Build)
+
+- **修复 GKD 规则导入后不生效的问题**：导入各类 GKD 订阅规则或自定义规则后即可正常生效，帮你稳定自动跳过应用开屏广告与弹窗，打开手机更清爽省心。
+- **新增 GKD 规则自动更新**：已导入的 GKD 订阅规则会自动在后台保持最新，无需反复手动删除重导，广告跳过效果持续跟上应用更新，也可随时一键检查更新或自由开关。
+
+### English
+- **Fixed Imported GKD Rules Not Taking Effect**: Imported GKD subscriptions and custom rules now work reliably right after import, automatically skipping splash ads and intrusive pop-ups across your apps.
+- **Automatic GKD Rule Updates**: Subscribed GKD rules now stay up to date automatically in the background—no need to manually re-import lists again—with a simple toggle and one-tap manual check whenever you want.
+
+---
+
 ## v0.3.1 (2026-12-03)
 
 ## 新增功能与实用价值（中文）

@@ -28,7 +28,7 @@
 - **Three Viral Angles**:
   1. **Productivity**: Up to 4 isolated 1080p background virtual phones running real apps simultaneously across 460+ workflows while you keep typing, chatting, and watching video on your main screen with zero keyboard theft.
   2. **Gaming**: Play any mobile game (landscape, portrait, mid-game rotation, even games released today) in an enlarged interactive picture-in-picture — left thumb on joystick, right hand casting skills, or one tap to hand control to Sol, with an automatic recharge lock.
-  3. **Privacy & Zero Rent**: Every app, sign-in, and tap stays on your physical Android 10–17 handset. `¥0` cloud-phone rent, zero ads, zero behavioral tracking, full BYOK model freedom, 54+ zero-token offline tools, and optional separate `¥5.00` starter credit.
+  3. **Privacy & Zero Rent**: Every app, sign-in, and tap stays on your physical Android 10–17 handset. `¥0` cloud-phone rent, zero ads, zero behavioral tracking, full BYOK model freedom, and 54+ zero-token offline tools.
 
 ---
 
@@ -107,7 +107,7 @@ Your accounts never touch a rented cloud box.
 • 54+ offline tools use zero model tokens
 • 36 languages (full RTL)
 
-Optional ¥5.00 starter credit with separate accounting — plus free compute grants for underprivileged children <16, teachers, and students worldwide: chongyangzhang92@gmail.com
+Dedicated compute grants for underprivileged children <16, teachers, and students worldwide: chongyangzhang92@gmail.com
 ```
 
 **Tweet 8 (Download CTA — attach `media/v030/demo-v030-multiscreen.mp4` or `media/v030/sol-next-v030-banner-en-dark.png`)**
@@ -137,7 +137,7 @@ A few honest details:
 - All four recordings in the repo are unaccelerated real-phone captures (Android 16 60fps): a 5.9-second Douyin search with live 120Hz PiP, a 15-step Taobao sales-sort price compare, a 0.1-second local device-stats check with dual Taobao/JD virtual screens side-by-side, and a 26.2-second 20-step Taobao negotiation (two human confirmations included).
 - Games work through an interactive picture-in-picture — left thumb on joystick, right hand casting skills — community-tested on classic mobile MMORPGs like AskTao (《问道》) as well as new titles. An in-game recharge lock prevents accidental top-ups.
 - Payments are the only routine that stops for you: slide to confirm on real payments, transfers and checkouts. CAPTCHAs come back to you.
-- You bring your own model key, or use a separate ¥5.00 starter credit. 54+ tools run offline and spend zero tokens.
+- You bring your own model key or connect a private server. 54+ tools run offline and spend zero tokens.
 
 Verified live on Android 13, Android 16 and Android 17 devices. Happy to answer anything about display isolation, focus handling, battery trade-offs, or what breaks on specific phones.
 
@@ -259,7 +259,7 @@ v0.3.0 几个比较实在的变化：
 1. 任何手游都能玩：不靠白名单，横竖屏和局中旋转都跟得上；放大画中画能左手压摇杆右手放技能，自带充值锁防误充，社区用户已实测畅玩《问道》手游 App 版。
 2. 4 屏并发跨应用办事 + 120Hz 实时画中画：支持 460+ 应用流程，仓库内附 3 段最新 Android 16 60fps 真机实录（5.9 秒搜抖音、15 步淘宝按销量比价前三名、0.1 秒本机统计 + 淘宝/京东双屏同屏）。日常不烦人，只有真实付款/转账/结账才弹滑动确认。
 3. 闪应用工坊：一句话生成离线可运行的小工具（倒计时/记账/卡片/小游戏），可固定桌面。
-4. 零云手机月租、无广告、无追踪：模型完全 BYOK（也带独立 ¥5.00 公益体验额度），54+ 本地工具零 Token 消耗。
+4. 零云手机月租、无广告、无追踪：模型完全 BYOK，54+ 本地工具零 Token 消耗。
 
 支持 Android 10–17（不含鸿蒙/iOS），ARM64 包 82.5 MB，已过 Android 13 / 16 / 17 实机验证。老版本 App 内检查更新即可原地升级。
 
