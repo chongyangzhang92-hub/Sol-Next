@@ -86,6 +86,7 @@ Landscape, portrait, a match that rotates mid-fight, a title released this morni
 
 - **Join in.** Enlarge the picture-in-picture and play alongside Sol — your left thumb owns the joystick while your right hand casts and aims. Five fingers land at once, at 120 Hz, with no gap between what you feel and what the game receives.
 - **Or hand it over.** One tap and Sol keeps playing while you go back to your life. The virtual joystick stays held down. Your own screen stays free the entire time.
+- **Community-verified on real games.** Real users have already verified smooth background play on mobile MMORPGs such as ***AskTao* (手游 App 版《问道》)** — handling daily quests, grinding, and instant PiP handoff without interrupting the main screen.
 - **Never a stray payment.** While Sol is playing, every recharge and top-up door is locked shut. Auto-play cannot spend your money, even if the game begs for it.
 
 ### Four phones at once, and not one of them is yours
