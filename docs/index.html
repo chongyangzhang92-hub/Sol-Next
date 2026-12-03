@@ -251,6 +251,9 @@ html[data-theme="dark"] .vp-foot.done{color:#6fd3a3}
 .gif-card p{font-size:.82rem;color:var(--muted);line-height:1.55}
 .proof-caption{margin-top:14px;font-size:.78rem;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 18px}
 .proof-caption b{color:var(--ink);font-weight:650}
+.proof-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(18px,2.8vw,30px)}
+.proof-trio .video-card video{max-height:480px}
+@media (max-width:900px){.proof-trio{grid-template-columns:1fr}}
 
 /* ---------- gallery ---------- */
 .gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
@@ -661,6 +664,32 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
           <p data-zh="四虚拟屏、游戏画中画、侧边栏与多语言，一镜到底看完。">Four virtual screens, game PiP, sidebar, and languages — one continuous pass.</p>
         </div>
       </div>
+    </div>
+    <div class="proof-trio reveal">
+      <figure>
+        <div class="video-card">
+          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-douyin-poster.png" aria-label="5.9s real Android 16 Douyin 120Hz PiP demo">
+            <source src="media/v030/demo-v030-douyin.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="proof-caption"><b data-zh="5.9 秒 · 120Hz 后台画中画">5.9s · 120Hz background PiP</b><span data-zh="一句搜抖音 5090 并实时播放与总结">One sentence → Douyin live PiP + summary</span></figcaption>
+      </figure>
+      <figure>
+        <div class="video-card">
+          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-taobao-poster.png" aria-label="15-step real Android 16 Taobao 5090 price comparison demo">
+            <source src="media/v030/demo-v030-taobao.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="proof-caption"><b data-zh="15 步 · 淘宝销量排序比价">15 steps · Live Taobao compare</b><span data-zh="精准提取前三到手价与选购提醒">Exact top-3 prices + smart buyer tips</span></figcaption>
+      </figure>
+      <figure>
+        <div class="video-card">
+          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-multiscreen-poster.png" aria-label="0.1s local stats and dual virtual screens demo">
+            <source src="media/v030/demo-v030-multiscreen.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="proof-caption"><b data-zh="0.1 秒直连 + 双虚拟屏矩阵">0.1s stats + Dual virtual screens</b><span data-zh="淘宝与京东两块独立虚拟屏同时运行">Taobao + JD running side by side</span></figcaption>
+      </figure>
     </div>
   </section>
 

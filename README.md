@@ -19,7 +19,7 @@ You give it one sentence. Sol finds the right buttons, handles the pop-ups, read
 
 This is not a chat window that writes you a plan and wishes you luck. This is the hands.
 
-**[ARM64 APK · 82.3 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** — recommended · **[Universal APK · 142.9 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** · **[China fast mirror](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** · **[v0.3.0 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)** · **[Interactive website](https://chongyangzhang92-hub.github.io/Sol-Next/)** · **[Creator page](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[Global press kit](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
+**[ARM64 APK · 82.5 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** — recommended · **[Universal APK · 143.1 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** · **[China fast mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** · **[v0.3.0 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)** · **[Interactive website](https://chongyangzhang92-hub.github.io/Sol-Next/)** · **[Creator page](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[Global press kit](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
 <picture>
@@ -59,12 +59,22 @@ Every mobile assistant promises the same thing: let it handle the boring part. T
 
 ## Watch it happen on a real phone
 
-No studio, no cuts, no actors. Two recordings, both from actual handsets.
+No studio, no cuts, no speed-up, no actors. Every recording below was captured directly from real Android 16 & Android 17 handsets.
 
-| 20 steps in 26.2 seconds | v0.3.0 on Android 17 — the full walkthrough |
+| 5.9s · 120Hz Background Video PiP | 15 Steps · Live E-Commerce Price Compare | 0.1s Instant Stats + Dual Virtual Screens |
+| --- | --- | --- |
+| [<img src="docs/media/v030/demo-v030-douyin-preview.gif" width="240" alt="Real Android 16 capture: 5.9s Douyin search and live 120Hz picture-in-picture playback">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4) | [<img src="docs/media/v030/demo-v030-taobao-preview.gif" width="240" alt="Real Android 16 capture: Taobao RTX 5090 search sorted by sales with top-3 price summary">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4) | [<img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="Real Android 16 capture: 0.1s local battery/storage readout and dual Taobao + JD virtual screens side by side">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4) |
+| **One sentence from Chat Mode → done in 5.9s.** Sol opens Douyin on a 120Hz zero-copy background virtual screen, searches `5090`, opens the top video live inside the floating PiP window, and summarizes key figures & subtitles automatically. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4)** | **Cross-app shopping comparison in one take.** Sol opens Taobao in the background, searches `5090 GPU`, sorts by sales, extracts the exact top-3 prices (`¥31,999` / `¥37,488` / `¥19,399`), and flags full-PC bundles vs standalone cards vs eGPU docks. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4)** | **0.1s zero-token device check + multi-screen wall.** Instant local battery & storage report in `0.1s`, then opens the Multi-Virtual-Screen Matrix running **Taobao + JD simultaneously** on two live independent Android screens. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4)** |
+
+<details>
+<summary>More recordings: Android 17 full walkthrough & earlier v0.1.0 benchmark</summary>
+
+| 20 steps in 26.2 seconds (v0.1.0 baseline) | v0.3.0 on Android 17 — the full walkthrough |
 | --- | --- |
 | [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: Sol searches Taobao and drafts a price negotiation">](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](docs/media/v030/demo-v030-walkthrough.gif) |
-| Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. The clip runs 27.36s. v0.3.0 is faster again across 460+ workflows. **[Play the original video](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings inside a virtual screen without losing your own, the mini-app studio, and the 36-language picker. **[Open the walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
+| Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. **[Play original video](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live Settings control, mini-app studio, and 36 languages. **[Open walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
+
+</details>
 
 <a name="capabilities"></a>
 

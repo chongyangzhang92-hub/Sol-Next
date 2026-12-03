@@ -19,7 +19,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 它不是给你写一份计划、然后祝你顺利的聊天框。它是那双手。
 
-**[ARM64 安装包 · 82.3 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)**（推荐）· **[通用安装包 · 142.9 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** · **[国内极速镜像](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** · **[v0.3.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)** · **[交互官网](https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh)** · **[创作者主页](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[全球媒体资料包](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
+**[ARM64 安装包 · 82.5 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)**（推荐）· **[通用安装包 · 143.1 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** · **[国内极速镜像](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** · **[v0.3.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)** · **[交互官网](https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh)** · **[创作者主页](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[全球媒体资料包](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh">
 <picture>
@@ -59,12 +59,22 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 真机上，眼见为实
 
-没有影棚，没有剪辑，没有演员。两段录像，都拍自真实的手机。
+没有影棚，没有剪辑，没有加速，没有演员。以下全部录自真实 Android 16 / 17 旗舰真机。
 
-| 20 步，26.2 秒 | v0.3.0 × Android 17 全程实录 |
+| 5.9 秒 · 120Hz 后台画中画刷抖音 | 15 步 · 淘宝销量排序精准比价 | 0.1 秒系统直连 + 双虚拟屏并行矩阵 |
+| --- | --- | --- |
+| [<img src="../media/v030/demo-v030-douyin-preview.gif" width="240" alt="Android 16 真机实录：5.9秒后台虚拟屏搜索抖音5090并画中画播放">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4) | [<img src="../media/v030/demo-v030-taobao-preview.gif" width="240" alt="Android 16 真机实录：淘宝搜索5090显卡按销量排序并汇总前三个价格">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4) | [<img src="../media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="Android 16 真机实录：0.1秒查电量存储与淘宝京东双虚拟屏同屏并行">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4) |
+| **对话页一句话直通执行，5.9 秒搞定。** 后台 120Hz 独立虚拟屏自动打开抖音搜索 `5090`、切「视频」标签点开第一条在画中画实时播放，同时自动整理字幕要点与点赞分享数据。**[观看 60fps 高清原片](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4)** | **淘宝多步筛选与精准比价一镜到底。** 自动后台搜索 `5090显卡`、按销量排序，精准提取前三件到手价（`¥31,999` / `¥37,488` / `¥19,399`），还主动帮你区分整机套装、桌面单卡与移动版显卡坞。**[观看 60fps 高清原片](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4)** | **0.1 秒零耗电直读 + 多虚拟屏并行。** 1ms 零 Token 读取本机电量、温度与可用存储，随后一键打开多虚拟屏矩阵，同时并行呈现「淘宝 + 京东」两块真实独立安卓屏。**[观看 60fps 高清原片](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4)** |
+
+<details>
+<summary>查看更多实录：Android 17 全功能走查与早期 v0.1.0 录像</summary>
+
+| 20 步，26.2 秒（早期 v0.1.0 实录） | v0.3.0 × Android 17 全程实录 |
 | --- | --- |
 | [<img src="../media/demo/sol-next-demo-preview.gif" width="240" alt="真机实录：Sol 在淘宝筛选商家并拟好讲价消息">](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4) | [<img src="../media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 实录：多屏矩阵、游戏画中画、闪应用工坊">](../media/v030/demo-v030-walkthrough.gif) |
-| 未加速的 v0.1.0 原始录像：Sol 打开淘宝，找到 5090 商家，拟好一段讲价消息——26.2 秒，其中包含两次人工确认，原片全长 27.36 秒。v0.3.0 在 460+ 条应用流程上又快了一大截。**[播放原始视频](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | Android 17 一镜到底：四块虚拟屏同时待命，横屏与竖屏 60 FPS 游戏放大画中画，在虚拟屏里直接操作系统设置而不丢自己的焦点，闪应用工坊，以及 36 语言选择器。**[打开完整实录](../media/v030/demo-v030-walkthrough.gif)** |
+| 未加速的 v0.1.0 原始录像：Sol 打开淘宝，找到 5090 商家，拟好一段讲价消息——26.2 秒（含两次人工确认）。**[播放原始视频](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | Android 17 一镜到底：四块虚拟屏待命、横竖屏 60 FPS 游戏画中画、闪应用工坊与 36 种语言切换。**[打开完整实录](../media/v030/demo-v030-walkthrough.gif)** |
+
+</details>
 
 <a name="capabilities"></a>
 
@@ -174,9 +184,9 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 | 版本 | 大小 | 适合谁 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64** | 82.3 MB | 近几年的 64 位安卓手机——大概率就是你 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
-| **通用包** | 142.9 MB | 不确定手机该用哪个版本 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** |
-| **国内极速镜像** | 82.3 MB | 在中国大陆下载，想要更快 | **[下载](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
+| **ARM64** | 82.5 MB | 近几年的 64 位安卓手机——大概率就是你 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
+| **通用包** | 143.1 MB | 不确定手机该用哪个版本 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** |
+| **国内极速镜像** | 82.5 MB | 在中国大陆下载，想要更快 | **[下载](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
 
 已经在用 **v0.2.0**？打开 **设置 → 检查更新** 即可。同一把签名密钥，原地升级，设置、登录和存下的任务一样不少，全在原位。
 
