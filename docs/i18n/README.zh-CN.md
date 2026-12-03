@@ -19,7 +19,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 它不是给你写一份计划、然后祝你顺利的聊天框。它是那双手。
 
-**[ARM64 安装包 · 82.5 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)**（推荐）· **[通用安装包 · 143.1 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** · **[国内极速镜像](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** · **[v0.3.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)** · **[交互官网](https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh)** · **[创作者主页](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[全球媒体资料包](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
+**[ARM64 安装包 · 82.5 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)**（推荐）· **[通用安装包 · 143.1 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** · **[国内极速镜像](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** · **[v0.3.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)** · **[交互官网](https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh)** · **[创作者主页](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[全球媒体资料包](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh">
 <picture>
@@ -187,7 +187,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 | --- | --- | --- | --- |
 | **ARM64** | 82.5 MB | 近几年的 64 位安卓手机——大概率就是你 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
 | **通用包** | 143.1 MB | 不确定手机该用哪个版本 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk)** |
-| **国内极速镜像** | 82.5 MB | 在中国大陆下载，想要更快 | **[下载](https://webui.67-230-181-51.sslip.io/assets/sol-updates/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
+| **国内极速镜像** | 82.5 MB | 在中国大陆下载，想要更快 | **[下载](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.0/Sol-Next-v0.3.0-arm64.apk)** |
 
 已经在用 **v0.2.0**？打开 **设置 → 检查更新** 即可。同一把签名密钥，原地升级，设置、登录和存下的任务一样不少，全在原位。
 
