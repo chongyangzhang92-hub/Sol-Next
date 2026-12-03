@@ -59,7 +59,13 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 真机上，眼见为实
 
-没有影棚，没有剪辑，没有加速，没有演员。以下全部录自真实 Android 16 / 17 旗舰真机。
+没有影棚，没有加速，没有演员。**首推看真实用户用 Sol Next 后台全自动玩《问道》手游 App 版的原速实录——仅输入三个字「去做任务」，独立虚拟屏直接开打！**
+
+> ### 重磅真机用户实录：后台全自动畅玩《问道》手游 App 版
+>
+> | 后台独立虚拟屏 · 《问道》自动跑任务与回合制战斗 | 真机原速实录看点（非渲染、非加速） |
+> | :---: | :--- |
+> | [<img src="../media/v030/demo-v030-asktao-preview.gif" width="240" alt="真实用户录屏：Sol Next 在后台独立虚拟屏自动玩问道手游跑任务打怪">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4) | **用户只打了 3 个字「去做任务」→ Sol Next 直接接管后台玩《问道》手游！**<br><br>• 自动拉起真实**《问道》手游 App** 运行在独立后台虚拟屏（`独立虚拟屏 · 问道`）<br>• 自动识别游戏画面坐标、高速连点继续/跳过 NPC 对话、跑图清日常并进入实时回合制组队战斗<br>• 横屏 **`● game` 实时画中画**随手拖拽，想接管就双手共驾、想摸鱼就交给 Sol 挂机，主屏 100% 归你聊天刷视频<br>• 内置游戏充值硬锁，自动代玩绝不误充一分钱<br><br>**[▶ 观看《问道》真实用户完整实录原片 (849 KB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)** |
 
 | 5.9 秒 · 120Hz 后台画中画刷抖音 | 15 步 · 淘宝销量排序精准比价 | 0.1 秒系统直连 + 双虚拟屏并行矩阵 |
 | --- | --- | --- |
@@ -192,6 +198,16 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 已经在用 **v0.2.0**？打开 **设置 → 检查更新** 即可。同一把签名密钥，原地升级，设置、登录和存下的任务一样不少，全在原位。
 
 **仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](../../SHA256SUMS.txt) 校验，也可以读 [更新日志](../../CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)。
+
+---
+
+## 诚邀全球贡献者与 PR 共建
+
+Sol Next 正在面向全球快速迭代，**非常欢迎全球开发者、极客玩家与社区贡献者提交 Pull Request 一起共建**！
+
+- 直接认领 **[`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue)** 或 **[`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted)** 议题提交你的首个 PR。
+- **最欢迎的 PR 方向**：各品牌 Android 10–17 机型虚拟屏适配与缺陷修复、更多手游（如《问道》及各类 MMORPG/MOBA/卡牌手游）画中画与操作优化、36 种语言翻译润色、闪应用模板、实测文档与教程。
+- 欢迎查看 [CONTRIBUTING.md](../../CONTRIBUTING.md) 并在 [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions) 打个招呼——每一份合入的 PR 都会在正式发布说明中公开致谢！
 
 <details>
 <summary>v0.3.0 版本横幅</summary>

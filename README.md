@@ -59,7 +59,13 @@ Every mobile assistant promises the same thing: let it handle the boring part. T
 
 ## Watch it happen on a real phone
 
-No studio, no cuts, no speed-up, no actors. Every recording below was captured directly from real Android 16 & Android 17 handsets.
+No studio, no speed-up, no actors. **Flagship highlight — real user playing a full live MMORPG (`AskTao / 《问道》`) in the background virtual screen from a single 3-character prompt (`去做任务`):**
+
+> ### Real User Gameplay Highlight: Autonomous **AskTao (`《问道》`)** Mobile MMORPG
+>
+> | Live Background MMORPG Questing & Combat (`AskTao / 《问道》`) | What You Are Seeing (Unaccelerated User Recording) |
+> | :---: | :--- |
+> | [<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="Real user recording: Sol Next autonomously playing AskTao (《问道》) mobile MMORPG inside a draggable landscape PiP virtual screen">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4) | **Type 3 characters (`去做任务` / "Go do quests") → Sol plays `AskTao (《问道》)` autonomously.**<br><br>• Opens the real **AskTao (`《问道》`)** mobile app inside an isolated background virtual screen (`独立虚拟屏 · 问道`)<br>• Automatically taps game UI coordinates, skips NPC dialogue, runs quests, and fights live turn-based MMORPG squad battles<br>• Draggable floating landscape **`● game` PiP** — play alongside Sol with both hands or let Sol grind while your main screen stays 100% free<br>• Built-in in-game recharge lock prevents any accidental top-up<br><br>**[▶ Watch full AskTao (`《问道》`) gameplay MP4 (849 KB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)** |
 
 | 5.9s · 120Hz Background Video PiP | 15 Steps · Live E-Commerce Price Compare | 0.1s Instant Stats + Dual Virtual Screens |
 | --- | --- | --- |
@@ -192,6 +198,16 @@ Anyone can choose the **¥5.00 public-welfare trial credit** at any time. It kee
 Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key, so it upgrades in place with every setting, sign-in and saved task exactly where you left it.
 
 **Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0).
+
+---
+
+## Contributors & Pull Requests Welcome
+
+Sol Next is growing fast worldwide and **we warmly welcome global contributors & PRs**! Whether you are an Android engineer, a mobile gamer testing titles like **AskTao (`《问道》`)**, a translator, or a power user:
+
+- **Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue)** or **[`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted)** issue.
+- **High-impact PRs we love**: OEM Android 10–17 virtual-display fixes, mobile game compatibility & PiP tuning, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and documentation/tutorials.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and introduce yourself in [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions) — every merged PR is credited in release notes!
 
 <details>
 <summary>v0.3.0 release banner</summary>

@@ -156,6 +156,11 @@
     "interfaceWalkthrough": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-walkthrough.gif",
     "v030LiveDemos": [
       {
+        "title": "Real-User Gameplay: Autonomous AskTao (《问道》) Mobile MMORPG in Background Virtual Screen",
+        "url": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4",
+        "fps": 30
+      },
+      {
         "title": "5.9s Douyin Search + 120Hz Live PiP",
         "url": "https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4",
         "fps": 60

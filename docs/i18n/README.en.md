@@ -59,12 +59,28 @@ Every mobile assistant promises the same thing: let it handle the boring part. T
 
 ## Watch it happen on a real phone
 
-No studio, no cuts, no actors. Two recordings, both from actual handsets.
+No studio, no speed-up, no actors. **Flagship highlight — real user playing a full live MMORPG (`AskTao / 《问道》`) in the background virtual screen from a single 3-character prompt (`去做任务`):**
+
+> ### Real User Gameplay Highlight: Autonomous **AskTao (`《问道》`)** Mobile MMORPG
+>
+> | Live Background MMORPG Questing & Combat (`AskTao / 《问道》`) | What You Are Seeing (Unaccelerated User Recording) |
+> | :---: | :--- |
+> | [<img src="../media/v030/demo-v030-asktao-preview.gif" width="240" alt="Real user recording: Sol Next autonomously playing AskTao (《问道》) mobile MMORPG inside a draggable landscape PiP virtual screen">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4) | **Type 3 characters (`去做任务` / "Go do quests") → Sol plays `AskTao (《问道》)` autonomously.**<br><br>• Runs the real **AskTao (`《问道》`)** mobile app inside an isolated background virtual screen (`独立虚拟屏 · 问道`)<br>• Automatically taps game UI coordinates, skips NPC dialogue, runs quests, and fights live turn-based MMORPG squad battles<br>• Draggable floating landscape **`● game` PiP** — play alongside Sol with both hands or let Sol grind while your main screen stays 100% free<br>• Built-in in-game recharge lock prevents any accidental top-up<br><br>**[▶ Watch full AskTao (`《问道》`) gameplay MP4 (849 KB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)** |
+
+| 5.9s · 120Hz Background Video PiP | 15 Steps · Live E-Commerce Price Compare | 0.1s Instant Stats + Dual Virtual Screens |
+| --- | --- | --- |
+| [<img src="../media/v030/demo-v030-douyin-preview.gif" width="240" alt="Real Android 16 capture: 5.9s Douyin search and live 120Hz picture-in-picture playback">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4) | [<img src="../media/v030/demo-v030-taobao-preview.gif" width="240" alt="Real Android 16 capture: Taobao RTX 5090 search sorted by sales with top-3 price summary">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4) | [<img src="../media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="Real Android 16 capture: 0.1s local battery/storage readout and dual Taobao + JD virtual screens side by side">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4) |
+| **One sentence from Chat Mode → done in 5.9s.** Sol opens Douyin on a 120Hz zero-copy background virtual screen, searches `5090`, opens the top video live inside the floating PiP window, and summarizes key figures automatically. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4)** | **Cross-app shopping comparison in one take.** Sol opens Taobao in the background, searches `5090 GPU`, sorts by sales, extracts the exact top-3 prices (`¥31,999` / `¥37,488` / `¥19,399`), and flags full-PC bundles vs standalone cards. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4)** | **0.1s zero-token device check + multi-screen wall.** Instant local battery & storage report in `0.1s`, then opens the Multi-Virtual-Screen Matrix running **Taobao + JD simultaneously** on two live independent Android screens. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4)** |
+
+<details>
+<summary>More recordings: Android 17 full walkthrough & earlier v0.1.0 benchmark</summary>
 
 | 20 steps in 26.2 seconds | v0.3.0 on Android 17 — the full walkthrough |
 | --- | --- |
 | [<img src="../media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: Sol searches Taobao and drafts a price negotiation">](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4) | [<img src="../media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](../media/v030/demo-v030-walkthrough.gif) |
-| Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. The clip runs 27.36s. v0.3.0 is faster again across 460+ workflows. **[Play the original video](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings inside a virtual screen without losing your own, the mini-app studio, and the 36-language picker. **[Open the walkthrough](../media/v030/demo-v030-walkthrough.gif)** |
+| Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. **[Play the original video](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings, mini-app studio, and 36 languages. **[Open the walkthrough](../media/v030/demo-v030-walkthrough.gif)** |
+
+</details>
 
 <a name="capabilities"></a>
 
@@ -181,6 +197,12 @@ Anyone can choose the **¥5.00 public-welfare trial credit** at any time. It kee
 Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key, so it upgrades in place with every setting, sign-in and saved task exactly where you left it.
 
 **Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](../../SHA256SUMS.txt), read the [changelog](../../CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0).
+
+---
+
+## Contributors & Pull Requests Welcome
+
+Sol Next warmly welcomes **global contributors & Pull Requests** — from Android OEM compatibility fixes and mobile game verification (including **AskTao / 《问道》**) to 36-language localization polishing, Flash Mini-App templates, and docs. Browse [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) / [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted), read [CONTRIBUTING.md](../../CONTRIBUTING.md), and join [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions)!
 
 <details>
 <summary>v0.3.0 release banner</summary>
