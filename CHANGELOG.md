@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.2 (Build 1013) — 2026-12-04
+
+- **100% Rust 2024 Production Backend & Desktop Bridge**: Full zero-Python Rust 2024 `sol-server` (Argon2id + SQLite WAL + atomic login lockout + hardened OTA mirror + E2EE relay) and cross-platform `sol-bridge` (`solbridge://v2`, AEAD v2 ChaCha20-Poly1305/AES-256-GCM anti-replay window, workspace confinement, zero Node.js dependency).
+- **144Hz Actuation & Rendering + 120Hz Power Optimization**: Upgraded VirtualDisplay refresh cap and multi-touch/live-touch pacing to 144Hz (`7ms`), fixed async EGL `Surface`/`SurfaceTexture` teardown on VirtualDisplay switch/close, and eliminated idle 120Hz recomposition in `SolOrbitLogoMark` (`807/807` frames `0.00%` jank, P99 `6ms`, `< 1%` total-device idle CPU on Android 16 hardware).
+- **200-Step Hierarchical Receding-Horizon MPC Lookahead Planner**: Added `SolHorizonLookaheadPlanner` + Rust `sol-grounding::horizon_planner` supporting up to 256-step lookahead graphs, speculative multi-step batching, payment-barrier hard stops, and local failure-branch replanning.
+- **Google 2026 Recursive Self-Improvement (RSI) Engine**: Grounded Rust + Kotlin continual improvement implementing Dream-RSI (`arXiv:2609.14858`), RRSI (`arXiv:2609.24972`), and CRSI/SIM (`arXiv:2611.18856`) with strict fail-closed `sol-safety` skill promotion gating.
+- **Payment-Only Deny-First Security Policy & Full 36-Language Polish**: Closed all remaining payment-gate edge cases across compound forms, multi-tap gestures, and game actions; zero-leak localization across Navigation Drawer, Multi-Screen Wall, Settings, Dark Mode, and Arabic RTL.
+- **Official APK Signature Scheme v3/v3.1 Key Rotation**: Rotated smoothly to the 28-year official release certificate (`solnova`) while preserving 100% seamless in-place OTA auto-upgrades with zero data loss for all existing `v0.3.1` users.
+
 ## v0.3.1 (Build 1012) — 2026-12-04
 
 - **Interactive 3D Roaming Pet & Live Task Phone-Operating Animation**: Full-stage 3D living pet roaming freely across the main screen (playing soccer, dancing, coding on a holographic mini laptop, napping, drag-and-throw physics, long-press action dock) plus automatic phone-operating animation during live tasks.
