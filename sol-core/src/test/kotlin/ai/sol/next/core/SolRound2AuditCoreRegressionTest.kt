@@ -556,6 +556,10 @@ class SolRound2AuditCoreRegressionTest {
                     assertTrue(body.contains("中中中"))
                     assertFalse("Streamed CJK response must not contain replacement char", body.contains('\uFFFD'))
                 }
+                val deadline = System.currentTimeMillis() + 2_500L
+                while (proxy.events.isEmpty() && System.currentTimeMillis() < deadline) {
+                    Thread.sleep(10)
+                }
                 assertEquals(1, proxy.events.size)
                 assertEquals(320, proxy.events[0].promptTokens)
                 assertEquals(95, proxy.events[0].completionTokens)

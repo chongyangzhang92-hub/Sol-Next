@@ -2,12 +2,12 @@
 
 ## v0.3.2 (Build 1013) — 2026-12-04
 
-- **100% Rust 2024 Production Backend & Desktop Bridge**: Full zero-Python Rust 2024 `sol-server` (Argon2id + SQLite WAL + atomic login lockout + hardened OTA mirror + E2EE relay) and cross-platform `sol-bridge` (`solbridge://v2`, AEAD v2 ChaCha20-Poly1305/AES-256-GCM anti-replay window, workspace confinement, zero Node.js dependency).
-- **144Hz Actuation & Rendering + 120Hz Power Optimization**: Upgraded VirtualDisplay refresh cap and multi-touch/live-touch pacing to 144Hz (`7ms`), fixed async EGL `Surface`/`SurfaceTexture` teardown on VirtualDisplay switch/close, and eliminated idle 120Hz recomposition in `SolOrbitLogoMark` (`807/807` frames `0.00%` jank, P99 `6ms`, `< 1%` total-device idle CPU on Android 16 hardware).
-- **200-Step Hierarchical Receding-Horizon MPC Lookahead Planner**: Added `SolHorizonLookaheadPlanner` + Rust `sol-grounding::horizon_planner` supporting up to 256-step lookahead graphs, speculative multi-step batching, payment-barrier hard stops, and local failure-branch replanning.
-- **Google 2026 Recursive Self-Improvement (RSI) Engine**: Grounded Rust + Kotlin continual improvement implementing Dream-RSI (`arXiv:2609.14858`), RRSI (`arXiv:2609.24972`), and CRSI/SIM (`arXiv:2611.18856`) with strict fail-closed `sol-safety` skill promotion gating.
-- **Payment-Only Deny-First Security Policy & Full 36-Language Polish**: Closed all remaining payment-gate edge cases across compound forms, multi-tap gestures, and game actions; zero-leak localization across Navigation Drawer, Multi-Screen Wall, Settings, Dark Mode, and Arabic RTL.
-- **Official APK Signature Scheme v3/v3.1 Key Rotation**: Rotated smoothly to the 28-year official release certificate (`solnova`) while preserving 100% seamless in-place OTA auto-upgrades with zero data loss for all existing `v0.3.1` users.
+- **144Hz 极速操控与独立虚拟屏直通渲染**：支持最高 144Hz 极速触控响应与高帧率独立虚拟屏实时同屏预览，多屏并行操作、滑屏切换与跨应用执行丝滑跟手，同时支持超低功耗静默待机。
+- **200 步超长程预判任务规划**：支持提前规划并预判后续多达 200 步的复杂任务链路，自动拆解步骤依赖、批量连续推进，遇到页面变化可即时局部重规划。
+- **持续自我进化引擎（RSI 引擎）**：支持从真实执行轨迹中离线复盘、自动提炼高频操作策略与避错经验并持续固化可靠技能，让常用 App 越用越快、越用越稳。
+- **“仅付款询问用户”36 国语言全局智能门控**：支持 36 国语言全场景精准识别付款、转账与结账节点——日常任务全程自动无打扰完成，仅在涉及真实资金付款前弹窗确认；遇到验证码时自动暂停交由人工完成。
+- **全新 Rust 原生云端服务与跨平台桌面加密桥接（`sol-bridge`）**：新增 macOS 与 Linux 单文件零依赖桌面桥接程序，通过 `solbridge://v2` 端到端加密配对，随时在手机上安全远程操控电脑代码仓库、终端命令与开发工作流。
+- **全界面 36 国语言与端侧算力自检**：完整覆盖抽屉导航、多虚拟屏控制墙、设置中心、深浅色主题与阿拉伯语 RTL 镜像排版；新增端侧算力自检面板，实时查看本机 ARM64 向量指令集与 Vulkan GPU 加速管线。
 
 ## v0.3.1 (Build 1012) — 2026-12-04
 

@@ -10,7 +10,7 @@
   "universalSha256": "2d0775a1a7a95a668c970726a7c0cc6fe1ccddf4bcbe93047cf0f56d39122d2d",
   "universalSizeBytes": 201943598,
   "universalGithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.2/Sol-Next-v0.3.2-universal.apk",
-  "notes": "Sol Next v0.3.2 (Build 1013) 全栈重构正式版：100% Rust 2024 后端 sol-server 与桌面端 E2EE 桥接 sol-bridge 全面上线（AEAD v2 双向防重放与零内存泄漏）；保留暖系 Orbit 视觉美学与全部现有功能，修复 120Hz 真机静默重绘并大幅降低待机功耗（807 帧 0.00% 掉帧、P99 6ms）；新增 144Hz 极速触控与虚拟屏 EGL 直通、200 步层次化滚动时域 MPC 预判规划器及 Google 2026 RSI 持续自我进化引擎（Dream-RSI + RRSI + CRSI/SIM）；严格落实“仅付款询问用户”36 国语言 Deny-First 安全门控与全应用 36 国语言（含阿拉伯语 RTL / 深浅色）零泄漏打磨；采用官方 Android APK Signature Scheme v3/v3.1 密钥轮换无缝切换至 28 年正式发布证书 solnova，所有 v0.3.1 老用户均可免卸载无损 OTA 自动升级。",
+  "notes": "Sol Next v0.3.2 (Build 1013) 新功能上线：新增 144Hz 极速触控与高帧率独立虚拟屏直通预览，跨应用执行与滑屏如 FPS 游戏般跟手丝滑；新增 200 步超长程预判任务规划器，可提前预判后续多达 200 步流程、并行批量推进并遇变即时局部重规划；新增持续自我进化引擎（RSI 引擎），可从真实执行轨迹中自动复盘并固化高频操作策略，让常用 App 越用越快、越用越稳；新增“仅付款询问用户”36 国语言全局智能门控，常规任务全程无打扰自动执行，仅涉及真实资金付款前弹窗确认、遇验证码自动暂停交由人工完成；新增全新 Rust 原生高性能云端服务与跨平台桌面加密桥接（sol-bridge），支持 macOS/Linux 单文件零依赖启动并随时在手机远程操控电脑代码与终端；新增全界面 36 国语言（含阿拉伯语 RTL 镜像与深浅色主题）及端侧算力自检实时展示 ARM64 向量指令与 Vulkan GPU 加速能力。",
   "mirrors": [
     "https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.2/Sol-Next-v0.3.2-arm64.apk",
     "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.2/Sol-Next-v0.3.2-arm64.apk",
