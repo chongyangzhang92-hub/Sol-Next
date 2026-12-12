@@ -2,10 +2,10 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Sol Next",
-  "version": "0.3.3",
-  "softwareVersion": "0.3.3",
-  "versionCode": 1014,
-  "releaseStage": "v0.3.3 Official Release (Build 1014)",
+  "version": "0.3.4",
+  "softwareVersion": "0.3.4",
+  "versionCode": 1024,
+  "releaseStage": "v0.3.4 Official Release (Build 1024)",
   "applicationCategory": "ProductivityApplication",
   "description": "On-device autonomous mobile productivity agent and super companion for Android 10–16+ (minSdk 29). Operates real apps and mobile games across up to four isolated, hardware-accelerated 1080p background virtual phones at up to 144Hz with 200-step long-horizon planning, local self-improvement, 36-language payment-only confirmation, and an encrypted cross-platform desktop bridge.",
   "minSdk": 29,
@@ -23,14 +23,12 @@
     "HarmonyOS",
     "iOS"
   ],
-  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3",
+  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4",
   "privacyPolicy": "https://solnext.app/privacy.html",
   "obtainiumConfig": "https://solnext.app/obtainium/sol-next.json",
   "downloadUrl": [
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk",
-    "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-    "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-universal.apk"
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk"
   ],
   "license": "Sol Next Source-Available License v1.0. Personal non-commercial use, official installation, study and privacy or security audits are free. Modification, derivative development, redistribution, integration and commercial use require prior written consent from the author.",
   "author": {
@@ -114,27 +112,21 @@
   },
   "apk": {
     "package": "ai.sol.next",
-    "versionName": "0.3.3",
-    "versionCode": 1014,
+    "versionName": "0.3.4",
+    "versionCode": 1024,
     "minSdk": 29,
     "signingCertAlias": "solnova",
     "signingCertRotation": "v3/v3.1 rotated",
     "signingCertSha256": "0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4",
     "arm64": {
-      "file": "Sol-Next-v0.3.3-arm64.apk",
-      "bytes": 177026990,
-      "approxSize": "168.8 MB",
-      "sha256": "479debfab582aabe3bbcbe5ac5ad092a2ae9ba9d64a7e134236385f3018fb22b",
-      "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-      "chinaMirrorUrl": "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-arm64.apk"
+      "file": "Sol-Next-v0.3.4-arm64.apk",
+      "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+      "checksums": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4"
     },
     "universal": {
-      "file": "Sol-Next-v0.3.3-universal.apk",
-      "bytes": 201992750,
-      "approxSize": "192.6 MB",
-      "sha256": "7fc66ec224ef288ea088224d020a9dd96d88567ae42e8039e548af6d348038d5",
-      "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk",
-      "chinaMirrorUrl": "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-universal.apk"
+      "file": "Sol-Next-v0.3.4-universal.apk",
+      "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk",
+      "checksums": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4"
     }
   },
   "desktopBridge": {
@@ -186,5 +178,11 @@
       "mp4": "https://solnext.app/media/v030/demo-v030-multiscreen.mp4",
       "fps": 60
     }
+  ],
+  "v034Highlights": [
+    "Ordered multi-app tasks with preserved user constraints",
+    "Independent steps continue while a task awaits a reply",
+    "Interrupted-task recovery and daily briefings",
+    "Saved preferences, game input and multi-screen improvements"
   ]
 }

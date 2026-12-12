@@ -11,6 +11,20 @@
 
 **Your pocket productivity agent.**
 
+
+## v0.3.4 · Build 1024
+
+This update focuses on completing longer tasks and keeping your instructions together.
+
+- Multi-app plans retain ordered steps, return journeys, overnight stays and the apps you specify.
+- When a step needs your reply, independent steps can continue. Your answer returns to the relevant task.
+- Long-running tasks improve recovery after interruption and keep completed work separate from unfinished work.
+- Daily briefings and saved preferences help with recurring requests.
+- Game input and multiple virtual screens improve handling of changing frames and manual takeover.
+
+Available results depend on the device, app, permissions and configured model. This release does not claim universal task completion or years of uninterrupted gameplay.
+
+
 ## Four phones work in the background. Your screen stays yours.
 
 Sol Next turns the Android phone in your hand into four more phones. Real apps. Real games. Real taps, real typing, real results — all of it happening quietly behind the screen you are already using. Watch a video. Answer a message. Type a long email. Nothing flashes, nothing steals your keyboard, nothing asks you to wait.
@@ -19,7 +33,7 @@ You give it one sentence. Sol finds the right buttons, handles the pop-ups, read
 
 This is not a chat window that writes you a plan and wishes you luck. This is the hands.
 
-**[ARM64 APK · 166.8 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** — recommended · **[Universal APK · 189.8 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-universal.apk)** · **[China fast mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** · **[v0.3.1 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.1)** · **[Interactive website](https://chongyangzhang92-hub.github.io/Sol-Next/)** · **[Creator page](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[Global press kit](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
+**[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** — recommended · **[Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[Interactive website](https://chongyangzhang92-hub.github.io/Sol-Next/)** · **[Creator page](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[Global press kit](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
 <picture>
@@ -28,7 +42,7 @@ This is not a chat window that writes you a plan and wishes you luck. This is th
 </picture>
 </a>
 
-<sub>v0.3.1 · Android 10–17 · Verified across Android 13, 14, 15, 16 and 17 · 591/591 automated tests passing · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt)</sub>
+<sub>v0.3.4 · Android 10–17 · Verified across Android 13, 14, 15, 16 and 17· [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt)</sub>
 
 ---
 
@@ -174,17 +188,17 @@ Your apps, your sign-ins and your touch input never leave your handset. There is
 
 <a name="release"></a>
 
-## Get Sol Next v0.3.1
+## Get Sol Next v0.3.4
 
 | Build | Size | Choose it if… | Download |
 | --- | --- | --- | --- |
-| **ARM64** | 166.8 MB | you have a modern 64-bit Android phone — this is almost certainly you | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** |
-| **Universal** | 189.8 MB | you are not sure which build your phone needs | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-universal.apk)** |
-| **China fast mirror** | 166.8 MB | you are downloading from mainland China and want speed | **[Download](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** |
+| **ARM64** | — | you have a modern 64-bit Android phone — this is almost certainly you | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
+| **Universal** | — | you are not sure which build your phone needs | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** |
+| **GitHub download** | — | you are downloading from mainland China and want speed | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
 
 Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key, so it upgrades in place with every setting, sign-in and saved task exactly where you left it.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.1).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4).
 
 <details>
 <summary>v0.3.1 release banner</summary>

@@ -5,6 +5,7 @@
 
 package ai.sol.next.bg
 
+import ai.sol.next.core.agent.GameFrameWindow
 import ai.sol.next.core.brain.SolDualMindTelemetry
 import ai.sol.next.core.graph.DirectSystemApiOutcome
 import ai.sol.next.core.graph.MultiTouchTrack
@@ -429,6 +430,7 @@ class SolDualDisplayDriver(
         val streak: Int,
     )
 
+    private val gameTapVerificationMutex = Mutex()
     private val tapVerifyPoolLock = Any()
     private var roiBefore160: Bitmap? = null
     private var roiAfter160: Bitmap? = null
@@ -727,9 +729,9 @@ class SolDualDisplayDriver(
     }
 
     /**
-     * Closed-Loop `<25ms` CPU Post-Tap Dual-Scale Visual Delta Verification (`160x160` ROI + `320px` global
-     * via `SolNativeKernel.diffBitmapsZeroCopy`) with Ambient VFX Subtraction, Adaptive `160/300/450ms` Settle,
-     * and Honest `OK` vs `WARN — ZERO visual change` Reporting (retries injection ONLY on primary dispatch failure!).
+     * Post-tap ROI and global delta observation with a monotonic 150 ms deadline.
+     * An arriving frame is observed immediately. A successful injection is never replayed for a missing delta.
+     * These observations indicate visual changes and do not establish a semantic game outcome.
      */
     private suspend fun dispatchVerifiedGameTap(
         vd: SolVirtualDisplay?,
@@ -738,6 +740,20 @@ class SolDualDisplayDriver(
         xNorm: Int,
         yNorm: Int,
         pkgHint: String = "",
+    ): Pair<Boolean, String> {
+        return gameTapVerificationMutex.withLock {
+            slotBeforeActionGate?.invoke()
+            if (vd != null && (vd.displayId != targetDisp || activeVirtualDisplay() !== vd)) {
+                false to "游戏显示已变化，请重新读取画面。"
+            } else {
+                dispatchGameTapInOrder(vd, a11y, targetDisp, xNorm, yNorm, pkgHint)
+            }
+        }
+    }
+
+    private suspend fun dispatchGameTapInOrder(
+        vd: SolVirtualDisplay?, a11y: SolOsAccessibilityService?, targetDisp: Int,
+        xNorm: Int, yNorm: Int, pkgHint: String,
     ): Pair<Boolean, String> {
         val nx = xNorm.coerceIn(0, 999)
         val ny = yNorm.coerceIn(0, 999)
@@ -818,6 +834,7 @@ class SolDualDisplayDriver(
         // 2. Dispatch primary tap & run fast frame-arrival event-driven delta checks (~35ms -> ~80ms -> ~150ms max)
         val tapTs = android.os.SystemClock.uptimeMillis()
         val preSeq = vd?.frameSequence?.value ?: 0L
+        val preEpoch = vd?.frameEpoch ?: 0L
         var primaryOk = dispatchFastRawTap(vd, a11y, targetDisp, nx, ny, settleMs = 0L)
         var usedShellFallback = false
         if (!primaryOk && vd != null) {
@@ -842,21 +859,22 @@ class SolDualDisplayDriver(
         suspend fun measureDeltaWindow(
             actionStartMs: Long,
             initialSeq: Long,
-            checkpointsMs: LongArray,
+            timeoutMs: Long,
             probeXNorm: Int,
             probeYNorm: Int,
         ): TapVisualDelta {
             if (!hasPreSamples) {
-                delay(checkpointsMs.firstOrNull() ?: 35L)
                 return TapVisualDelta(0f, 0f, 0f, ambientGlobal, ambientRoi, android.os.SystemClock.uptimeMillis() - actionStartMs, false)
             }
             var bestGlobal = 0f
             var bestRoi = 0f
             var bestBlk = 0f
             var lastSeenSeq = initialSeq
-            for (cp in checkpointsMs) {
+            var observedPostFrame = false
+            val window = GameFrameWindow(targetDisp, actionStartMs, preEpoch, timeoutMs)
+            while (window.remainingMs(android.os.SystemClock.uptimeMillis()) > 0L) {
                 val now = android.os.SystemClock.uptimeMillis()
-                val rem = (actionStartMs + cp - now).coerceAtLeast(0L)
+                val rem = window.remainingMs(now).coerceAtMost(35L)
                 if (rem > 0L) {
                     if (vd != null) {
                         val nextSeq = withTimeoutOrNull(rem) {
@@ -869,7 +887,10 @@ class SolDualDisplayDriver(
                         delay(rem)
                     }
                 }
+                if (vd != null && !window.accept(vd.displayId, vd.frameEpoch,
+                        vd.lastNonBlackFrameMs, android.os.SystemClock.uptimeMillis())) continue
                 val postCap = acquireVerificationFrame(vd) ?: continue
+                observedPostFrame = true
                 val (postBmp, postRec) = postCap
                 try {
                     val pw = postBmp.width.coerceAtLeast(1)
@@ -882,11 +903,10 @@ class SolDualDisplayDriver(
                         val rAfter = roiAfter160?.takeIf { !it.isRecycled } ?: return@synchronized
                         val gAmb = globalAmbientBuf?.takeIf { !it.isRecycled } ?: return@synchronized
                         if (pw != frameW || ph != frameH) {
-                            // Orientation or size changed -> strong visual change!
-                            bestGlobal = 1f
-                            bestRoi = 1f
-                            bestBlk = 1f
-                            return@synchronized
+                            // Re-ground after a rotation. Unrelated geometry changes cannot confirm a hit.
+                            observedPostFrame = false
+                            return TapVisualDelta(0f, 0f, 0f, ambientGlobal, ambientRoi,
+                                android.os.SystemClock.uptimeMillis() - actionStartMs, false)
                         }
                         copyRegionIntoPooledLocked(postBmp, gAfter, 0, 0, pw, ph)
                         copyRegionIntoPooledLocked(postBmp, rAfter, roiRect[0], roiRect[1], roiRect[2], roiRect[3])
@@ -918,14 +938,14 @@ class SolDualDisplayDriver(
                 ambientGlobal = ambientGlobal,
                 ambientRoi = ambientRoi,
                 elapsedMs = (android.os.SystemClock.uptimeMillis() - actionStartMs).coerceAtLeast(1L),
-                hasPixelSamples = true,
+                hasPixelSamples = observedPostFrame,
             )
         }
 
-        val delta = measureDeltaWindow(tapTs, preSeq, longArrayOf(35L, 80L, 150L), nx, ny)
+        val delta = measureDeltaWindow(tapTs, preSeq, 150L, nx, ny)
         val fallbackTag = if (usedShellFallback) " [shell input -d fallback]" else ""
         if (!delta.hasPixelSamples) {
-            return true to "✓ tap($nx,$ny) OK$fallbackTag (已下发，${delta.elapsedMs}ms)"
+            return false to "tap($nx,$ny) 已下发$fallbackTag，缺少可核验的新画面（${delta.elapsedMs}ms），请读回画面后继续。"
         }
         val fmtG = "%.3f".format(delta.globalDelta)
         val fmtR = "%.3f".format(delta.roiDelta)
@@ -3505,6 +3525,9 @@ class SolDualDisplayDriver(
         }
     }
 
+    internal fun isNativeRead(goal:String)=systemApi.isNativeRead(goal)
+    internal suspend fun directRead(goal:String)=systemApi.localRead(goal)
+
     override suspend fun tryDirectSystemApi(userIntent: String): DirectSystemApiOutcome? =
         systemApi.tryDirectResolve(userIntent)
 
@@ -4076,6 +4099,8 @@ class SolDualDisplayDriver(
         invalidateTreeCache()
         val (vd, slotErr) = requireIsolatedSlotVdOrFail()
         if (slotErr != null) return@withContext slotErr
+        if (vd!=null && (!vd.alignFirstGesture() || activeVirtualDisplay()!==vd))
+            return@withContext "执行失败：窗口或方向已变化，请重新读取画面。"
         if (vd == null && handlesInvalidatedOnMain) {
             return@withContext consumeDisplaySwitchSignal()
                 ?: "执行失败：[DISPLAY_SWITCHED_TO_MAIN] 后台虚拟屏已断开并切换至主屏，旧坐标已失效，请先重新获取画面后再点击。"
@@ -4163,6 +4188,8 @@ class SolDualDisplayDriver(
         invalidateTreeCache()
         val (vd, slotErr) = requireIsolatedSlotVdOrFail()
         if (slotErr != null) return@withContext slotErr
+        if (vd!=null && (!vd.alignFirstGesture() || activeVirtualDisplay()!==vd))
+            return@withContext "执行失败：窗口或方向已变化，请重新读取画面。"
         if (vd != null) {
             // Android <= 13 Anti-IME-Theft: try zero-MotionEvent Accessibility/Shell scroll FIRST for
             // vertical scrolls on normal native apps ONLY (NEVER bypass hardware MotionEvents on games!).
@@ -4332,6 +4359,8 @@ class SolDualDisplayDriver(
         val tQuery = toQuery.trim()
         val (vd, slotErr) = requireIsolatedSlotVdOrFail()
         if (slotErr != null) return@withContext slotErr
+        if (vd!=null && (!vd.alignFirstGesture() || activeVirtualDisplay()!==vd))
+            return@withContext "执行失败：窗口或方向已变化，请重新读取画面。"
         if (vd != null) {
             if (fQuery.isEmpty() && tQuery.isEmpty() && x1 in 0..999 && y1 in 0..999 && x2 in 0..999 && y2 in 0..999) {
                 // Uses live rotated display geometry (handles landscape games cleanly on VirtualDisplay!)
@@ -5527,6 +5556,8 @@ class SolDualDisplayDriver(
         invalidateTreeCache()
         val (vd, slotErr) = requireIsolatedSlotVdOrFail()
         if (slotErr != null) return@withContext slotErr
+        if (vd!=null && (!vd.alignFirstGesture() || activeVirtualDisplay()!==vd))
+            return@withContext "执行失败：窗口或方向已变化，请重新读取画面。"
         if (vd != null) {
             val mapped = tracks.take(4).map { t ->
                 SolVirtualDisplay.TouchTrackNorm(t.x1, t.y1, t.x2, t.y2, t.startMs, t.endMs)
@@ -5631,6 +5662,8 @@ class SolDualDisplayDriver(
         invalidateTreeCache()
         val (vd, slotErr) = requireIsolatedSlotVdOrFail()
         if (slotErr != null) return@withContext slotErr
+        if (vd!=null && (!vd.alignFirstGesture() || activeVirtualDisplay()!==vd))
+            return@withContext "执行失败：窗口或方向已变化，请重新读取画面。"
         if (vd != null) {
             recordActionDispatched(vd)
             // Keep pathDrag strictly continuous (single DOWN -> hold -> MOVE -> settle -> UP) even when holdMs > 0!
@@ -6750,6 +6783,9 @@ class SolDualDisplayDriver(
         slotBeforeActionGate?.invoke()
         invalidateTreeCache()
         val vd = activeOrReconnectVirtualDisplay()
+        if (vd!=null && (!vd.alignFirstGesture() || activeVirtualDisplay()!==vd)) {
+            return@withContext ai.sol.next.core.agent.GroundedActionResult(false,"窗口已变化，请重新定位。",method="window_changed")
+        }
         if (isIsolatedPoolSlot && vd == null) {
             return@withContext ai.sol.next.core.agent.GroundedActionResult(
                 ok = false,

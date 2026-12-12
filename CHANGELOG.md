@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.3.4 (Build 1024) — 2026-12-13
+
+本次更新围绕复杂任务完整性与执行期间的交互。
+
+- 多应用计划保留步骤顺序、往返、过夜和指定 App 等要求。
+- 某一步需要你回复时，无依赖的步骤可以继续。回答回到对应任务。
+- 改进长任务中断恢复，区分已经完成与仍待处理的工作。
+- 支持日程简报与偏好记录，减少重复说明。
+- 改进游戏画面变化下的输入处理、多虚拟屏协作和人工接管。
+
+实际结果取决于设备、应用、权限及模型配置。本版不承诺任意任务全部成功或连续多年游戏运行。
+
+### English
+
+This update focuses on completing longer tasks and keeping your instructions together.
+
+- Multi-app plans retain ordered steps, return journeys, overnight stays and the apps you specify.
+- When a step needs your reply, independent steps can continue. Your answer returns to the relevant task.
+- Long-running tasks improve recovery after interruption and keep completed work separate from unfinished work.
+- Daily briefings and saved preferences help with recurring requests.
+- Game input and multiple virtual screens improve handling of changing frames and manual takeover.
+
+Available results depend on the device, app, permissions and configured model. This release does not claim universal task completion or years of uninterrupted gameplay.
+
+
 ## v0.3.3 (Build 1014) — 2026-12-04
 
 - **正式全球域名上线 (`solnext.app`)**：启用全球 8 语言官网（`https://solnext.app`）、云端接口（`https://api.solnext.app`）与高速下载镜像（`https://dl.solnext.app`），老地址继续永久兼容。

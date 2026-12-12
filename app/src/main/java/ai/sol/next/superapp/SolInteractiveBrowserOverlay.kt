@@ -148,6 +148,7 @@ class SolInteractiveBrowserController {
 
     @Serializable
     data class FastDomContext(
+        val revision: String = "",
         val url: String = "",
         val title: String = "",
         val scrollY: Int = 0,
@@ -264,7 +265,7 @@ class SolInteractiveBrowserController {
         wv.post {
             runCatching {
                 wv.evaluateJavascript(
-                    "document.querySelectorAll('.sol-ref-badge').forEach(function(n){n.remove();});",
+                    "delete window.__solView; document.querySelectorAll('.sol-ref-badge').forEach(function(n){n.remove();});",
                     null,
                 )
             }
@@ -760,23 +761,31 @@ class SolInteractiveBrowserController {
             val cur = wv.url.orEmpty()
             if (cur != target) {
                 wv.loadUrl(target)
-            } else if (_progressFlow.value >= 95) {
+            } else if (wv.progress >= 95) {
+                _progressFlow.value = wv.progress
                 loadGate.complete(Unit)
             }
         }
-        withTimeoutOrNull(timeoutMs) { loadGate.await() }
-        delay(160L)
-        return true
+        val loaded = withTimeoutOrNull(timeoutMs) { loadGate.await(); true } ?: false
+        if (!loaded) return false
+        return evaluateJs("document.readyState !== 'loading' && !!document.body") == "true"
     }
 
-    /** Waits briefly if a click/submit triggered navigation, otherwise resolves in ~140ms. */
     suspend fun waitForPageSettle(timeoutMs: Long = 2600L) {
-        delay(140L)
-        val deadline = System.currentTimeMillis() + timeoutMs
-        while (_progressFlow.value in 1..92 && System.currentTimeMillis() < deadline) {
-            delay(80L)
-        }
-        delay(120L)
+        val deadline = android.os.SystemClock.elapsedRealtime() + timeoutMs
+        var previous = ""
+        do {
+            delay(64L)
+            if (_humanTakeoverFlow.value) return
+            if (_progressFlow.value in 1..92) { previous = ""; continue }
+            val sample = evaluateJs("""(function(){
+                if(document.readyState==='loading'||!document.body) return '';
+                return [location.href,document.body.childElementCount,document.body.scrollHeight,
+                  document.body.innerText.slice(0,280)].join('|');
+            })()""")
+            if (sample.length > 2 && sample == previous) return
+            previous = sample
+        } while (android.os.SystemClock.elapsedRealtime() < deadline)
     }
 
     suspend fun evaluateJs(script: String): String = withContext(Dispatchers.Main) {
@@ -796,6 +805,10 @@ class SolInteractiveBrowserController {
     }
 
     /** Single <25ms JS pass: tags up to 90 visible interactive elements (incl. contenteditable & ARIA) + clean excerpt. */
+    suspend fun matchesSnapshot(dom: FastDomContext): Boolean =
+        dom.revision.isNotBlank() && !_humanTakeoverFlow.value &&
+            evaluateJs("!!window.__solView && window.__solView.rev === '${dom.revision.filter { it.isDigit() }}' && window.__solView.url === location.href") == "true"
+
     suspend fun captureFastDomContext(showVisualBadges: Boolean = true): FastDomContext {
         val effectiveBadges = showVisualBadges && !_humanTakeoverFlow.value
         _state.value = _state.value.copy(refOverlayOn = effectiveBadges)
@@ -824,7 +837,7 @@ class SolInteractiveBrowserController {
         pendingPageLoad = loadGate
         val out = evaluateJs(
             """(function(){
-              var el = document.querySelector('[data-sol-ref="$refIndex"]');
+              var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
               var r = el.getBoundingClientRect();
@@ -844,7 +857,7 @@ class SolInteractiveBrowserController {
               return true;
             })();""",
         )
-        return out.contains("true")
+        return out == "true"
     }
 
     /** React/Vue + contenteditable rich-editor safe typing with optional Enter/form submit. */
@@ -852,7 +865,7 @@ class SolInteractiveBrowserController {
         val safe = escapeJsString(text)
         val out = evaluateJs(
             """(function(){
-              var el = document.querySelector('[data-sol-ref="$refIndex"]');
+              var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
               el.focus();
@@ -872,23 +885,21 @@ class SolInteractiveBrowserController {
                 el.dispatchEvent(new Event('input', {bubbles:true}));
                 el.dispatchEvent(new Event('change', {bubbles:true}));
               }
+              if (!el.isContentEditable && el.value !== "$safe") return false;
               if(${if (submit) "true" else "false"}){
-                var kd = new KeyboardEvent('keydown', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true});
-                var ku = new KeyboardEvent('keyup', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true});
-                el.dispatchEvent(kd);
-                el.dispatchEvent(ku);
+                if (!el.isConnected) return false;
                 if(el.form){
-                  if(typeof el.form.requestSubmit === 'function') { try{ el.form.requestSubmit(); }catch(e){ el.form.submit(); } }
-                  else { el.form.submit(); }
+                  if(!el.form.checkValidity() || !el.form.requestSubmit) return false;
+                  el.form.requestSubmit();
                 } else {
-                  var btn = document.querySelector('button[type="submit"],input[type="submit"],button[aria-label*="Search"],button[aria-label*="搜索"]');
-                  if(btn) btn.click();
+                  el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,bubbles:true,cancelable:true}));
+                  el.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',code:'Enter',keyCode:13,bubbles:true}));
                 }
               }
               return true;
             })();""",
         )
-        return out.contains("true")
+        return out == "true"
     }
 
     /** Selects an `<option>` inside a `<select>` dropdown by value or visible label. */
@@ -896,7 +907,7 @@ class SolInteractiveBrowserController {
         val safe = escapeJsString(valueOrLabel.trim())
         val out = evaluateJs(
             """(function(){
-              var el = document.querySelector('[data-sol-ref="$refIndex"]');
+              var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el || el.tagName !== 'SELECT') return false;
               var q = "$safe".toLowerCase();
               var opts = Array.from(el.options || []);
@@ -909,7 +920,7 @@ class SolInteractiveBrowserController {
               return true;
             })();""",
         )
-        return out.contains("true")
+        return out == "true"
     }
 
     /** Dispatches Enter/Escape/Tab/ArrowDown/Backspace on the active or targeted element. */
@@ -918,7 +929,7 @@ class SolInteractiveBrowserController {
         val safe = escapeJsString(key)
         val out = evaluateJs(
             """(function(){
-              var el = ${if (refIndex > 0) "document.querySelector('[data-sol-ref=\"$refIndex\"]')" else "document.activeElement || document.body"};
+              var el = ${if (refIndex > 0) "window.__solView && window.__solView.resolve($refIndex)" else "document.activeElement || document.body"};
               if(!el) return false;
               var k = "$safe";
               var code = k === 'Enter' ? 13 : (k === 'Escape' ? 27 : (k === 'Tab' ? 9 : (k === 'Backspace' ? 8 : 0)));
@@ -927,14 +938,14 @@ class SolInteractiveBrowserController {
               return true;
             })();""",
         )
-        return out.contains("true")
+        return out == "true"
     }
 
     /** Triggers hover/mouseenter/mouseover for dropdown menus & tooltips. */
     suspend fun hoverRef(refIndex: Int): Boolean {
         val out = evaluateJs(
             """(function(){
-              var el = document.querySelector('[data-sol-ref="$refIndex"]');
+              var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
               var opts = {bubbles:true,cancelable:true,view:window};
@@ -944,7 +955,7 @@ class SolInteractiveBrowserController {
               return true;
             })();""",
         )
-        return out.contains("true")
+        return out == "true"
     }
 
     suspend fun submitRef(refIndex: Int): Boolean {
@@ -952,7 +963,7 @@ class SolInteractiveBrowserController {
         pendingPageLoad = loadGate
         val out = evaluateJs(
             """(function(){
-              var el = ${if (refIndex > 0) "document.querySelector('[data-sol-ref=\"$refIndex\"]')" else "document.activeElement"};
+              var el = ${if (refIndex > 0) "window.__solView && window.__solView.resolve($refIndex)" else "document.activeElement"};
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
               if(el.tagName === 'BUTTON' || (el.tagName === 'INPUT' && (el.type === 'submit' || el.type === 'button'))){
@@ -960,21 +971,12 @@ class SolInteractiveBrowserController {
                 return true;
               }
               el.focus();
-              var kd = new KeyboardEvent('keydown', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true});
-              var ku = new KeyboardEvent('keyup', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true});
-              el.dispatchEvent(kd);
-              el.dispatchEvent(ku);
-              if(el.form){
-                if(typeof el.form.requestSubmit === 'function') { try{ el.form.requestSubmit(); }catch(e){ el.form.submit(); } }
-                else { el.form.submit(); }
-                return true;
-              }
-              var btn = document.querySelector('button[type="submit"],input[type="submit"],button[aria-label*="Search"],button[aria-label*="搜索"]');
-              if(btn){ btn.click(); return true; }
+              if (!el.form || !el.form.checkValidity() || !el.form.requestSubmit) return false;
+              el.form.requestSubmit();
               return true;
             })();""",
         )
-        return out.contains("true")
+        return out == "true"
     }
 
     suspend fun clickByText(query: String): String {
@@ -991,7 +993,7 @@ class SolInteractiveBrowserController {
               } else {
                 pick = cands.find(function(el){ return vis(el) && ((el.innerText||el.getAttribute('aria-label')||'').toLowerCase().indexOf(q) >= 0); });
               }
-              if(!pick) return '';
+              if(!pick || !q || pick.disabled || pick.getAttribute('aria-disabled')==='true') return '';
               pick.scrollIntoView({block:'center',behavior:'instant'});
               var lbl = (pick.innerText || pick.getAttribute('aria-label') || pick.href || '').trim().replace(/\s+/g,' ').slice(0,64);
               pick.click();
@@ -1206,6 +1208,23 @@ class SolInteractiveBrowserController {
         private fun buildRefTaggerJs(showBadges: Boolean): String = """
             (function(){
               document.querySelectorAll('.sol-ref-badge').forEach(function(n){ n.remove(); });
+              const rev = '${System.nanoTime().toString().removePrefix("-")}';
+              const bindings = new Map(), url = location.href;
+              function fingerprint(el) {
+                return [el.tagName,el.type,el.getAttribute('aria-label'),el.getAttribute('role'),
+                  el.getAttribute('placeholder'),el.getAttribute('title'),el.href,el.name,el.id,
+                  el.isContentEditable ? '' : (el.innerText||'').trim().slice(0,180)].join('|');
+              }
+              window.__solView = {rev:rev,url:url,resolve:function(id){
+                const pair = bindings.get(id);
+                if(!pair || location.href!==url) return null;
+                const el = pair[0];
+                if(!el.isConnected || el.disabled || el.matches(':disabled,[aria-disabled=true],[inert]') ||
+                  el.closest('[inert],[aria-hidden=true]') || fingerprint(el)!==pair[1]) return null;
+                const s=getComputedStyle(el),r=el.getBoundingClientRect();
+                if(!r.width || !r.height || s.visibility!=='visible' || s.pointerEvents==='none' || +s.opacity===0) return null;
+                return el;
+              }};
               document.querySelectorAll('[data-sol-ref]').forEach(function(n){ n.removeAttribute('data-sol-ref'); });
               function isFixedAncestor(el){
                 var cur = el;
@@ -1228,7 +1247,8 @@ class SolInteractiveBrowserController {
               var idx = 0;
               var seen = new Set();
               nodes.forEach(function(el){
-                if(seen.has(el) || el.type === 'hidden') return;
+                if(idx>=90 || seen.has(el) || el.type === 'hidden' || el.type === 'password' ||
+                  /password|one-time-code|cc-number|cc-csc|otp/i.test([el.autocomplete,el.name,el.id].join(' '))) return;
                 seen.add(el);
                 var st = window.getComputedStyle(el);
                 if(st.visibility === 'hidden' || st.display === 'none' || st.opacity === '0') return;
@@ -1236,10 +1256,11 @@ class SolInteractiveBrowserController {
                 if(r.width < 10 || r.height < 10 || r.bottom < 0 || r.top > window.innerHeight * 1.45) return;
                 idx++;
                 if(idx > 90) return;
+                bindings.set(idx,[el,fingerprint(el)]);
                 el.setAttribute('data-sol-ref', String(idx));
                 var role = el.getAttribute('role') || '';
                 var tag = el.tagName.toLowerCase();
-                var label = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('title') || el.value || role || tag).trim().replace(/\s+/g,' ').slice(0,56);
+                var label = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('title') || role || tag).trim().replace(/\s+/g,' ').slice(0,56);
                 var val = (el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.tagName==='SELECT') ? String(el.value||'').slice(0,48) : (el.isContentEditable ? String(el.innerText||'').slice(0,48) : '');
                 items.push({
                   ref: idx,
@@ -1268,6 +1289,7 @@ class SolInteractiveBrowserController {
                 excerpt = (cl.innerText || '').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0, 2400);
               }
               return JSON.stringify({
+                revision: rev,
                 title: document.title || '',
                 url: location.href || '',
                 scrollY: Math.round(window.scrollY || 0),

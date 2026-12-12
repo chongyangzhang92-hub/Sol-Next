@@ -23,9 +23,9 @@ Sol Next v0.3.0 は、Android 10–17 向けに100%自社開発した端末内�
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% 自社開発 &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% 自社開発 &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
-[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [汎用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [リリースページ](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [汎用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [リリースページ](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 
 <sub>パッケージ公開後、以下のリンクからダウンロードできます。</sub>
 
@@ -147,7 +147,7 @@ Sol Next は、特定の地域や生態系ではなく、世界中の普通の�
 ## リリース
 
 - 現在のバージョン：Sol Next 0.3.0（Sol Next）· Android 10–17 · HarmonyOS と iOS は非対応。
-- パッケージ公開後、以下のリンクからダウンロードできます。 [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [汎用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [リリースページ](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- パッケージ公開後、以下のリンクからダウンロードできます。 [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [汎用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [リリースページ](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - 作者・支援窓口：重阳（Chongyang）· chongyangzhang92@gmail.com
 
 <br/>

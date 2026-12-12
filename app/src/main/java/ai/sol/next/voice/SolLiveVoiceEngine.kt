@@ -2406,7 +2406,7 @@ class SolLiveVoiceEngine(private val app: SolNextApp) {
             }
             UtteranceRoute.DEVICE_TASK -> {
                 val hasCloud = runCatching { app.hasConfiguredModelApi() }.getOrDefault(false)
-                if (hasCloud) {
+                if (hasCloud || ai.sol.next.core.agent.FeedBrowse.parse(spoken)!=null || ai.sol.next.core.graph.SharedLookup.parse(spoken)!=null || ai.sol.next.core.graph.TravelWorkflow.matches(spoken) || ai.sol.next.personal.AssistantBriefing.kind(spoken)!=null || ai.sol.next.personal.AssistantPreferences.matches(spoken)) {
                     submitVoiceTask(spoken)
                 } else {
                     val localReply = SolOnDeviceVoiceBrain.converseLocally(app, spoken, inTaskMode = true)
@@ -3469,6 +3469,7 @@ class SolLiveVoiceEngine(private val app: SolNextApp) {
             if (clean.length < 2) return false
             // Casual questions ("微信为什么打不开", "什么是蓝牙", "金铲铲怎么出装") route to CHAT unless
             // the user explicitly asked Sol to act ("帮我玩金铲铲", "打开金铲铲", "帮我查电量").
+            if (ai.sol.next.core.graph.SharedLookup.parse(clean)!=null || ai.sol.next.core.graph.TravelWorkflow.matches(clean) || ai.sol.next.personal.AssistantBriefing.kind(clean)!=null || ai.sol.next.personal.AssistantPreferences.matches(clean)) return true
             if (CASUAL_QUESTION_REGEX.containsMatchIn(clean) && !EXPLICIT_ACTION_REQUEST_REGEX.containsMatchIn(clean)) {
                 return false
             }

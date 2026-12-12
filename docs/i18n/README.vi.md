@@ -17,7 +17,7 @@ Sol Next đọc màn hình và thao tác trong ứng dụng thật. Tối đa b�
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% tự phát triển &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% tự phát triển &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -137,7 +137,7 @@ Sol Next được làm cho những người bình thường ở bất cứ đâu
 ## Phát hành
 
 - Phiên bản hiện tại: Sol Next 0.3.0 · Android 10–17 · HarmonyOS và iOS không được hỗ trợ.
-- Các liên kết tải xuống sẽ hoạt động khi gói cài đặt được công bố. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- Các liên kết tải xuống sẽ hoạt động khi gói cài đặt được công bố. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Tác giả và liên hệ phúc lợi: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

@@ -17,7 +17,7 @@ Sol Next читает экран и работает с настоящими п�
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % собственная разработка &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % собственная разработка &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -137,7 +137,7 @@ Sol Next создан для обычных людей по всему миру,
 ## Релиз
 
 - Текущая версия: Sol Next 0.3.0 · Android 10–17 · HarmonyOS и iOS не поддерживаются.
-- Ссылки на скачивание заработают после публикации пакетов. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- Ссылки на скачивание заработают после публикации пакетов. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Автор и контакт по поддержке: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

@@ -386,7 +386,7 @@ class SolPreviewRuntimeBridge(
     fun isExplicitV030SuperCapability(task: String): Boolean {
         val t = task.trim()
         if (t.isEmpty()) return false
-        if (isLocalMemoryOrFlashcardCommand(t)) return true
+        if (isLocalMemoryOrFlashcardCommand(t) || ai.sol.next.core.agent.FeedBrowse.parse(t)?.app?.isNotBlank()==true) return true
         if (app.liveMediaCompanion.isStopRequest(t) ||
             app.liveMediaCompanion.isRecapRequest(t) ||
             app.liveMediaCompanion.isStartRequest(t)
@@ -615,6 +615,51 @@ class SolPreviewRuntimeBridge(
         }
 
         suspend fun dispatchBody(): Boolean {
+        if (cleanTask in setOf("本地学习状态","查看内核状态","local engine status")) {
+            controller.finish("done", LocalizedText.literal(
+                ai.sol.next.os.DeviceBudget.deviceLabel()+"\n本地动作学习样本 "+app.deviceExecution.trainingCount()
+            ))
+            return true
+        }
+        val feed=ai.sol.next.core.agent.FeedBrowse.parse(cleanTask)
+        if(feed!=null && (feed.app.isNotBlank() || app.dualDriver.currentForegroundPackage() in
+            setOf("com.ss.android.ugc.aweme","com.ss.android.ugc.aweme.lite","com.smile.gifmaker","com.kuaishou.nebula","com.zhiliaoapp.musically","com.ss.android.ugc.trill"))) {
+            val result=app.deviceExecution.browse(feed,app.dualDriver,gate={
+                app.session.awaitIfPaused()
+                app.session.liveTurn.value?.id==runId && !app.session.hasPendingSteer(runId)
+            },progress={ label -> controller.updateSummary(LocalizedText.literal(label)) })
+            if(result!=null) {
+                controller.finish(if(result.verified)"done" else "incomplete",LocalizedText.literal(result.reply))
+                return true
+            }
+        }
+        val localPlan = ai.sol.next.core.agent.LocalScreenAgent.parse(cleanTask)
+        if (localPlan!=null && !app.browserAgent.isBrowserTask(cleanTask) &&
+            (localPlan.steps.size>1 || !app.hasConfiguredModelApi() || cleanTask.startsWith("本地："))) {
+            val local=app.deviceExecution.execute(localPlan,app.dualDriver,gate={
+                app.session.awaitIfPaused()
+                app.session.liveTurn.value?.id==runId && !app.session.hasPendingSteer(runId)
+            },progress={ label ->
+                controller.updateStep(RunStepView(index=label.substringBefore('/').toIntOrNull() ?: 1,
+                    state="active",op="local_action",target=label,durationMs=0L))
+            })
+            if(local!=null) {
+                controller.finish(if(local.verified)"done" else "incomplete",LocalizedText.literal(local.reply))
+                return true
+            }
+        }
+        if (cleanTask.startsWith("使用内置浏览器，")) {
+            if (!app.universalPlugins.isPluginEnabled("builtin_browser")) {
+                controller.finish("need_user", LocalizedText.literal("请先在扩展工具里启用内置浏览器。"))
+                return true
+            }
+            return app.browserAgent.runBrowserTask(
+                task = cleanTask.removePrefix("使用内置浏览器，"),
+                controller = controller,
+                consumeSteering = { app.session.consumeBrowserSteering(runId) },
+                runId = runId,
+            )
+        }
 
         // 00A. Numbered Virtual Screen Direct Control ("在1打开抖音" / "在11号屏搜美食" / "在虚拟屏1返回" / "接管11号屏")
         app.vscreenPool.parseDirectedSlotRequest(cleanTask)?.let { directed ->

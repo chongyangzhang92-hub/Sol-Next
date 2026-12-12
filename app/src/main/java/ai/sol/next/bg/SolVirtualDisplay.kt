@@ -40,6 +40,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.ByteArrayOutputStream
@@ -354,6 +356,32 @@ class SolVirtualDisplay(
     private var hostingActiveGame: Boolean = false
     @Volatile
     private var lastAppLaunchAtMs: Long = 0L
+    private val firstGesture = Mutex()
+    @Volatile private var alignedLaunchAtMs = 0L
+
+    /** Window animations transform screen coordinates relative to app content. Only the
+     * first spatial command for a newly launched activity pays for a settling check.
+     * The continuous finger stream retains its original timestamps and never queues here.
+     */
+    internal suspend fun alignFirstGesture(): Boolean {
+        val launch = lastAppLaunchAtMs
+        if (destroyed) return false
+        if (launch==0L || alignedLaunchAtMs==launch) return true
+        return firstGesture.withLock {
+            if (destroyed || launch!=lastAppLaunchAtMs) return@withLock false
+            if (alignedLaunchAtMs==launch) return@withLock true
+            val before=liveInputViewport()
+            if (SystemClock.uptimeMillis()-launch < 1800L) {
+                if (lastNonBlackFrameMs < launch) waitForFreshFrameSince(launch,0L,260L)
+                if (!hostingActiveGame) awaitFrameSettled(maxWaitMs=190L,stabilityMs=95L)
+            }
+            val after=liveInputViewport()
+            if (destroyed || launch!=lastAppLaunchAtMs || before.rotation!=after.rotation ||
+                before.inputWidth!=after.inputWidth || before.inputHeight!=after.inputHeight) return@withLock false
+            alignedLaunchAtMs=launch
+            true
+        }
+    }
     @Volatile
     private var launchAwaitingFirstFrameSinceMs: Long = 0L
     @Volatile
@@ -1456,7 +1484,7 @@ class SolVirtualDisplay(
         return cached
     }
 
-    suspend fun awaitFrameSettled(previousSignature: String = "", maxWaitMs: Long = 700L): Boolean {
+    suspend fun awaitFrameSettled(previousSignature: String = "", maxWaitMs: Long = 700L, stabilityMs: Long = STABILITY_WINDOW_MS): Boolean {
         activeSignatureWatchers.incrementAndGet()
         lastSignatureRequestedAtMs = SystemClock.uptimeMillis()
         return try {
@@ -1466,6 +1494,7 @@ class SolVirtualDisplay(
                 frameSequence = frameSequence,
                 signatureProvider = { currentFrameSignature() },
                 isDestroyed = { destroyed },
+                stableWindowMs = stabilityMs,
             )
         } finally {
             activeSignatureWatchers.decrementAndGet()
@@ -3719,6 +3748,7 @@ class SolVirtualDisplay(
             frameSequence: StateFlow<Long>,
             signatureProvider: () -> String,
             isDestroyed: () -> Boolean = { false },
+            stableWindowMs: Long = STABILITY_WINDOW_MS,
             nowMs: () -> Long = { System.nanoTime() / 1_000_000L },
         ): Boolean {
             if (isDestroyed()) return false
@@ -3763,7 +3793,7 @@ class SolVirtualDisplay(
                 val remTotal = deadlineMs - now
                 if (remTotal <= 0L) break
                 val stableElapsed = (now - stableSinceMs).coerceAtLeast(0L)
-                val remStable = (STABILITY_WINDOW_MS - stableElapsed).coerceAtLeast(1L)
+                val remStable = (stableWindowMs - stableElapsed).coerceAtLeast(1L)
                 val step = if (consecutiveSame >= 1) {
                     minOf(POLL_STEP_MS, remTotal, remStable)
                 } else {
@@ -3776,7 +3806,7 @@ class SolVirtualDisplay(
                 val after = nowMs()
                 if (curSig.isNotEmpty() && curSig == lastSig) {
                     consecutiveSame++
-                    if (consecutiveSame >= 2 && (after - stableSinceMs) >= STABILITY_WINDOW_MS) {
+                    if (consecutiveSame >= 2 && (after - stableSinceMs) >= stableWindowMs) {
                         return true
                     }
                 } else {

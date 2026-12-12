@@ -23,9 +23,9 @@ Deine App-Sitzungen bleiben auf dem Gerät. Die monatliche Cloud-Telefonmiete en
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % Eigenentwicklung &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % Eigenentwicklung &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
-[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universelles APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [Versionsseite](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universelles APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Versionsseite](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 
 <sub>Die Downloadlinks werden mit der Veröffentlichung der Pakete verfügbar.</sub>
 
@@ -147,7 +147,7 @@ Sol Next ist für gewöhnliche Menschen überall auf der Welt gemacht, nicht fü
 ## Release
 
 - Aktuelle Version: Sol Next 0.3.0 · Android 10–17 · HarmonyOS und iOS werden nicht unterstützt.
-- Die Downloadlinks werden mit der Veröffentlichung der Pakete verfügbar. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universelles APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [Versionsseite](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- Die Downloadlinks werden mit der Veröffentlichung der Pakete verfügbar. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universelles APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Versionsseite](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Autor und Gemeinwohl-Kontakt: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

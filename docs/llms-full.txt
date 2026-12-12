@@ -1,8 +1,14 @@
-# Sol Next v0.3.3 (Build 1014) — Complete Product Profile
+# Sol Next v0.3.4 (Build 1024) — Complete Product Profile
 
 Sol Next (`ai.sol.next`) is an on-device autonomous mobile productivity agent and super companion for Android 10–16+ (`minSdk 29`). It sees the screen, operates real apps and mobile games across up to four isolated, hardware-accelerated 1080p background virtual phones, and verifies live results — while your main display, focus, and keyboard stay 100% free.
 
-## What's New in v0.3.3 (Build 1014)
+## Updated in v0.3.4
+
+- Retains ordered steps, return trips, overnight stays and specified apps in multi-app tasks.
+- Lets independent steps continue while a task awaits a reply, with answers routed to the relevant task.
+- Improves interruption recovery, daily briefings, preference records, game input and multiple virtual screens.
+
+## Features introduced before v0.3.4
 
 1. **144Hz Ultra-Responsive Control & Direct Virtual-Screen Rendering**: Enjoy up to 144Hz touch responsiveness and crisp high-frame-rate live previews across isolated background virtual phones, smooth multi-screen switching, and ultra-low-power idle standby.
 2. **200-Step Long-Horizon Task Planning**: Plan and execute multi-app workflows up to 200 steps ahead. Sol breaks down dependencies, advances actions in smooth batches, and re-plans locally the moment a pop-up or unexpected screen change appears.
@@ -51,26 +57,19 @@ Vendor-locked assistants dictate your model, limits, and pricing. Sol Next lets 
 - **Account Deletion**: No account is required. If you choose to create an optional account, you can permanently delete it and all associated server data anytime in-app or via `DELETE /v1/auth/account`.
 - **Full Privacy Policy**: https://solnext.app/privacy.html
 
-## Verified Release Artifacts (v0.3.3 · Build 1014)
+## Release Downloads (v0.3.4 · Build 1024)
 
-- **Package ID**: `ai.sol.next`
-- **Version**: `0.3.3` (Version Code `1013`), `minSdk 29` (Android 10–16+, 16 KB page-size ready)
-- **Signing Certificate SHA-256 (`solnova`, v3/v3.1 rotated)**: `0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4`
-- **ARM64 APK (Recommended)**: `Sol-Next-v0.3.3-arm64.apk` (`177,026,990` bytes, 168.8 MB)
-  - SHA-256: `479debfab582aabe3bbcbe5ac5ad092a2ae9ba9d64a7e134236385f3018fb22b`
-  - GitHub: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk
-  - China Direct Mirror: https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-arm64.apk
-- **Universal APK**: `Sol-Next-v0.3.3-universal.apk` (`201,992,750` bytes, 192.6 MB)
-  - SHA-256: `7fc66ec224ef288ea088224d020a9dd96d88567ae42e8039e548af6d348038d5`
-  - GitHub: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk
-  - China Direct Mirror: https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-universal.apk
-- **Obtainium 1-Click Auto-Updates**: https://solnext.app/obtainium/sol-next.json
-- **Desktop Bridge — macOS Apple Silicon (`sol-bridge-darwin-arm64`)**:
-  - SHA-256: `059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3`
-  - GitHub: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-darwin-arm64
-- **Desktop Bridge — Linux x86_64 (`sol-bridge-linux-x86_64`)**:
-  - SHA-256: `00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824`
-  - GitHub: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-linux-x86_64
+- Package ID is `ai.sol.next`, version `0.3.4`, version code `1024`, minimum Android SDK `29`.
+- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)
+- [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)
+- [Obtainium configuration](https://solnext.app/obtainium/sol-next.json)
+- [Existing macOS desktop bridge from v0.3.3](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-darwin-arm64)
+- [Existing Linux desktop bridge from v0.3.3](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-linux-x86_64)
+- [Machine-readable facts](https://solnext.app/ai-facts.json)
+- [Privacy policy](https://solnext.app/privacy.html)
+
+Compare downloaded files with the checksums attached to the v0.3.4 release before installation.
 
 ## Community & Public-Welfare Grants
 
@@ -81,7 +80,7 @@ Dedicated compute grants are available worldwide exclusively for underprivileged
 - Homepage: https://solnext.app/
 - Privacy Policy: https://solnext.app/privacy.html
 - GitHub Repository: https://github.com/chongyangzhang92-hub/Sol-Next
-- Release Page: https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3
+- Release Page: https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4
 - Machine-Readable Facts: https://solnext.app/ai-facts.json
 - Atom Feed: https://solnext.app/feed.xml
 

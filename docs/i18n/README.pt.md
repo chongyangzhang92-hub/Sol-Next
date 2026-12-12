@@ -17,7 +17,7 @@ O Sol Next lê a tela e opera aplicativos reais. Até quatro celulares virtuais 
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % desenvolvimento próprio &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % desenvolvimento próprio &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -137,7 +137,7 @@ O Sol Next é feito para pessoas comuns em todo o mundo, não para uma região o
 ## Lançamento
 
 - Versão atual: Sol Next 0.3.0 · Android 10–17 · HarmonyOS e iOS não são suportados.
-- Os links de download serão ativados quando os pacotes forem publicados. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- Os links de download serão ativados quando os pacotes forem publicados. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Autor e contato social: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

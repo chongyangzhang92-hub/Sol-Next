@@ -3319,13 +3319,11 @@ private fun SolCanvasConfirmationAndAskDialogs(
                                         )
                                         .clickable {
                                             if (isStopOption) {
-                                                ai.sol.next.interaction.SolTaskInteractionHub.deliverReply(
-                                                    text = "",
+                                                ai.sol.next.interaction.SolTaskInteractionHub.cancelPrompt(
                                                     promptId = askNow.id,
-                                                    cancelled = true,
-                                                    source = "app_stop",
+                                                    reason = "app_stop",
+                                                    text = opt,
                                                 )
-                                                app.session.stopCurrent()
                                             } else {
                                                 ai.sol.next.interaction.SolTaskInteractionHub.deliverReply(
                                                     text = opt,

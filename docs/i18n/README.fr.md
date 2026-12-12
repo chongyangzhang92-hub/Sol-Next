@@ -23,9 +23,9 @@ Vos sessions restent sur le téléphone, sans location mensuelle de machine dist
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % développé en interne &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % développé en interne &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
-[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [APK universel](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [Page de la version](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [APK universel](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Page de la version](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 
 <sub>Les liens de téléchargement seront actifs à la publication des fichiers.</sub>
 
@@ -147,7 +147,7 @@ Sol Next est fait pour les gens ordinaires du monde entier, pas pour une région
 ## Version
 
 - Version actuelle : Sol Next 0.3.0 · Android 10–17 · HarmonyOS et iOS non pris en charge.
-- Les liens de téléchargement seront actifs à la publication des fichiers. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [APK universel](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [Page de la version](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- Les liens de téléchargement seront actifs à la publication des fichiers. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [APK universel](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Page de la version](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Auteur et contact solidaire : 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

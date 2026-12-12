@@ -1361,6 +1361,7 @@ class SolNextApp : Application() {
 
     private val sessionLazy = lazy { SolSessionHub(this) }
     val session: SolSessionHub by sessionLazy
+    internal val deviceExecution by lazy { ai.sol.next.os.DeviceExecution(this) }
 
     private val liveVoiceLazy = lazy { ai.sol.next.voice.SolLiveVoiceEngine(this) }
     val liveVoice: ai.sol.next.voice.SolLiveVoiceEngine by liveVoiceLazy
@@ -1416,7 +1417,7 @@ class SolNextApp : Application() {
         ai.sol.next.vision.SolPaddleOcrEngine.attachContext(this)
         ai.sol.next.interaction.SolTaskInteractionHub.init(this)
         ai.sol.next.interaction.SolTaskInteractionHub.onStopTaskRequested = { turnId ->
-            if (shouldStopMainSessionForInteractionTurn(turnId)) {
+            if (shouldStopMainSessionForInteractionTurn(turnId) && session.liveTurn.value?.id == turnId) {
                 runCatching { session.stopCurrent() }
             }
         }

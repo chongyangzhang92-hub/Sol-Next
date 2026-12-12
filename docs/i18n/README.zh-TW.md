@@ -23,9 +23,9 @@ App 與登入狀態留在本機，免雲手機月租，模型也可自行選擇�
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% 純自研 &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% 純自研 &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
-[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [通用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [版本發佈頁](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [通用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [版本發佈頁](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 
 <sub>安裝包會在本版公開發佈後開放下載。</sub>
 
@@ -147,7 +147,7 @@ Sol Next 面向世界各地的普通人，而不是某一個地區、某一種�
 ## 版本發布
 
 - 目前版本：Sol Next 0.3.0（Sol Next）· Android 10–17 · 不支援 HarmonyOS 與 iOS。
-- 安裝包會在本版公開發佈後開放下載。 [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [通用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [版本發佈頁](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- 安裝包會在本版公開發佈後開放下載。 [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [通用 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [版本發佈頁](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - 作者與公益聯絡：重陽（Chongyang）· chongyangzhang92@gmail.com
 
 <br/>

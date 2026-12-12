@@ -1,24 +1,20 @@
 {
-  "tag": "v0.3.3",
-  "versionName": "0.3.3",
-  "versionCode": 1014,
-  "arm64Url": "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-  "arm64Sha256": "479debfab582aabe3bbcbe5ac5ad092a2ae9ba9d64a7e134236385f3018fb22b",
-  "arm64SizeBytes": 177026990,
-  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-  "universalUrl": "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-universal.apk",
-  "universalSha256": "7fc66ec224ef288ea088224d020a9dd96d88567ae42e8039e548af6d348038d5",
-  "universalSizeBytes": 201992750,
-  "universalGithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk",
+  "tag": "v0.3.4",
+  "versionName": "0.3.4",
+  "versionCode": 1024,
+  "publishedAt": "2026-12-12T16:04:31Z",
+  "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4",
+  "notes": "Sol Next 0.3.4 · Build 1024\n\n- 依据手机已安装的应用分配可独立处理的查询。多项任务按原始顺序汇总。超过四项时，空闲虚拟屏可接下一项。顺序接力会先核对前一步的结果。\n- 多个问题分别排队，回复后自动接回对应步骤。等待普通补充信息时，其他独立任务可以继续。多个平台查询同一对象时，缺少的信息可以一次补全。\n- 多城市行程保留往返顺序、过夜安排和指定 App。查询不到的车次、价格或市内路线会列入待核验项。\n- 个人助理支持「今日安排」「哪些任务没完成」「查看我的偏好」「助理最近做过什么」。可以按编号删除单条偏好。\n- 改进长任务在重启、错过计划时间和网络波动后的恢复，减少重复提交。\n- 短视频浏览支持按条切换，核对作者与标题或描述。简单的「刷抖音」默认切换 3 条，不自动点赞、评论或关注。\n- 改进游戏触控反馈和画面停更后的处理。浏览器识别更多表单控件，页面变化后重新核对目标。",
+  "arm64Url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+  "arm64SizeBytes": 183064630,
+  "arm64Sha256": "70f31f19e48a2ba85955f5b646ad6aa4c9c266093b4c1eddaf03dc3e532006bf",
+  "universalUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk",
+  "universalGithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk",
+  "universalSizeBytes": 208030390,
+  "universalSha256": "8af48ba453c524fa91b3cc72add72ffc7871e482ba503815b2a93e1b42ed8d06",
   "mirrors": [
-    "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-    "https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk",
-    "https://dl.solnext.app/v0.3.3/Sol-Next-v0.3.3-universal.apk",
-    "https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.3/Sol-Next-v0.3.3-universal.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk"
-  ],
-  "publishedAt": "2026-12-04T06:10:00Z",
-  "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3",
-  "notes": "Sol Next v0.3.3 (Build 1014)\n\n• 正式全球域名上线（solnext.app / api.solnext.app / dl.solnext.app），老地址无缝兼容\n• 新增全球国际邮箱 6 位验证码免密登录（中/英/日/阿 RTL 邮件模板，支持无密码账号直接自助注销）\n• 新增一键 QR 分享海报（闪念应用、开源插件广场、全球广场一键生成 1080×1350 高清二维码卡片）\n• 新增日/欧美/东南亚/印度/中东主流国家支付钱包确认保护（日常浏览零误报）\n• 全面升级多虚拟屏并发多任务稳定性，大幅降低多屏内存占用并解决并发多任务偶发闪退问题\n• 新增 Obtainium 一键订阅更新、F-Droid/IzzyOnDroid 配置与双语隐私政策页"
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk"
+  ]
 }

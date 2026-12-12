@@ -17,7 +17,7 @@ Binabasa ng Sol Next ang screen at kumikilos sa mga tunay na app. Hanggang apat 
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% sariling-gawa &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% sariling-gawa &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -137,7 +137,7 @@ Ginawa ang Sol Next para sa ordinaryong tao saanman, hindi para sa isang rehiyon
 ## Release
 
 - Kasalukuyang bersyon: Sol Next 0.3.0 · Android 10–17 · Hindi sinusuportahan ang HarmonyOS at iOS.
-- Magagamit ang mga link kapag nailathala na ang mga pakete. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- Magagamit ang mga link kapag nailathala na ang mga pakete. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - May-akda at welfare contact: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

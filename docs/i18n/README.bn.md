@@ -17,7 +17,7 @@ Sol Next পর্দা পড়ে আসল অ্যাপে কাজ ক
 
 <br/>
 
-<sub><b>v0.3.0</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; ১০০% নিজস্বভাবে তৈরি &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; ১০০% নিজস্বভাবে তৈরি &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -137,7 +137,7 @@ Sol Next পৃথিবীর যেকোনো প্রান্তের �
 ## রিলিজ
 
 - বর্তমান সংস্করণ: Sol Next 0.3.0 · Android 10–17 · HarmonyOS ও iOS সমর্থিত নয়।
-- প্যাকেজ প্রকাশিত হলে ডাউনলোড লিংক কার্যকর হবে। [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/Sol-Next-v0.3.3-universal.apk) · [v0.3.0](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.3)
+- প্যাকেজ প্রকাশিত হলে ডাউনলোড লিংক কার্যকর হবে। [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - লেখক ও কল্যাণ যোগাযোগ: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

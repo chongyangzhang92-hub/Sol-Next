@@ -27,13 +27,13 @@ class SolRoutineWatchdogJobService : JobService() {
             try {
                 val now = System.currentTimeMillis()
                 val routines = app.routineStore.routines.value
-                SolRoutineScheduler.rescheduleAll(app, routines)
                 for (r in routines) {
                     if (!r.enabled || SolRoutineStore.isHighRiskPrompt(r.prompt)) continue
                     if (SolRoutineScheduler.isMissed(r, now)) {
                         SolRoutineReceiver.dispatchRoutineRun(app, r, triggeredByWatchdog = true)
                     }
                 }
+                SolRoutineScheduler.rescheduleAll(app, app.routineStore.routines.value)
             } finally {
                 jobFinished(params, false)
             }
