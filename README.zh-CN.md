@@ -33,16 +33,16 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 它不是给你写一份计划、然后祝你顺利的聊天框。它是那双手。
 
-**[ARM64 安装包](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)**（推荐）· **[通用安装包](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[交互官网](https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh)** · **[创作者主页](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[全球媒体资料包](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
+**[ARM64 安装包](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk)**（推荐）· **[通用安装包](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
 
-<a href="https://chongyangzhang92-hub.github.io/Sol-Next/?lang=zh">
+<a href="https://solnext.app/?lang=zh">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/hero-v030-zh-dark.png">
   <img src="docs/media/v030/hero-v030-zh-light.png" width="100%" alt="Sol Next v0.3.0 — 四部私有 1080p 虚拟手机，运行于 Android 10–17">
 </picture>
 </a>
 
-<sub>v0.3.4 · 支持 Android 10–17 · 已通过 Android 13 与 Android 17 双实机验证· [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](SHA256SUMS.txt)</sub>
+<sub>v0.3.4（Build 1024） · 支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](SHA256SUMS.txt)</sub>
 
 ---
 
@@ -77,20 +77,20 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 >
 > | 后台独立虚拟屏玩《问道》（画中画实时可接管） | 画面实录亮点（未加速、无剪辑真机录屏） |
 > | :---: | :--- |
-> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="最新 2 分 21 秒原速真机实录：语音指挥《问道》清任务与竞技场实战">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4) | **最新 2 分 21 秒完整实录：一句语音「去把能做的任务都做了」→ 32+ 步连贯清日常与竞技场实战。**<br><br>• 角色已稳稳运行在右下角可拖拽横屏 `● 问道` 画中画，主屏完全不抢、照常操作<br>• 语音下达指令后自动执行 32+ 步：打开活动面板、接 NPC 对话、自动寻路、进入**竞技场**并连续挑战排名对手<br>• 内置游戏充值硬锁，全自动代玩零误充风险<br><br>**[▶ 播放 2 分 21 秒完整原片 MP4 (6.2 MB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4)** · **[国内极速直链](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
-> | [<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="真实用户录屏：三字「去做任务」后台玩《问道》跑剧情打怪">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4) | **三字指令「去做任务」→ 后台独立虚拟屏自动跑《问道》主线剧情与回合制战斗。**<br><br>**[▶ 播放《问道》实录 MP4 (849 KB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)** |
+> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="最新 2 分 21 秒原速真机实录：语音指挥《问道》清任务与竞技场实战">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | **最新 2 分 21 秒完整实录：一句语音「去把能做的任务都做了」→ 32+ 步连贯清日常与竞技场实战。**<br><br>• 角色已稳稳运行在右下角可拖拽横屏 `● 问道` 画中画，主屏完全不抢、照常操作<br>• 语音下达指令后自动执行 32+ 步：打开活动面板、接 NPC 对话、自动寻路、进入**竞技场**并连续挑战排名对手<br>• 内置游戏充值硬锁，全自动代玩零误充风险<br><br>**[▶ 播放 2 分 21 秒完整原片 MP4 (6.2 MB)](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)** · **[国内极速直链](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
+> | [<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="真实用户录屏：三字「去做任务」后台玩《问道》跑剧情打怪">](https://solnext.app/media/v030/demo-v030-asktao.mp4) | **三字指令「去做任务」→ 后台独立虚拟屏自动跑《问道》主线剧情与回合制战斗。**<br><br>**[▶ 播放《问道》实录 MP4 (849 KB)](https://solnext.app/media/v030/demo-v030-asktao.mp4)** |
 
 
 没有影棚，没有剪辑，没有演员。两段录像，都拍自真实的手机。
 
 | 20 步，26.2 秒 | v0.3.0 × Android 17 全程实录 |
 | --- | --- |
-| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="真机实录：Sol 在淘宝筛选商家并拟好讲价消息">](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 实录：多屏矩阵、游戏画中画、闪应用工坊">](docs/media/v030/demo-v030-walkthrough.gif) |
-| 未加速的 v0.1.0 原始录像：Sol 打开淘宝，找到 5090 商家，拟好一段讲价消息——26.2 秒，其中包含两次人工确认，原片全长 27.36 秒。v0.3.0 在 460+ 条应用流程上又快了一大截。**[播放原始视频](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | Android 17 一镜到底：四块虚拟屏同时待命，横屏与竖屏 60 FPS 游戏放大画中画，在虚拟屏里直接操作系统设置而不丢自己的焦点，闪应用工坊，以及 36 语言选择器。**[打开完整实录](docs/media/v030/demo-v030-walkthrough.gif)** |
+| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="真机实录：Sol 在淘宝筛选商家并拟好讲价消息">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 实录：多屏矩阵、游戏画中画、闪应用工坊">](docs/media/v030/demo-v030-walkthrough.gif) |
+| 未加速的 v0.1.0 原始录像：Sol 打开淘宝，找到 5090 商家，拟好一段讲价消息——26.2 秒，其中包含两次人工确认，原片全长 27.36 秒。v0.3.0 在 460+ 条应用流程上又快了一大截。**[播放原始视频](https://solnext.app/media/demo/sol-next-demo.mp4)** | Android 17 一镜到底：四块虚拟屏同时待命，横屏与竖屏 60 FPS 游戏放大画中画，在虚拟屏里直接操作系统设置而不丢自己的焦点，闪应用工坊，以及 36 语言选择器。**[打开完整实录](docs/media/v030/demo-v030-walkthrough.gif)** |
 
 <a name="capabilities"></a>
 
-## v0.3.0 到底能为你做什么
+## v0.3.4 能为你做什么
 
 ### 什么游戏都能玩：双手一起上，或者干脆撒手
 
@@ -159,7 +159,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 <a name="screenshots"></a>
 
-## 走进 v0.3.0
+## 界面实录（录制于 v0.3.0）
 
 全部是 Android 17 真机实拍，所见即所得。
 
@@ -177,7 +177,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 钱、隐私，和账号到底在谁手里
 
-普通任务一路直行——开个应用不需要你点头三次。v0.3.0 的付款守卫，把滑动确认留给唯一值得它出现的时刻：真实付款、转账、结账。碰上人机验证，直接把控制权交还给你。Sol 代玩时，充值入口锁死在门口。
+普通任务一路直行——开个应用不需要你点头三次。付款守卫，把滑动确认留给唯一值得它出现的时刻：真实付款、转账、结账。碰上人机验证，直接把控制权交还给你。Sol 代玩时，充值入口锁死在门口。
 
 你的应用、你的登录、你的触控，一步都不离开这台手机。没有数据中心里那台租来的机器替你保管微信会话，没有广告标识符跟着你，没有行为数据在背后悄悄上传。即使你选择远程模型，它收到的也只是你发出去的任务上下文——仅此而已。54+ 项端侧工具，不消耗任何模型额度。
 
@@ -191,13 +191,12 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 下载 Sol Next v0.3.4
 
-| 版本 | 大小 | 适合谁 | 下载 |
+| 版本 | 包大小 | 适用设备 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64** | — | 近几年的 64 位安卓手机——大概率就是你 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
-| **通用包** | — | 不确定手机该用哪个版本 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** |
-| **GitHub 下载** | — | 在中国大陆下载，想要更快 | **[下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
+| **ARM64** | 174.6 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) |
+| **通用包** | 198.4 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) |
 
-已经在用 **v0.2.0**？打开 **设置 → 检查更新** 即可。同一把签名密钥，原地升级，设置、登录和存下的任务一样不少，全在原位。
+已经安装 **v0.3.3 正式版**？打开 **设置 → 检查更新**，可以原地升级，无需先卸载。部分设备需要按安卓系统提示确认安装。
 
 **仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)。
 
@@ -215,4 +214,4 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 © 2026 重阳（Chongyang）。依据 Sol Next Source-Available License v1.0，个人非商业使用、安装官方版本、学习，以及隐私与安全审计均免费。修改、衍生开发、再分发、集成与商业使用，须事先取得作者书面同意。[许可协议](LICENSE) · [版权声明](NOTICE)
 
-技术原理与学术问题，请联系作者申请阅读 AES-256-GCM 加密论文。[加密阅读页](https://chongyangzhang92-hub.github.io/Sol-Next/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)
+技术原理与学术问题，请联系作者申请阅读 AES-256-GCM 加密论文。[加密阅读页](https://solnext.app/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

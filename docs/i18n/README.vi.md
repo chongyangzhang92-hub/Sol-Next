@@ -17,7 +17,7 @@ Sol Next đọc màn hình và thao tác trong ứng dụng thật. Tối đa b�
 
 <br/>
 
-<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% tự phát triển &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% tự phát triển &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@ Sol Next đọc màn hình và thao tác trong ứng dụng thật. Tối đa b�
 
 Nhiều tác nhân trên điện thoại trông ấn tượng trong demo rồi sụp đổ trong một ngày làm việc: chậm, chiếm màn hình chính, quên chỉ dẫn giữa chừng và trả lại cho bạn kết quả cuối. Sol Next được xây theo chiều ngược lại.
 
-| | Tác nhân điện thoại «đồ chơi» thường gặp | **Sol Next 0.3.0** |
+| | Tác nhân điện thoại «đồ chơi» thường gặp | **Sol Next 0.3.4** |
 | :--- | :--- | :--- |
 | **Công việc chạy ở đâu** | Khóa màn hình chính; rời ứng dụng là tác vụ chết. | Tối đa 4 màn hình nền 1080p biệt lập chạy song song, màn hình chính vẫn rảnh. Xem trước, tiếp quản và trả lại bằng một lần chạm. |
 | **Tốc độ và khả năng phán đoán** | Mỗi bước mất vài giây; kịch bản mong manh vỡ khi gặp pop-up, bộ lọc hay tin nhắn trả lời. | Lập lịch song song 5 lõi, tuân thủ chỉ dẫn không lạc hướng và 460+ luồng ứng dụng có cấu trúc, cùng mini-app, web và cử chỉ game. |
@@ -136,8 +136,8 @@ Sol Next được làm cho những người bình thường ở bất cứ đâu
 <a name="release"></a>
 ## Phát hành
 
-- Phiên bản hiện tại: Sol Next 0.3.0 · Android 10–17 · HarmonyOS và iOS không được hỗ trợ.
-- Các liên kết tải xuống sẽ hoạt động khi gói cài đặt được công bố. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- Phiên bản hiện tại: Sol Next 0.3.4 (Build 1024) · Android 10–17 · HarmonyOS và iOS không được hỗ trợ.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Tác giả và liên hệ phúc lợi: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

@@ -16,8 +16,8 @@ use std::process::Command;
 
 pub const PACKAGE_ID: &str = "ai.sol.next";
 pub const MAIN_ACTIVITY: &str = "ai.sol.next/ai.sol.next.canvas.SolCanvasActivity";
-pub const RELEASE_TAG: &str = "v0.2.0";
-pub const SERVER_VERSION: &str = "0.2.0";
+pub const RELEASE_TAG: &str = concat!("v", env!("CARGO_PKG_VERSION"));
+pub const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const PROTOCOL_VERSION: &str = "2024-11-05";
 
 pub struct ArtifactSpec {
@@ -30,25 +30,29 @@ pub struct ArtifactSpec {
     pub sha256: &'static str,
 }
 
+macro_rules! release_asset {
+    (path, $abi:literal) => {
+        concat!("v", env!("CARGO_PKG_VERSION"), "/Sol-Next-v", env!("CARGO_PKG_VERSION"), "-", $abi, ".apk")
+    };
+    (github, $abi:literal) => {
+        concat!("https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/", release_asset!(path, $abi))
+    };
+    ($abi:literal, $sha:literal) => {
+        ArtifactSpec {
+            abi: $abi,
+            filename: concat!("Sol-Next-v", env!("CARGO_PKG_VERSION"), "-", $abi, ".apk"),
+            github_url: release_asset!(github, $abi),
+            china_url: concat!("https://dl.solnext.app/", release_asset!(path, $abi)),
+            ghfast_url: concat!("https://ghfast.top/", release_asset!(github, $abi)),
+            ghproxy_url: concat!("https://cdn.gh-proxy.org/", release_asset!(github, $abi)),
+            sha256: $sha,
+        }
+    };
+}
+
 pub const ARTIFACTS: &[ArtifactSpec] = &[
-    ArtifactSpec {
-        abi: "arm64",
-        filename: "Sol-Next-v0.2.0-arm64.apk",
-        github_url: "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.2.0/Sol-Next-v0.2.0-arm64.apk",
-        china_url: "https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.2.0/Sol-Next-v0.2.0-arm64.apk",
-        ghfast_url: "https://ghfast.top/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.2.0/Sol-Next-v0.2.0-arm64.apk",
-        ghproxy_url: "https://cdn.gh-proxy.org/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.2.0/Sol-Next-v0.2.0-arm64.apk",
-        sha256: "d07b7f1707dfdbe1d71e4b7c9fdcc695563411c5dd7ee10334f857587f558dba",
-    },
-    ArtifactSpec {
-        abi: "universal",
-        filename: "Sol-Next-v0.2.0-universal.apk",
-        github_url: "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.2.0/Sol-Next-v0.2.0-universal.apk",
-        china_url: "https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.2.0/Sol-Next-v0.2.0-universal.apk",
-        ghfast_url: "https://ghfast.top/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.2.0/Sol-Next-v0.2.0-universal.apk",
-        ghproxy_url: "https://cdn.gh-proxy.org/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.2.0/Sol-Next-v0.2.0-universal.apk",
-        sha256: "52dc3fd512eae671473d1d1057119b01eeff370bc8c4a5717096009be84eace1",
-    },
+    release_asset!("arm64", "70f31f19e48a2ba85955f5b646ad6aa4c9c266093b4c1eddaf03dc3e532006bf"),
+    release_asset!("universal", "8af48ba453c524fa91b3cc72add72ffc7871e482ba503815b2a93e1b42ed8d06"),
 ];
 
 pub const RUNTIME_PERMISSIONS: &[&str] = &[
@@ -944,7 +948,7 @@ pub fn cmd_install(opts: &InstallOptions) -> Result<JsonValue, String> {
         ("permissionsGrantedCount", JsonValue::Int(granted_count)),
         (
             "nextStep",
-            JsonValue::Str("Open Sol Next v0.2.0 -> sign in or configure your DeepSeek / OpenAI / Sub2API / New API / Ollama provider in Model Studio.".to_string()),
+            JsonValue::Str(format!("Open Sol Next {RELEASE_TAG} -> sign in or configure your DeepSeek / OpenAI / Sub2API / New API / Ollama provider in Model Studio.")),
         ),
     ]))
 }
@@ -1048,7 +1052,7 @@ pub fn mcp_tools_schema() -> JsonValue {
         ]),
         JsonValue::obj(vec![
             ("name", JsonValue::Str("sol_install_public_apk".to_string())),
-            ("description", JsonValue::Str("Download the official Sol Next v0.2.0 APK from GitHub Releases, China direct CDN, gh-proxy, or ghfast mirror, verify SHA-256, install via ADB, and optionally grant runtime permissions.".to_string())),
+            ("description", JsonValue::Str(format!("Download the official Sol Next {RELEASE_TAG} APK from GitHub Releases, China direct CDN, gh-proxy, or ghfast mirror, verify SHA-256, install via ADB, and optionally grant runtime permissions."))),
             ("inputSchema", JsonValue::obj(vec![
                 ("type", JsonValue::Str("object".to_string())),
                 ("properties", JsonValue::obj(vec![
@@ -1291,6 +1295,32 @@ pub fn handle_mcp_line(line: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn official_installers_and_ota_publish_the_same_artifacts() {
+        let meta = parse_json(include_str!("../docs/ota/latest.json")).expect("official OTA manifest");
+        let field = |key: &str| meta.get(key).and_then(JsonValue::as_str).expect("release field");
+        assert_eq!(field("tag"), RELEASE_TAG);
+        assert_eq!(field("versionName"), SERVER_VERSION);
+        let build = include_str!("../app/build.gradle.kts");
+        assert!(build.contains(&format!("versionName = \"{SERVER_VERSION}\"")));
+        assert!(build.contains(&format!("versionCode = {}", meta.get("versionCode").unwrap().to_compact_string())));
+        let sums = include_str!("../SHA256SUMS.txt");
+        let controller = include_str!("../skills/sol-next-android-agent/scripts/sol_next_ctl.sh");
+        let guide = include_str!("../skills/sol-next-android-agent/references/commands-and-mcp.md");
+        for a in ARTIFACTS {
+            assert_eq!(a.github_url, field(&format!("{}GithubUrl", a.abi)));
+            assert_eq!(a.china_url, field(&format!("{}Url", a.abi)));
+            assert_eq!(a.sha256, field(&format!("{}Sha256", a.abi)));
+            assert!(a.github_url.ends_with(a.filename));
+            assert!(a.ghfast_url.ends_with(a.github_url));
+            assert!(a.ghproxy_url.ends_with(a.github_url));
+            assert!(sums.lines().any(|s| s == format!("{}  {}", a.sha256, a.filename)));
+            let var = if a.abi == "arm64" { "ARM64_SHA" } else { "UNIV_SHA" };
+            assert!(controller.contains(&format!("{var}=\"{}\"", a.sha256)));
+            assert!(guide.contains(a.filename) && guide.contains(a.sha256));
+        }
+    }
 
     #[test]
     fn sha256_matches_nist_test_vectors() {

@@ -1,3 +1,5 @@
+Sol Next 0.3.4 · Build 1024
+
 Sol Next transforme votre smartphone Android en jusqu’à quatre téléphones virtuels 1080p isolés en arrière-plan tout en laissant votre écran principal et votre clavier 100% libres.
 
 Exprimez votre besoin en langage naturel — comparer des prix entre applications, accomplir des quêtes quotidiennes dans vos jeux mobiles, éditer des documents, filtrer des appels ou piloter votre ordinateur à distance — le tout exécuté directement sur votre appareil, sans loyer mensuel de téléphone cloud.
@@ -17,4 +19,4 @@ CE QUE VOUS POUVEZ FAIRE AVEC SOL NEXT :
 
 CONFIDENTIALITÉ ET LIBERTÉ DE MODÈLES :
 • Apportez votre propre clé API (BYOK) ou un serveur local — vos clés restent chiffrées matériellement dans Android Keystore et ne sont jamais envoyées aux serveurs Sol Next.
-• Zéro pub, zéro pistage comportemental et zéro journal IP. L’accessibilité est optionnelle et uniquement déclenchée par vous. 36 langues dont RTL pour Android 10–16+.
+• Zéro pub, zéro pistage comportemental et zéro journal IP. L’accessibilité est optionnelle et uniquement déclenchée par vous. 36 langues dont RTL pour Android 10–17.

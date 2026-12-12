@@ -2,7 +2,7 @@
 
 ## Project Metadata
 - **Author**: `重阳 (Chongyang)` (`chongyangzhang92@gmail.com`)
-- **Official Release**: `v0.3.0` (Build 1005)
+- **Official Release**: `v0.3.4` (Build 1024)
 - **Platform Scope**: Android 10–17 (API 29–37) only. HarmonyOS and iOS are not supported.
 - **License**: **Sol Next Source-Available License v1.0** (`Copyright (c) 2026 重阳 (Chongyang), All Rights Reserved` — see `LICENSE` & `NOTICE`).
   - Personal non-commercial use, official build installation, reading/studying, and privacy/security auditing are free and permitted.

@@ -28,7 +28,7 @@ This is not a chat window that writes you a plan and wishes you luck. This is th
 </picture>
 </a>
 
-<sub>v0.3.4 · Android 10–17 · Verified across Android 13, 14, 15, 16 and 17· [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](../../SHA256SUMS.txt)</sub>
+<sub>v0.3.4 · Build 1024 · Android 10–17 · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](../../SHA256SUMS.txt)</sub>
 
 ---
 
@@ -65,7 +65,7 @@ No studio, no speed-up, no actors. **Flagship highlight — real user playing a 
 >
 > | Live Background MMORPG Questing & Combat (`AskTao / 《问道》`) | What You Are Seeing (Unaccelerated User Recording) |
 > | :---: | :--- |
-> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="New 2m21s real-phone uncut demo: voice command driving 32+ autonomous AskTao quests and ranked Arena battles in background PiP">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | **NEW · 2m21s Uncut Voice Demo (`去把能做的任务都做了` / "Go do all available quests") → 32+ Autonomous Steps in `AskTao (《问道》)`.**<br><br>• Voice-commanded live on a real phone while `AskTao (《问道》)` stays open in the draggable bottom-right landscape PiP<br>• Runs 32+ consecutive steps autonomously: navigates activity hubs, clears NPC quests, enters the **Arena (`竞技场`)**, and challenges ranked opponents<br>• Main phone screen remains 100% free and responsive throughout the entire 2m21s run<br><br>**[▶ Watch Full 2m21s AskTao (`《问道》`) MP4 (6.2 MB)](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)** · **[China Fast Mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
+> | [<img src="../media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="New 2m21s real-phone uncut demo: voice command driving 32+ autonomous AskTao quests and ranked Arena battles in background PiP">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | **NEW · 2m21s Uncut Voice Demo (`去把能做的任务都做了` / "Go do all available quests") → 32+ Autonomous Steps in `AskTao (《问道》)`.**<br><br>• Voice-commanded live on a real phone while `AskTao (《问道》)` stays open in the draggable bottom-right landscape PiP<br>• Runs 32+ consecutive steps autonomously: navigates activity hubs, clears NPC quests, enters the **Arena (`竞技场`)**, and challenges ranked opponents<br>• Main phone screen remains 100% free and responsive throughout the entire 2m21s run<br><br>**[▶ Watch Full 2m21s AskTao (`《问道》`) MP4 (6.2 MB)](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)** · **[China Fast Mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
 > | [<img src="../media/v030/demo-v030-asktao-preview.gif" width="240" alt="Real user recording: Sol Next autonomously playing AskTao (《问道》) mobile MMORPG inside a draggable landscape PiP virtual screen">](https://solnext.app/media/v030/demo-v030-asktao.mp4) | **Type 3 characters (`去做任务` / "Go do quests") → Sol plays `AskTao (《问道》)` autonomously.**<br><br>• Runs the real **AskTao (`《问道》`)** mobile app inside an isolated background virtual screen (`独立虚拟屏 · 问道`)<br>• Automatically taps game UI coordinates, skips NPC dialogue, runs quests, and fights live turn-based MMORPG squad battles<br>• Draggable floating landscape **`● game` PiP** — play alongside Sol with both hands or let Sol grind while your main screen stays 100% free<br>• Built-in in-game recharge lock prevents any accidental top-up<br><br>**[▶ Watch full AskTao (`《问道》`) gameplay MP4 (849 KB)](https://solnext.app/media/v030/demo-v030-asktao.mp4)** |
 
 | 5.9s · 120Hz Background Video PiP | 15 Steps · Live E-Commerce Price Compare | 0.1s Instant Stats + Dual Virtual Screens |
@@ -85,7 +85,7 @@ No studio, no speed-up, no actors. **Flagship highlight — real user playing a 
 
 <a name="capabilities"></a>
 
-## What v0.3.0 actually does for you
+## What you can do with v0.3.4
 
 ### Play any game — with both hands, or with none
 
@@ -154,7 +154,7 @@ Describe a focus timer. An expense tracker. A flashcard deck. A ridiculous littl
 
 <a name="screenshots"></a>
 
-## Inside v0.3.0
+## Interface walkthrough recorded on v0.3.0
 
 Real Android 17 captures, exactly as they appear on the device.
 
@@ -172,7 +172,7 @@ Real Android 17 captures, exactly as they appear on the device.
 
 ## Money, privacy, and who owns your account
 
-Ordinary tasks run straight through — no ceremony, no confirmations for opening an app. The v0.3.0 payment guard saves slide-to-confirm for the only moments that deserve it: real payments, transfers and checkouts. A CAPTCHA hands control straight back to you. And while Sol plays a game, top-ups are blocked at the door.
+Ordinary tasks run straight through — no ceremony, no confirmations for opening an app. The payment guard saves slide-to-confirm for the only moments that deserve it: real payments, transfers and checkouts. A CAPTCHA hands control straight back to you. And while Sol plays a game, top-ups are blocked at the door.
 
 Your apps, your sign-ins and your touch input never leave your handset. There is no rented phone in a data centre holding your WeChat session, no advertising identifier following you around, no behaviour being quietly uploaded. If you choose a remote model, it receives the task context you send — nothing else — and the 54+ on-device tools consume no model credit whatsoever.
 
@@ -186,13 +186,12 @@ Your apps, your sign-ins and your touch input never leave your handset. There is
 
 ## Get Sol Next v0.3.4
 
-| Build | Size | Choose it if… | Download |
+| Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | — | you have a modern 64-bit Android phone — this is almost certainly you | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
-| **Universal** | — | you are not sure which build your phone needs | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** |
-| **GitHub download** | — | you are downloading from mainland China and want speed | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
+| **ARM64** | 174.6 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) |
+| **Universal** | 198.4 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) |
 
-Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key, so it upgrades in place with every setting, sign-in and saved task exactly where you left it.
+Updating from **v0.3.3**? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
 
 **Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](../../SHA256SUMS.txt), read the [changelog](../../CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4).
 
@@ -202,7 +201,7 @@ Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key
 
 Drive your Android 10–17 phone directly from Claude Code, Cursor, or any open-standard `SKILL.md` AI agent while your main phone display stays completely free:
 
-- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) — zero external dependencies (Python 3 standard-library local ADB controller, offline v0.3.0 SHA-256 verification, 1:1 virtual display checks, and on-device payment confirmation guardrails).
+- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) — POSIX shell controller with local ADB commands (offline v0.3.4 SHA-256 verification, virtual display checks, and on-device payment confirmation guardrails).
 - **Agensi.io Skill Marketplace:** Official free (**$0**) listing **`Sol Next — Background Android Agent`** (paired with optional ElevenLabs & MiniMax hosted voice briefings) is **LIVE** at [**Sol Next — Background Android Agent @ Agensi.io**](https://www.agensi.io/skills/sol-next-background-android-agent) ([Creator profile](https://www.agensi.io/skills/sol-next-background-android-agent)).
 
 ---

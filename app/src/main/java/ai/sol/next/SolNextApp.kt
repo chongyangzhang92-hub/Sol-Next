@@ -1391,6 +1391,7 @@ class SolNextApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        ai.sol.next.core.SolProductIdentity.versionName = BuildConfig.VERSION_NAME
         SolCrashGuard.install(this)
         registerActivityLifecycleCallbacks(
             object : ActivityLifecycleCallbacks {

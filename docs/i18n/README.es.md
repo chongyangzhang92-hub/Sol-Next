@@ -23,7 +23,7 @@ Las sesiones se quedan en tu teléfono, no pagas alquiler de un móvil remoto y 
 
 <br/>
 
-<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % desarrollo propio &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100 % desarrollo propio &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [APK universal](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Página de la versión](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 
@@ -146,8 +146,8 @@ Sol Next está hecho para la gente común de todo el mundo, no para una región 
 <a name="release"></a>
 ## Lanzamiento
 
-- Versión actual: Sol Next 0.3.0 · Android 10–17 · HarmonyOS e iOS no son compatibles.
-- Los enlaces de descarga se activarán cuando se publiquen los paquetes. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [APK universal](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Página de la versión](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- Versión actual: Sol Next 0.3.4 (Build 1024) · Android 10–17 · HarmonyOS e iOS no son compatibles.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [APK universal](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [Página de la versión](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Autor y contacto solidario: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

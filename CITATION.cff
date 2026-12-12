@@ -6,10 +6,10 @@ authors:
   - alias: "Chongyang (重阳)"
     email: "chongyangzhang92@gmail.com"
 repository-code: "https://github.com/chongyangzhang92-hub/Sol-Next"
-url: "https://chongyangzhang92-hub.github.io/Sol-Next/"
+url: "https://solnext.app/"
 license-url: "https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/LICENSE"
-version: "0.2.0"
-date-released: "2026-11-29"
+version: "0.3.4"
+date-released: "2026-12-13"
 keywords:
   - android-ai-agent
   - mobile-agent

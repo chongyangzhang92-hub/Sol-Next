@@ -33,7 +33,7 @@ You give it one sentence. Sol finds the right buttons, handles the pop-ups, read
 
 This is not a chat window that writes you a plan and wishes you luck. This is the hands.
 
-**[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** — recommended · **[Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[ARM64 APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <a href="https://solnext.app/">
 <picture>
@@ -42,7 +42,7 @@ This is not a chat window that writes you a plan and wishes you luck. This is th
 </picture>
 </a>
 
-<sub>v0.3.4 (Build 1024) · Android 10–17· Official domain `solnext.app` · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt)</sub>
+<sub>v0.3.4 (Build 1024) · Android 10–17 · Official domain `solnext.app` · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt)</sub>
 
 ---
 
@@ -99,7 +99,7 @@ No studio, no speed-up, no actors. **Flagship highlight — real user playing a 
 
 <a name="capabilities"></a>
 
-## What v0.3.0 actually does for you
+## What you can do with v0.3.4
 
 ### Play any game — with both hands, or with none
 
@@ -169,7 +169,7 @@ Describe a focus timer. An expense tracker. A flashcard deck. A ridiculous littl
 
 <a name="screenshots"></a>
 
-## Inside v0.3.0
+## Interface walkthrough recorded on v0.3.0
 
 Real Android 17 captures, exactly as they appear on the device.
 
@@ -187,7 +187,7 @@ Real Android 17 captures, exactly as they appear on the device.
 
 ## Money, privacy, and who owns your account
 
-Ordinary tasks run straight through — no ceremony, no confirmations for opening an app. The v0.3.0 payment guard saves slide-to-confirm for the only moments that deserve it: real payments, transfers and checkouts. A CAPTCHA hands control straight back to you. And while Sol plays a game, top-ups are blocked at the door.
+Ordinary tasks run straight through — no ceremony, no confirmations for opening an app. The payment guard saves slide-to-confirm for the only moments that deserve it: real payments, transfers and checkouts. A CAPTCHA hands control straight back to you. And while Sol plays a game, top-ups are blocked at the door.
 
 Your apps, your sign-ins and your touch input never leave your handset. There is no rented phone in a data centre holding your WeChat session, no advertising identifier following you around, no behaviour being quietly uploaded. If you choose a remote model, it receives the task context you send — nothing else — and the 54+ on-device tools consume no model credit whatsoever.
 
@@ -201,13 +201,12 @@ Your apps, your sign-ins and your touch input never leave your handset. There is
 
 ## Get Sol Next v0.3.4
 
-| Build | Size | Choose it if… | Download |
+| Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | — | you have a modern 64-bit Android phone — this is almost certainly you | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
-| **Universal** | — | you are not sure which build your phone needs | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** |
-| **GitHub download** | — | you are downloading from mainland China and want speed | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** |
+| **ARM64** | 174.6 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) |
+| **Universal** | 198.4 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) |
 
-Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key, so it upgrades in place with every setting, sign-in and saved task exactly where you left it.
+Updating from **v0.3.3**? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
 
 **Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4).
 
@@ -217,7 +216,7 @@ Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key
 
 Drive your Android 10–17 phone directly from Claude Code, Cursor, or any open-standard `SKILL.md` AI agent while your main phone display stays completely free:
 
-- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](skills/sol-next-android-agent/) — zero external dependencies (Python 3 standard-library local ADB controller, offline v0.3.0 SHA-256 verification, 1:1 virtual display checks, and on-device payment confirmation guardrails).
+- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](skills/sol-next-android-agent/) — POSIX shell controller with local ADB commands (offline v0.3.4 SHA-256 verification, virtual display checks, and on-device payment confirmation guardrails).
 - **Agensi.io Skill Marketplace:** Official free (**$0**) listing **`Sol Next — Background Android Agent`** (paired with optional ElevenLabs & MiniMax hosted voice briefings) is **LIVE** at [**Sol Next — Background Android Agent @ Agensi.io**](https://www.agensi.io/skills/sol-next-background-android-agent) ([Creator profile](https://www.agensi.io/skills/sol-next-background-android-agent)).
 
 ---

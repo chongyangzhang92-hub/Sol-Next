@@ -27,6 +27,8 @@
   "privacyPolicy": "https://solnext.app/privacy.html",
   "obtainiumConfig": "https://solnext.app/obtainium/sol-next.json",
   "downloadUrl": [
+    "https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+    "https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk",
     "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
     "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk"
   ],
@@ -120,13 +122,19 @@
     "signingCertSha256": "0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4",
     "arm64": {
       "file": "Sol-Next-v0.3.4-arm64.apk",
-      "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
-      "checksums": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4"
+      "url": "https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk",
+      "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
+      "sha256": "70f31f19e48a2ba85955f5b646ad6aa4c9c266093b4c1eddaf03dc3e532006bf",
+      "bytes": 183064630,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk"
     },
     "universal": {
       "file": "Sol-Next-v0.3.4-universal.apk",
-      "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk",
-      "checksums": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4"
+      "url": "https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk",
+      "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
+      "sha256": "8af48ba453c524fa91b3cc72add72ffc7871e482ba503815b2a93e1b42ed8d06",
+      "bytes": 208030390,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk"
     }
   },
   "desktopBridge": {
@@ -138,13 +146,13 @@
         "file": "sol-bridge-darwin-arm64",
         "platform": "macOS Apple Silicon",
         "sha256": "059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-darwin-arm64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-darwin-arm64"
       },
       "linux_x86_64": {
         "file": "sol-bridge-linux-x86_64",
         "platform": "Linux x86_64",
         "sha256": "00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-linux-x86_64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-linux-x86_64"
       }
     }
   },

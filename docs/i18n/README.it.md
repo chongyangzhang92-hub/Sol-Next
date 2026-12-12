@@ -17,7 +17,7 @@ Sol Next legge lo schermo e usa le app sul tuo telefono. Fino a quattro telefoni
 
 <br/>
 
-<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% sviluppo interno &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% sviluppo interno &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@ Sol Next legge lo schermo e usa le app sul tuo telefono. Fino a quattro telefoni
 
 Molti agenti per telefono impressionano nella demo e crollano in una giornata di lavoro: sono lenti, occupano lo schermo principale, dimenticano le istruzioni a metà e lasciano a te il risultato. Sol Next è progettato al contrario.
 
-| | Agenti per telefono «giocattolo» tipici | **Sol Next 0.3.0** |
+| | Agenti per telefono «giocattolo» tipici | **Sol Next 0.3.4** |
 | :--- | :--- | :--- |
 | **Dove avviene il lavoro** | Blocca lo schermo principale; uscire dall'app uccide il task. | Fino a 4 schermi virtuali 1080p isolati lavorano in parallelo mentre il principale resta libero. Anteprima, presa in carico e restituzione con un tocco. |
 | **Velocità e giudizio** | Secondi di attesa a ogni passo; script fragili si rompono su popup, filtri o risposte. | Pianificazione parallela a 5 core, istruzioni senza deriva e 460+ flussi strutturati di app, oltre a mini-app, web e gesti di gioco. |
@@ -136,8 +136,8 @@ Sol Next è fatto per le persone comuni di tutto il mondo, non per una regione o
 <a name="release"></a>
 ## Rilascio
 
-- Versione attuale: Sol Next 0.3.0 · Android 10–17 · HarmonyOS e iOS non sono supportati.
-- I collegamenti ai pacchetti saranno attivi al momento della pubblicazione. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- Versione attuale: Sol Next 0.3.4 (Build 1024) · Android 10–17 · HarmonyOS e iOS non sono supportati.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - Autore e contatto solidale: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

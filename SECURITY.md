@@ -11,6 +11,6 @@
 - 本软件严格定位于合法合规的个人效率与无障碍辅助工具；我们坚决反对并禁止将本软件用于任何违反适用法律法规、侵犯他人隐私或合法权益、绕过安全防护机制或扰乱正常平台秩序的行为。用户须严格遵守所在地法律法规及第三方服务条款。
 
 ## 三、平台范围、授权协议与安全反馈
-- **平台范围**：正式版 `v0.3.0`（Build 1005）仅支持 **Android 10–17（API 29–37）**，当前不支持鸿蒙系统（HarmonyOS）与 iOS。
+- **平台范围**：正式版 `v0.3.4`（Build 1024）仅支持 **Android 10–17（API 29–37）**，当前不支持鸿蒙系统（HarmonyOS）与 iOS。
 - **许可协议与版权声明**：本项目以 [Sol Next Source-Available License v1.0](LICENSE)（`Copyright (c) 2026 重阳 (Chongyang), All Rights Reserved`）公开源码——**个人非商用下载使用、源码学习与隐私/安全审计免费欢迎**；**任何二次开发、修改改编、复制提取、重新打包分发或商业使用必须事先取得原作者 `重阳 (Chongyang)`（`chongyangzhang92@gmail.com`）的明确书面授权同意**，并按 [NOTICE](NOTICE) 保留原作者署名。
 - **漏洞反馈**：如发现任何安全或隐私问题，欢迎通过 `chongyangzhang92@gmail.com` 或 [GitHub Discussions](https://github.com/chongyangzhang92-hub/Sol-Next/discussions) 联系原作者 `重阳 (Chongyang)`。

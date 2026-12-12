@@ -1,3 +1,5 @@
+Sol Next 0.3.4 · Build 1024
+
 Sol Next turns your Android phone into up to four isolated, hardware-accelerated 1080p background virtual phones while your main display, focus, and keyboard stay 100% free.
 
 Tell Sol Next what you need in plain language — compare prices across apps, navigate daily quests in mobile games, prepare documents, answer calls, or steer your computer remotely — all running right on your physical handset with zero monthly cloud-phone rent.
@@ -20,4 +22,4 @@ PRIVACY & MODEL FREEDOM BY DESIGN:
 • Bring your own API key (BYOK) for any compatible model or connect a private local server — keys stay hardware-encrypted in Android Keystore and are never uploaded to Sol Next servers.
 • Zero ads, zero behavioral tracking, and zero IP logging.
 • Accessibility assistance is strictly optional and user-initiated.
-• Full 36-language interface with Arabic RTL support for Android 10–16+.
+• Full 36-language interface with Arabic RTL support for Android 10–17.

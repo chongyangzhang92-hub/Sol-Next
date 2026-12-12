@@ -17,7 +17,7 @@
 
 <br/>
 
-<sub><b>v0.3.4</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; تطوير ذاتي 100% &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; تطوير ذاتي 100% &nbsp;·&nbsp; Source-Available License v1.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@
 
 كثير من وكلاء الهاتف يبدون مبهرين في العرض ثم ينهارون في يوم عمل: بطيئون، يستحوذون على الشاشة الرئيسية، ينسون التعليمات في المنتصف، ويتركون لك المخرجات الفعلية. صُمم Sol Next بالعكس.
 
-| | وكلاء الهاتف «اللعبية» الشائعة | **Sol Next 0.3.0** |
+| | وكلاء الهاتف «اللعبية» الشائعة | **Sol Next 0.3.4** |
 | :--- | :--- | :--- |
 | **أين يجري العمل** | يقفل الشاشة الرئيسية؛ والخروج من التطبيق ينهي المهمة. | حتى 4 شاشات خلفية معزولة بدقة 1080p تعمل بالتوازي بينما تبقى الرئيسية حرة. معاينة واستحواذ وإعادة بلمسة واحدة. |
 | **السرعة والحكم** | ثوانٍ من التعطل في كل خطوة؛ والنصوص الهشة تنهار عند النوافذ والفلاتر والردود. | جدولة متوازية بخمسة أنوية، والتزام بالتعليمات دون انحراف، وأكثر من 460 مسارًا منظمًا للتطبيقات، مع التطبيقات المصغّرة والويب وإيماءات الألعاب. |
@@ -136,8 +136,8 @@
 <a name="release"></a>
 ## الإصدار
 
-- الإصدار الحالي: Sol Next 0.3.0 · Android 10–17 · لا يدعم HarmonyOS وiOS.
-- تعمل روابط التنزيل عند نشر الحزمتين. [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- الإصدار الحالي: Sol Next 0.3.4 (Build 1024) · Android 10–17 · لا يدعم HarmonyOS وiOS.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
 - المؤلف وجهة الدعم: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>

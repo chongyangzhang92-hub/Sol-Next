@@ -27,11 +27,11 @@
 
 - Package ID is `ai.sol.next`, version `0.3.4`, version code `1024`, minimum Android SDK `29`.
 - [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
-- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)
-- [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)
+- [ARM64 APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)
+- [Universal APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)
 - [Obtainium configuration](https://solnext.app/obtainium/sol-next.json)
-- [Existing macOS desktop bridge from v0.3.3](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-darwin-arm64)
-- [Existing Linux desktop bridge from v0.3.3](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.3/sol-bridge-linux-x86_64)
+- [macOS desktop bridge included in v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-darwin-arm64)
+- [Linux desktop bridge included in v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-linux-x86_64)
 - [Machine-readable facts](https://solnext.app/ai-facts.json)
 - [Privacy policy](https://solnext.app/privacy.html)
 
