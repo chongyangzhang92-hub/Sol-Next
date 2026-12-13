@@ -1634,7 +1634,9 @@ object SolVisionEngine {
         val rawScaled = scaleDownIfNeeded(argb, maxSide = targetMaxSide)
         val canvasBmpRef = java.util.concurrent.atomic.AtomicReference<Bitmap?>(null)
         try {
-            val runVisualAffordances = gameCanvasMode || needsOcr || sparseMidViewport
+            // Always run zero-copy ~3ms Rust visual affordance detection on captured bitmaps so unlabeled
+            // close (`×`), back (`<`), and floating icon buttons are never missed even on A11y-dense screens!
+            val runVisualAffordances = true
             val runPeriodicGrid = gameCanvasMode
             val runOcr = gameCanvasMode || needsOcr
             val runUniversalSceneForTextModel = !encodeImage && (gameCanvasMode || sparseMidViewport)
@@ -1978,7 +1980,9 @@ object SolVisionEngine {
                         val closeCenter = kotlin.math.abs(eb.centerX - box.xNorm) <= 34 &&
                             kotlin.math.abs(eb.centerY - box.yNorm) <= 26
                         val insideContainer = eb.isValid &&
-                            eb.width <= 420 && eb.height <= 180 &&
+                            eb.width <= 280 && eb.height <= 110 &&
+                            kotlin.math.abs(eb.centerX - box.xNorm) <= 70 &&
+                            kotlin.math.abs(eb.centerY - box.yNorm) <= 45 &&
                             box.xNorm in eb.left..eb.right && box.yNorm in eb.top..eb.bottom
                         if (closeCenter || (insideContainer && existing.label.isBlank())) {
                             // Enrich unlabeled A11y icon/button containers with live OCR text!
@@ -2065,6 +2069,37 @@ object SolVisionEngine {
                         if (isNotEmpty()) append('\n')
                         append(iconAffSummary)
                     }
+                }
+            } else if (filteredAffordances.isNotEmpty()) {
+                // Fast-path A11y-dense screens: keep 0ms OCR overhead while still injecting uncovered
+                // Rust-detected unlabeled icons (ad `×`, back `<`, customer-service / floating icon buttons).
+                for (aff in filteredAffordances) {
+                    if (synthesizedCount >= 8 || allElements.size >= 96) break
+                    if (aff.yNorm !in 12..988) continue
+                    val ab = ai.sol.next.core.agent.UiBounds(aff.leftNorm, aff.topNorm, aff.rightNorm, aff.bottomNorm)
+                    val covered = allElements.any { ex ->
+                        boundsIoU(ex.bounds, ab) >= 0.20f ||
+                            (kotlin.math.abs(ex.bounds.centerX - aff.xNorm) <= 28 &&
+                                kotlin.math.abs(ex.bounds.centerY - aff.yNorm) <= 28)
+                    }
+                    if (!covered) {
+                        allElements += ai.sol.next.core.agent.UiElement(
+                            id = nextId++,
+                            role = aff.role,
+                            label = aff.defaultLabel,
+                            bounds = ab,
+                            clickable = true,
+                            fromOcr = true,
+                        )
+                        synthesizedCount++
+                    }
+                }
+                val iconAffSummary = allElements
+                    .filter { it.fromOcr && (it.role == "close_icon" || it.role == "back_icon" || it.role == "icon_btn") }
+                    .take(6)
+                    .joinToString(" | ") { "[ICON] \"${it.label}\"@(${it.bounds.centerX},${it.bounds.centerY})" }
+                if (iconAffSummary.isNotBlank()) {
+                    ocrSummary = iconAffSummary
                 }
             }
 

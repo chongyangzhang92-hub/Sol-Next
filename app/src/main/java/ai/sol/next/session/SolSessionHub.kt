@@ -2864,13 +2864,18 @@ class SolSessionHub(private val app: SolNextApp) {
             }
             return
         }
+        var itineraryAgentBrief: String? = null
         if (snap == null && originalTask == null) {
             if(existingInputAttachments.isNullOrEmpty() && TravelWorkflow.matches(clean)) {
                 val plan=ItineraryPlanner.parse(clean,java.time.LocalDate.now())
-                val travel=plan?.let { TravelRun(app,TravelWorkflow(it)) }
-                launchCompoundParallelMultiScreenTurn(clean,travel?.plannedGoals.orEmpty(),resolvedSpeakReply,
-                    onTurnAssigned,::notifyConvCallback,reuseTurnId,emptyList(),travel=travel,unparsedTravel=travel==null)
-                return
+                if (plan != null && plan.clarifications.isEmpty() && app.hasConfiguredModelApi()) {
+                    itineraryAgentBrief = TravelWorkflow(plan).buildAgentExecutionBrief()
+                } else {
+                    val travel=plan?.let { TravelRun(app,TravelWorkflow(it)) }
+                    launchCompoundParallelMultiScreenTurn(clean,travel?.plannedGoals.orEmpty(),resolvedSpeakReply,
+                        onTurnAssigned,::notifyConvCallback,reuseTurnId,emptyList(),travel=travel,unparsedTravel=travel==null)
+                    return
+                }
             }
             if (tryHandleDirectReportRecall(
                     clean = clean,
@@ -2904,7 +2909,7 @@ class SolSessionHub(private val app: SolNextApp) {
             ) {
                 return
             }
-            if (app.bgHelper.connected.value && app.settings.backgroundVirtualDisplay.value) {
+            if (itineraryAgentBrief == null && app.bgHelper.connected.value && app.settings.backgroundVirtualDisplay.value) {
                 val routeInput=ScreenChoice.withoutMode(clean)
                 val relaySteps = ai.sol.next.core.graph.SolMultiTaskSplitter.splitRelayOrdered(routeInput)
                 if(clean in setOf("继续上次并行任务","继续未完成的并行任务","只重试未完成项","resume parallel tasks","retry unfinished items")) {
@@ -3086,12 +3091,15 @@ class SolSessionHub(private val app: SolNextApp) {
                 label
             } else ""
         }
-        val promptForModel = if (snap != null) {
-            val qrPart = if (snap.qrCodes.isNotEmpty()) "\n[二维码] ${snap.qrCodes.joinToString(" | ")}" else ""
-            val ocrPart = if (snap.ocrText.isNotBlank()) "\n[端侧 ML Kit OCR] ${snap.ocrText.take(600)}" else ""
-            "$displayIntent$qrPart$ocrPart"
-        } else {
-            displayIntent
+        val promptForModel = buildString {
+            append(displayIntent)
+            if (!itineraryAgentBrief.isNullOrBlank()) {
+                append("\n\n").append(itineraryAgentBrief)
+            }
+            if (snap != null) {
+                if (snap.qrCodes.isNotEmpty()) append("\n[二维码] ${snap.qrCodes.joinToString(" | ")}")
+                if (snap.ocrText.isNotBlank()) append("\n[端侧 ML Kit OCR] ${snap.ocrText.take(600)}")
+            }
         }
 
         fun mutate(fn: (LiveTurn) -> LiveTurn) {

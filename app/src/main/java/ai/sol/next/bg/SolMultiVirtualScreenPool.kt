@@ -2983,7 +2983,12 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                     bump(label,null)
                 }
             } finally { localDriver.shutdownIsolatedSlot() }
-            if (outcome!=null) return StepLoopOutcome(if(outcome.verified)"done" else "incomplete",outcome.reply)
+            if (outcome!=null && (outcome.verified || !app.hasConfiguredModelApi())) {
+                return StepLoopOutcome(if(outcome.verified)"done" else "incomplete",outcome.reply)
+            }
+            if (outcome!=null && !outcome.verified) {
+                bump("快速路径未命中目标，自动转由完整 AI 引擎接管…", null)
+            }
         }
         // Never infer a text-entry action from "find", "check", price inquiries or a follow-up clause.
         val searchKeyword=searchOnly?.target ?: goal.takeIf { isPureSearchGoal(it) &&
@@ -3011,8 +3016,11 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                         learning=app.deviceExecution.learnedContext(targetPkg),
                         enter={owns() && vd.topPackage()==targetPkg && owns() && vd.injectKey(KeyEvent.KEYCODE_ENTER)})
                     if(!owns())return StepLoopOutcome("incomplete","任务已变更，搜索结果待核对。")
-                    if(result.started && result.evidence==null)
+                    if(result.started && result.evidence==null && !app.hasConfiguredModelApi())
                         return StepLoopOutcome("incomplete",result.reason)
+                    if(result.started && result.evidence==null) {
+                        bump("搜索框未直接就绪，自动转由多模态 AI 引擎继续操作…", null)
+                    }
                     if(result.evidence!=null) {
                         didDeterministicSearch=true
                         if(pureSearch)return StepLoopOutcome("done","搜索结果 · "+
@@ -3440,7 +3448,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                             ),
                         ),
                         maxTokens = 900,
-                        reasoningEffort = "low",
+                        reasoningEffort = app.settings.deepseekEffort.value.trim().lowercase().ifBlank { "low" },
                     )
                 }
             }.onFailure { err ->

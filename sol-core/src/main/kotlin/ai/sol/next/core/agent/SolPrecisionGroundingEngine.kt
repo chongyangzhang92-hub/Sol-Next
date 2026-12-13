@@ -303,6 +303,9 @@ object SolPrecisionGroundingEngine {
                 screenH = 1000,
             )
             val dist = abs(safe.x - x) + abs(safe.y - y)
+            if (bestInsideTextScore < 65 && bestInside.bounds.area > 35_000 && dist > 60) {
+                return MagneticSnapResult(snapped = false, xNorm = x, yNorm = y)
+            }
             return MagneticSnapResult(
                 snapped = true,
                 element = bestInside,

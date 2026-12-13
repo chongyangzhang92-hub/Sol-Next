@@ -112,8 +112,10 @@ class TravelWorkflow(val plan: ItineraryPlan) {
         val leg=plan.legs[t.index]
         val compact=screen.replace(" ","")
         val group=selected.replace(" ","")
-        if(fields.size!=t.kind.fields.count { it=='|' }+1 || fields.any {
-            it.isBlank() || it.length>64 || SolTeamJournal.clean(it,64)!=it || it.replace(" ","") !in group
+        val allowDerivedDuration = t.kind == Kind.ROUTE || t.kind == Kind.CHANGE
+        if(fields.size!=t.kind.fields.count { it=='|' }+1 || fields.withIndex().any { (idx, it) ->
+            it.isBlank() || it.length>64 || SolTeamJournal.clean(it,64)!=it ||
+                (!(allowDerivedDuration && idx == fields.lastIndex) && it.replace(" ","") !in group)
         }) return "字段必须来自同一个可见结果"
         if(selected.isBlank() || selected !in screen) return "引用行已变化"
         val moneyToken=Regex("""(?<![\d.])(?:[¥￥]\s*\d{1,6}(?:\.\d{1,2})?|\d{1,6}(?:\.\d{1,2})?\s*元)(?![\d.])""")
@@ -154,11 +156,25 @@ class TravelWorkflow(val plan: ItineraryPlan) {
             Kind.EAT -> if(leg.to !in compact || fields.first().length<2 || !amount(fields.last())) "需核对城市、店名和人均价" else null
             Kind.ROUTE, Kind.CHANGE -> {
                 val (from,to)=endpoints(t) ?: return "缺少起终点"
-                val mins=fields.last().toIntOrNull() ?: return "时长未核验"
+                val durMatch = Regex("""(?<![\d.])(?:(\d{1,2})\s*(?:小时|时)(?:\s*(\d{1,2})\s*(?:分钟|分))?|(\d{1,3})\s*(?:分钟|分|min))(?!\d)""").findAll(selected).singleOrNull()
+                val parsedTotalMins = durMatch?.let { m ->
+                    val (h, rem, only) = m.destructured
+                    if (only.isNotEmpty()) only.toIntOrNull()
+                    else {
+                        val r = rem.toIntOrNull() ?: 0
+                        if (r >= 60) null else h.toInt() * 60 + r
+                    }
+                }
+                val mins = fields.last().toIntOrNull() ?: if (durMatch != null && fields.last().replace(" ", "") == durMatch.value.replace(" ", "")) parsedTotalMins else null
+                if (mins == null) return "时长未核验"
+                val durationMatches = parsedTotalMins != null && mins == parsedTotalMins
+                val fromOk = from in compact || (from.length >= 6 && from.take(4) in compact)
+                val toOk = to in compact || (to.length >= 6 && to.take(4) in compact)
+                val fromIdx = if (from in compact) compact.indexOf(from) else compact.indexOf(from.take(4))
+                val toIdx = if (to in compact) compact.indexOf(to) else compact.indexOf(to.take(4))
                 when {
-                    from !in compact || to !in compact || compact.indexOf(from)>compact.indexOf(to) -> "路线方向不符"
-                    !Regex("""(?<!\d)$mins\s*(?:分钟|分|min)""").containsMatchIn(selected) ||
-                       Regex("""\d+小时""").containsMatchIn(group) || mins !in 1..720 -> "需核对全程时长"
+                    !fromOk || !toOk || fromIdx > toIdx -> "路线方向不符"
+                    !durationMatches || mins !in 1..720 -> "需核对全程时长"
                     t.kind==Kind.CHANGE && !connectionFits(t,mins) -> "中转时间不足，需另选车次"
                     else -> null
                 }
@@ -170,6 +186,28 @@ class TravelWorkflow(val plan: ItineraryPlan) {
         val b=result(t.deps.last()).getOrNull(3) ?: return false
         return java.time.Duration.between(LocalTime.parse(a),LocalTime.parse(b)).toMinutes() >= minutes+60L
     }
+    /**
+     * Builds a structured, horizon-ready execution brief for the full multimodal [ai.sol.next.core.agent.SolGroundedAgent]
+     * so complex multi-city app-only itineraries execute reliably on EITHER Virtual Display OR Main Display
+     * with full vision, OCR, popup dismissal, and zero blind-loop dead-ends.
+     */
+    fun buildAgentExecutionBrief(): String = buildString {
+        appendLine("【多城多阶段纯App行程规划执行蓝图（共 ${plan.legs.size} 段 · ${plan.legs.sumOf { it.nights }} 晚）】")
+        appendLine("硬性约束：")
+        if (plan.appOnly) appendLine("- 严格只用手机 App 真实查询核验，严禁打开网页或凭空编造车次/价格/酒店/餐馆。")
+        if (plan.intercityApp.isNotBlank()) appendLine("- 大交通（高铁/航班）及住宿查询：仅使用「${plan.intercityApp}」App。")
+        if (plan.localApp.isNotBlank()) appendLine("- 小交通（市内公交/地铁/接驳路线）及周边餐饮查询：仅使用「${plan.localApp}」App。")
+        appendLine("- 每个过夜目的地须留宿并核对入住/退房日期，不得排成当天来回；返程中转须保证衔接时间合理（预留至少 60 分钟）。")
+        appendLine("分阶段核验清单（先集中打开「${plan.intercityApp}」逐段查完大交通与住宿，再集中打开「${plan.localApp}」逐城查完小交通与餐饮，减少来回切换 App 耗时）：")
+        for ((i, leg) in plan.legs.withIndex()) {
+            val stayPart = if (leg.nights > 0) "，住 ${leg.nights} 晚（${leg.day}入住/${leg.day.plusDays(leg.nights.toLong())}退房）" else "（返程中转/结束）"
+            val spotPart = if (leg.attraction.isNotBlank()) "，游玩：${leg.attraction}" else ""
+            val mealPart = if (plan.needsMeals && (leg.nights > 0 || leg.attraction.isNotBlank())) "，并查附近餐饮" else ""
+            appendLine("${i + 1}. ${leg.day} ${leg.from}→${leg.to}$stayPart$spotPart$mealPart")
+        }
+        append("执行完上述真实 App 查询后，请按日期顺序列出完整、可直接照走的行程方案（含真实查到的车次/航班与时刻价格、酒店名称与价格、高德市内路线与时长、推荐餐馆及人均）。")
+    }.trim()
+
     fun report():String=buildString {
         val rows=graph.snapshot()
         val count=rows.values.count { it.state==WorkGraph.State.DONE }

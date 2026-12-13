@@ -108,6 +108,73 @@ class SolGroundedAgent(
     @Volatile var readOnlyReview: SolGroundedReview? = null
 
     companion object {
+        internal fun normalizeUserEffort(raw: String): String = when (raw.trim().lowercase(Locale.ROOT)) {
+            "none", "off", "0", "disabled" -> "none"
+            "minimal" -> "minimal"
+            "medium", "med", "balanced" -> "medium"
+            "high", "deep" -> "high"
+            "max", "xhigh", "ultra" -> "max"
+            else -> "low"
+        }
+
+        internal fun resolveSynthesisEffort(configuredRaw: String): String = when (normalizeUserEffort(configuredRaw)) {
+            "max" -> "max"
+            "high" -> "high"
+            "medium" -> "medium"
+            else -> "low"
+        }
+
+        internal fun resolveTaskStepEffort(
+            effectiveModel: String,
+            strongModelAlias: String,
+            configuredEffortRaw: String,
+            round: Int,
+            isPureQa: Boolean,
+            isGameModeOrCanvas: Boolean,
+            gameStallStreak: Int,
+            noChangeStreak: Int,
+            stallFuseStreak: Int,
+            oscillationDetected: Boolean,
+            verifyNudges: Int,
+            justConsumedSteerInRound: Boolean,
+        ): Pair<String, String> {
+            val configured = normalizeUserEffort(configuredEffortRaw)
+            val isGenuineStall = stallFuseStreak >= 2 || gameStallStreak >= 2 || noChangeStreak >= 2 || oscillationDetected
+            val baseEffort = when {
+                isPureQa -> configured
+                isGameModeOrCanvas -> if (configured in setOf("none", "minimal")) "low" else configured
+                round <= 1 && configured == "minimal" -> "low"
+                else -> configured
+            }
+            val tierDecision = ai.sol.next.core.hyper.SolModelTierRouter.selectForStep(
+                primaryModelAlias = effectiveModel,
+                strongModelAlias = strongModelAlias,
+                baseEffort = baseEffort,
+                noChangeStreak = if (isGenuineStall) noChangeStreak else 0,
+                stallFuseStreak = if (isGenuineStall) stallFuseStreak else 0,
+                oscillationDetected = oscillationDetected,
+                verifyNudges = verifyNudges,
+                forceLowestTaskThinking = false,
+                isGameMode = isGameModeOrCanvas,
+                gameStallStreak = gameStallStreak,
+                allowStallEscalation = isGenuineStall,
+                explicitUserSteer = justConsumedSteerInRound,
+            )
+            val isFastOrChatModel = !effectiveModel.contains("reasoner", ignoreCase = true) &&
+                !effectiveModel.contains("r1", ignoreCase = true) &&
+                !effectiveModel.contains("o1", ignoreCase = true) &&
+                !effectiveModel.contains("o3", ignoreCase = true) &&
+                !effectiveModel.contains("o4", ignoreCase = true)
+            val effort = when {
+                justConsumedSteerInRound -> if (configured == "max") "max" else "high"
+                configured in setOf("high", "max") -> configured
+                tierDecision.reasoningEffort == "high" && isFastOrChatModel &&
+                    configured != "medium" && stallFuseStreak < 4 && !oscillationDetected && verifyNudges == 0 -> "medium"
+                else -> tierDecision.reasoningEffort
+            }
+            return tierDecision.modelAlias to effort
+        }
+
         /** Goal-driven execution with generous safety caps to prevent runaway paid-API loops / OOM. */
         internal const val UNBOUNDED_STEP_BUDGET = true
         internal const val MAX_NON_GAME_ROUNDS = 256
@@ -2005,6 +2072,7 @@ class SolGroundedAgent(
                 val requestMessages = withDecisionHint(SolGroundedReview.forModel(baseMessages,advice),decisionWindow)
                 val (stepModelAlias, effort) = resolveStepModelAndEffort(
                     effectiveModel = effectiveModel,
+                    round = round,
                     isPureQa = isPureQa,
                     isGameModeOrCanvas = gameState.isGameMode || isGameCanvasNow,
                     gameStallStreak = gameState.stallStreak,
@@ -2854,44 +2922,29 @@ class SolGroundedAgent(
                                     }
                                 } else if (!diff.changed || !execResult.ok) {
                                     noChangeStreak++
-                                    if (afterSnap.imeVisible && tc.name != "ui_type") {
-                                        val dismissedIme = runCatching { os.dismissSoftKeyboardIfVisible() }.getOrDefault(false)
-                                        smartCoachHint += if (dismissedIme) {
-                                            "\n⌨️ 软键盘遮挡屏幕下半区 (y≥${afterSnap.imeTopNorm})，已自动收起键盘并刷新画面。"
-                                        } else {
-                                            "\n⌨️ 软键盘当前展开并遮挡 y≥${afterSnap.imeTopNorm}..999，若目标按钮被遮挡请先收起键盘或点击上方区域。"
-                                        }
-                                    }
-                                    if (tc.name == "ui_click" && !diff.changed) {
-                                        val clickedQuery = args.str("text").ifBlank { targetIdLabel }
-                                        if (clickedQuery.isNotBlank()) {
-                                            val alt = SolPrecisionGroundingEngine.disambiguateElementByText(clickedQuery, afterSnap)
-                                            if (alt != null && alt.id != args.elementId("id")) {
-                                                smartCoachHint += "\n[首轮精校建议] 刚才点击未触发变化，当前实时画面最匹配候选：#${alt.id}「${alt.displayName.take(20)}」${alt.bounds.compactString()}，可优先点此元素或换用搜索/滚动。"
-                                            }
-                                        }
-                                    }
-                                    if (!isStatelessNavTool && ObservedTarget.stopOnNoChange(tc.name,repeatCount,noChangeStreak)) {
-                                        recordScopedDead(beforeSnap, actionKey)
-                                        execResult.tappedCoord?.let { (x, y) -> os.recordDeadTap(x, y) }
-                                        reflexionMemory.recordFailure(
-                                            screenKey = screenFpOf(beforeSnap),
-                                            milestoneIndex = goalGraph?.activeMilestone()?.index ?: 0,
-                                            failedAction = "${tc.name}(${displayArgs.take(32)})",
-                                            cause = "no_change_x${maxOf(noChangeStreak, repeatCount)}",
-                                        )
-                                        val altLine = alternateControls(afterSnap, args.elementId("id"))
-                                        smartCoachHint += "\n[反卡顿即时切换] 连续 ${maxOf(noChangeStreak, repeatCount)} 次操作未产生有效界面变化，已屏蔽当前页面的该无效控件。请立刻换路径：优先使用搜索框、`ui_scroll(find_text=...)`、看图精确坐标 `ui_click(x,y)`、`ui_navigate(\"back\")` 或 `app_open`！$altLine"
-                                    }
-                                    if (tc.name == "ui_scroll" && (!diff.changed || execResult.scrollState == "AT_EDGE")) {
-                                        val sDir = args.str("direction").lowercase(Locale.ROOT).ifBlank { "down" }
-                                        val edgeKey = "${screenFpOf(afterSnap)}|${afterSnap.frameDHash}|scroll:$sDir"
-                                        val edgeHits = (lockedScrollEdges[edgeKey] ?: 0) + 1
-                                        lockedScrollEdges[edgeKey] = edgeHits
-                                        if (edgeHits >= 2) {
-                                            smartCoachHint += "\n[SCROLL_EDGE_REACHED dir=$sDir] 当前列表「$sDir」方向已触底/到顶且内容无变化！禁止继续向「$sDir」滚动。若底部已出现「没有更多」或信息已收集完毕请进入下一步/调用 task_finish；否则请反向滚动、横向切换标签或使用搜索框。"
-                                        }
-                                    }
+                                    val recovery = handleNoChangeRecovery(
+                                        toolName = tc.name,
+                                        args = args,
+                                        displayArgs = displayArgs,
+                                        targetIdLabel = targetIdLabel,
+                                        actionKey = actionKey,
+                                        isStatelessNavTool = isStatelessNavTool,
+                                        repeatCount = repeatCount,
+                                        noChangeStreak = noChangeStreak,
+                                        beforeSnap = beforeSnap,
+                                        afterSnap = afterSnap,
+                                        diff = diff,
+                                        execResult = execResult,
+                                        nextToolIsSafeTypeFollowup = nextToolIsSafeTypeFollowup,
+                                        modelSupportsVision = modelSupportsVision,
+                                        hasPendingInspectVisual = pendingInspectVisualMessage != null,
+                                        milestoneIndex = goalGraph?.activeMilestone()?.index ?: 0,
+                                        lockedScrollEdges = lockedScrollEdges,
+                                        reflexionMemory = reflexionMemory,
+                                        recordScopedDead = { snap, key -> recordScopedDead(snap, key) },
+                                    )
+                                    if (recovery.first != null) pendingInspectVisualMessage = recovery.first
+                                    if (recovery.second.isNotBlank()) smartCoachHint += recovery.second
                                     if (!nextToolIsSafeTypeFollowup) needsVisualOnNextTurn = true
                                 } else {
                                     // Catch animated-sparkle false diffs (e.g., Mini-Game / WebView button animations twitching dHash
@@ -3389,6 +3442,7 @@ class SolGroundedAgent(
 
     private fun resolveStepModelAndEffort(
         effectiveModel: String,
+        round: Int,
         isPureQa: Boolean,
         isGameModeOrCanvas: Boolean,
         gameStallStreak: Int,
@@ -3397,39 +3451,20 @@ class SolGroundedAgent(
         oscillationDetected: Boolean,
         verifyNudges: Int,
         justConsumedSteerInRound: Boolean,
-    ): Pair<String, String> {
-        val isGenuineStall = stallFuseStreak >= 3 || gameStallStreak >= 3 || oscillationDetected
-        val isComplexOrStalled = isGameModeOrCanvas || isGenuineStall || verifyNudges > 0 || justConsumedSteerInRound
-        val baseEffort = when {
-            isPureQa -> deepseekEffortProvider().trim().ifEmpty { "low" }
-            isGameModeOrCanvas -> "low"
-            else -> "minimal"
-        }
-        val tierDecision = ai.sol.next.core.hyper.SolModelTierRouter.selectForStep(
-            primaryModelAlias = effectiveModel,
-            strongModelAlias = strongModelAliasProvider(),
-            baseEffort = baseEffort,
-            noChangeStreak = if (stallFuseStreak >= 3) noChangeStreak else 0,
-            stallFuseStreak = if (stallFuseStreak >= 3) stallFuseStreak else 0,
-            oscillationDetected = oscillationDetected,
-            verifyNudges = verifyNudges,
-            forceLowestTaskThinking = !isPureQa && !isComplexOrStalled,
-            isGameMode = isGameModeOrCanvas,
-            gameStallStreak = gameStallStreak,
-            allowStallEscalation = isGenuineStall,
-        )
-        val isFastOrChatModel = !effectiveModel.contains("reasoner", ignoreCase = true) &&
-            !effectiveModel.contains("r1", ignoreCase = true) &&
-            !effectiveModel.contains("o1", ignoreCase = true) &&
-            !effectiveModel.contains("o3", ignoreCase = true) &&
-            !effectiveModel.contains("o4", ignoreCase = true)
-        val effort = when {
-            justConsumedSteerInRound -> "high"
-            tierDecision.reasoningEffort == "high" && isFastOrChatModel && stallFuseStreak < 5 && !oscillationDetected && verifyNudges == 0 -> "medium"
-            else -> tierDecision.reasoningEffort
-        }
-        return tierDecision.modelAlias to effort
-    }
+    ): Pair<String, String> = resolveTaskStepEffort(
+        effectiveModel = effectiveModel,
+        strongModelAlias = strongModelAliasProvider(),
+        configuredEffortRaw = deepseekEffortProvider(),
+        round = round,
+        isPureQa = isPureQa,
+        isGameModeOrCanvas = isGameModeOrCanvas,
+        gameStallStreak = gameStallStreak,
+        noChangeStreak = noChangeStreak,
+        stallFuseStreak = stallFuseStreak,
+        oscillationDetected = oscillationDetected,
+        verifyNudges = verifyNudges,
+        justConsumedSteerInRound = justConsumedSteerInRound,
+    )
 
     private enum class RoundBlockerAction { CONTINUE, ESCALATE, RESUMED_HANDOFF, ABORT }
 
@@ -4366,6 +4401,105 @@ class SolGroundedAgent(
         val sameOcr = beforeSnap != null && normBeforeOcr == normAfterOcr
         if (!sameStruct && !sameOcr) return null
         return "\n[防动画伪变化卡死 · 已连续重复 ${repeatCount} 次] 画面仅存在局部动画/特效微变，但页面结构和文字未实质推进！已屏蔽该无效点击。禁止再次重复同一操作；请立刻排查：① 是否有未勾选的「已阅读并同意」协议复选框或授权弹窗；② 是否有遮挡弹窗 `×`；③ 改用看图精确坐标微调偏移 (±35) 或换用顶部搜索/返回切换入口！"
+    }
+
+    /**
+     * Consolidated no-change recovery + L2 Zero-Overhead Miss-Triggered 1:1 Precision Refiner.
+     * Kept outside `execute()` to preserve ample headroom below JVM's 64KB method bytecode limit.
+     */
+    private suspend fun handleNoChangeRecovery(
+        toolName: String,
+        args: JsonObject,
+        displayArgs: String,
+        targetIdLabel: String,
+        actionKey: String,
+        isStatelessNavTool: Boolean,
+        repeatCount: Int,
+        noChangeStreak: Int,
+        beforeSnap: UiSnapshot?,
+        afterSnap: UiSnapshot,
+        diff: UiStateDiff,
+        execResult: ToolExecResult,
+        nextToolIsSafeTypeFollowup: Boolean,
+        modelSupportsVision: Boolean,
+        hasPendingInspectVisual: Boolean,
+        milestoneIndex: Int,
+        lockedScrollEdges: MutableMap<String, Int>,
+        reflexionMemory: SolReflexionMemory,
+        recordScopedDead: (UiSnapshot?, String) -> Unit,
+    ): Pair<SolMeshClient.ChatMessage?, String> {
+        fun fpOf(s: UiSnapshot?): String = if (s == null) "none" else "${s.pkg}|${s.activity}|${s.structuralHash}"
+        var hintAppend = ""
+        var visualMsg: SolMeshClient.ChatMessage? = null
+        if (afterSnap.imeVisible && toolName != "ui_type") {
+            val dismissedIme = runCatching { os.dismissSoftKeyboardIfVisible() }.getOrDefault(false)
+            hintAppend += if (dismissedIme) {
+                "\n⌨️ 软键盘遮挡屏幕下半区 (y≥${afterSnap.imeTopNorm})，已自动收起键盘并刷新画面。"
+            } else {
+                "\n⌨️ 软键盘当前展开并遮挡 y≥${afterSnap.imeTopNorm}..999，若目标按钮被遮挡请先收起键盘或点击上方区域。"
+            }
+        }
+        if (toolName == "ui_click" && !diff.changed) {
+            val clickedQuery = args.str("text").ifBlank { targetIdLabel }
+            if (clickedQuery.isNotBlank()) {
+                val alt = SolPrecisionGroundingEngine.disambiguateElementByText(clickedQuery, afterSnap)
+                if (alt != null && alt.id != args.elementId("id")) {
+                    hintAppend += "\n[首轮精校建议] 刚才点击未触发变化，当前实时画面最匹配候选：#${alt.id}「${alt.displayName.take(20)}」${alt.bounds.compactString()}，可优先点此元素或换用搜索/滚动。"
+                }
+            }
+            val missedCoord = execResult.tappedCoord
+            if (noChangeStreak == 1 && !nextToolIsSafeTypeFollowup && missedCoord != null &&
+                beforeSnap != null && afterSnap.pkg == beforeSnap.pkg &&
+                !hasPendingInspectVisual
+            ) {
+                val (tx, ty) = missedCoord
+                if (modelSupportsVision) {
+                    val patch = runCatching { os.captureCropRefinePatch(tx, ty, 280) }.getOrNull()
+                    if (patch != null) {
+                        visualMsg = SolMeshClient.ChatMessage(
+                            role = "user",
+                            content = "[自动 1:1 局部高清精校] 刚才点击 ($tx,$ty) 后画面未变化，已自动附上该点周边 280×280 原图高清局部，请精确微调坐标或改点正确控件。",
+                            imageBase64Png = patch.first,
+                            imageMime = patch.second,
+                        )
+                    }
+                } else {
+                    val localOcr = runCatching {
+                        os.inspectRegionOcr(
+                            (tx - 110).coerceIn(0, 999),
+                            (ty - 70).coerceIn(0, 999),
+                            (tx + 110).coerceIn(0, 999),
+                            (ty + 70).coerceIn(0, 999),
+                        )
+                    }.getOrDefault("").trim()
+                    if (localOcr.isNotBlank()) {
+                        hintAppend += "\n[自动局部高清 OCR @($tx,$ty)] ${localOcr.take(220)}"
+                    }
+                }
+            }
+        }
+        if (!isStatelessNavTool && ObservedTarget.stopOnNoChange(toolName, repeatCount, noChangeStreak)) {
+            recordScopedDead(beforeSnap, actionKey)
+            execResult.tappedCoord?.let { (x, y) -> os.recordDeadTap(x, y) }
+            reflexionMemory.recordFailure(
+                screenKey = fpOf(beforeSnap),
+                milestoneIndex = milestoneIndex,
+                failedAction = "$toolName(${displayArgs.take(32)})",
+                cause = "no_change_x${maxOf(noChangeStreak, repeatCount)}",
+            )
+            val altLine = alternateControls(afterSnap, args.elementId("id"))
+            hintAppend += "\n[反卡顿即时切换] 连续 ${maxOf(noChangeStreak, repeatCount)} 次操作未产生有效界面变化，已屏蔽当前页面的该无效控件。请立刻换路径：优先使用搜索框、`ui_scroll(find_text=...)`、看图精确坐标 `ui_click(x,y)`、`ui_navigate(\"back\")` 或 `app_open`！$altLine"
+        }
+        if (toolName == "ui_scroll" && (!diff.changed || execResult.scrollState == "AT_EDGE")) {
+            val sDir = args.str("direction").lowercase(Locale.ROOT).ifBlank { "down" }
+            val edgeKey = "${fpOf(afterSnap)}|${afterSnap.frameDHash}|scroll:$sDir"
+            val edgeHits = (lockedScrollEdges[edgeKey] ?: 0) + 1
+            lockedScrollEdges[edgeKey] = edgeHits
+            if (edgeHits >= 2) {
+                hintAppend += "\n[SCROLL_EDGE_REACHED dir=$sDir] 当前列表「$sDir」方向已触底/到顶且内容无变化！禁止继续向「$sDir」滚动。若底部已出现「没有更多」或信息已收集完毕请进入下一步/调用 task_finish；否则请反向滚动、横向切换标签或使用搜索框。"
+            }
+        }
+        return visualMsg to hintAppend
     }
 
     private suspend fun processGameCanvasPostAction(
@@ -6740,7 +6874,7 @@ class SolGroundedAgent(
             append("\n请基于以上真实内容，严格使用用户的语言，用自然对话的口吻直接回复用户：")
         }
 
-        val synthEffort = "low"
+        val synthEffort = resolveSynthesisEffort(deepseekEffortProvider())
         val synthReply = runCatching {
             val rawSynth = invokeLlmWithRetry(
                 modelAlias = modelAlias,
@@ -6851,7 +6985,7 @@ class SolGroundedAgent(
             }
         return ai.sol.next.core.graph.SolHorizonLookaheadPlanner.fromActionPlan(
             goal = explicitGoalText.trim().take(280),
-            hardConstraints = listOf("仅付款需询问用户"),
+            hardConstraints = extractHardConstraints(explicitGoalText),
             rawSteps = horizonSteps,
         )
     }
@@ -6917,17 +7051,22 @@ class SolGroundedAgent(
                         }
                     ai.sol.next.core.graph.SolHorizonLookaheadPlanner.fromActionPlan(
                         goal = goalText.trim().take(280),
-                        hardConstraints = listOf("仅付款需询问用户"),
+                        hardConstraints = extractHardConstraints(goalText),
                         rawSteps = horizonSteps,
                     )
                 }
                 appendLine(horizon.formatCompactPromptDigest(240))
+                val constraints = extractHardConstraints(goalText)
+                if (constraints.size > 1) {
+                    appendLine("硬性执行约束（全程不得违反）：${constraints.joinToString("；")}")
+                }
                 appendLine("必须逐项核验的子目标清单（共 ${checklist.size} 项）：")
                 checklist.forEachIndexed { idx, clause ->
                     val payTag = if (horizon.snapshotSteps().getOrNull(idx)?.requiresPaymentGate == true) " [付款确认门禁]" else ""
                     appendLine("  ${idx + 1}. [ ] $clause$payTag")
                 }
             }
+            appendLine("执行规划方法：第 1 步先明确全局阶段顺序与目标 App；进入 App 后先处理广告/弹窗；每完成一个子目标立即核验页面事实再进入下一项；涉及多阶段或复杂询价/比价/行程时逐项记录真实观察结果。")
             append("完成准则：只有上述全部目标在屏幕或工具返回中核实达成后，才允许调用 task_finish(status=\"done\")；未完成前严禁提前结束或以步数受限为由中止。")
         }.trim()
     }
@@ -7505,12 +7644,69 @@ class SolGroundedAgent(
         return isHighRiskAction("$op $target $value", snap)
     }
 
+    internal fun extractHardConstraints(goal: String): List<String> {
+        val out = linkedSetOf("仅付款需询问用户")
+        if (Regex("""(?:只用|仅用|只能用|全程用)[^，,。；;\n]{0,20}(?:app|应用)""", RegexOption.IGNORE_CASE).containsMatchIn(goal)) {
+            out += "严格仅在指定 App 内查询核验，禁止切网页或凭空编造数据"
+        }
+        if (Regex("""每到.{0,6}(?:住|留)|不是当天(?:就)?来回|住[一二两三\d]+晚""").containsMatchIn(goal)) {
+            out += "按要求的过夜天数与入住退房日期安排，不得排成当天往返"
+        }
+        if (Regex("""询(?:询)?价|问(?:一下|问)?(?:价格|报价)|找(?:个|一家)?商家|联系客服""").containsMatchIn(goal)) {
+            out += "须实际进入商品/商家或客服沟通页完成询价，不可搜完列表就结束"
+        }
+        if (Regex("""比价|对比.*价格|最便宜|最低价""").containsMatchIn(goal)) {
+            out += "须实际对比多家/多平台真实可见价格后再给结论"
+        }
+        return out.toList()
+    }
+
     internal fun extractGoalChecklist(goal: String): List<String> {
         val raw = goal.trim()
         if (raw.length < 6) return emptyList()
-        return CLAUSE_SPLIT_REGEX.split(raw)
+        // 1) Structured numbered execution brief (e.g., multi-city itinerary DAG)
+        val numberedLines = Regex("""(?m)^\s*\d+\.\s+(.+)$""").findAll(raw)
+            .map { it.groupValues[1].trim() }
+            .filter { it.length >= 4 }
+            .toList()
+        if (numberedLines.size >= 2) return numberedLines.take(24)
+
+        // 2) Standard clause splitting + unpunctuated Chinese multi-verb decomposition
+        //    (e.g., "打开淘宝搜索工厂搬运机器人找个商家询询价" -> ["打开淘宝", "搜索工厂搬运机器人", "找个商家询询价"])
+        val baseClauses = CLAUSE_SPLIT_REGEX.split(raw)
             .map { it.trim().trim(',', '，', '、', '。', '!', '！') }
             .filter { c -> c.length >= 3 && !REPORT_FILLER_REGEX.matches(c) }
+        val expanded = mutableListOf<String>()
+        val openSearchSplit = Regex("""^((?:请|帮我|请帮我)?(?:打开|进入|启动)[\p{L}\d._-]{2,14}?)((?:搜索|搜一下|搜|查找|检索|看看|查一下).+)$""")
+        val postSearchSplit = Regex("""^(.{4,32}?)((?:找(?:个|一家|几家|一下)?(?:商家|店铺|店家|客服|老板)|联系(?:商家|客服)|进店|询(?:询)?价|问(?:一下|问)?(?:价格|报价)|比价|对比|筛选|选(?:一个|择)|挑(?:一个|选)|下单|加(?:入)?购|发给|发送给).+)$""")
+        for (clause in baseClauses) {
+            val openMatch = openSearchSplit.matchEntire(clause)
+            if (openMatch != null) {
+                val head = openMatch.groupValues[1].trim()
+                val rest = openMatch.groupValues[2].trim()
+                if (head.length >= 3) expanded += head
+                val tailMatch = postSearchSplit.matchEntire(rest)
+                if (tailMatch != null) {
+                    val mid = tailMatch.groupValues[1].trim()
+                    val tail = tailMatch.groupValues[2].trim()
+                    if (mid.length >= 3) expanded += mid
+                    if (tail.length >= 3) expanded += tail
+                } else if (rest.length >= 3) {
+                    expanded += rest
+                }
+            } else {
+                val tailMatch = postSearchSplit.matchEntire(clause)
+                if (tailMatch != null) {
+                    val mid = tailMatch.groupValues[1].trim()
+                    val tail = tailMatch.groupValues[2].trim()
+                    if (mid.length >= 3) expanded += mid
+                    if (tail.length >= 3) expanded += tail
+                } else {
+                    expanded += clause
+                }
+            }
+        }
+        return expanded.distinct()
     }
 
     internal fun findUnverifiedChecklistClause(clauses: List<String>, combinedProof: String): String? {
@@ -7529,6 +7725,7 @@ class SolGroundedAgent(
                 "电量", "电池", "存储", "内存", "蓝牙", "深色", "亮度", "音量", "闹钟", "倒计时", "日程", "联系人",
                 "搜索", "发送", "恢复", "飞书", "微信", "企微", "对比", "比价", "汇总", "统计", "分类", "筛选",
                 "排序", "收藏", "点赞", "评论", "关注", "加购", "下单", "预约", "订座", "翻译", "保存", "导出", "删除",
+                "询价", "询询价", "问价", "报价", "商家", "客服", "大交通", "小交通", "住宿", "酒店", "吃饭", "美食",
             ).filter { clause.contains(it) }
             if (keyTokens.isNotEmpty() && keyTokens.none { SolGoalGraphEngine.matchesKeywordWithSynonyms(it, proofLower) }) {
                 return clause
@@ -9651,12 +9848,17 @@ class SolGroundedAgent(
         runCatching {
             val p = this[key]?.jsonPrimitive ?: return@runCatching null
             val rawDouble = p.doubleOrNull ?: p.contentOrNull?.trim()?.toDoubleOrNull() ?: return@runCatching null
+            if (!rawDouble.isFinite()) return@runCatching null
             val norm = when {
                 rawDouble > 0.0 && rawDouble <= 1.0 && !p.content.equals("1") ->
                     kotlin.math.round(rawDouble * 999.0).toInt()
-                rawDouble > 999.0 && dimPx > 999 ->
+                // 0..1000 normalized edge (e.g. Qwen-VL / Gemini 1000 = right/bottom edge) must clamp to 999,
+                // never be divided by raw display height (e.g. 1000/2400 -> 416!).
+                rawDouble > 999.0 && rawDouble <= 1000.5 ->
+                    999
+                rawDouble > 1000.5 && dimPx > 1000 ->
                     kotlin.math.round((rawDouble / dimPx.toDouble()) * 999.0).toInt()
-                rawDouble > 999.0 && rawDouble <= 1280.0 ->
+                rawDouble > 1000.5 && rawDouble <= 1280.0 ->
                     kotlin.math.round((rawDouble / 1280.0) * 999.0).toInt()
                 else ->
                     kotlin.math.round(rawDouble).toInt()

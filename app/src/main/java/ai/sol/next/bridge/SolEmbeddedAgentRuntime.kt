@@ -442,6 +442,23 @@ class SolEmbeddedAgentRuntime(
                         val ans = workbench.askUserDirect(q, opts)
                         true to ans
                     }
+                    "sol_web_search" -> {
+                        val query = args["query"]?.jsonPrimitive?.contentOrNull.orEmpty().trim()
+                        val maxResults = (args["max_results"]?.jsonPrimitive?.intOrNull ?: 5).coerceIn(1, 8)
+                        if (query.isBlank()) return@runBlocking false to "Missing required parameter: query"
+                        turn?.onStatus?.invoke("联网检索：$query…")
+                        val res = workbench.webSearchDirect(query, maxResults)
+                        turn?.onLog?.invoke("🌐 联网检索：${query.take(60)}")
+                        true to res
+                    }
+                    "sol_web_fetch" -> {
+                        val url = args["url"]?.jsonPrimitive?.contentOrNull.orEmpty().trim()
+                        if (url.isBlank()) return@runBlocking false to "Missing required parameter: url"
+                        turn?.onStatus?.invoke("读取网页内容…")
+                        val res = workbench.webFetchDirect(url)
+                        turn?.onLog?.invoke("📄 抓取网页：${url.take(60)}")
+                        true to res
+                    }
                     else -> false to "Unknown tool: $name"
                 }
             }
@@ -989,7 +1006,8 @@ class SolEmbeddedAgentRuntime(
         ): String = buildString {
             appendLine("You are Sol Next's native full-permission on-device software & productivity assistant.")
             appendLine("Never mention internal runtime names or third-party terminal brands to the user; always speak as Sol Next.")
-            appendLine("Workspace root is the current working directory (projects/, artifacts/, tmp/).")
+            appendLine("Workspace root is the current working directory (projects/, artifacts/, tmp/). You have full shell, file read/write/patch, grep, web search/fetch (`sol_web_search`, `sol_web_fetch`), and device MCP capabilities.")
+            appendLine("For straightforward questions or writing tasks, answer directly and concisely without unnecessary shell calls; for coding, files, scripts, data processing, research, planning, or building software, proactively use your full CLI and MCP tools to inspect, verify, and deliver real artifacts.")
             if (mediaStatus.isNotBlank()) {
                 appendLine("Connected multimodal generation models: $mediaStatus")
                 appendLine("Use MCP tools `sol_generate_image` and `sol_generate_video` whenever creating visual/video assets for software, websites, or user requests.")
@@ -1185,6 +1203,23 @@ class SolEmbeddedAgentRuntime(
                     })
                 },
                 required = listOf("question"),
+            ))
+            add(mcpTool(
+                name = "sol_web_search",
+                description = "Search the live web for up-to-date facts, documentation, news, or references.",
+                props = buildJsonObject {
+                    put("query", buildJsonObject { put("type", "string"); put("description", "Search query") })
+                    put("max_results", buildJsonObject { put("type", "integer"); put("description", "Max results (1-8, default 5)") })
+                },
+                required = listOf("query"),
+            ))
+            add(mcpTool(
+                name = "sol_web_fetch",
+                description = "Fetch and extract clean readable text from a public HTTP/HTTPS webpage URL.",
+                props = buildJsonObject {
+                    put("url", buildJsonObject { put("type", "string"); put("description", "Public http(s) URL") })
+                },
+                required = listOf("url"),
             ))
         }
 

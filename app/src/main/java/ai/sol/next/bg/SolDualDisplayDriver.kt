@@ -3951,9 +3951,9 @@ class SolDualDisplayDriver(
             if (vd != null) {
                 val hit = cachedTree
                 if (hit != null && hit.displayId == vd.displayId) return hit.summary
-                val a11yDump = SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vd.width, vd.height)
+                val a11yDump = SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vd.inputWidth, vd.inputHeight)
                 if (!a11yDump.isNullOrBlank()) return "mode=background_virtual_display\n$a11yDump"
-                return "mode=background_virtual_display display=${vd.displayId} screen=${vd.width}x${vd.height}"
+                return "mode=background_virtual_display display=${vd.displayId} screen=${vd.inputWidth}x${vd.inputHeight}"
             }
             if (isIsolatedPoolSlot) {
                 return "执行失败：当前独立虚拟屏未就绪或已断开，已阻止回退主屏"
@@ -3988,14 +3988,16 @@ class SolDualDisplayDriver(
             }
             refreshTopPackageAsync(vd)
             val top = vd.topPackage()
-            val a11yDump = SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vd.width, vd.height)
+            val vdInW = vd.inputWidth
+            val vdInH = vd.inputHeight
+            val a11yDump = SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vdInW, vdInH)
             if (hasMeaningfulUiTree(a11yDump)) {
                 val base = "mode=background_virtual_display\n$a11yDump"
                 val fused = withTimeoutOrNull(850L) { fuseSparseTreeIfNeeded(base, top) } ?: base
                 cachedTree = CachedTreeEntry(vd.displayId, sig, now, fused)
                 return fused
             }
-            val shellDirectTree = readShellUiTreePruned(vd.displayId, vd.width, vd.height, vd)
+            val shellDirectTree = readShellUiTreePruned(vd.displayId, vdInW, vdInH, vd)
             if (hasMeaningfulUiTree(shellDirectTree)) {
                 val base = "mode=background_virtual_display\n$shellDirectTree"
                 val fused = withTimeoutOrNull(850L) { fuseSparseTreeIfNeeded(base, top) } ?: base
@@ -4053,11 +4055,13 @@ class SolDualDisplayDriver(
     private suspend fun readVirtualDisplaySummarySuspend(vd: SolVirtualDisplay): String {
         val top = vd.topPackage()
         if (top.isNotBlank()) onVirtualStateChanged(true, top)
-        val a11yDump = SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vd.width, vd.height)
+        val vdInW = vd.inputWidth
+        val vdInH = vd.inputHeight
+        val a11yDump = SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vdInW, vdInH)
         if (hasMeaningfulUiTree(a11yDump)) {
             return fuseSparseTreeIfNeeded("mode=background_virtual_display\n$a11yDump", top)
         }
-        val shellDirectTree = readShellUiTreePruned(vd.displayId, vd.width, vd.height, vd)
+        val shellDirectTree = readShellUiTreePruned(vd.displayId, vdInW, vdInH, vd)
         if (hasMeaningfulUiTree(shellDirectTree)) {
             return fuseSparseTreeIfNeeded("mode=background_virtual_display\n$shellDirectTree", top)
         }
@@ -4527,8 +4531,10 @@ class SolDualDisplayDriver(
         if (isLegacyFocusStealingVd(vd.displayId)) {
             if (!isGameOnVirtualDisplay(vd)) {
                 val a11y = SolOsAccessibilityService.instance
-                val px = ((xNorm.coerceIn(0, 999) * (vd.width - 1).coerceAtLeast(1)) / 999.0).roundToInt()
-                val py = ((yNorm.coerceIn(0, 999) * (vd.height - 1).coerceAtLeast(1)) / 999.0).roundToInt()
+                val inW = vd.inputWidth.coerceAtLeast(2)
+                val inH = vd.inputHeight.coerceAtLeast(2)
+                val px = ((xNorm.coerceIn(0, 999) * (inW - 1)) / 999.0).roundToInt()
+                val py = ((yNorm.coerceIn(0, 999) * (inH - 1)) / 999.0).roundToInt()
                 val pureDispatched = (a11y?.performPureActionClickAtCoordOnDisplay(vd.displayId, xNorm, yNorm, longPress = longPress) != null) ||
                     (vd.performNodeAction(
                         "$px,$py",
@@ -4549,16 +4555,25 @@ class SolDualDisplayDriver(
         }
     }
 
-    private suspend fun tapVdPxImeSafe(vd: SolVirtualDisplay, px: Int, py: Int): Boolean {
+    private suspend fun tapVdPxImeSafe(
+        vd: SolVirtualDisplay,
+        px: Int,
+        py: Int,
+        longPress: Boolean = false,
+        durationMs: Long = 750L,
+    ): Boolean {
         if (isLegacyFocusStealingVd(vd.displayId)) {
             if (!isGameOnVirtualDisplay(vd)) {
-                val w = vd.width.coerceAtLeast(2)
-                val h = vd.height.coerceAtLeast(2)
+                val w = vd.inputWidth.coerceAtLeast(2)
+                val h = vd.inputHeight.coerceAtLeast(2)
                 val xNorm = ((px.toDouble() / (w - 1)) * 999.0).roundToInt().coerceIn(0, 999)
                 val yNorm = ((py.toDouble() / (h - 1)) * 999.0).roundToInt().coerceIn(0, 999)
                 val a11y = SolOsAccessibilityService.instance
-                val pureDispatched = (a11y?.performPureActionClickAtCoordOnDisplay(vd.displayId, xNorm, yNorm, longPress = false) != null) ||
-                    (vd.performNodeAction("$px,$py", SolShellUiTree.ACTION_CLICK_AT_COORD) == 1)
+                val pureDispatched = (a11y?.performPureActionClickAtCoordOnDisplay(vd.displayId, xNorm, yNorm, longPress = longPress) != null) ||
+                    (vd.performNodeAction(
+                        "$px,$py",
+                        if (longPress) SolShellUiTree.ACTION_LONG_CLICK_AT_COORD else SolShellUiTree.ACTION_CLICK_AT_COORD,
+                    ) == 1)
                 if (pureDispatched) {
                     vd.requestImmediateFrame()
                     return true // Accepted. Lack of visual change never authorizes a second dispatch.
@@ -4567,7 +4582,11 @@ class SolDualDisplayDriver(
             awaitDisplay0TypingPauseIfLegacyVd(vd.displayId)
         }
         if (activeVirtualDisplay() !== vd || vd.isSecureProtected) return false
-        return vd.injectTapPx(px, py)
+        return if (longPress) {
+            vd.injectLongPressPx(px, py, durationMs)
+        } else {
+            vd.injectTapPx(px, py)
+        }
     }
 
     private suspend fun submitAfterTypeOnDisplay(
@@ -6650,7 +6669,7 @@ class SolDualDisplayDriver(
 
                 // Rich Shell UiAutomation pruned tree fallback when Accessibility service is temporarily unavailable or returned empty tree
                 if ((snap == null || (snap.elements.isEmpty() && !snap.isGameOrCanvas)) && helperHub.connected.value) {
-                    val (rw, rh, _) = if (vd != null) Triple(vd.width, vd.height, vd.dpi) else resolveVirtualDisplayMetrics()
+                    val (rw, rh, _) = if (vd != null) Triple(vd.inputWidth, vd.inputHeight, vd.dpi) else resolveVirtualDisplayMetrics()
                     val shellSummary = readShellUiTreePruned(displayId, rw, rh, vd)
                     shellSource = !shellSummary.isNullOrBlank()
                     val elements = if (shellSource) shellExpandedElementsByDisplay[displayId].orEmpty() else emptyList()
@@ -6709,16 +6728,28 @@ class SolDualDisplayDriver(
             if (cap != null) {
                 val (bmp, shouldRecycle) = cap
                 try {
+                    val liveAuth = vd?.viewportFlow?.value?.takeIf { it.inputWidth > 0 && it.inputHeight > 0 }
+                        ?.let { it.inputWidth to it.inputHeight }
+                        ?: if (explicitW != null && explicitH != null && explicitW > 0 && explicitH > 0) explicitW to explicitH
+                        else a11y?.inputDisplaySize(displayId)?.takeIf { it.first > 0 && it.second > 0 }
+                    val (resolvedW, resolvedH) = ai.sol.next.os.TouchAdaptationPolicy.resolveSnapshotInputSize(
+                        snapWidth = snap?.widthPx ?: 0,
+                        snapHeight = snap?.heightPx ?: 0,
+                        authoritativeWidth = liveAuth?.first,
+                        authoritativeHeight = liveAuth?.second,
+                        bitmapWidth = bmp.width,
+                        bitmapHeight = bmp.height,
+                    )
                     val base = (snap ?: ai.sol.next.core.agent.UiSnapshot(
                         snapshotId = android.os.SystemClock.uptimeMillis(),
                         displayId = displayId,
                         mode = mode,
                         pkg = fgPkgNow,
-                        widthPx = bmp.width,
-                        heightPx = bmp.height,
+                        widthPx = resolvedW,
+                        heightPx = resolvedH,
                     )).let { s ->
-                        if (bmp.width > 0 && bmp.height > 0 && (s.widthPx <= 0 || s.heightPx <= 0 || (bmp.width > bmp.height) != (s.widthPx > s.heightPx))) {
-                            s.copy(widthPx = bmp.width, heightPx = bmp.height)
+                        if (s.widthPx != resolvedW || s.heightPx != resolvedH) {
+                            s.copy(widthPx = resolvedW, heightPx = resolvedH)
                         } else {
                             s
                         }
@@ -6917,8 +6948,11 @@ class SolDualDisplayDriver(
             val peeked = a11y?.peekGroundedHandle(targetDisp,id)
             if (a11y != null && peeked != null && source.shell[id]==null) {
                 val actual=peeked.element
+                // Allow tiny sub-layout animation jitter (<= 16 norm units) on identical controls and click
+                // the live fresh center instead of falsely rejecting dynamic lists/banners as stale!
                 if (expected.label!=actual.label || expected.resourceId!=actual.resourceId ||
-                    expected.className!=actual.className || expected.bounds!=actual.bounds) return@withContext blocked()
+                    expected.className!=actual.className ||
+                    expected.bounds.centerDistanceTo(actual.bounds) > 16) return@withContext blocked()
                 val peekLabel = peeked.element.label
                 if (isGameVd && vd != null) {
                     val (cx,cy)=a11y.liveGroundedCenter(targetDisp,id,peeked) ?: return@withContext blocked()
@@ -7022,15 +7056,7 @@ class SolDualDisplayDriver(
                         if (!sameScreen() || clickOrigin!==source ||
                             a11y.liveGroundedCenter(targetDisp,id,peeked,centerPx)==null) return@withContext blocked()
                         val ok = if (vd != null) {
-                            if (longPress) {
-                                val cn = attempt.centerNorm ?: (
-                                    ((centerPx.first.coerceIn(0, (vd.width - 1).coerceAtLeast(1)).toDouble() / (vd.width - 1).coerceAtLeast(1)) * 999.0).roundToInt().coerceIn(0, 999) to
-                                        ((centerPx.second.coerceIn(0, (vd.height - 1).coerceAtLeast(1)).toDouble() / (vd.height - 1).coerceAtLeast(1)) * 999.0).roundToInt().coerceIn(0, 999)
-                                    )
-                                tapVdCoordImeSafe(vd, cn.first, cn.second, longPress = true, durationMs = lpDur)
-                            } else {
-                                tapVdPxImeSafe(vd, centerPx.first, centerPx.second)
-                            }
+                            tapVdPxImeSafe(vd, centerPx.first, centerPx.second, longPress = longPress, durationMs = lpDur)
                         } else {
                             if (longPress) a11y.performLongPressPx(centerPx.first.toFloat(), centerPx.second.toFloat(), lpDur, targetDisp)
                             else a11y.performTapPx(centerPx.first, centerPx.second, targetDisp)
@@ -7078,17 +7104,42 @@ class SolDualDisplayDriver(
                     if(ok)GroundedClickSafety.PENDING else "执行失败：点击 #$id 未受理。",
                     method=if(ok)"accepted_pending_verification" else "shell_handle_failed",tappedCoord=nx to ny)
             }
-            // A visual-only element can use a known, unchanged frame on its originating display.
-            if (expected.fromOcr && vd!=null && source.signature.isNotBlank() &&
-                android.os.SystemClock.uptimeMillis()-source.captured in 0L..5000L &&
-                vd.currentFrameSignature()==source.signature && sameScreen() && source===clickOrigin) {
-                val nx=expected.bounds.centerX
-                val ny=expected.bounds.centerY
-                val ok=if(longPress) vd.injectLongPressNorm(nx,ny,lpDur) else vd.injectTapNorm(nx,ny)
-                if(ok)recordActionDispatched(vd)
-                return@withContext ai.sol.next.core.agent.GroundedActionResult(ok,
-                    if(ok)GroundedClickSafety.PENDING else "执行失败：视觉点击未受理。",
-                    method=if(ok)"accepted_pending_verification" else "visual_handle_failed",tappedCoord=nx to ny)
+            // A visual-only OCR element can dispatch calibrated pixel taps on BOTH Virtual Display
+            // (frame-signature verified) AND Main Display (fresh same-package Accessibility gesture).
+            val ocrFresh = expected.fromOcr &&
+                android.os.SystemClock.uptimeMillis() - source.captured in 0L..5000L &&
+                sameScreen() && source === clickOrigin
+            if (ocrFresh && vd != null && source.signature.isNotBlank() &&
+                vd.currentFrameSignature() == source.signature) {
+                val nx = expected.bounds.centerX
+                val ny = expected.bounds.centerY
+                val ok = if (longPress) vd.injectLongPressNorm(nx, ny, lpDur) else vd.injectTapNorm(nx, ny)
+                if (ok) recordActionDispatched(vd)
+                return@withContext ai.sol.next.core.agent.GroundedActionResult(
+                    ok,
+                    if (ok) GroundedClickSafety.PENDING else "执行失败：视觉点击未受理。",
+                    method = if (ok) "accepted_pending_verification" else "visual_handle_failed",
+                    tappedCoord = nx to ny,
+                )
+            }
+            if (ocrFresh && vd == null && a11y != null) {
+                val nx = expected.bounds.centerX.coerceIn(0, 999)
+                val ny = expected.bounds.centerY.coerceIn(0, 999)
+                val px = (nx * (source.width - 1).coerceAtLeast(1) / 999.0).roundToInt()
+                val py = (ny * (source.height - 1).coerceAtLeast(1) / 999.0).roundToInt()
+                val ok = if (longPress) {
+                    a11y.performLongPressPx(px.toFloat(), py.toFloat(), lpDur, targetDisp)
+                } else {
+                    a11y.performTapPx(px, py, targetDisp)
+                }
+                if (ok) recordActionDispatched(null)
+                return@withContext ai.sol.next.core.agent.GroundedActionResult(
+                    ok,
+                    if (ok) GroundedClickSafety.PENDING else "执行失败：主屏视觉点击未受理。",
+                    method = if (ok) "accepted_pending_verification" else "main_visual_handle_failed",
+                    escalatedToGesture = true,
+                    tappedCoord = nx to ny,
+                )
             }
             return@withContext blocked()
         }

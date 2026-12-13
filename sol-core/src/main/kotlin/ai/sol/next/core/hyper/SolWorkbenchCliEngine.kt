@@ -43,6 +43,7 @@ class SolWorkbenchCliEngine(
     private val miniAppSavePort: ((title: String, icon: String, description: String, html: String) -> String)? = null,
     private val miniAppListPort: (() -> String)? = null,
     private val builderRouteProvider: (() -> SolBuilderModelSelector.SelectedBuilderRoute?)? = null,
+    private val chatCliRouteProvider: (() -> SolBuilderModelSelector.SelectedBuilderRoute?)? = null,
     private val mediaGenPort: (suspend (op: String, prompt: String, sizeOrAspect: String, durationSec: Int, saveAs: String) -> MediaGenToolResult)? = null,
     private val mediaStatusProvider: (() -> String)? = null,
     private val osActionPort: (suspend (op: String, target: String, extra: String) -> String)? = null,
@@ -196,18 +197,20 @@ class SolWorkbenchCliEngine(
 
         val liveTaskContext = runCatching { liveTaskStateProvider?.invoke().orEmpty() }.getOrDefault("")
         val hasLiveBackgroundTask = liveTaskContext.isNotBlank()
-        // 3-Tier Speed & Intelligence Routing:
-        //  Tier 0: Casual chat -> 0 tool schema, fastest active model (<400ms TTFT)
-        //  Tier 1: Fast hybrid tools (task status/steer, quick calc, quick web/media) -> fast active model, zero max-reasoning lag!
-        //  Tier 2: Deep software building / coding / app creation -> dedicated Software Builder Model OR forced strongest model at MAX reasoning!
-        val useToolLoop = allowTools && (
-            shouldEnableWorkbenchTools(userText) ||
-                isSoftwareBuildIntent(userText) ||
-                (hasLiveBackgroundTask && isHybridTaskControlIntent(userText))
-            )
+        // 3-Tier Speed & Full CLI Capability Routing for Chat Mode:
+        //  Tier 0: Pure tiny greetings ("你好"/"hi"/"谢谢") -> zero-overhead 1-turn streaming
+        //  Tier 1: All substantive Chat turns -> full native CLI runtime (shell, fs/patch, grep, web, MCP)
+        //          bound to the user's active chat model & effort, with automatic 9-tool workbench fallback!
+        //  Tier 2: Deep software building / coding / app creation -> dedicated Software Builder Model OR strongest model at MAX reasoning!
+        val useToolLoop = allowTools && !isTrivialSmallTalk(userText)
         val useDeepBuilderModel = useToolLoop && isSoftwareBuildIntent(userText)
         val selectedBuilder = if (useDeepBuilderModel) {
             runCatching { builderRouteProvider?.invoke() }.getOrNull()
+        } else {
+            null
+        }
+        val activeChatCliRoute = if (useToolLoop && !useDeepBuilderModel && imageBase64Png.isNullOrBlank() && imageBatch.isEmpty()) {
+            runCatching { chatCliRouteProvider?.invoke() }.getOrNull()
         } else {
             null
         }
@@ -360,14 +363,15 @@ class SolWorkbenchCliEngine(
             )
         }
 
-        if (useDeepBuilderModel && selectedBuilder != null && nativeAgentPort != null) {
-            onStatus("Sol 原生全权限内核启动中…")
+        val nativeRoute = if (useDeepBuilderModel) selectedBuilder else activeChatCliRoute
+        if (nativeRoute != null && nativeAgentPort != null && imageBase64Png.isNullOrBlank() && imageBatch.isEmpty()) {
+            onStatus(if (useDeepBuilderModel) "Sol 原生全权限内核启动中…" else "Sol 全权限 CLI 引擎运行中…")
             val nativeRes = try {
                 nativeAgentPort.invoke(
                     userText,
                     systemPrompt,
                     history,
-                    selectedBuilder,
+                    nativeRoute,
                     onStatus,
                     onLog,
                     onToken,
@@ -383,22 +387,22 @@ class SolWorkbenchCliEngine(
                 val cleanReply = ai.sol.next.core.net.SolUniversalModelAdapter
                     .stripThinkingTags(nativeRes.reply)
                     .trim()
-                val routeTag = if (selectedBuilder.autoStrongestFallback) {
-                    "Sol 全权限内核 · 自动最强($modelLabel·最高推理)"
-                } else {
-                    "Sol 全权限内核 · 做软件专用($modelLabel)"
+                val routeTag = when {
+                    useDeepBuilderModel && nativeRoute.autoStrongestFallback -> "Sol 全权限内核 · 自动最强($modelLabel·最高推理)"
+                    useDeepBuilderModel -> "Sol 全权限内核 · 做软件专用($modelLabel)"
+                    else -> "Sol 全权限 CLI · ${nativeRoute.label}"
                 }
                 return WorkbenchRunResult(
                     reply = cleanReply.ifBlank { "已完成全权限工作台执行。" },
                     toolLogs = toolLogs + nativeRes.toolLogs,
                     planSteps = planSteps,
                     touchedFiles = (touchedFiles + nativeRes.touchedFiles).toList(),
-                    toolCallsExecuted = nativeRes.toolCallsExecuted.coerceAtLeast(1),
+                    toolCallsExecuted = if (useDeepBuilderModel) nativeRes.toolCallsExecuted.coerceAtLeast(1) else nativeRes.toolCallsExecuted,
                     elapsedMs = ms,
                     routeLabel = routeTag,
                     generatedMedia = generatedMedia + nativeRes.generatedMedia,
-                    usedStrongestAutoFallback = selectedBuilder.autoStrongestFallback,
-                    builderModelLabel = selectedBuilder.label,
+                    usedStrongestAutoFallback = useDeepBuilderModel && nativeRoute.autoStrongestFallback,
+                    builderModelLabel = nativeRoute.label,
                 )
             }
         }
@@ -1236,6 +1240,16 @@ class SolWorkbenchCliEngine(
             """(进度|跑到哪|执行到哪|做完了吗|怎么样了|后台任务|虚拟屏|纠偏|改一下|换一个|别买|不要买|改成|顺便|暂停|接管|我来操作|继续跑|交回|结果|报告|汇总|再开一个|同时帮我|并行|status|progress|steer|pause|takeover|resume|continue|parallel|report)""",
             RegexOption.IGNORE_CASE,
         )
+
+        private val TRIVIAL_SMALL_TALK_REGEX = Regex(
+            """^(?:你好|您好|哈喽|嗨|在吗|早安|晚安|早上好|晚上好|下午好|谢谢|多谢|感谢|好的|好呀|收到|明白|了解|嗯嗯?|哈哈+|hi|hello|hey|thanks|thank you|ok|okay|yes|no)[!！。.~～？?]*$""",
+            RegexOption.IGNORE_CASE,
+        )
+
+        fun isTrivialSmallTalk(text: String): Boolean {
+            val clean = text.trim()
+            return clean.isEmpty() || (clean.length <= 16 && TRIVIAL_SMALL_TALK_REGEX.matches(clean))
+        }
 
         fun shouldEnableWorkbenchTools(text: String): Boolean {
             val clean = text.trim()

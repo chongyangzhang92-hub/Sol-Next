@@ -5,6 +5,7 @@
 
 package ai.sol.next.bg
 
+import ai.sol.next.os.ComplexTouchGeometry
 import ai.sol.next.os.VirtualInputProfile
 import ai.sol.next.canvas.SolPointerEvents
 import ai.sol.next.core.graph.MultiTouchPoint
@@ -211,6 +212,12 @@ class SolVirtualDisplay(
 
     /** Current active render/input height (always identical between preview frames and touch injection). */
     val height: Int get() = currentViewport().logicalHeight
+
+    /** Authoritative InputDispatcher logical width (differs from [width] on rotated letterboxed tiers). */
+    val inputWidth: Int get() = currentViewport().inputWidth
+
+    /** Authoritative InputDispatcher logical height (differs from [height] on rotated letterboxed tiers). */
+    val inputHeight: Int get() = currentViewport().inputHeight
 
     /** Human-readable 1:1 native screen spec badge (e.g. `1080×2400 · 420dpi`). */
     val nativeSpecLabel: String get() = "${width}×${height} · ${dpi}dpi"
@@ -2473,25 +2480,57 @@ class SolVirtualDisplay(
 
     /** Multi-touch 2-finger pinch/zoom centered at normalized `(cxNorm, cyNorm)` with `scale` (>1 zoom-in, <1 zoom-out). */
     fun injectPinchNorm(cxNorm: Int, cyNorm: Int, scale: Float, durationMs: Long = 320L): Boolean {
-        if (destroyed) return false
+        if (destroyed || removedBySystem.get() || isSecureProtected) return false
         notifyActivityInteraction()
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
+        if (vp.inputWidth < 64 || vp.inputHeight < 64) return false
+        val cxF = (cxNorm.coerceIn(0, 999).toDouble() * (vp.inputWidth - 1) / 999.0).toFloat()
+        val cyF = (cyNorm.coerceIn(0, 999).toDouble() * (vp.inputHeight - 1) / 999.0).toFloat()
+        val clampedScale = safeFinite(scale, 0.25f, 4.0f, 1.0f)
+        val duration = durationMs.coerceIn(140L, 2_500L)
+        val correction = inputMap(vp, VirtualInputProfile.Kind.MULTI)
+        val timedPlan = ComplexTouchGeometry.buildPinchPlan(
+            cx = cxF,
+            cy = cyF,
+            width = vp.inputWidth,
+            height = vp.inputHeight,
+            requestedScale = clampedScale,
+            durationMs = duration,
+            settleMs = 28L,
+            anchorMs = 12L,
+            staggerUpMs = 10L,
+        ) { rx, ry ->
+            correction?.point(rx, ry) ?: (rx to ry)
+        }
+        if (timedInputAvailable && timedPlan != null) {
+            val paths = listOf(
+                SolTouchTimeline.Path(timedPlan.finger0.map { SolTouchTimeline.Point(it.x, it.y, it.atMs) }),
+                SolTouchTimeline.Path(timedPlan.finger1.map { SolTouchTimeline.Point(it.x, it.y, it.atMs) }),
+            )
+            val encoded = SolTouchTimeline.encode(SolTouchTimeline.Plan(vp.rotation, paths))
+            if (encoded != null && !destroyed && !removedBySystem.get() && liveInputViewport() == vp) {
+                val visualTracks = paths.map { p ->
+                    val pts = p.points.map { pt ->
+                        MultiTouchPoint(pointerNorm(pt.x, vp.inputWidth), pointerNorm(pt.y, vp.inputHeight), pt.time)
+                    }
+                    MultiTouchTrack(pts.first().x, pts.first().y, pts.last().x, pts.last().y, pts.first().atMs, pts.last().atMs, pts)
+                }
+                return dispatchPointer({ SolPointerEvents.show(displayId, visualTracks) }) {
+                    shell.injectMultiTouch(displayId, encoded, paths.maxOf { it.end }) &&
+                        !destroyed && !removedBySystem.get() && liveInputViewport() == vp
+                }
+            }
+        }
         val cx = normToPx(cxNorm, vp.inputWidth)
         val cy = normToPx(cyNorm, vp.inputHeight)
-        val minDim = minOf(vp.inputWidth, vp.inputHeight).coerceAtLeast(320)
-        val clampedScale = safeFinite(scale, 0.25f, 4.0f, 1.0f)
-        val (startHalf, endHalf) = if (clampedScale >= 1f) {
-            val s0 = (minDim * 0.11f).roundToInt()
-            val s1 = (s0 * clampedScale).roundToInt().coerceIn(s0 + 36, (minDim * 0.44f).roundToInt())
-            s0 to s1
-        } else {
-            val s0 = (minDim * 0.38f).roundToInt()
-            val s1 = (s0 * clampedScale).roundToInt().coerceIn((minDim * 0.08f).roundToInt(), s0 - 36)
-            s0 to s1
-        }
-        val duration = durationMs.coerceIn(140L, 2_500L)
+        val startHalf = timedPlan?.startHalfPx?.roundToInt() ?: (minOf(vp.inputWidth, vp.inputHeight) * 0.11f).roundToInt()
+        val endHalf = timedPlan?.endHalfPx?.roundToInt() ?: (startHalf * clampedScale).roundToInt()
         return dispatchPointer({ showPinch(cx, cy, startHalf, endHalf, duration, vp.inputWidth, vp.inputHeight) }) {
-            shell.injectPinch(displayId, cx, cy, startHalf, endHalf, duration)
+            val live = liveInputViewport()
+            if (vp.inputWidth != live.inputWidth || vp.inputHeight != live.inputHeight) false else {
+                val corrected = inputMap(live, VirtualInputProfile.Kind.MULTI)?.pixels(cx, cy)
+                shell.injectPinch(displayId, corrected?.first ?: cx, corrected?.second ?: cy, startHalf, endHalf, duration)
+            }
         }
     }
 
@@ -2536,20 +2575,35 @@ class SolVirtualDisplay(
         val correction=inputMap(vp,if(tracks.size==1)VirtualInputProfile.Kind.PATH else VirtualInputProfile.Kind.MULTI)
         val paths = tracks.map { track ->
             if (track.points.size > SolTouchTimeline.MAX_POINTS) return false
-            SolTouchTimeline.Path(track.timedPoints().map { point ->
+            val rawTimed = track.timedPoints().map { point ->
                 if (point.x !in 0..999 || point.y !in 0..999) return false
-                val rawX=(point.x.toDouble()*(vp.inputWidth-1)/999.0).toFloat()
-                val rawY=(point.y.toDouble()*(vp.inputHeight-1)/999.0).toFloat()
-                val adjusted=correction?.point(rawX,rawY)
-                SolTouchTimeline.Point(adjusted?.first ?: rawX,adjusted?.second ?: rawY,point.atMs)
-            })
+                val rawX = (point.x.toDouble() * (vp.inputWidth - 1) / 999.0).toFloat()
+                val rawY = (point.y.toDouble() * (vp.inputHeight - 1) / 999.0).toFloat()
+                ComplexTouchGeometry.TimedPoint(rawX, rawY, point.atMs)
+            }
+            val calibratedPoints = if (correction != null) {
+                ComplexTouchGeometry.densifyAndCalibrateTimedPath(
+                    rawPoints = rawTimed,
+                    maxSegmentPx = 84f,
+                    maxPoints = SolTouchTimeline.MAX_POINTS,
+                ) { rx, ry -> correction.point(rx, ry) }
+            } else {
+                rawTimed
+            }
+            SolTouchTimeline.Path(calibratedPoints.map { SolTouchTimeline.Point(it.x, it.y, it.atMs) })
         }
         val encoded = SolTouchTimeline.encode(SolTouchTimeline.Plan(vp.rotation, paths)) ?: return false
         val packet = if (timedInputAvailable) encoded else {
             if (tracks.size > 4 || tracks.any { it.points.isNotEmpty() }) return false
-            tracks.flatMap { t -> listOf(normToPx(t.x1, vp.inputWidth), normToPx(t.y1, vp.inputHeight),
-                normToPx(t.x2, vp.inputWidth), normToPx(t.y2, vp.inputHeight),
-                t.startMs.toInt(), t.endMs.toInt()) }.toIntArray()
+            tracks.flatMap { t ->
+                val sx = normToPx(t.x1, vp.inputWidth)
+                val sy = normToPx(t.y1, vp.inputHeight)
+                val ex = normToPx(t.x2, vp.inputWidth)
+                val ey = normToPx(t.y2, vp.inputHeight)
+                val sCal = correction?.pixels(sx, sy) ?: (sx to sy)
+                val eCal = correction?.pixels(ex, ey) ?: (ex to ey)
+                listOf(sCal.first, sCal.second, eCal.first, eCal.second, t.startMs.toInt(), t.endMs.toInt())
+            }.toIntArray()
         }
         if (destroyed || removedBySystem.get() || isSecureProtected || liveInputViewport() != vp) return false
         notifyActivityInteraction()
@@ -2571,15 +2625,24 @@ class SolVirtualDisplay(
         if (destroyed) return false
         notifyActivityInteraction()
         val vp = currentViewport()
+        val map = inputMap(vp, VirtualInputProfile.Kind.MULTI)
+        fun cal(xNorm: Int, yNorm: Int): Pair<Int, Int> {
+            val px = normToPx(xNorm, vp.inputWidth)
+            val py = normToPx(yNorm, vp.inputHeight)
+            return map?.pixels(px, py) ?: (px to py)
+        }
+        val (jx, jy) = cal(joyAnchorX, joyAnchorY)
+        val (ax1, ay1) = cal(aimMinX, aimMinY)
+        val (ax2, ay2) = cal(aimMaxX, aimMaxY)
         return runCatching {
             shell.startLiveTouch(
                 displayId,
-                normToPx(joyAnchorX, vp.inputWidth),
-                normToPx(joyAnchorY, vp.inputHeight),
-                normToPx(aimMinX, vp.inputWidth),
-                normToPx(aimMaxX, vp.inputWidth),
-                normToPx(aimMinY, vp.inputHeight),
-                normToPx(aimMaxY, vp.inputHeight),
+                jx,
+                jy,
+                minOf(ax1, ax2),
+                maxOf(ax1, ax2),
+                minOf(ay1, ay2),
+                maxOf(ay1, ay2),
             )
         }.onFailure(::handleShellError).getOrDefault(false)
     }
@@ -2600,20 +2663,25 @@ class SolVirtualDisplay(
     ): Boolean {
         if (destroyed) return false
         val vp = currentViewport()
+        val map = inputMap(vp, VirtualInputProfile.Kind.MULTI)
+        fun cal(xNorm: Int, yNorm: Int): Pair<Int, Int> {
+            val px = normToPx(xNorm, vp.inputWidth)
+            val py = normToPx(yNorm, vp.inputHeight)
+            return map?.pixels(px, py) ?: (px to py)
+        }
         val safeVx = safeFinite(aimVxNormPerSec, -4_500f, 4_500f, 0f)
         val safeVy = safeFinite(aimVyNormPerSec, -2_500f, 2_500f, 0f)
         val vxPx = (safeVx / 999f) * vp.inputWidth.coerceAtLeast(1)
         val vyPx = (safeVy / 999f) * vp.inputHeight.coerceAtLeast(1)
-        val fbx = if (fireBtnX in 0..999) normToPx(fireBtnX, vp.inputWidth) else -1
-        val fby = if (fireBtnY in 0..999) normToPx(fireBtnY, vp.inputHeight) else -1
-        val ptx = if (pulseTapX in 0..999) normToPx(pulseTapX, vp.inputWidth) else -1
-        val pty = if (pulseTapY in 0..999) normToPx(pulseTapY, vp.inputHeight) else -1
+        val (jtx, jty) = cal(joyTargetX, joyTargetY)
+        val (fbx, fby) = if (fireBtnX in 0..999 && fireBtnY in 0..999) cal(fireBtnX, fireBtnY) else (-1 to -1)
+        val (ptx, pty) = if (pulseTapX in 0..999 && pulseTapY in 0..999) cal(pulseTapX, pulseTapY) else (-1 to -1)
         return runCatching {
             shell.updateLiveTouch(
                 displayId,
                 joyDown,
-                normToPx(joyTargetX, vp.inputWidth),
-                normToPx(joyTargetY, vp.inputHeight),
+                jtx,
+                jty,
                 aimDown,
                 vxPx,
                 vyPx,
@@ -2648,14 +2716,14 @@ class SolVirtualDisplay(
         val n = minOf(count.coerceIn(0, 5), pointerIds.size, normXs.size, normYs.size, states.size)
         if (n > 0) notifyActivityInteraction()
         val vp = liveInputViewport()
-        val maxX = (vp.inputWidth - 0.001f).coerceAtLeast(0f)
-        val maxY = (vp.inputHeight - 0.001f).coerceAtLeast(0f)
+        val spanX = (vp.inputWidth - 1).coerceAtLeast(0).toFloat()
+        val spanY = (vp.inputHeight - 1).coerceAtLeast(0).toFloat()
         val correction=inputMap(vp,if(n==1)VirtualInputProfile.Kind.PATH else VirtualInputProfile.Kind.MULTI)
         val pxXs = FloatArray(n)
         val pxYs = FloatArray(n)
         for (i in 0 until n) {
-            pxXs[i] = (safeFraction(normXs[i]) * vp.inputWidth).coerceIn(0f, maxX)
-            pxYs[i] = (safeFraction(normYs[i]) * vp.inputHeight).coerceIn(0f, maxY)
+            pxXs[i] = (safeFraction(normXs[i]) * spanX).coerceIn(0f, spanX)
+            pxYs[i] = (safeFraction(normYs[i]) * spanY).coerceIn(0f, spanY)
             correction?.point(pxXs[i],pxYs[i])?.let{ pos-> pxXs[i]=pos.first;pxYs[i]=pos.second }
         }
         val seq = multiTouchSeq.incrementAndGet()
@@ -2691,12 +2759,20 @@ class SolVirtualDisplay(
         if (destroyed) return false
         if (activeMask != 0) notifyActivityInteraction()
         val vp = liveInputViewport()
-        val x0 = normToPx(safeFinite(p0x, 0f, 999f, 0f).roundToInt(), vp.inputWidth)
-        val y0 = normToPx(safeFinite(p0y, 0f, 999f, 0f).roundToInt(), vp.inputHeight)
-        val x1 = normToPx(safeFinite(p1x, 0f, 999f, 0f).roundToInt(), vp.inputWidth)
-        val y1 = normToPx(safeFinite(p1y, 0f, 999f, 0f).roundToInt(), vp.inputHeight)
-        val x2 = if (p2x.isFinite() && p2x >= 0f) normToPx(p2x.roundToInt().coerceIn(0, 999), vp.inputWidth) else -1
-        val y2 = if (p2y.isFinite() && p2y >= 0f) normToPx(p2y.roundToInt().coerceIn(0, 999), vp.inputHeight) else -1
+        val activeCount = Integer.bitCount(activeMask and 0x7)
+        val map = inputMap(vp, if (activeCount <= 1) VirtualInputProfile.Kind.PATH else VirtualInputProfile.Kind.MULTI)
+        fun calNorm(x: Float, y: Float): Pair<Int, Int> {
+            val px = normToPx(safeFinite(x, 0f, 999f, 0f).roundToInt(), vp.inputWidth)
+            val py = normToPx(safeFinite(y, 0f, 999f, 0f).roundToInt(), vp.inputHeight)
+            return map?.pixels(px, py) ?: (px to py)
+        }
+        val (x0, y0) = calNorm(p0x, p0y)
+        val (x1, y1) = calNorm(p1x, p1y)
+        val (x2, y2) = if (p2x.isFinite() && p2x >= 0f && p2y.isFinite() && p2y >= 0f) {
+            calNorm(p2x, p2y)
+        } else {
+            (-1 to -1)
+        }
         return runCatching {
             shell.commitTouchFrame(displayId, activeMask, x0, y0, x1, y1, x2, y2)
             true
@@ -2853,11 +2929,57 @@ class SolVirtualDisplay(
             x2 = fx2,
             y2 = fy2,
             steps = 14,
-            arcRatio = if(fx1==fx2 || fy1==fy2) 0f else 0.03f,
+            arcRatio = if (fx1 == fx2 || fy1 == fy2) 0f else 0.03f,
             maxX = maxX,
             maxY = maxY,
         )
         val points = if (curved != null && curved.size >= 4) curved.size / 2 else 10
+        if (timedInputAvailable) {
+            val vp = liveInputViewport()
+            if (logicalW == vp.inputWidth && logicalH == vp.inputHeight) {
+                val correction = inputMap(vp, VirtualInputProfile.Kind.PATH)
+                val rawTimed = ArrayList<ComplexTouchGeometry.TimedPoint>(points)
+                var prevT = -1L
+                for (i in 0 until points) {
+                    val rx: Float
+                    val ry: Float
+                    if (curved != null && curved.size >= points * 2) {
+                        rx = curved[i * 2].coerceIn(0f, maxX)
+                        ry = curved[i * 2 + 1].coerceIn(0f, maxY)
+                    } else {
+                        val tFrac = i.toFloat() / (points - 1).coerceAtLeast(1)
+                        rx = (fx1 + (fx2 - fx1) * tFrac).coerceIn(0f, maxX)
+                        ry = (fy1 + (fy2 - fy1) * tFrac).coerceIn(0f, maxY)
+                    }
+                    val t = if (i == 0) 0L else ((dur * i) / (points - 1).coerceAtLeast(1)).coerceAtLeast(prevT + 1L)
+                    prevT = t
+                    rawTimed.add(ComplexTouchGeometry.TimedPoint(rx, ry, t))
+                }
+                val calTimed = if (correction != null) {
+                    ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed, 84f, SolTouchTimeline.MAX_POINTS) { rx, ry ->
+                        correction.point(rx, ry)
+                    }
+                } else {
+                    rawTimed
+                }
+                val path = SolTouchTimeline.Path(calTimed.map { SolTouchTimeline.Point(it.x.coerceIn(0f, maxX), it.y.coerceIn(0f, maxY), it.atMs) })
+                val encoded = SolTouchTimeline.encode(SolTouchTimeline.Plan(vp.rotation, listOf(path)))
+                if (encoded != null && !destroyed && !removedBySystem.get() && vp == liveInputViewport()) {
+                    return dispatchPointer({
+                        SolPointerEvents.swipe(
+                            displayId,
+                            pointerNorm(fx1, logicalW),
+                            pointerNorm(fy1, logicalH),
+                            pointerNorm(fx2, logicalW),
+                            pointerNorm(fy2, logicalH),
+                            path.end,
+                        )
+                    }) {
+                        shell.injectMultiTouch(displayId, encoded, path.end) && !destroyed && vp == liveInputViewport()
+                    }
+                }
+            }
+        }
         val xs = IntArray(points)
         val ys = IntArray(points)
         val times = LongArray(points)
@@ -2904,12 +3026,15 @@ class SolVirtualDisplay(
         notifyActivityInteraction()
         if(timedInputAvailable) {
             val correction=inputMap(vp,VirtualInputProfile.Kind.PATH)
-            val path=SolTouchTimeline.Path(anchors.times.indices.map { i->
-                val x=anchors.xs[i].toFloat()
-                val y=anchors.ys[i].toFloat()
-                val adjusted=correction?.point(x,y)
-                SolTouchTimeline.Point(adjusted?.first ?: x,adjusted?.second ?: y,anchors.times[i])
-            })
+            val rawTimed=anchors.times.indices.map { i->
+                ComplexTouchGeometry.TimedPoint(anchors.xs[i].toFloat(),anchors.ys[i].toFloat(),anchors.times[i])
+            }
+            val calibrated=if(correction!=null) {
+                ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed,84f,SolTouchTimeline.MAX_POINTS) { rx,ry->
+                    correction.point(rx,ry)
+                }
+            } else rawTimed
+            val path=SolTouchTimeline.Path(calibrated.map { SolTouchTimeline.Point(it.x,it.y,it.atMs) })
             val plan=SolTouchTimeline.Plan(vp.rotation,listOf(path))
             val packet=SolTouchTimeline.encode(plan) ?: return false
             val markers=path.points.map {pt-> MultiTouchPoint(pointerNorm(pt.x,vp.inputWidth),pointerNorm(pt.y,vp.inputHeight),pt.time) }
@@ -2930,46 +3055,49 @@ class SolVirtualDisplay(
      * keepalive MOVE ticks for [holdMs] -> releases cleanly with `ACTION_UP`.
      */
     fun injectJoystickHoldNorm(cx: Int, cy: Int, tx: Int, ty: Int, holdMs: Long = 800L): Boolean {
-        if (destroyed) return false
+        if (destroyed || removedBySystem.get() || isSecureProtected) return false
         notifyActivityInteraction()
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val inputW = vp.inputWidth.coerceAtLeast(2)
         val inputH = vp.inputHeight.coerceAtLeast(2)
-        val maxX = inputW - 1
-        val maxY = inputH - 1
-        val x0 = normToPx(cx, inputW).toFloat()
-        val y0 = normToPx(cy, inputH).toFloat()
-        val x1 = normToPx(tx, inputW).toFloat()
-        val y1 = normToPx(ty, inputH).toFloat()
-        val totalDur = holdMs.coerceIn(80L, 12_000L)
-        val pushMs = minOf(80L, (totalDur / 3L).coerceAtLeast(24L))
-        val pushSteps = 4
-        val holdSpanMs = (totalDur - pushMs).coerceAtLeast(20L)
-        val holdSteps = (holdSpanMs / 40L).toInt().coerceIn(2, 220)
-        val totalPts = 1 + pushSteps + holdSteps
-        val xs = IntArray(totalPts)
-        val ys = IntArray(totalPts)
-        val times = LongArray(totalPts)
-
-        xs[0] = x0.roundToInt().coerceIn(0, maxX)
-        ys[0] = y0.roundToInt().coerceIn(0, maxY)
-        times[0] = 0L
-
-        for (i in 1..pushSteps) {
-            val u = i.toFloat() / pushSteps.toFloat()
-            xs[i] = (x0 + (x1 - x0) * u).roundToInt().coerceIn(0, maxX)
-            ys[i] = (y0 + (y1 - y0) * u).roundToInt().coerceIn(0, maxY)
-            times[i] = (pushMs * i) / pushSteps
+        val maxX = (inputW - 1).toFloat()
+        val maxY = (inputH - 1).toFloat()
+        val x0 = (cx.coerceIn(0, 999).toDouble() * maxX / 999.0).toFloat()
+        val y0 = (cy.coerceIn(0, 999).toDouble() * maxY / 999.0).toFloat()
+        val x1 = (tx.coerceIn(0, 999).toDouble() * maxX / 999.0).toFloat()
+        val y1 = (ty.coerceIn(0, 999).toDouble() * maxY / 999.0).toFloat()
+        val correction = inputMap(vp, VirtualInputProfile.Kind.PATH)
+        val traj = ComplexTouchGeometry.buildJoystickTrajectory(
+            x0 = x0,
+            y0 = y0,
+            x1 = x1,
+            y1 = y1,
+            holdMs = holdMs,
+            maxX = maxX,
+            maxY = maxY,
+        ) { rx, ry ->
+            correction?.point(rx, ry) ?: (rx to ry)
         }
-        val rimX = x1.roundToInt().coerceIn(0, maxX)
-        val rimY = y1.roundToInt().coerceIn(0, maxY)
-        for (j in 1..holdSteps) {
-            val idx = pushSteps + j
-            // Alternate 0/+0px exact rim hold with steady keepalive timestamps until final release.
-            xs[idx] = rimX
-            ys[idx] = rimY
-            times[idx] = pushMs + (holdSpanMs * j) / holdSteps
+        if (timedInputAvailable && traj.size >= 2) {
+            val path = SolTouchTimeline.Path(traj.map { SolTouchTimeline.Point(it.x, it.y, it.atMs) })
+            val encoded = SolTouchTimeline.encode(SolTouchTimeline.Plan(vp.rotation, listOf(path)))
+            if (encoded != null && !destroyed && !removedBySystem.get() && vp == liveInputViewport()) {
+                val markers = path.points.map { pt ->
+                    MultiTouchPoint(pointerNorm(pt.x, inputW), pointerNorm(pt.y, inputH), pt.time)
+                }
+                val track = MultiTouchTrack(
+                    markers.first().x, markers.first().y, markers.last().x, markers.last().y,
+                    0L, path.end, markers,
+                )
+                return dispatchPointer({ SolPointerEvents.show(displayId, listOf(track)) }) {
+                    shell.injectMultiTouch(displayId, encoded, path.end) && !destroyed && vp == liveInputViewport()
+                }
+            }
         }
+        val rawTraj = ComplexTouchGeometry.buildJoystickTrajectory(x0, y0, x1, y1, holdMs, maxX, maxY)
+        val xs = IntArray(rawTraj.size) { rawTraj[it].x.roundToInt().coerceIn(0, inputW - 1) }
+        val ys = IntArray(rawTraj.size) { rawTraj[it].y.roundToInt().coerceIn(0, inputH - 1) }
+        val times = LongArray(rawTraj.size) { rawTraj[it].atMs }
         return dispatchStroke(xs, ys, times, inputW, inputH)
     }
 

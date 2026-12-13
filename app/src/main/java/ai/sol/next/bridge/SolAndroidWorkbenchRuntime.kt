@@ -49,27 +49,12 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
         onStatus:(String)->Unit,onLog:(String)->Unit,
         imageBatch:List<ai.sol.next.core.net.SolInputImage> = emptyList(),onToken:(String)->Unit,
     ):SolWorkbenchCliEngine.WorkbenchRunResult {
-        val specialist=allowTools && (SolWorkbenchCliEngine.shouldEnableWorkbenchTools(userText) ||
-            SolWorkbenchCliEngine.isSoftwareBuildIntent(userText) ||
-            SolWorkbenchCliEngine.isHybridTaskControlIntent(userText))
-        val directText=!specialist && allowTools && imageBatch.isEmpty() && imageBase64Png.isNullOrBlank() && userText.length<=24_000 &&
-            app.hasConfiguredModelApi() && embeddedRuntime.isAvailable()
-        if(!directText) return engine.runChatSession(
+        // Chat Mode always gets full native CLI + workbench capabilities (shell, fs/patch, grep,
+        // web search/fetch, MCP tools, mini-app, media & hybrid task bridge) instead of read-only mode.
+        return engine.runChatSession(
             userText=userText,systemBasePrompt=systemBasePrompt,history=history,
             imageBase64Png=imageBase64Png,imageMime=imageMime,allowTools=allowTools,imageBatch=imageBatch,
             onStatus=onStatus,onLog=onLog,onToken=onToken)
-        val start=android.os.SystemClock.elapsedRealtime()
-        val context=buildList {
-            add("system" to systemBasePrompt.take(12_000))
-            history.takeLast(18).forEach { entry->
-                if(entry.role=="user" || entry.role=="assistant")add(entry.role to entry.content.take(1800))
-            }
-        }
-        val evidence=history.takeLast(18).filter { it.role=="assistant" && it.content.length<=1800 }.mapNotNull { it.measuredSource }
-        val reply=SolCodexPlanner(app,measuredHistory=evidence).run(userText,context,false,
-            onEvent={onStatus(ai.sol.next.i18n.SolLabels.show(it))},onText=onToken)
-        return SolWorkbenchCliEngine.WorkbenchRunResult(reply,emptyList(),emptyList(),emptyList(),0,
-            (android.os.SystemClock.elapsedRealtime()-start).coerceAtLeast(1L),"Sol Next")
     }
 
     val embeddedRuntime: SolEmbeddedAgentRuntime by lazy {
@@ -140,6 +125,7 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
                 app.miniAppStore.formatListSummary()
             },
             builderRouteProvider = { resolveActiveBuilderRoute() },
+            chatCliRouteProvider = { resolveActiveChatCliRoute() },
             mediaGenPort = { op, prompt, sizeOrAspect, durationSec, saveAs ->
                 runWorkbenchMediaGen(op, prompt, sizeOrAspect, durationSec, saveAs)
             },
@@ -172,6 +158,25 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
                 }
             },
         )
+    }
+
+    internal suspend fun webSearchDirect(query: String, maxResults: Int = 5): String {
+        val hits = app.deepResearch.quickWebSearch(query, maxResults = maxResults.coerceIn(1, 8))
+        return ai.sol.next.core.frontier.SolDeepResearchEngine.formatQuickSearchContext(hits)
+            .ifBlank { "未检索到「$query」的相关网页结果。" }
+    }
+
+    internal suspend fun webFetchDirect(url: String): String {
+        val clean = url.trim()
+        val lower = clean.lowercase(Locale.ROOT)
+        if (!(lower.startsWith("http://") || lower.startsWith("https://")) ||
+            lower.contains("127.0.0.1") || lower.contains("localhost") ||
+            lower.contains("169.254.") || lower.contains("10.") || lower.contains("192.168.")
+        ) {
+            return "安全拦截：仅允许抓取公开的 http/https 网页链接。"
+        }
+        val text = app.deepResearch.fetchPageExcerpt(clean)
+        return if (text.isNotBlank()) "【$clean】\n${text.take(5_000)}" else "读取网页失败或该地址不支持直接抓取：$clean"
     }
 
     internal suspend fun generateMediaDirect(
@@ -269,6 +274,39 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
             }
         }
         return out.values.toList()
+    }
+
+    /**
+     * Resolves the user's currently active Chat model + reasoning effort as a full-permission
+     * native CLI route so Chat Mode always has full CLI capabilities without software-builder prompts.
+     */
+    fun resolveActiveChatCliRoute(): ai.sol.next.core.hyper.SolBuilderModelSelector.SelectedBuilderRoute? {
+        val snap = runCatching { app.resolvePrimaryRouteSnapshot() }.getOrNull() ?: return null
+        if (snap.baseUrl.isBlank() || snap.model.isBlank()) return null
+        if (snap.apiKey.isBlank() && !snap.allowKeylessLocal) return null
+        val eff = when (app.settings.deepseekEffort.value.trim().lowercase(Locale.ROOT)) {
+            "max", "xhigh", "ultra" -> "max"
+            "high", "deep" -> "high"
+            "medium", "med", "balanced" -> "medium"
+            else -> "low"
+        }
+        val candidate = ai.sol.next.core.hyper.SolBuilderModelSelector.CandidateModel(
+            profileId = "active_chat_cli",
+            displayName = snap.model,
+            baseUrl = snap.baseUrl,
+            modelId = snap.model,
+            apiKey = snap.apiKey,
+            protocol = snap.protocol,
+            allowKeylessLocal = snap.allowKeylessLocal,
+            isBuiltInCharity = snap.isBuiltInCharity,
+        )
+        return ai.sol.next.core.hyper.SolBuilderModelSelector.SelectedBuilderRoute(
+            candidate = candidate,
+            routeSnapshot = snap,
+            effort = eff,
+            autoStrongestFallback = false,
+            capabilityScore = 100,
+        )
     }
 
     /**

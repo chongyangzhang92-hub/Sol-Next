@@ -202,6 +202,12 @@ fun SolCanvasRoot(
     val onboardingSkipped by app.settings.onboardingWirelessSkipped.collectAsState()
     val mandatoryPermsVerified by app.settings.mandatoryPermsVerified.collectAsState()
     val onboardingCompletedOnce by app.settings.onboardingCompletedOnce.collectAsState()
+    val review = ai.sol.next.os.UpgradePermissionReview
+    var updateReview by remember(app) { mutableStateOf(review.pending(app)) }
+    fun finishPermissions() {
+        review.acknowledge(app)
+        updateReview = false
+    }
     var gatePollTick by remember { mutableIntStateOf(0) }
     val permAudit = remember(permissionRefreshTick, gatePollTick, osConnected) {
         ai.sol.next.os.SolPermissionBootstrap.audit(app)
@@ -234,15 +240,17 @@ fun SolCanvasRoot(
     // ONLY core permissions (Microphone + Accessibility) gate mandatory completion; optional
     // Notifications / Calls / Contacts / Overlay / Battery are non-blocking recommendations.
     val corePermsReady = micReady && a11yReady && overlayGateReady && batteryGateReady
-    LaunchedEffect(isSignedIn, corePermsReady, isHarmonySystem, bgConnected, onboardingSkipped) {
-        if (isSignedIn && corePermsReady) {
+    LaunchedEffect(isSignedIn, corePermsReady, isHarmonySystem, bgConnected, onboardingSkipped, updateReview) {
+        if (isSignedIn && corePermsReady && !updateReview) {
             if (!mandatoryPermsVerified) app.settings.setMandatoryPermsVerified(true)
             if ((isHarmonySystem || bgConnected || onboardingSkipped) && !onboardingCompletedOnce) {
                 app.settings.setOnboardingCompletedOnce(true)
             }
         }
     }
-    val startupGateStage = ai.sol.next.os.SolPermissionBootstrap.evaluateStartupGate(
+    val startupGateStage = if (isSignedIn && updateReview) {
+        ai.sol.next.os.SolPermissionBootstrap.StartupGateStage.PERMISSIONS_REQUIRED
+    } else ai.sol.next.os.SolPermissionBootstrap.evaluateStartupGate(
         isSignedIn = isSignedIn,
         runtimeStepGranted = micReady,
         accessibilityGranted = a11yReady,
@@ -255,6 +263,10 @@ fun SolCanvasRoot(
         onboardingCompletedOnce = onboardingCompletedOnce,
     )
     val startupGatePassed = startupGateStage == ai.sol.next.os.SolPermissionBootstrap.StartupGateStage.READY
+
+    LaunchedEffect(startupGatePassed) {
+        if (startupGatePassed) review.acknowledge(app)
+    }
 
     when (startupGateStage) {
         ai.sol.next.os.SolPermissionBootstrap.StartupGateStage.LOGIN_REQUIRED -> {
@@ -294,6 +306,8 @@ fun SolCanvasRoot(
                 currentAccount = userAccount,
                 bgConnected = bgConnected,
                 permAudit = permAudit,
+                updateReview = updateReview,
+                serviceConnected = osConnected,
                 notifGranted = notifReady,
                 callPermsGranted = callPermsReady,
                 isHarmonySystem = isHarmonySystem,
@@ -309,7 +323,8 @@ fun SolCanvasRoot(
                         app.settings.setMandatoryPermsVerified(true)
                     }
                     app.settings.setOnboardingCompletedOnce(true)
-                    app.settings.setOnboardingWirelessSkipped(true)
+                    if (!updateReview) app.settings.setOnboardingWirelessSkipped(true)
+                    finishPermissions()
                     gatePollTick += 1
                 },
                 onSkipWirelessStep = {
@@ -317,7 +332,8 @@ fun SolCanvasRoot(
                         app.settings.setMandatoryPermsVerified(true)
                     }
                     app.settings.setOnboardingCompletedOnce(true)
-                    app.settings.setOnboardingWirelessSkipped(true)
+                    if (!updateReview) app.settings.setOnboardingWirelessSkipped(true)
+                    finishPermissions()
                     gatePollTick += 1
                 },
             )
@@ -333,10 +349,14 @@ fun SolCanvasRoot(
             }
         }
         ai.sol.next.os.SolPermissionBootstrap.StartupGateStage.READY -> {
-            if(isSignedIn && corePermsReady && osConnected && onboardingCompletedOnce &&
+            if(isSignedIn && onboardingCompletedOnce && ((corePermsReady && osConnected) || bgConnected) &&
                 incomingIntent.isNullOrBlank() && pendingDeepLinkConfirm==null &&
                 !pendingScreenRadarConfirm && !app.session.isActiveTaskRunning()) {
-                ai.sol.next.os.AutomaticTouchCheck(app,afterPermissions=true)
+                ai.sol.next.os.AutomaticTouchCheck(
+                    app = app,
+                    afterPermissions = true,
+                    accessibilityReady = corePermsReady && osConnected,
+                )
             }
             SolCanvasWorkspaceRoot(
                 app = app,
