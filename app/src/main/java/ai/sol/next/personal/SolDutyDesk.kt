@@ -34,6 +34,11 @@ class SolDutyDesk private constructor(private val app:SolNextApp) {
         val at:Long,val source:String="template",val fingerprint:String="")
     @Serializable data class State(val config:Config=Config(),val events:List<Event> = emptyList(),val error:String="")
     data class Preview(val draft:String?,val status:String,val matchedKeyword:String?=null)
+    internal data class Match(
+        val preview:Preview,
+        val keywords:List<String> = emptyList(),
+        val blockedInput:Boolean = false,
+    )
     private data class Live(val owner:String,val key:String,val at:Long,val hash:String,val action:Notification.Action)
     private val lock=Any()
     private val json=Json {ignoreUnknownKeys=true}
@@ -63,13 +68,21 @@ class SolDutyDesk private constructor(private val app:SolNextApp) {
         mutable.value=next
     }
     fun bind(service:NotificationListenerService?) {listener=service}
+    /** User-opened picker over local inbox history only. Never returns a draft or reply handle. */
+    internal fun followUpReplies(account: String, item: AssistantFollowUps.Item, now: Long): List<AssistantFollowUps.Candidate> =
+        synchronized(lock) {
+            reload()
+            check(!unreadable && account.isNotBlank() && owner == account && identity() == account)
+            mutable.value.events.mapNotNull { AssistantFollowUps.fromEvent(item,it,now) }
+                .distinctBy { it.eventKey }.sortedByDescending { it.at }
+        }
     fun targets():List<Target> = listener?.activeNotifications.orEmpty().mapNotNull {sbn->
         val target=target(sbn)
         if(replyAction(sbn)!=null && target.conversation.isNotBlank())target else null
     }.distinct()
     fun configure(config:Config,confirmedAuto:Boolean=false)=synchronized(lock) {
         reload()
-        require(config.rules.size<=50 && config.rules.all {it.keyword.isNotBlank() && it.answer.isNotBlank() && it.answer.length<=500})
+        require(validRules(config.rules))
         require(config.startMinute in 0..1439 && config.endMinute in 1..1440)
         if(config.enabled)require(config.target?.let {it.pkg.isNotBlank() && it.userKey.isNotBlank() && it.notificationKey.isNotBlank() && it.conversation.isNotBlank()}==true)
         if(config.autoUntilMs>System.currentTimeMillis()) {
@@ -203,13 +216,19 @@ class SolDutyDesk private constructor(private val app:SolNextApp) {
             val p=it.split("=>",limit=2);require(p.size==2 && p.all {s->s.isNotBlank()})
             Rule(p[0].trim(),p[1].trim())
         }.toList()
-        fun preview(rules:List<Rule>,text:String):Preview {
-            if(sensitive.containsMatchIn(text) || redact(text)!=text)return Preview(null,"human")
+        internal fun validRules(rules:List<Rule>) = rules.size<=50 &&
+            rules.all { it.keyword.isNotBlank() && it.answer.isNotBlank() && it.answer.length<=500 }
+        fun preview(rules:List<Rule>,text:String):Preview = inspect(rules,text).preview
+        /** Shared by real notifications and local replay. Blocked input leaves no sample text or keywords. */
+        internal fun inspect(rules:List<Rule>,text:String):Match {
+            if(sensitive.containsMatchIn(text) || redact(text)!=text)return Match(Preview(null,"human"),blockedInput=true)
             val matched=rules.filter {text.contains(it.keyword,ignoreCase=true)}
-            if(matched.size!=1)return Preview(null,if(matched.isEmpty())"unmatched" else "ambiguous")
+            if(matched.isEmpty())return Match(Preview(null,"unmatched"))
+            if(matched.size>1)return Match(Preview(null,"ambiguous"),matched.map {it.keyword}.sorted())
             val rule=matched.single()
-            if(sensitive.containsMatchIn(rule.answer) || redact(rule.answer)!=rule.answer)return Preview(null,"human")
-            return Preview(rule.answer,"draft",rule.keyword)
+            val hit=listOf(rule.keyword)
+            if(sensitive.containsMatchIn(rule.answer) || redact(rule.answer)!=rule.answer)return Match(Preview(null,"human"),hit)
+            return Match(Preview(rule.answer,"draft",rule.keyword),hit)
         }
         fun looksLikeOwnReply(incoming:String,reply:String):Boolean {
             if(reply.isBlank())return false

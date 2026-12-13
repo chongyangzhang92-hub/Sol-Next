@@ -6,7 +6,11 @@
 package ai.sol.next.os
 
 import ai.sol.next.SolNextApp
+import ai.sol.next.bg.SlotPreviewPolicy
 import ai.sol.next.canvas.SolCanvasActivity
+import ai.sol.next.canvas.TurnUsageText
+import ai.sol.next.core.net.LiveUsage
+import ai.sol.next.core.net.LiveStats
 import ai.sol.next.core.brain.SolBrainSnapshot
 import ai.sol.next.core.brain.SolDualMindTelemetry
 import ai.sol.next.core.graph.ScreenSnapshot
@@ -58,6 +62,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -159,17 +165,26 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
     private var controlOwner=""
     private var controlSignature=""
     private var controlsJob:Job?=null
-    private val questionDrafts=mutableMapOf<String,String>()
+    private val inputDrafts = CapsuleInputDrafts()
     private var cardBody:ScrollView?=null
     private var cardImeRestoreY:Int?=null
     private var slotPreviewJob:Job?=null
     private var ownedSlotPreview:android.graphics.Bitmap?=null
+    private var ownedSlotTarget:PreviewTarget?=null
+    private var previewRequestGeneration=0L
     private var capsuleSpeech:android.speech.SpeechRecognizer?=null
     private var cardRoot: LinearLayout? = null
     private var cardHeaderGlyph: View? = null
     private var cardHeaderPetView: ai.sol.next.pet.SolStarPetFloatingView? = null
     private var cardTitle: TextView? = null
     private var cardStatus: TextView? = null
+    private var cardUsage: TextView? = null
+    private data class UsageTarget(val owner:String, val turnId:String, val language:String)
+    private var usageOwner:Pair<String,String>?=null
+    private var renderedTurnId:String?=null
+    private var usageTarget:UsageTarget?=null
+    private var usageJob:Job?=null
+    private var usageExpanded=false
     private var cardHideFloatBtn: TextView? = null
     private var cardCloseBtn: TextView? = null
     private var cardOpenAppBtn: TextView? = null
@@ -430,7 +445,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         // Dedicated ultra-low-latency reactive observer for live Display-0 Takeover state + Mid-Task `ask_user` prompts!
         startPlacementObserver()
         controlsJob=scope.launch {
-            combine(app.vscreenPool.snapshot,app.conversations.threads,app.auth.account) { _,_,_ -> Unit }
+            combine(app.vscreenPool.snapshot,app.conversations.threads,app.auth.account,
+                app.conversations.activeThreadId,app.settings.appLanguage) { _,_,_,_,_ -> Unit }
                 .collect { if(!hiddenForCapture) render(currentUiBundle()) }
         }
         takeoverObserveJob = scope.launch {
@@ -451,34 +467,48 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                 var changed=false
                 val saving=power?.isPowerSaveMode==true
                 val visible=expanded && !hiddenForCapture && power?.isInteractive!=false
-                val id=selectedControlSlot;val key=selectedControlKey;val owner=scopeOwner()
-                if(visible && !app.session.appInForeground.value && id!=null && key!=null &&
-                    app.vscreenPool.controlKey(id)==key && app.vscreenPool.snapshot.value.slots.any{it.id==id && !it.isSecureProtected}) {
+                val target = if (visible && selectedControlSlot != null) previewTarget() else null
+                val slot = target?.let { t ->
+                    app.vscreenPool.snapshot.value.slots.firstOrNull {
+                        it.id == t.slot && it.displayId == t.displayId && it.previewEpoch == t.previewEpoch &&
+                            !it.isSecureProtected && (it.contentReady || it.backendMode == "worker_screen")
+                    }
+                }
+                if (slot != null && target?.key != null) {
+                    val generation = previewRequestGeneration
+                    fun stillVisible() = generation == previewRequestGeneration && target == previewTarget()
                     var bitmap:android.graphics.Bitmap?=null
                     try {
                         withContext(Dispatchers.IO) {
-                            val raw=app.vscreenPool.latestSlotBitmapCopy(id) ?: return@withContext null
-                            bitmap=try {
-                                val side=maxOf(raw.width,raw.height)
-                                val cap=if(saving)320 else 480
-                                if(side<=cap)raw else android.graphics.Bitmap.createScaledBitmap(raw,
-                                    (raw.width*cap.toFloat()/side).roundToInt().coerceAtLeast(1),(raw.height*cap.toFloat()/side).roundToInt().coerceAtLeast(1),true)
-                            } finally { if(maxOf(raw.width,raw.height)>(if(saving)320 else 480) && !raw.isRecycled)raw.recycle() }
+                            bitmap=app.vscreenPool.copyCapsulePreview(slot, target.key, if(saving)320 else 480)
                         }
                         val frame=bitmap
-                        if(frame!=null && !frame.isRecycled && !detached && expanded && !hiddenForCapture &&
-                            scopeOwner()==owner && selectedControlSlot==id && selectedControlKey==key && app.vscreenPool.controlKey(id)==key &&
-                            app.vscreenPool.snapshot.value.slots.any{it.id==id && !it.isSecureProtected}) {
-                            val previous=ownedSlotPreview
-                            changed=previous==null || previous.isRecycled || !previous.sameAs(frame)
-                            if(changed) {cardVirtualImg?.setImageBitmap(frame);ownedSlotPreview=frame;bitmap=null}
-                            cardVirtualRow?.visibility=View.VISIBLE
-                            val slot=app.vscreenPool.snapshot.value.slots.firstOrNull{it.id==id}
-                            if(slot!=null) updateSlotPreviewLabel(slot.title,slot.lastStep)
-                            if(changed) previous?.let{old->mainHandler.postDelayed({if(old!==ownedSlotPreview && !old.isRecycled)old.recycle()},100)}
+                        if(stillVisible()) {
+                            if(frame!=null && !frame.isRecycled) {
+                                val previous=ownedSlotPreview
+                                changed=ownedSlotTarget!=target || previous==null || previous.isRecycled || !previous.sameAs(frame)
+                                if(changed) {
+                                    showPreviewFrame(cardVirtualImg,frame)
+                                    ownedSlotPreview=frame
+                                    ownedSlotTarget=target
+                                    bitmap=null
+                                    previous?.let { old -> mainHandler.postDelayed({
+                                        if(old!==ownedSlotPreview && !old.isRecycled) old.recycle()
+                                    },100) }
+                                }
+                                cardVirtualRow?.visibility=View.VISIBLE
+                                app.vscreenPool.snapshot.value.slots.firstOrNull { it.id == slot.id }
+                                    ?.let { updateSlotPreviewLabel(it.title, it.lastStep) }
+                            } else if (ownedSlotTarget != target) releaseSlotPreview()
                         }
                     } catch(cancel:kotlinx.coroutines.CancellationException){throw cancel}
-                    catch(_:Exception){setCardVirtualInfoTextIfChanged("当前画面暂不可用，后台任务继续执行")}
+                    catch(_:Exception){
+                        if(stillVisible()) {
+                            releaseSlotPreview()
+                            setCardVirtualInfoTextIfChanged(dropText("当前画面暂不可用，后台任务继续执行",
+                                "Preview unavailable. Task still running.","Предпросмотр недоступен. Задача продолжается."))
+                        }
+                    }
                     finally { bitmap?.let{if(!it.isRecycled)it.recycle()} }
                 } else releaseSlotPreview()
                 delay(CapsuleDraftPolicy.previewDelay(visible,changed,saving))
@@ -487,12 +517,12 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         frameJob = scope.launch {
             app.session.virtualPhoneFrames.collect { frame ->
                 if (hiddenForCapture || !isModelOrAccountReady() || app.session.appInForeground.value || !app.session.capsuleEnabled.value) return@collect
-                if(selectedControlSlot!=null)return@collect
+                if(expanded && selectedControlSlot!=null)return@collect
                 val valid = frame?.takeIf { !it.isRecycled }
                 val vdOn = app.session.virtualDisplayActive.value
                 if (expanded) {
                     if (vdOn && valid != null) {
-                        runCatching { cardVirtualImg?.setImageBitmap(valid) }
+                        showPreviewFrame(cardVirtualImg,valid)
                         setCardVirtualInfoTextIfChanged("虚拟屏实时画面 · ${friendlyShortPkg(app.session.virtualDisplayTopApp.value)}\n不打扰你当前的屏幕")
                     } else {
                         cardVirtualImg?.setImageDrawable(null)
@@ -507,7 +537,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                             mini.visibility = View.VISIBLE
                             orbRoot?.post { clampOrbX() }
                         }
-                        runCatching { mini.setImageBitmap(valid) }
+                        showPreviewFrame(mini,valid,44,22)
                     } else if (mini.visibility != View.GONE) {
                         mini.visibility = View.GONE
                         mini.setImageDrawable(null)
@@ -531,6 +561,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
     }
 
     private fun cancelOverlayJobs() {
+        clearUsage()
         placementJob?.cancel();placementJob=null
         slotPreviewJob?.cancel();slotPreviewJob=null
         capsuleSpeech?.destroy();capsuleSpeech=null
@@ -576,6 +607,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         cardHeaderPetView = null
         cardTitle = null
         cardStatus = null
+        cardUsage = null
+        renderedTurnId = null
         cardHideFloatBtn = null
         cardCloseBtn = null
         cardOpenAppBtn = null
@@ -600,6 +633,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         cardScreenShareBtn = null
         cardTakeoverBtn = null
         cardTakeoverPresetsRow = null
+        inputDrafts.reset()
         controlRows=null
         questionTabs=null
         cardBody=null
@@ -669,6 +703,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
     fun onDisplayConfigChanged() {
         mainHandler.post {
             if (detached || orbRoot == null) return@post
+            releaseSlotPreview()
             applyOverlayTheme(force = false)
             val sb = safeDisplayBounds()
             orbRoot?.let { root ->
@@ -788,6 +823,10 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         cardRoot?.background = roundedBg(t.cardFill, t.cardBorder, 28)
         cardTitle?.setTextColor(t.ink)
         cardStatus?.setTextColor(t.ink3)
+        cardUsage?.apply {
+            setTextColor(t.ink2)
+            background=roundedBg(t.surfaceSoft,t.surfaceBorder,12)
+        }
         cardCloseBtn?.apply {
             setTextColor(t.ink3)
             background = roundedBg(t.btnNeutralFill, t.cardBorder, 16)
@@ -1134,6 +1173,9 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
     }
 
     private fun render(rawState: UiBundle) {
+        // The overlay can outlive an account. Never relabel a lingering turn after a sign-in change.
+        val latest=app.session.liveTurn.value
+        if(latest!=null && latest.id!=usageOwner?.first)usageOwner=latest.id to app.auth.account.value?.uid.orEmpty()
         val state=rawState.copy(live=rawState.live?.takeIf { it.threadId==app.conversations.activeThread().id },
             snap=droppedSnapshot?.takeIf { droppedTarget?.owner==scopeOwner() } ?: rawState.snap)
         // Always push skin/mood/floatingPetEnabled updates straight into the floating 3D pet view
@@ -1166,7 +1208,9 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         val shouldShow = state.enabled && state.signedIn && !state.inFg &&
             (state.pet.floatingPetEnabled || hasActiveTask)
         if (!shouldShow) {
+            clearUsage()
             expanded = false
+            releaseSlotPreview()
             orbPetView?.setActiveMotion(false)
             cardHeaderPetView?.setActiveMotion(false)
             syncCardFocusability(focusable = false)
@@ -1183,6 +1227,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             if (cardRoot?.visibility != View.VISIBLE) cardRoot?.visibility = View.VISIBLE
             updateCardContent(state)
         } else {
+            clearUsage()
             cardHeaderPetView?.setActiveMotion(false)
             syncCardFocusability(focusable = false)
             if (cardRoot?.visibility != View.GONE) cardRoot?.visibility = View.GONE
@@ -1203,25 +1248,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         lastOrbMiniVisible = showMiniPreview
         if (showMiniPreview && liveFrame != null) {
             if (miniThumb.visibility != View.VISIBLE) miniThumb.visibility = View.VISIBLE
-            val targetW: Int
-            val targetH: Int
-            if (liveFrame.width > liveFrame.height && liveFrame.width > 0) {
-                targetW = dp(44)
-                targetH = dp((44f * liveFrame.height / liveFrame.width).roundToInt().coerceIn(22, 44))
-            } else if (liveFrame.height > 0) {
-                targetH = dp(44)
-                targetW = dp((44f * liveFrame.width / liveFrame.height).roundToInt().coerceIn(22, 44))
-            } else {
-                targetW = dp(24)
-                targetH = dp(44)
-            }
-            val lp = miniThumb.layoutParams
-            if (lp != null && (lp.width != targetW || lp.height != targetH)) {
-                lp.width = targetW
-                lp.height = targetH
-                miniThumb.layoutParams = lp
-            }
-            runCatching { miniThumb.setImageBitmap(liveFrame) }
+            showPreviewFrame(miniThumb,liveFrame,44,22)
         } else if (miniThumb.visibility != View.GONE) {
             miniThumb.visibility = View.GONE
             miniThumb.setImageDrawable(null)
@@ -1231,28 +1258,40 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         val takeover = app.screenTakeover.takeoverState.value
         val progress = state.live?.liveProgress
         val phaseLabel = progress?.phaseLabel?.ifBlank { "执行中" } ?: "执行中"
-        val swarmBadge = ai.sol.next.core.hyper.SolSwarmCoreEngine.telemetry().summaryBadge
-        val activeStyle = active || state.vDisplayActive || activePrompt != null || takeover.active
+        val screens = app.vscreenPool.snapshot.value.slots.filter { app.vscreenPool.controlKey(it.id) != null }
+        val selected = screens.firstOrNull { it.id == selectedControlSlot && app.vscreenPool.controlKey(it.id) == selectedControlKey }
+        val running = screens.count { it.status in setOf("running","waiting_input","waiting_user","human_takeover") }
+        val activeStyle = active || state.vDisplayActive || activePrompt != null || takeover.active || running > 0
         orbPetView?.setActiveMotion(activeStyle)
         if (activeStyle) {
             idleDimAppliedOrPending = false
             mainHandler.removeCallbacks(idleDimRunnable)
             if ((orbPill?.alpha ?: 1f) < 0.99f) orbPill?.alpha = 1f
             label.visibility = View.VISIBLE
-            label.text = when {
-                activePrompt != null -> {
-                    val count=ownedQuestions().size
-                    if(activePrompt.immediateChoice) "选择执行方式 · $count 项待答"
-                    else "$count 项待答 · 点此处理"
-                }
-                active && state.live?.statusHint?.contains("已核验")==true -> state.live.statusHint
-                takeover.active -> "✨ ${takeover.stepLabel.ifBlank { "正在接管 ${takeover.appLabel}" }.take(24)}"
-                active && state.vDisplayActive -> "$phaseLabel · ${friendlyShortPkg(state.vTopApp)}"
-                active -> "⚡ $phaseLabel · $swarmBadge"
-                else -> "虚拟屏 · ${friendlyShortPkg(state.vTopApp)}"
+            val locale = ai.sol.next.i18n.SolI18n.resolveForContext(app,app.settings.appLanguage.value).code
+            val pending = ownedQuestions().size
+            val line = CapsuleSummary.label(locale, pending, running, screens.count { it.status == "done" },
+                screens.size, selected?.humanTakeover ?: (active && app.session.paused.value),
+                progress?.currentStepIndex ?: 0, active, selected?.takeIf { it.status=="running" || it.humanTakeover }?.index)
+            val detail = when {
+                activePrompt != null -> dropText("点按回复","Tap to reply","Ответить")
+                takeover.active -> dropText("接管中","In control","Управление")
+                selected != null -> CapsulePlacement.status(selected.status,locale)
+                active && running==0 -> state.live?.statusHint?.ifBlank { phaseLabel }.orEmpty()
+                state.vDisplayActive -> friendlyShortPkg(state.vTopApp)
+                else -> ""
             }
-            stop.text = if (takeover.active) "归还" else "停止"
-            stop.visibility = View.VISIBLE
+            val next = if (detail.isBlank() || detail == line || selected?.status=="running") line else line+"\n"+detail.take(32)
+            if (label.text.toString() != next) {
+                label.text = next
+                label.contentDescription = next
+                label.post { clampOrbX() }
+            }
+            val canStop = selected?.let { it.status=="running" || it.humanTakeover } ?: (active && selectedControlSlot==null)
+            stop.text = if (takeover.active) dropText("归还","Return","Вернуть")
+                else if (selected != null) "#${selected.index} "+dropText("停","Stop","Стоп")
+                else dropText("停止","Stop","Стоп")
+            stop.visibility = if (takeover.active || canStop && pending==0) View.VISIBLE else View.GONE
         } else {
             label.visibility = View.GONE
             stop.visibility = View.GONE
@@ -1310,8 +1349,9 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             state.live.verifiedResult==true -> dropText("任务已核验完成 · 可查看结果","Task verified · results available","Задача проверена · результат доступен")
             else -> dropText("结果待核验","Results need verification","Результат требует проверки")
         }
-        cardStopBtn?.text = if (takeover.active) "归还控制" else if(selectedControlSlot!=null) "结束此屏" else "结束本任务"
-        cardStopBtn?.visibility = if (active || takeover.active || selectedControlSlot!=null) View.VISIBLE else View.GONE
+        cardStopBtn?.text = if (takeover.active) dropText("归还","Return","Вернуть") else dropText("停止","Stop","Стоп")
+        cardStopBtn?.visibility = if (takeover.active || (selectedStatus?.let { it.status=="running" || it.humanTakeover } ?: active)) View.VISIBLE else View.GONE
+        renderedTurnId=live?.id
         syncInlineAskBox()
         cardWaterChip?.text = if (pet.waterCupsToday > 0) "喝水+1 (${pet.waterCupsToday}/8)" else "喝水+1"
         cardFocusChip?.text = if (pet.isFocusActive) "结束专注" else "25分专注"
@@ -1321,35 +1361,18 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         if(selectedStatus!=null && selectedControlKey!=null) {
             cardVirtualRow?.visibility=View.VISIBLE
             updateSlotPreviewLabel(selectedStatus.title,selectedStatus.lastStep)
-            if(selectedStatus.isSecureProtected) {
-                releaseSlotPreview()
+            val invalid = selectedStatus.isSecureProtected ||
+                (!selectedStatus.contentReady && selectedStatus.backendMode != "worker_screen")
+            if(invalid || ownedSlotTarget == null || ownedSlotTarget != previewTarget()) {
+                if(ownedSlotTarget != null || invalid) releaseSlotPreview()
                 cardVirtualImg?.setImageDrawable(null)
-            } else ownedSlotPreview?.takeIf{!it.isRecycled}?.let{cardVirtualImg?.setImageBitmap(it)}
+                sizePreview(cardVirtualImg, selectedStatus.frameWidth, selectedStatus.frameHeight)
+            } else ownedSlotPreview?.takeIf{!it.isRecycled}?.let{showPreviewFrame(cardVirtualImg,it)}
         } else if (state.vDisplayActive && selectedControlSlot==null) {
             cardVirtualRow?.visibility = View.VISIBLE
             if (liveFrame != null) {
-                cardVirtualImg?.let { img ->
-                    val targetW: Int
-                    val targetH: Int
-                    if (liveFrame.width > liveFrame.height && liveFrame.width > 0) {
-                        targetW = dp(64)
-                        targetH = dp((64f * liveFrame.height / liveFrame.width).roundToInt().coerceIn(28, 64))
-                    } else if (liveFrame.height > 0) {
-                        targetH = dp(64)
-                        targetW = dp((64f * liveFrame.width / liveFrame.height).roundToInt().coerceIn(28, 64))
-                    } else {
-                        targetW = dp(34)
-                        targetH = dp(64)
-                    }
-                    val lp = img.layoutParams
-                    if (lp != null && (lp.width != targetW || lp.height != targetH)) {
-                        lp.width = targetW
-                        lp.height = targetH
-                        img.layoutParams = lp
-                    }
-                }
                 setCardVirtualInfoTextIfChanged("虚拟屏实时画面 · ${friendlyShortPkg(state.vTopApp)}\n不打扰你当前的屏幕")
-                runCatching { cardVirtualImg?.setImageBitmap(liveFrame) }
+                showPreviewFrame(cardVirtualImg,liveFrame)
             } else {
                 cardVirtualImg?.setImageDrawable(null)
                 setCardVirtualInfoTextIfChanged(formatVirtualDisplayCardStatus(state.vTopApp))
@@ -1456,7 +1479,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             setTextColor(t.ink)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            maxLines = 1
+            maxWidth = (service.resources.displayMetrics.widthPixels - dp(218)).coerceIn(dp(76),dp(154))
+            maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
             setPadding(dp(7), 0, dp(6), 0)
         }
@@ -1591,7 +1615,13 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                             pendingSingleTap?.let(mainHandler::removeCallbacks)
                             val singleTapTask = Runnable {
                                 pendingSingleTap = null
+                                val question = ownedQuestions().firstOrNull()
+                                if (question != null && droppedTarget == null) {
+                                    selectedControlSlot=null;selectedControlKey=null;selectedQuestion=question.id
+                                    controlSignature=""
+                                }
                                 expandCard()
+                                cardBody?.post { cardBody?.scrollTo(0,0) }
                             }
                             pendingSingleTap = singleTapTask
                             mainHandler.postDelayed(singleTapTask, SINGLE_TAP_DELAY_MS)
@@ -1663,6 +1693,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         }
         val title = TextView(service).apply {
             text = "Sol Next"
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
             setTextColor(t.ink)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             typeface = Typeface.DEFAULT_BOLD
@@ -1670,8 +1702,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         val status = TextView(service).apply {
             text = "随时待命"
             setTextColor(t.ink3)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-            maxLines = 1
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
         }
         titleCol.addView(title)
@@ -1691,7 +1723,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             }
         }
         val openAppBtn = TextView(service).apply {
-            text = "进入"
+            text = dropText("进入","Open","В чат")
             setTextColor(t.blueChipText)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
             typeface = Typeface.DEFAULT_BOLD
@@ -1826,6 +1858,26 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         }
         askBox.addView(tabScroll,0)
         root.addView(askBox)
+        // Keep the title, stop control and composer fixed. Details scroll inside the card body.
+        cardUsage=TextView(service).apply {
+            visibility=View.GONE
+            setTextColor(t.ink2)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP,11.5f)
+            fontFeatureSettings="tnum"
+            setPadding(dp(10),dp(7),dp(10),dp(7))
+            setLineSpacing(dp(2).toFloat(),1f)
+            ellipsize=TextUtils.TruncateAt.END
+            background=roundedBg(t.surfaceSoft,t.surfaceBorder,12)
+            layoutParams=LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT).apply {topMargin=dp(5);bottomMargin=dp(3)}
+            setOnClickListener {
+                val target=usageTarget ?: return@setOnClickListener
+                if(!usageStillVisible(target)){clearUsage();return@setOnClickListener}
+                usageExpanded=!usageExpanded
+                showUsage(target,LiveUsage.snapshots.value[target.turnId])
+            }
+        }
+        root.addView(cardUsage)
 
         // Live Background Virtual Phone Preview Strip
         val virtualRow = LinearLayout(service).apply {
@@ -2131,7 +2183,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             background = roundedBg(t.inputFill, t.cardBorder, 24)
         }
         val capBtn = TextView(service).apply {
-            text = "截屏"
+            text = dropText("截屏","Shot","Снимок")
             gravity = Gravity.CENTER
             setTextColor(t.ink2)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
@@ -2139,10 +2191,15 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             background = roundedBg(t.btnNeutralFill, Color.TRANSPARENT, 18)
             setPadding(dp(9), dp(7), dp(9), dp(7))
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            contentDescription=dropText("截屏。长按即圈即搜","Screenshot. Hold to circle and search","Снимок. Удерживайте для поиска по области")
             setOnClickListener { captureAndExpandCard() }
+            setOnLongClickListener {
+                circleFromCard(cardInput?.text?.toString().orEmpty())
+                true
+            }
         }
         val voiceBtn = TextView(service).apply {
-            text = "语音"
+            text = dropText("语音","Voice","Голос")
             gravity = Gravity.CENTER
             setTextColor(t.blueChipText)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
@@ -2176,7 +2233,30 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             val txt = input.text?.toString().orEmpty().trim()
             if (txt.isBlank() && droppedSnapshot==null && app.session.pendingSnapshot.value == null && !liveScreenSharing) return
             val imported=droppedTarget
+            val keys=app.vscreenPool.snapshot.value.slots.mapNotNull { screen ->
+                app.vscreenPool.controlKey(screen.id)?.let { screen.id to it }
+            }.toMap()
+            if(imported==null && !inputDrafts.canSend(draftTarget(),keys,ownedQuestions().map { it.id }.toSet())) {
+                input.error=dropText("接收目标已变化，请重新核对","Target changed. Review the recipient.","Адресат изменился. Проверьте его.")
+                return
+            }
             if(dropLoading) {input.error=dropText("正在读取拖入内容","Reading dropped content","Чтение содержимого");return}
+            if(imported==null && draftTarget().question==null && selectedControlSlot==null &&
+                app.session.pendingSnapshot.value==null && txt.length<=42) {
+                val open=ai.sol.next.assist.AssistCatalog.match(txt)
+                if(open!=null && open.text.isEmpty() && open.id!="assist") {
+                    val intent=Intent(service,SolCanvasActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        .putExtra(SolCanvasActivity.EXTRA_INTERNAL_NONCE,SolCanvasActivity.INTERNAL_PROCESS_NONCE)
+                        .putExtra("sol_mirror_panel","assist/"+open.id)
+                    if(runCatching {service.startActivity(intent)}.isSuccess){input.setText("");collapseCard()}
+                    return
+                }
+            }
+            if(imported==null && draftTarget().question==null &&
+                ai.sol.next.canvas.CircleIntent.requested(txt,app.session.pendingSnapshot.value!=null)) {
+                circleFromCard(txt);return
+            }
             if(imported!=null) {
                 if(!CapsuleDraftPolicy.sameTarget(imported,draftTarget())) {input.error=dropText("接收目标已改变，请清除草稿后重新拖入","Recipient changed. Clear the draft and drop again.","Адресат изменился. Очистите черновик и повторите.");return}
                 if(imported.question!=null || ownedQuestions().any { it.immediateChoice || it.needManualAction }) {
@@ -2212,7 +2292,9 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                     promptId = waitingPrompt.id,
                     source = "capsule",
                 )
-                if(accepted) collapseCard() else {
+                if(accepted) {
+                    if(ownedQuestions().isEmpty()) collapseCard() else render(currentUiBundle())
+                } else {
                     input.setText(txt)
                     input.setSelection(txt.length)
                     if(waitingPrompt.immediateChoice) input.error="请选择上方的执行方式"
@@ -2670,7 +2752,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         if(owner!=controlOwner) {
             releaseSlotPreview()
             controlOwner=owner;selectedControlSlot=null;selectedControlKey=null;selectedQuestion=null
-            questionDrafts.clear();cardInput?.setText("");controlSignature="";lastAskPromptIdRendered=null
+            inputDrafts.reset();cardInput?.setText("");controlSignature="";lastAskPromptIdRendered=null
+            if (droppedTarget?.owner != owner) { dropEpoch++; droppedTarget=null; droppedSnapshot=null; dropLoading=false }
         }
         val rows=app.vscreenPool.snapshot.value.slots.mapNotNull { slot ->
             app.vscreenPool.controlKey(slot.id)?.let { slot to it }
@@ -2680,25 +2763,67 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             selectedControlSlot=null;selectedControlKey=null
         }
         val live=app.session.liveTurn.value?.takeIf { it.threadId==app.conversations.activeThread().id }
-        val signature=owner+"/"+isNightMode()+"/"+selectedControlSlot+"/"+rows.joinToString { "${it.first.id}:${it.second}:${it.first.status}:${it.first.lastStep}:${it.first.humanTakeover}" }+"/"+live?.id+"/"+live?.active+"/"+(live?.let { app.session.canReduceBatch(it.id) } ?: false)
+        val signature=ownedQuestions().joinToString { it.id }+"/"+app.session.paused.value+"/"+app.session.humanTakeover.value+"/"+app.settings.appLanguage.value+"/"+owner+"/"+isNightMode()+"/"+selectedControlSlot+"/"+rows.joinToString { "${it.first.id}:${it.second}:${it.first.status}:${it.first.humanTakeover}" }+"/"+live?.id+"/"+live?.active+"/"+(live?.let { app.session.canReduceBatch(it.id) } ?: false)
         if(signature==controlSignature) return
         controlSignature=signature;host.removeAllViews()
-        val t=currentPalette()
-        host.addView(TextView(service).apply {
-            text="当前会话 · ${rows.size}块执行屏 · ${rows.count { it.first.status=="done" }}项已核验"
-            setTextColor(t.ink2);setTextSize(TypedValue.COMPLEX_UNIT_SP,11.5f);setPadding(0,dp(8),0,dp(4))
-        })
+        val selectedScreen=rows.firstOrNull { it.first.id==selectedControlSlot && it.second==selectedControlKey }
+        val questions=ownedQuestions()
         val global=LinearLayout(service).apply { orientation=LinearLayout.HORIZONTAL }
-        global.addView(controlButton(dropText("发送到本会话","Send to chat","В этот чат"),selectedControlSlot==null) {
+        if(rows.isNotEmpty())global.addView(controlButton(dropText("会话","Chat","Чат"),selectedControlSlot==null) {
             if(scopeOwner()!=owner) return@controlButton
             selectedControlSlot=null;selectedControlKey=null;controlSignature="";render(currentUiBundle())
-            cardInput?.hint="补充当前会话，或发起新任务"
+            cardBody?.scrollTo(0,0)
         })
-        if(live!=null && app.session.canReduceBatch(live.id)) global.addView(controlButton(dropText("余项改单屏","Use one screen for the rest","Оставшееся на одном экране")) {
+        rows.forEach { (slot,key) ->
+            val badge=when {
+                questions.any { it.turnId=="slot_"+slot.id } -> "?"
+                slot.humanTakeover -> "Ⅱ"
+                slot.status=="done" -> "✓"
+                slot.status in setOf("error","incomplete") -> "!"
+                else -> ""
+            }
+            val button=controlButton("#${slot.index} $badge",selectedControlSlot==slot.id) {
+                if(scopeOwner()!=owner || app.vscreenPool.controlKey(slot.id)!=key)return@controlButton
+                releaseSlotPreview();cardVirtualImg?.setImageDrawable(null)
+                selectedControlSlot=slot.id;selectedControlKey=key;selectedQuestion=null
+                controlSignature="";render(currentUiBundle());cardBody?.scrollTo(0,0)
+            }
+            button.minWidth=dp(45)
+            button.contentDescription=slot.title+" · "+dropText("发给此屏","Send to screen","На этот экран")
+            global.addView(button)
+        }
+        val actions=LinearLayout(service).apply { orientation=LinearLayout.HORIZONTAL }
+        if(questions.isNotEmpty() && selectedScreen!=null) {
+            val target=questions.firstOrNull { it.turnId=="slot_"+selectedScreen.first.id } ?: questions.first()
+            actions.addView(controlButton(dropText("待答","Reply","Ответы")+" · "+questions.size,true) {
+                if(scopeOwner()!=owner || ownedQuestions().none { it.id==target.id })return@controlButton
+                selectedControlSlot=null;selectedControlKey=null;selectedQuestion=target.id
+                controlSignature="";lastAskPromptIdRendered=null;render(currentUiBundle());cardBody?.scrollTo(0,0)
+            })
+        }
+        if(live?.active==true && !live.conversational && selectedScreen==null) {
+            val paused=app.session.paused.value
+            val manual=app.session.humanTakeover.value
+            val label=when {
+                manual->dropText("交还 Sol","Return to Sol","Вернуть Sol")
+                paused->dropText("继续","Resume","Продолжить")
+                else->dropText("暂停","Pause","Пауза")
+            }
+            actions.addView(controlButton(label) {
+                val now=app.session.liveTurn.value
+                if(scopeOwner()!=owner || now?.id!=live.id || now.active!=true ||
+                    paused!=app.session.paused.value || manual!=app.session.humanTakeover.value)return@controlButton
+                when {
+                    manual->app.session.handBackFromHumanTakeover()
+                    paused->app.session.resumeExecution()
+                    else->app.session.pauseExecution()
+                }
+            })
+        }
+        if(selectedScreen==null && live!=null && app.session.canReduceBatch(live.id)) actions.addView(controlButton(dropText("余项改单屏","One screen","Один экран")) {
             if(scopeOwner()==owner && app.session.reduceBatch(live.id)) showPetCompanionToast(dropText("后续独立项改用单屏，已完成结果保留","Remaining items will use one screen; completed results are kept","Оставшиеся задачи используют один экран; результаты сохранены"))
         })
-        val actions=LinearLayout(service).apply { orientation=LinearLayout.HORIZONTAL }
-        actions.addView(controlButton(dropText("只补做缺项","Retry missing items","Повторить незавершённое")) {
+        if(selectedScreen==null && live?.active!=true) actions.addView(controlButton(dropText("只补做缺项","Retry missing items","Повторить")) {
             val thread=app.conversations.activeThread().id
             scope.launch {
                 val pending=try {withContext(Dispatchers.IO){app.vscreenPool.teamMemory.pending(thread)}}
@@ -2712,10 +2837,12 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                 } else {app.session.submitIntent("只重试未完成项",speakReply=false);collapseCard()}
             }
         })
-        actions.addView(controlButton(dropText("查看结果","View results","Посмотреть результат")) {
+        actions.addView(controlButton(dropText("查看结果","Results","Результат")) {
             if(scopeOwner()!=owner)return@controlButton
             val selected=app.vscreenPool.snapshot.value.slots.firstOrNull { it.id==selectedControlSlot && app.vscreenPool.controlKey(it.id)==selectedControlKey }
             val current=app.session.liveTurn.value?.takeIf {it.threadId==app.conversations.activeThread().id}
+            if(selected?.id!=selectedScreen?.first?.id || selectedControlKey!=selectedScreen?.second ||
+                (selected==null && live?.id!=current?.id))return@controlButton
             val report=selected?.resultSummary ?: current?.streamedReply.orEmpty()
             if(report.isNotBlank()) {collapseCard();showFloatingReport(selected?.title ?: current?.intentText.orEmpty(),report,
                 if(selected!=null)selected.status=="done" else current?.verifiedResult==true && current?.active==false)}
@@ -2731,46 +2858,119 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                 addView(row)
             }, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
-        addControlRail(global)
-        addControlRail(actions)
-        rows.forEach { (slot,key) ->
-            host.addView(TextView(service).apply {
-                val status=CapsulePlacement.status(slot.status,ai.sol.next.i18n.SolI18n.resolveForContext(app,app.settings.appLanguage.value).code)
-                text="${slot.title} · $status\n${slot.task.take(88)}\n${slot.lastStep.take(88)}"
-                setTextColor(t.ink);setTextSize(TypedValue.COMPLEX_UNIT_SP,12f);setPadding(0,dp(8),0,dp(3))
-            })
-            val buttons=LinearLayout(service).apply { orientation=LinearLayout.HORIZONTAL }
-            buttons.addView(controlButton(dropText("发给此屏","Send to screen","На этот экран"),selectedControlSlot==slot.id) {
-                if(scopeOwner()==owner && app.vscreenPool.controlKey(slot.id)==key) {
-                    releaseSlotPreview();cardVirtualImg?.setImageDrawable(null)
-                    selectedControlSlot=slot.id;selectedControlKey=key;controlSignature="";render(currentUiBundle())
-                    cardInput?.hint="补充给${slot.title}的指令"
-                }
-            })
-            buttons.addView(controlButton(if(slot.humanTakeover) dropText("交还Sol","Return to Sol","Вернуть Sol") else dropText("暂停此屏","Pause","Пауза")) {
+        if(global.childCount>0) addControlRail(global)
+        selectedScreen?.let { (slot,key) ->
+            if(slot.status in setOf("running","waiting_input","waiting_user") || slot.humanTakeover) {
+            val buttons=actions
+            buttons.addView(controlButton(if(slot.humanTakeover) dropText("交还 Sol","Resume","Вернуть Sol") else dropText("暂停此屏","Pause","Пауза")) {
                 if(scopeOwner()==owner && !app.vscreenPool.controlTakeover(slot.id,key,!slot.humanTakeover)) showPetCompanionToast("该屏任务已变化，请重新选择")
             })
-            if(!slot.humanTakeover) buttons.addView(controlButton(dropText("接管此屏","Take over","Взять управление")) {
+            if(!slot.humanTakeover) buttons.addView(controlButton(dropText("接管此屏","Take over","Управлять")) {
                 if(scopeOwner()==owner && app.vscreenPool.controlTakeover(slot.id,key,true)) {
-                    app.vscreenPool.focusSlot(slot.id);app.vscreenPool.setWallVisible(true)
-                    collapseCard()
-                    runCatching { service.startActivity(Intent(service,SolCanvasActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) }
+                    previewTarget()?.takeIf { it.owner==owner && it.slot==slot.id && it.key==key }?.let { openPreview(it) }
                 }
             })
-            addControlRail(buttons)
+            }
         }
-        cardStopBtn?.contentDescription=if(selectedControlSlot!=null)"结束选中的执行屏任务" else "结束当前会话任务"
-        cardSendBtn?.text=if(selectedControlSlot!=null)"转发" else "发送"
+        addControlRail(actions)
+        cardStopBtn?.contentDescription=dropText("停止","Stop","Стоп")+" · "+(selectedScreen?.first?.title ?: dropText("会话","Chat","Чат"))
+    }
+
+    private fun clearUsage() {
+        if(usageTarget==null && usageJob==null)return
+        usageTarget=null
+        usageJob?.cancel()
+        usageJob=null
+        usageExpanded=false
+        cardUsage?.apply {visibility=View.GONE;text="";contentDescription=null}
+    }
+
+    private fun usageStillVisible(target:UsageTarget):Boolean {
+        if(detached || !expanded || selectedControlSlot!=null || selectedControlKey!=null ||
+            app.session.appInForeground.value || app.screenTakeover.takeoverState.value.active ||
+            renderedTurnId!=target.turnId || usageOwner?.first!=target.turnId ||
+            usageOwner?.second!=app.auth.account.value?.uid.orEmpty())return false
+        val live=app.session.liveTurn.value ?: return false
+        val thread=app.conversations.activeThreadId.value
+        if(live.id!=target.turnId || live.threadId!=thread || target.owner!=controlOwner ||
+            app.vscreenPool.teamMemory.scopeId(thread)!=target.owner)return false
+        val question=selectedQuestion
+        if(question!=null && ai.sol.next.interaction.SolTaskInteractionHub.pendingPrompts.value.none {
+                it.id==question && it.turnId==target.turnId
+            })return false
+        return live.active || app.conversations.threads.value.firstOrNull {it.id==thread}?.turns?.lastOrNull()?.id==live.id
+    }
+
+    private fun bindUsage() {
+        val id=renderedTurnId
+        if(id.isNullOrBlank() || selectedControlSlot!=null || selectedControlKey!=null) {
+            clearUsage();return
+        }
+        val language=ai.sol.next.i18n.SolI18n.resolveForContext(app,app.settings.appLanguage.value).code
+        val target=UsageTarget(controlOwner,id,language)
+        if(!usageStillVisible(target)){clearUsage();return}
+        if(usageTarget==target && usageJob?.isActive==true)return
+        clearUsage()
+        usageTarget=target
+        usageJob=scope.launch {
+            LiveUsage.snapshots.map {it[id]}.distinctUntilChanged().collect { stats->
+                // No full overlay render, preview capture or scroll on a measurement tick.
+                if(usageTarget===target)showUsage(target,stats)
+            }
+        }
+    }
+
+    private fun showUsage(target:UsageTarget,stats:LiveStats?) {
+        val view=cardUsage ?: return
+        if(usageTarget!==target)return
+        if(!usageStillVisible(target) || stats==null || stats.requests<=0 && stats.savedTokens==null) {
+            view.visibility=View.GONE
+            view.text=""
+            view.contentDescription=null
+            return
+        }
+        val words=TurnUsageText(target.language)
+        val label=buildString {
+            append(if(usageExpanded)"⌃  " else "⌄  ")
+            appendLine(words.primary(stats))
+            append(words.secondary(stats))
+            if(usageExpanded) {
+                appendLine()
+                for((field,value) in words.details(stats))appendLine("$field  ·  $value")
+                append(words.explanation(stats))
+            }
+        }
+        if(view.text.toString()!=label) {
+            view.maxLines=if(usageExpanded)Int.MAX_VALUE else 2
+            view.text=label
+            view.contentDescription=label+" · "+if(usageExpanded)words.collapse else words.expand
+        }
+        view.visibility=View.VISIBLE
     }
 
     private fun syncInlineAskBox() {
         val questions=ownedQuestions()
-        val prompt=questions.firstOrNull { it.id==selectedQuestion } ?: questions.firstOrNull()
-        if(selectedQuestion!=prompt?.id) {
-            selectedQuestion?.takeIf { previous->questions.any { it.id==previous } }?.let { questionDrafts[it]=cardInput?.text?.toString().orEmpty() }
-            questionDrafts.keys.retainAll(questions.map { it.id }.toSet())
-            selectedQuestion=prompt?.id
-            cardInput?.setText(prompt?.id?.let { questionDrafts[it] }.orEmpty())
+        val prompt=if(selectedControlSlot==null) questions.firstOrNull { it.id==selectedQuestion } ?: questions.firstOrNull() else null
+        selectedQuestion=prompt?.id
+        bindUsage()
+        val target=draftTarget()
+        val input=cardInput
+        if(input!=null && inputDrafts.current!=target && droppedTarget==null) {
+            val restored=inputDrafts.select(target,input.text?.toString().orEmpty())
+            input.setText(restored);input.setSelection(restored.length)
+        }
+        val selected=app.vscreenPool.snapshot.value.slots.firstOrNull {it.id==selectedControlSlot}
+        val destination=when {
+            selected!=null -> "#${selected.index}"
+            prompt!=null -> dropText("答复","Reply","Ответ")
+            else -> dropText("会话","Chat","Чат")
+        }
+        cardTitle?.text="Sol Next · $destination"
+        cardSendBtn?.text=if(selected!=null) "→ $destination" else if(prompt!=null)destination else dropText("发送","Send","Отпр.")
+        if(!takeoverCurrentScreenMode && !liveScreenSharing) input?.hint=when {
+            prompt!=null -> dropText("回复","Reply to","Ответ")+" · "+prompt.taskTitle.take(24)
+            selected!=null -> dropText("补充给","Guide","Уточнить")+" $destination"
+            else -> dropText("问 Sol 或补充要求","Ask or add details","Спросить Sol")
         }
         val box = cardAskBox ?: return
         val qView = cardAskQuestion ?: return
@@ -2788,19 +2988,18 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         if (lastAskPromptIdRendered == promptSignature) return
         lastAskPromptIdRendered = promptSignature
         questionTabs?.removeAllViews()
-        questions.forEachIndexed { index,item ->
+        if(questions.size>1) questions.forEachIndexed { index,item ->
             questionTabs?.addView(controlButton("${index+1} · ${item.taskTitle.take(12)}",item.id==prompt.id) {
-                selectedQuestion?.let { questionDrafts[it]=cardInput?.text?.toString().orEmpty() }
+                if(ownedQuestions().none { it.id==item.id })return@controlButton
                 selectedQuestion=item.id
                 selectedControlSlot=null;selectedControlKey=null;controlSignature=""
                 syncControlCenter()
                 cardInput?.hint="回复${item.taskTitle}"
-                cardInput?.setText(questionDrafts[item.id].orEmpty())
                 lastAskPromptIdRendered=null
                 syncInlineAskBox()
             })
         }
-        qView.text = "${prompt.taskTitle} · ${questions.size}项待答\n" + (if (prompt.needManualAction) "🤝 请配合操作后继续：" else "💬 ") + prompt.question
+        qView.text = "${prompt.taskTitle} · ${questions.indexOf(prompt)+1}/${questions.size}\n" + (if (prompt.needManualAction) "🤝 请配合操作后继续：" else "💬 ") + prompt.question
         (qView.parent as? ScrollView)?.scrollTo(0,0)
         btnRow.removeAllViews()
         val opts = prompt.options.take(4)
@@ -2834,7 +3033,6 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
                             source = "capsule_option",
                         )
                     }
-                    questionDrafts.remove(prompt.id)
                     lastAskPromptIdRendered=null
                     syncInlineAskBox()
                 }
@@ -2921,6 +3119,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
 
     private fun collapseCard() {
         expanded = false
+        releaseSlotPreview()
         syncCardFocusability(focusable = false)
         render(currentUiBundle())
         scheduleIdleOrbDim(forceBrighten = true)
@@ -2939,6 +3138,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
 
     /** 1-tap close floating window: disables floating pet preference, collapses card, releases IME focus, clears staged share frames, and hides orb. */
     private fun closeFloatingWindow() {
+        clearUsage()
         val hasActiveTask = app.session.liveTurn.value?.active == true ||
             app.session.virtualDisplayActive.value ||
             app.screenTakeover.takeoverState.value.active ||
@@ -3102,6 +3302,42 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         }
     }
 
+    private var circleCapture:Job?=null
+    private fun circleFromCard(raw:String) {
+        if(circleCapture?.isActive==true || detached)return
+        if(draftTarget().question!=null || droppedTarget!=null){
+            showPetCompanionToast(dropText("请先切回主任务或清除拖入内容","Return to the main task or clear dropped content","Вернитесь к основной задаче"));return
+        }
+        val owner=ai.sol.next.canvas.CircleFlow.owner(app)
+        val slot=selectedControlSlot
+        val key=selectedControlKey
+        val previous=app.session.pendingSnapshot.value
+        val sourcePackage=SolOsAccessibilityService.foregroundPkg.value
+        val explicitVirtual=raw.contains("虚拟屏")||raw.contains("virtual screen",true)||raw.contains("виртуальн",true)
+        collapseCard()
+        circleCapture=scope.launch {
+            val image=try {
+                when {
+                    slot!=null || explicitVirtual -> ai.sol.next.canvas.CircleFlow.activeScreen(app,slot,key)
+                    previous!=null -> ai.sol.next.canvas.CircleFlow.decode(previous.imageBase64.orEmpty())
+                    else -> service.captureRawBitmap()?.takeIf { SolOsAccessibilityService.foregroundPkg.value==sourcePackage }
+                }
+            } catch(cancel:kotlinx.coroutines.CancellationException) {throw cancel}
+            catch(_:Exception){null}
+            if(detached || owner!=ai.sol.next.canvas.CircleFlow.owner(app))return@launch
+            if(image==null || !ai.sol.next.canvas.CircleFlow.publish(app,owner,image,raw)){
+                ai.sol.next.canvas.circleError(app)
+                expandCard()
+                return@launch
+            }
+            if(previous!=null && slot==null && !explicitVirtual && previous===app.session.pendingSnapshot.value)
+                app.session.setPendingSnapshot(null)
+            if(!ai.sol.next.canvas.CircleFlow.show(app)) {
+                showPetCompanionToast(dropText("请打开 Sol Next 核对选区","Open Sol Next to check the selection","Откройте Sol Next для проверки"))
+            }
+        }
+    }
+
     private fun captureAndExpandCard() {
         scope.launch {
             val snap = service.captureScreenSnapshot()
@@ -3112,7 +3348,27 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         }
     }
 
+    private fun sizePreview(image:ImageView?,width:Int,height:Int,maxEdge:Int=64,minEdge:Int=28) {
+        if(image==null || width<=0 || height<=0) return
+        val lp=image.layoutParams ?: return
+        val (w,h)=SlotPreviewPolicy.fit(width,height,dp(maxEdge),dp(minEdge))
+        if(lp.width!=w || lp.height!=h) {
+            lp.width=w
+            lp.height=h
+            image.layoutParams=lp
+            if(image===orbMiniThumb) orbRoot?.post { clampOrbX() }
+        }
+    }
+
+    private fun showPreviewFrame(image:ImageView?,frame:android.graphics.Bitmap,maxEdge:Int=64,minEdge:Int=28) {
+        if(image==null || frame.isRecycled) return
+        sizePreview(image,frame.width,frame.height,maxEdge,minEdge)
+        image.setImageBitmap(frame)
+    }
+
     private fun releaseSlotPreview() {
+        previewRequestGeneration++
+        ownedSlotTarget=null
         val old=ownedSlotPreview ?: return
         ownedSlotPreview=null
         if((cardVirtualImg?.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap===old)cardVirtualImg?.setImageDrawable(null)
@@ -3120,7 +3376,8 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
     }
 
     private data class PreviewTarget(
-        val owner:String, val slot:String?, val key:String?, val displayId:Int?, val turn:String?
+        val owner:String, val slot:String?, val key:String?, val displayId:Int?, val turn:String?,
+        val previewEpoch:Long=0L
     )
 
     private fun previewTarget():PreviewTarget? {
@@ -3133,7 +3390,7 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
         if(id!=null) {
             val slot=app.vscreenPool.snapshot.value.slots.firstOrNull { it.id==id } ?: return null
             if(key==null || app.vscreenPool.controlKey(id)!=key) return null
-            return PreviewTarget(owner,id,key,slot.displayId,null)
+            return PreviewTarget(owner,id,key,slot.displayId,null,slot.previewEpoch)
         }
         if(key!=null || !app.session.virtualDisplayActive.value) return null
         val live=app.session.liveTurn.value

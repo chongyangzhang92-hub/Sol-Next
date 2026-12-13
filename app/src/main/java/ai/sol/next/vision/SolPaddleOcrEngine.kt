@@ -84,7 +84,7 @@ object SolPaddleOcrEngine {
                 return@withLock true
             }
             runCatching {
-                val env = OrtEnvironment.getEnvironment()
+                val env = OrtEnvironment.getEnvironment().also { env -> env.setTelemetry(false) }
                 val budget=ai.sol.next.os.DeviceBudget.current()
                 fun sessions(accelerate:Boolean):Pair<OrtSession,OrtSession> =
                     OrtSession.SessionOptions().use { opts ->
@@ -141,7 +141,7 @@ object SolPaddleOcrEngine {
             if (dict.size < 4) return@withLock emptyList()
 
             try {
-                val env = OrtEnvironment.getEnvironment()
+                val env = OrtEnvironment.getEnvironment().also { env -> env.setTelemetry(false) }
                 val boxesPx = detectTextRects(env, det, source)
                 if (boxesPx.isEmpty()) return@withLock emptyList()
                 val out = ArrayList<OcrBox>(boxesPx.size)

@@ -9,6 +9,7 @@ import ai.sol.next.SolNextApp
 import ai.sol.next.core.agent.SolSensitiveGuard
 import ai.sol.next.core.graph.ResumePlan
 import ai.sol.next.core.hyper.SolBlockerStateMachine
+import ai.sol.next.core.net.LiveUsage
 import ai.sol.next.core.net.SolMeshClient
 import ai.sol.next.os.SolOsAccessibilityService
 import android.graphics.Bitmap
@@ -100,6 +101,11 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
         val isSecureProtected: Boolean = false,
         val statusBanner: String = "",
         val muted: Boolean = false,
+        // UI-only generation. A task progress update must not invalidate an in-flight preview.
+        @kotlinx.serialization.Transient val previewEpoch: Long = 0L,
+        @kotlinx.serialization.Transient val contentReady: Boolean = false,
+        @kotlinx.serialization.Transient val inputWidth: Int = frameWidth,
+        @kotlinx.serialization.Transient val inputHeight: Int = frameHeight,
     )
 
     @Serializable
@@ -153,6 +159,10 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
         @Volatile var draftInput: String = "",
         @Volatile var cachedGeomWidth: Int = 360,
         @Volatile var cachedGeomHeight: Int = 640,
+        @Volatile var cachedRotation: Int = -1,
+        @Volatile var cachedInputWidth: Int = 0,
+        @Volatile var cachedInputHeight: Int = 0,
+        @Volatile var previewEpoch: Long = 0L,
         val frameVersionGen: AtomicLong = AtomicLong(1L),
         val logVersionGen: AtomicLong = AtomicLong(0L),
         val takeoverGeneration: AtomicLong = AtomicLong(0L),
@@ -174,6 +184,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
 
         fun toView(): SlotView {
             val activeVd = vd
+            val displayState = activeVd?.displayState?.value
             // ZERO Binder IPC inside synchronized(lock) on ANY thread!
             // `cachedGeomWidth`/`cachedGeomHeight` are reactively kept live via `vd.viewportFlow`.
             val geomW = if (activeVd == null) {
@@ -196,16 +207,20 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                 backendMode = if (activeVd != null) "shell_vd" else "worker_screen",
                 status = status,
                 humanTakeover = humanTakeover,
-                lastStep = lastStep,
+                lastStep = SlotPreviewPolicy.step(displayState, activeVd?.displayId ?: -index, lastStep),
                 resultSummary = resultSummary,
                 frameVersion = frameVersionGen.get(),
                 logVersion = logVersionGen.get(),
                 updatedAtMs = updatedAtMs,
                 frameWidth = geomW,
                 frameHeight = geomH,
-                isSecureProtected = activeVd?.isSecureProtected == true,
+                isSecureProtected = displayState == SolVirtualDisplay.DisplayContentState.SECURE_CONTENT,
                 statusBanner = activeVd?.statusBanner.orEmpty(),
                 muted = muted,
+                previewEpoch = previewEpoch,
+                contentReady = SlotPreviewPolicy.ready(displayState),
+                inputWidth = if (activeVd == null) geomW else cachedInputWidth.takeIf { it > 0 } ?: geomW,
+                inputHeight = if (activeVd == null) geomH else cachedInputHeight.takeIf { it > 0 } ?: geomH,
             )
         }
     }
@@ -509,16 +524,20 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
     }
 
     /** Attaches a GPU TextureView Surface directly to a slot's VirtualDisplay for crisp native 60–120 FPS rendering (Grid + Stage + Focus!). */
-    fun attachSlotDirectSurface(slotId: String, surface: Surface, width: Int = 0, height: Int = 0): Boolean {
+    fun attachSlotDirectSurface(slotId: String, surface: Surface, width: Int = 0, height: Int = 0,
+                                expectedDisplayId: Int? = null): Boolean {
         if (width <= 0 || height <= 0 || !surface.isValid) return false
         val vd = slots[slotId]?.vd ?: return false
+        if (expectedDisplayId != null && vd.displayId != expectedDisplayId) return false
         return vd.attachDirectSurface(surface, width, height)
     }
 
     /** Resizes an attached GPU TextureView Surface cleanly without recreating EGLSurface. */
-    fun resizeSlotDirectSurface(slotId: String, width: Int, height: Int) {
+    fun resizeSlotDirectSurface(slotId: String, width: Int, height: Int, expected: Surface? = null) {
         if (width <= 0 || height <= 0) return
-        slots[slotId]?.vd?.resizeDirectSurface(width, height)
+        val vd = slots[slotId]?.vd ?: return
+        if (expected != null && vd.attachedDirectSurfaceSnapshot()?.first !== expected) return
+        vd.resizeDirectSurface(width, height, expected)
     }
 
     /** Detaches a GPU TextureView Surface from a slot's VirtualDisplay without ever blocking Main thread! */
@@ -795,6 +814,10 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
 
     private fun attachFrameCollectorLocked(slot: LiveSlot, vd: SolVirtualDisplay) {
         slot.frameJob?.cancel()
+        slot.previewEpoch++
+        slot.cachedRotation = -1
+        slot.cachedInputWidth = 0
+        slot.cachedInputHeight = 0
         slot.cachedGeomWidth = vd.bufferWidth.coerceAtLeast(1)
         slot.cachedGeomHeight = vd.bufferHeight.coerceAtLeast(1)
         val slotId = slot.id
@@ -808,11 +831,18 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                         if (slots[slotId] !== slot || slot.vd !== vd) return@synchronized false
                         val newW = vp.logicalWidth.coerceAtLeast(1)
                         val newH = vp.logicalHeight.coerceAtLeast(1)
-                        if (slot.cachedGeomWidth == newW && slot.cachedGeomHeight == newH) {
+                        if (slot.cachedGeomWidth == newW && slot.cachedGeomHeight == newH &&
+                            slot.cachedInputWidth == vp.inputWidth && slot.cachedInputHeight == vp.inputHeight &&
+                            slot.cachedRotation == vp.rotation) {
                             return@synchronized false
                         }
                         slot.cachedGeomWidth = newW
                         slot.cachedGeomHeight = newH
+                        slot.cachedRotation = vp.rotation
+                        slot.cachedInputWidth = vp.inputWidth
+                        slot.cachedInputHeight = vp.inputHeight
+                        slot.previewEpoch++
+                        slot.nextFrameVersion()
                         slot.updatedAtMs = System.currentTimeMillis()
                         true
                     }
@@ -823,28 +853,16 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                 vd.displayState.collect { st ->
                     val changed = synchronized(lock) {
                         if (slots[slotId] !== slot || slot.vd !== vd) return@synchronized false
-                        when (st) {
-                            SolVirtualDisplay.DisplayContentState.SECURE_CONTENT -> {
-                                slot.lastStep = "🔒 受安全保护（如验证码/支付页），请移至主屏操作"
-                                slot.nextFrameVersion()
-                                slot.updatedAtMs = System.currentTimeMillis()
-                                true
-                            }
-                            SolVirtualDisplay.DisplayContentState.FRAME_UNAVAILABLE -> {
-                                slot.lastStep = "画面加载/切换中，正在重试捕获…"
-                                slot.nextFrameVersion()
-                                slot.updatedAtMs = System.currentTimeMillis()
-                                true
-                            }
-                            SolVirtualDisplay.DisplayContentState.TASK_MOVED_OR_EMPTY -> {
-                                slot.appPkg = ""
-                                slot.lastStep = "应用已移出此虚拟屏 · 屏ID #${vd.displayId} 待命"
-                                slot.nextFrameVersion()
-                                slot.updatedAtMs = System.currentTimeMillis()
-                                true
-                            }
-                            else -> false
+                        // Publish both edges, including ACTIVE with no geometry or task change.
+                        // Keep transient display text separate from the worker's latest instruction.
+                        if (st == SolVirtualDisplay.DisplayContentState.TASK_MOVED_OR_EMPTY &&
+                            vd.displayState.value == st) {
+                            slot.appPkg = ""
                         }
+                        slot.previewEpoch++
+                        slot.nextFrameVersion()
+                        slot.updatedAtMs = System.currentTimeMillis()
+                        true
                     }
                     if (changed) publishSnapshot()
                 }
@@ -1009,6 +1027,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
         publishSnapshot(forceVisible = true)
         scheduleCaptureThrottlingAndWake()
 
+        val pipelineUsage = LiveUsage.scope("pipeline_${java.util.UUID.randomUUID()}")
         scope.launch {
             var carryContext = ""
             val results = mutableListOf<String>()
@@ -1023,7 +1042,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                     slot.appendLog("开始接力第 ${stageIdx + 1} 棒${if (carryContext.isNotBlank()) "（已承接上一屏结果）" else ""}")
                     slot.nextFrameVersion()
                     slot.updatedAtMs = System.currentTimeMillis()
-                    scope.launch(start = CoroutineStart.LAZY) { runSlotTask(slot, onUpdated) }.also { slot.job = it }
+                    scope.launch(pipelineUsage, start = CoroutineStart.LAZY) { runSlotTask(slot, onUpdated) }.also { slot.job = it }
                 }
                 publishSnapshot(forceVisible = true)
                 stageJob.start()
@@ -1362,6 +1381,11 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
         onStarted: (List<SlotView>) -> Unit,
     ): List<SlotView> {
         if (subtasks.isEmpty() || subtasks.any { it.isBlank() }) return emptyList()
+        // These jobs belong to the display pool. Transfer attribution only, never a caller's Job
+        // or dispatcher. Reuse the same immutable binding when a batch recycles a display.
+        val usage = LiveUsage.capture().let {
+            if (it === kotlin.coroutines.EmptyCoroutineContext) LiveUsage.scope("batch_${java.util.UUID.randomUUID()}") else it
+        }
         var limit=screenLimit.coerceIn(1,MAX_SLOTS)
         var serialSlot:String?=null
         val scopeKey=teamMemory.scopeId(sourceThread)
@@ -1451,7 +1475,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             val before=synchronized(lock) { slots.keys.toSet() }
             val created=try {
                 startSlots(indices.map { subtasks[it] },null,parentBus,shared=group,
-                    recovery=indices.mapNotNull { checkpoints.getOrNull(it) },travel=travel)
+                    recovery=indices.mapNotNull { checkpoints.getOrNull(it) },travel=travel,usage=usage)
             } catch(error:Exception) {
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 android.util.Log.w("SolMultiScreen","Batch allocation failed",error)
@@ -1507,7 +1531,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             slot.lastStep="正在执行任务 ${index+1}/${subtasks.size}"
             slot.updatedAtMs=System.currentTimeMillis()
             slot.nextFrameVersion()
-            val job=scope.launch(start=CoroutineStart.LAZY) { runSlotTask(slot,null) }
+            val job=scope.launch(usage,start=CoroutineStart.LAZY) { runSlotTask(slot,null) }
             job.invokeOnCompletion { error ->
                 travel?.close(task,if(error!=null) "任务已中断" else slot.resultSummary.ifBlank { "应用未完成" })
                 worker.finish(if(error is CancellationException) "cancelled" else "incomplete","")
@@ -1666,7 +1690,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                     val count=minOf(available,target-active.size,subtasks.size-cursor)
                     if(count>0) {
                         val batch=startSlots(subtasks.subList(cursor,cursor+count),null,parentBus,
-                            shared=group,recovery=checkpoints,travel=travel)
+                            shared=group,recovery=checkpoints,travel=travel,usage=usage)
                         batch.forEachIndexed { i,slot ->
                             Running(cursor+i,slot,slot.worker,slot.job).let { active+=it;owned+=it }
                         }
@@ -1711,6 +1735,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
         shared: TeamGroup? = null,
         recovery: List<ai.sol.next.core.graph.TeamEntry> = emptyList(),
         travel: TravelRun? = null,
+        usage: kotlin.coroutines.CoroutineContext? = null,
     ): List<LiveSlot> {
         if (subtasks.count { it.isNotBlank() } > MAX_SLOTS) return emptyList()
         val group = shared ?: teamMemory.group(parentBus)
@@ -1773,8 +1798,9 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                     created += slot
                     startSlotInputWorkerLocked(slot)
                     if (vd != null) attachFrameCollectorLocked(slot, vd)
-                    val job = scope.launch(start = CoroutineStart.LAZY) { runSlotTask(slot, onChanged) }
                     val owner = slot.worker
+                    val binding = usage ?: LiveUsage.scope("worker_${checkNotNull(owner).controlId}")
+                    val job = scope.launch(binding, start = CoroutineStart.LAZY) { runSlotTask(slot, onChanged) }
                     job.invokeOnCompletion { failure ->
                         travel?.close(taskText, if(failure!=null) "任务已中断" else slot.resultSummary.ifBlank { "应用未完成" })
                         owner?.finish(if (failure is CancellationException) "cancelled" else "incomplete", "")
@@ -2055,7 +2081,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             slot.appendLog("指令：$clean")
             slot.nextFrameVersion()
             slot.updatedAtMs = System.currentTimeMillis()
-            val created = scope.launch(start = CoroutineStart.LAZY) {
+            val created = scope.launch(LiveUsage.scope("worker_${nextWorker.controlId}"), start = CoroutineStart.LAZY) {
                 old?.cancelAndJoin()
                 runSlotTask(slot, onChanged)
             }
@@ -2130,9 +2156,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
 
     /** Returns live JPEG frame bytes for `https://sol.local/sol-vscreen/{slotId}/frame.jpg`. */
     fun encodeSlotFrameJpeg(slotId: String): ByteArray {
-        val slot = synchronized(lock) { slots[slotId] } ?: return ByteArray(0)
-        val liveBmp = slot.vd?.takeIf { it.isAlive() }?.latestPreviewBitmapCopy()
-        val bmp = liveBmp ?: renderWorkerScreenBitmap(slot)
+        val bmp = latestSlotBitmapCopy(slotId) ?: return ByteArray(0)
         val out = ByteArrayOutputStream(48 * 1024)
         return try {
             bmp.compress(Bitmap.CompressFormat.JPEG, 78, out)
@@ -2144,8 +2168,55 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
     fun latestSlotBitmapCopy(slotId: String): Bitmap? {
         val slot = synchronized(lock) { slots[slotId] } ?: return null
         val vd = slot.vd?.takeIf { it.isAlive() }
-        return vd?.latestPreviewBitmapCopy()
-            ?: renderWorkerScreenBitmap(slot)
+        val epoch = slot.previewEpoch
+        if (vd != null && SlotPreviewPolicy.ready(vd.displayState.value) && vd.liveFrames.value != null) {
+            val bitmap = vd.latestPreviewBitmapCopy()
+            if (bitmap != null) {
+                if (slots[slotId] === slot && slot.vd === vd && slot.previewEpoch == epoch &&
+                    SlotPreviewPolicy.ready(vd.displayState.value) && vd.liveFrames.value != null &&
+                    SlotPreviewPolicy.matches(bitmap.width, bitmap.height, slot.cachedGeomWidth, slot.cachedGeomHeight)) {
+                    return bitmap
+                }
+                bitmap.recycle()
+            }
+        }
+        return if (slots[slotId] === slot) renderWorkerScreenBitmap(slot) else null
+    }
+
+    /** Returns only a frame owned by this display generation. The caller owns the returned copy. */
+    internal fun copyCapsulePreview(view: SlotView, key: String, maxEdge: Int): Bitmap? {
+        val slot = slots[view.id] ?: return null
+        val vd = slot.vd
+        fun current(): Boolean = slots[view.id] === slot && slot.vd === vd &&
+            slot.previewEpoch == view.previewEpoch && controlKey(view.id) == key &&
+            if (vd == null) view.backendMode == "worker_screen"
+            else view.displayId == vd.displayId && view.contentReady &&
+                SlotPreviewPolicy.ready(vd.displayState.value)
+        if (!current()) return null
+        // Never retain or recycle a borrowed ring/scratch bitmap, including when it already fits.
+        fun thumbnail(frame: Bitmap): Bitmap? {
+            if (frame.isRecycled || !SlotPreviewPolicy.matches(frame.width, frame.height, view.frameWidth, view.frameHeight)) return null
+            if (maxOf(frame.width, frame.height) <= maxEdge) return frame.copy(Bitmap.Config.ARGB_8888, false)
+            val (w, h) = SlotPreviewPolicy.fit(frame.width, frame.height, maxEdge)
+            return Bitmap.createScaledBitmap(frame, w, h, true)
+        }
+        val bitmap = when {
+            vd == null -> {
+                val status = renderWorkerScreenBitmap(slot)
+                try { thumbnail(status) } finally { status.recycle() }
+            }
+            !vd.isAlive() -> null
+            // Bypassing the CPU preview ring is normal when GPU rendering or capture throttling
+            // is active. Read the current upright scratch image instead of the last old thumbnail.
+            vd.directGpuActive.value || (!_snapshot.value.visible && (slot.job?.isActive != true || slot.humanTakeover)) ->
+                vd.withFullFrameSnapshot(::thumbnail)
+            else -> vd.withPinnedLivePreview { frame ->
+                if (frame === vd.liveFrames.value) thumbnail(frame) else null
+            }
+        } ?: return null
+        if (current()) return bitmap
+        bitmap.recycle()
+        return null
     }
 
     /** Returns recent step log lines for a slot so native Compose UI can show live per-screen progress. */
@@ -2881,7 +2952,9 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             } finally { driver.shutdownIsolatedSlot() }
             if(result!=null) return StepLoopOutcome(if(result.verified)"done" else "incomplete",result.reply)
         }
-        if (plan!=null && (plan.steps.size>1 || !app.hasConfiguredModelApi()) &&
+        val searchOnly=plan?.steps?.filterNot { it.verb==ai.sol.next.core.agent.LocalScreenAgent.Verb.OPEN }
+            ?.singleOrNull()?.takeIf {it.verb==ai.sol.next.core.agent.LocalScreenAgent.Verb.SEARCH}
+        if (plan!=null && searchOnly==null && (plan.steps.size>1 || !app.hasConfiguredModelApi()) &&
             plan.steps.any { it.verb!=ai.sol.next.core.agent.LocalScreenAgent.Verb.OPEN }) {
             val initialOwner=slot.worker
             val initialGeneration=slot.takeoverGeneration.get()
@@ -2898,132 +2971,42 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             } finally { localDriver.shutdownIsolatedSlot() }
             if (outcome!=null) return StepLoopOutcome(if(outcome.verified)"done" else "incomplete",outcome.reply)
         }
-        val isRewardOrContinuous = isContinuousRewardTaskGoal(goal)
-        val searchKeyword = if (isRewardOrContinuous && !EXPLICIT_SEARCH_VERB_RE.containsMatchIn(goal)) {
-            null
-        } else {
-            extractInAppSearchKeyword(goal)
-        }
-        val pureSearch = isPureSearchGoal(goal) && !isRewardOrContinuous
-        var didDeterministicSearch = false
-        var deterministicAttemptFailed = false
-        if (!searchKeyword.isNullOrBlank()) {
+        // Never infer a text-entry action from "find", "check", price inquiries or a follow-up clause.
+        val searchKeyword=searchOnly?.target ?: goal.takeIf { isPureSearchGoal(it) &&
+            EXPLICIT_SEARCH_VERB_RE.containsMatchIn(it) }?.let(::extractInAppSearchKeyword)
+        val pureSearch=searchOnly!=null || isPureSearchGoal(goal)
+        var didDeterministicSearch=false
+        if(!searchKeyword.isNullOrBlank() && targetPkg.isNotBlank() &&
+            ai.sol.next.core.agent.LocalScreenAgent.parse("搜索 "+searchKeyword)?.steps?.size==1) {
             awaitNotHumanTakeover()
-            val searchGen = slot.takeoverGeneration.get()
-            val searchVd = currentSlotVd()
-            if (searchVd != null) {
-                fun searchVdStillActive(): Boolean = synchronized(lock) { slot.vd } === searchVd && searchVd.isAlive()
-                bump("正在定位应用内搜索框…", "目标关键词：$searchKeyword")
-                val a11yInitSnap = runCatchingNonFatal {
-                    SolOsAccessibilityService.instance?.captureGroundedUiSnapshot(
-                        displayId = searchVd.displayId,
-                        mode = "background_virtual_display",
-                        explicitWidth = searchVd.width,
-                        explicitHeight = searchVd.height,
-                    )
-                }.getOrNull()
-                val tsv = if (a11yInitSnap == null || a11yInitSnap.elements.isEmpty()) {
-                    runCatchingNonFatal { searchVd.dumpShellUiTreeTsv() }.getOrDefault("")
-                } else ""
-                val snap = runCatchingNonFatal { searchVd.captureScreenSnapshot() }.getOrNull()
-                val searchPt = a11yInitSnap?.elements
-                    ?.firstOrNull { el ->
-                        val textFields = "${el.label} ${el.hint} ${el.resourceId}".lowercase()
-                        el.bounds.centerY in 1..420 && (el.editable || textFields.contains("搜索") || textFields.contains("search"))
-                    }?.let { it.bounds.centerX to it.bounds.centerY }
-                    ?: findSearchBoxNormInTsv(tsv)
-                    ?: snap?.somMarks?.firstOrNull { m ->
-                        val lbl = m.label.lowercase()
-                        m.yNorm in 1..420 && (lbl.contains("搜索") || lbl.contains("搜") || lbl.contains("search") || lbl.contains("输入"))
-                    }?.let { it.xNorm to it.yNorm }
-                if (searchPt != null && !takeoverChangedSince(searchGen) && searchVdStillActive()) {
-                    val prevSig = searchVd.currentFrameSignature()
-                    val tapped = if (!takeoverChangedSince(searchGen) && searchVdStillActive()) {
-                        searchVd.injectTapNorm(searchPt.first, searchPt.second)
-                    } else {
-                        false
-                    }
-                    if (tapped) {
-                        val tapActionMs = android.os.SystemClock.uptimeMillis()
-                        val tapSettled = searchVd.awaitFrameSettled(prevSig, 380L)
-                        if (!tapSettled) {
-                            runCatchingNonFatal { searchVd.waitForFreshFrameSince(tapActionMs, timeoutMs = 160L) }
-                        } else {
-                            delay(60L)
-                        }
-                        awaitNotHumanTakeover()
-                        if (!takeoverChangedSince(searchGen) && searchVdStillActive()) {
-                            bump("正在输入「$searchKeyword」…", "输入搜索词：$searchKeyword")
-                            val typeActionMs = android.os.SystemClock.uptimeMillis()
-                            val typed = searchVd.injectText(searchKeyword)
-                            if (typed) {
-                                val typeFresh = runCatchingNonFatal {
-                                    searchVd.waitForFreshFrameSince(typeActionMs, timeoutMs = 140L)
-                                }.getOrDefault(false)
-                                if (!typeFresh) delay(60L)
-                                awaitNotHumanTakeover()
-                                if (!takeoverChangedSince(searchGen) && searchVdStillActive()) {
-                                    val beforeEnterSig = searchVd.currentFrameSignature()
-                                    val enterActionMs = android.os.SystemClock.uptimeMillis()
-                                    val entered = searchVd.injectKey(KeyEvent.KEYCODE_ENTER)
-                                    if (entered) {
-                                        val enterSettled = searchVd.awaitFrameSettled(beforeEnterSig, 550L)
-                                        if (!enterSettled) {
-                                            runCatchingNonFatal { searchVd.waitForFreshFrameSince(enterActionMs, timeoutMs = 260L) }
-                                        }
-                                        awaitNotHumanTakeover()
-                                        if (takeoverChangedSince(searchGen) || !searchVdStillActive()) {
-                                            return StepLoopOutcome("incomplete","页面已切换，请重新核对搜索结果")
-                                        }
-                                        searchVd.requestImmediateFrame()
-                                        didDeterministicSearch = true
-                                        val afterSnap = runCatchingNonFatal { searchVd.captureScreenSnapshot() }.getOrNull()
-                                        val ocrExcerpt = afterSnap?.ocrText?.lineSequence()
-                                            ?.map { it.trim() }
-                                            ?.filter { it.length >= 2 }
-                                            ?.take(8)
-                                            ?.joinToString("\n")
-                                            .orEmpty()
-                                        // ONLY short-circuit as "done" when the user's goal is a pure search goal
-                                        // (no follow-up clause like 然后/并/打开首个/比较/查看参数)!
-                                        if (pureSearch && slot.worker?.bus?.hasPending() != true &&
-                                            ocrExcerpt.lines().size >= 2 && ocrExcerpt.contains(searchKeyword, true) &&
-                                            searchVd.currentFrameSignature().let { it.isNotBlank() && it != beforeEnterSig } &&
-                                            searchVd.topPackage() == targetPkg) {
-                                            val msg = if (ocrExcerpt.isNotBlank()) {
-                                                "已在虚拟屏 #${searchVd.displayId} 搜索「$searchKeyword」：\n$ocrExcerpt"
-                                            } else {
-                                                "已在虚拟屏 #${searchVd.displayId} ($targetPkg) 提交搜索「$searchKeyword」，画面已实时同步"
-                                            }
-                                            return StepLoopOutcome("done", msg)
-                                        }
-                                    } else {
-                                        deterministicAttemptFailed = true
-                                        bump("提交搜索回车未生效，转智能体继续…", "搜索回车失败")
-                                    }
-                                }
-                            } else {
-                                deterministicAttemptFailed = true
-                                bump("输入搜索词未生效，转智能体继续…", "搜索输入失败")
-                            }
-                        }
-                    } else if (!takeoverChangedSince(searchGen)) {
-                        deterministicAttemptFailed = true
-                        bump("点击搜索框未生效，转智能体继续…", "搜索框点击失败")
+            val worker=slot.worker
+            val generation=slot.takeoverGeneration.get()
+            val owner=app.auth.account.value?.uid
+            val thread=app.conversations.activeThread().id
+            fun owns():Boolean = slots[slot.id]===slot && slot.vd===vd && slot.worker===worker &&
+                !takeoverChangedSince(generation) && worker?.bus?.hasPending()!=true && vd.aliveCached &&
+                app.auth.account.value?.uid==owner && app.conversations.activeThread().id==thread
+            if(!owns())return StepLoopOutcome("incomplete","任务或画面已变化，未提交搜索。")
+            val driver=isolatedDriver(slot,::currentSlotVd,awaitNotHumanTakeover,awaitConfirmationWithLeaseReleased)
+            try {
+                bump("正在核对应用内搜索框…",null)
+                val initial=driver.captureGroundedSnapshot(false,false)
+                if(initial!=null && initial.displayId==vd.displayId && initial.pkg==targetPkg) {
+                    val result=ai.sol.next.core.agent.VerifiedSearch.run(initial,searchKeyword,driver,gate={owns()},
+                        enter={owns() && vd.topPackage()==targetPkg && owns() && vd.injectKey(KeyEvent.KEYCODE_ENTER)})
+                    if(!owns())return StepLoopOutcome("incomplete","任务已变更，搜索结果待核对。")
+                    if(result.started && result.evidence==null)
+                        return StepLoopOutcome("incomplete",result.reason)
+                    if(result.evidence!=null) {
+                        didDeterministicSearch=true
+                        if(pureSearch)return StepLoopOutcome("done","搜索结果 · "+
+                            ai.sol.next.core.privacy.SolPrivacyRedactor.redactStrict(result.evidence.orEmpty()).take(600))
                     }
                 }
-            }
+            } finally { driver.shutdownIsolatedSlot() }
         }
-
-        if (!app.hasConfiguredModelApi()) {
-            val dispId = (currentSlotVd() ?: vd).displayId
-            return when {
-                didDeterministicSearch && pureSearch -> StepLoopOutcome("incomplete", "已在虚拟屏 #$dispId 提交「$searchKeyword」搜索")
-                didDeterministicSearch -> StepLoopOutcome("incomplete", "已在虚拟屏 #$dispId 提交「$searchKeyword」搜索，后续步骤需配置模型 API 或人工接管")
-                deterministicAttemptFailed -> StepLoopOutcome("error", "虚拟屏 #$dispId 搜索「$searchKeyword」操作未生效，请人工接管或配置模型 API 后重试")
-                else -> null
-            }
-        }
+        if(!app.hasConfiguredModelApi())return if(searchKeyword!=null)
+            StepLoopOutcome("incomplete","未定位可核验的搜索结果。") else null
 
         // 100% MAIN-VIRTUAL-SCREEN TASK-COMPLETION PARITY:
         // Run the EXACT SAME full-capability `SolGroundedAgent` + isolated `SolDualDisplayDriver` on EVERY
@@ -4021,34 +4004,6 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             RegexOption.IGNORE_CASE,
         )
         return !followUpRe.containsMatchIn(goal)
-    }
-
-    internal fun findSearchBoxNormInTsv(tsv: String): Pair<Int, Int>? {
-        if (tsv.isBlank()) return null
-        var fallbackCandidate: Pair<Int, Int>? = null
-        for (line in tsv.lineSequence()) {
-            if (line.isBlank() || line.startsWith("#")) continue
-            val p = line.split('\t')
-            // SolShellUiTree.dumpUiTreeTsv 16-column format:
-            // [0]=cls [1]=txt [2]=desc [3]=hint [4]=viewId [5]=clickable [6]=editable ... [11]=visible [12]=pwd [13]=cx [14]=cy [15]=area
-            if (p.size < 15 || p[11] != "1") continue
-            val cx = p[13].toIntOrNull() ?: continue
-            val cy = p[14].toIntOrNull() ?: continue
-            if (cx !in 1..998 || cy !in 1..420) continue
-            val cls = p[0].lowercase()
-            val textFields = "${p[1]} ${p[2]} ${p[3]} ${p[4]}".lowercase()
-            val isEditable = p[6] == "1" || cls.contains("edittext")
-            val looksSearch = textFields.contains("search") || textFields.contains("搜索") ||
-                textFields.contains("query") || textFields.contains("搜你想") ||
-                textFields.contains("输入") || cls.contains("search")
-            if (isEditable && looksSearch) return cx.coerceIn(10, 990) to cy.coerceIn(10, 420)
-            if (looksSearch && fallbackCandidate == null) {
-                fallbackCandidate = cx.coerceIn(10, 990) to cy.coerceIn(10, 420)
-            } else if (isEditable && fallbackCandidate == null) {
-                fallbackCandidate = cx.coerceIn(10, 990) to cy.coerceIn(10, 420)
-            }
-        }
-        return fallbackCandidate
     }
 
     private fun resolveDevicePortraitDisplaySpec(): Triple<Int, Int, Int> {

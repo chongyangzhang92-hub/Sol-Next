@@ -1,0 +1,2 @@
+Sol Next 0.3.6
+One conversation for questions and tasks. Open /assist for 17 tools, select a region with /circle and review live throughput and reported token use. Screen choice, task recovery and attachment editing have been improved.

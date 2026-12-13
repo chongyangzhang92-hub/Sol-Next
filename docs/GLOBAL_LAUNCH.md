@@ -1,364 +1,262 @@
-# Sol Next v0.3.5 — Global Launch Playbook & Ready-to-Post Copy Kit
-
-> **Product**: Sol Next v0.3.5 (`口袋里的生产力智能体` · Your Pocket Productivity Agent)
-> **Live Links**:
-> - GitHub Repo: https://github.com/chongyangzhang92-hub/Sol-Next
-> - Product Website: https://solnext.app/
-> - Creator Personal Site: https://solnext.app/creator.html
-> - Interactive Press & Media Kit: https://solnext.app/press.html
-> - v0.3.5 Release: https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5
-> - ARM64 APK (191.1 MiB · Build 1026): https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk
-> - Universal APK (336.0 MiB · Build 1026): https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk
-> - China Accelerated ARM64 Mirror: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk
-> - Live Real-User & Real-Device Demos:
->   - 🔥 **Real-User AskTao (`《问道》`) Autonomous MMORPG Gameplay (849 KB)**: https://solnext.app/media/v031/demo-v031-asktao-quests.mp4 (2m21s voice-commanded quests & Arena) & https://solnext.app/media/v030/demo-v030-asktao.mp4
->   - 5.9s Douyin Search + 120Hz PiP (781 KB): https://solnext.app/media/v030/demo-v030-douyin.mp4
->   - 15-Step Taobao Top-3 Price Compare (972 KB): https://solnext.app/media/v030/demo-v030-taobao.mp4
->   - 0.1s Local Stats + Dual Virtual Screens (373 KB): https://solnext.app/media/v030/demo-v030-multiscreen.mp4
-> - GitHub Discussions Announcement: https://github.com/chongyangzhang92-hub/Sol-Next/discussions/8
-> - Press & Grants Contact: 重阳 (Chongyang) · `chongyangzhang92@gmail.com`
-
----
-
-## 1. Core Positioning & Narrative Pillars
-
-- **One-Line Hook (EN)**: *Four virtual phones. Your own screen stays free.*
-- **One-Line Hook (ZH)**: *四部手机在后台替你干活，你的主屏一寸不让。*
-- **Identity Line**: `口袋里的生产力智能体` / *Your pocket productivity agent — not a chat window that writes you a plan, the hands that actually finish it.*
-- **Three Viral Angles**:
-  1. **Productivity**: Up to 4 isolated 1080p background virtual phones running real apps simultaneously across 460+ workflows while you keep typing, chatting, and watching video on your main screen with zero keyboard theft.
-  2. **Gaming**: Play any mobile game (landscape, portrait, mid-game rotation, even games available for download) in an enlarged interactive picture-in-picture — left thumb on joystick, right hand casting skills, or one tap to hand control to Sol, with an automatic recharge lock.
-  3. **Privacy & Zero Rent**: Every app, sign-in, and tap stays on your physical Android 10–17 handset. `¥0` cloud-phone rent, zero ads, zero behavioral tracking, full BYOK model freedom, and 54+ zero-token offline tools.
-
----
-
-## 2. Global English Channels (Ready to Publish)
-
-### 2.1 X / Twitter — 8-Tweet Flagship Launch Thread
-
-**Tweet 1 (Hero Hook — attach `media/v030/hero-v030-dark.png` + `media/v030/a17-multiscreen-wall.png`)**
-```text
-Your phone has one screen. Sol Next v0.3.5 gives it four more.
-
-Four private 1080p virtual phones run real apps and any mobile game in the background — while your own screen, keyboard and focus stay 100% free.
-
-No cloud-phone rent. Bring your own model key. 54+ offline tools.
-
-Android 10–17 ↓
-https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5
-```
-
-**Tweet 2 (The Problem)**
-```text
-Every mobile assistant hits one of three walls:
-1. Chatbots give you a to-do list and leave you to do every tap yourself.
-2. Single-screen macros hijack your phone and tap empty air when a button moves.
-3. Cloud phones charge rent every month and hold your real logins on someone else's server.
-
-Sol Next works behind your screen — on the handset you already own.
-```
-
-**Tweet 3 (Unaccelerated 60fps Real-Device Proof — attach `media/v030/demo-v030-douyin.mp4` + `media/v030/demo-v030-taobao.mp4`)**
-```text
-No studio edits. No speed-up. Shot live at 60fps on Android 16:
-
-• 5.9s: Douyin search + live 120Hz PiP + summary
-• 15 steps: Taobao sales-sort & top-3 real price compare
-• 0.1s: offline local stats + dual Taobao/JD virtual screens side-by-side
-
-All 4 raw MP4 demos are right on the repo & press kit.
-```
-
-**Tweet 4 (Universal Game Co-Driving — attach `media/v030/a17-game-landscape-pip.png` + `media/v030/a17-game-portrait-pip.png`)**
-```text
-Yes, it plays games — and you can play alongside it.
-
-Enlarge the picture-in-picture: left thumb holds the joystick, right hand casts skills. Hand it back with one tap while you answer messages on your main screen.
-
-Works on landscape, portrait, mid-game rotation, and brand-new titles — including user-verified play on classic mobile MMORPGs like AskTao (《问道》). Recharge doors stay locked while Sol plays.
-```
-
-**Tweet 5 (Zero Interruption + Payment-Only Guard — attach `media/v030/showcase-vscreen-connectors.png`)**
-```text
-Four jobs running at once on four isolated 1080p displays:
-• Compare prices across two shops
-• Look up an address and save it to your schedule
-• Finish a daily game run
-• Edit a document
-
-Your main screen stays yours. Your keyboard never jumps. Ordinary tasks run straight through — slide-to-confirm appears only for real payments, transfers, or checkouts.
-```
-
-**Tweet 6 (Flash Mini-App Studio + Daily Companion — attach `media/v030/showcase-workbench-miniapps.png`)**
-```text
-Describe a focus timer, expense tracker, flashcard deck, or mini-game in one sentence.
-
-Sol builds it in seconds, runs it completely offline, and lets you pin it to your Home screen.
-
-Plus: Live Voice screen co-driving, AI phone call screening, car dashboard projection, local Word/Excel/PPT/PDF editing, lossless Hi-Res audio, and WeChat/Feishu/Telegram/WhatsApp remote control.
-```
-
-**Tweet 7 (Privacy, Model Freedom & Global Grants)**
-```text
-Your accounts never touch a rented cloud box.
-• Zero monthly cloud-phone rent
-• Zero ads, zero tracking
-• Bring any compatible API key or your own private server
-• 54+ offline tools use zero model tokens
-• 36 languages (full RTL)
-
-Dedicated compute grants for underprivileged children <16, teachers, and students worldwide: chongyangzhang92@gmail.com
-```
-
-**Tweet 8 (Download CTA — attach `media/v030/demo-v030-multiscreen.mp4` or `media/v030/sol-next-v030-banner-en-dark.png`)**
-```text
-Sol Next v0.3.5 is live for Android 10–17 (verified on Android 13, 16 & 17).
-
-ARM64 (191.1 MiB): https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk
-Universal (336.0 MiB): https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk
-Website & 60fps Demos: https://solnext.app/
-Press Kit: https://solnext.app/press.html
-
-Already on v0.2.0? Open Settings → Check for Updates.
-```
-
-### 2.2 Hacker News (`Show HN`)
-
-- **Title**: `Show HN: Sol Next – four Android virtual phones running on your own handset`
-- **URL**: `https://github.com/chongyangzhang92-hub/Sol-Next`
-- **Maker First Comment (post within 10 minutes of submission)**:
-```text
-Author here. I built Sol Next because I kept hitting the same wall: every phone assistant either talks about doing the work or takes over the whole screen to do it.
-
-Sol Next v0.3.5 runs up to four isolated 1080p virtual phones on the handset you already own. Real apps, real logins, real touch input — on your device, not a rented cloud box. The main screen stays yours: you can keep typing, chatting or watching video while four jobs run behind it.
-
-A few honest details:
-- Android 10–17 only. HarmonyOS and iOS are not supported.
-- All four recordings in the repo are unaccelerated real-phone captures (Android 16 60fps): a 5.9-second Douyin search with live 120Hz PiP, a 15-step Taobao sales-sort price compare, a 0.1-second local device-stats check with dual Taobao/JD virtual screens side-by-side, and a 26.2-second 20-step Taobao negotiation (two human confirmations included).
-- Games work through an interactive picture-in-picture — left thumb on joystick, right hand casting skills — community-tested on classic mobile MMORPGs like AskTao (《问道》) as well as new titles. An in-game recharge lock prevents accidental top-ups.
-- Payments are the only routine that stops for you: slide to confirm on real payments, transfers and checkouts. CAPTCHAs come back to you.
-- You bring your own model key or connect a private server. 54+ tools run offline and spend zero tokens.
-
-Verified live on Android 13, Android 16 and Android 17 devices. Happy to answer anything about display isolation, focus handling, battery trade-offs, or what breaks on specific phones.
-
-Website: https://solnext.app/
-Press kit: https://solnext.app/press.html
-```
+# Sol Next 0.3.6 · Global press kit
 
-### 2.3 Product Hunt
+**Android 10+ · Build 1035 · `ai.sol.next`**
 
-- **Tagline (48 chars)**: `Four virtual phones. Your own screen stays free.`
-- **Description**:
-```text
-Sol Next turns one Android phone into five. Up to four isolated 1080p virtual phones run real apps and any mobile game in the background while your main screen, keyboard and focus stay yours. Play a game in an enlarged interactive window with one thumb on the joystick. Run four jobs across 460+ apps without a single interruption. No cloud-phone rent, no ads, no tracking — and you choose your own model with your own key.
-```
-- **Maker First Comment**:
-```text
-Hi Product Hunt — Chongyang here, solo maker.
+Sol Next 0.3.6 is an open-source Android assistant that lets you assign a task, watch its progress in an app and take over when needed.
 
-Sol Next started as a practical itch: I wanted a phone that could actually finish multi-app errands and run a game in the background without stealing the screen I was typing on. v0.3.5 is the first build I am proud to put in front of everyone.
+[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v036-en.md) · [中文指南](guides/v036.md)
 
-Three things you will notice in the first five minutes:
-• Enlarge a game in picture-in-picture: left thumb on the joystick, right hand casting skills — even on a brand-new game released yesterday.
-• Run up to four background tasks across 460+ apps while your own screen and keyboard stay completely untouched.
-• Ordinary tasks finish cleanly without nag pop-ups; slide-to-confirm appears only when real money is about to move.
+For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@gmail.com) with your outlet, subject and deadline.
 
-I would love to know: which app or game would you put on a background screen first?
+## Distribution
 
-Android 10–17. Free to install and use personally.
-```
-- **5 Gallery Captions**:
-  1. `One handset, five screens — four isolated 1080p virtual phones, all in the background.` (`a17-multiscreen-wall.png`)
-  2. `Your left thumb on the joystick, your right hand casting skills, in an enlarged interactive window.` (`a17-game-landscape-pip.png`)
-  3. `Four jobs across 460+ apps while you keep typing, chatting and watching on the main screen.` (`showcase-vscreen-connectors.png`)
-  4. `Say one sentence, get a working mini-app — offline, pinned to Home.` (`03-flash-miniapp-studio.png`)
-  5. `The only confirmation in your day: a real payment. Everything else just runs.` (`a17-pip-settings.png`)
+| APK | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [ARM64 · 200.1 MiB](https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) | 209854106 | `48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2` |
+| [Universal · 353.0 MiB](https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) | 370123185 | `6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91` |
 
-### 2.4 Reddit Tailored Posts (`r/Android`, `r/androidapps`, `r/LocalLLaMA`)
+Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64. Verify the file against the [release checksums](../SHA256SUMS.txt). For an update, keep the public app installed and save drafts first.
 
-- **`r/Android`**: *I built an app that runs four extra Android screens in the background — here is what actually happens to battery, heat and focus* (full ready-to-copy text also live on `press.html#copy`).
-- **`r/androidapps`**: *[Dev] Sol Next v0.3.5 — run up to 4 background virtual phones on your own device (no cloud rent, no ads)* (full ready-to-copy text also live on `press.html#copy`).
-- **`r/LocalLLaMA`**: *An on-device agent that drives four background Android screens — BYOK, local inference supported, 54+ tools that use zero tokens* (full ready-to-copy text also live on `press.html#copy`).
+[Sol Next Mirror for Mac](../mirror-macos/) is an optional companion for Apple Silicon and macOS 14 or later. This release provides the source and [build script](../mirror-macos/script/build_and_run.sh) only. There is no Mac installer in this release.
 
-### 2.5 YouTube Shorts / TikTok / Reels — 60-Second Global Video Script
+## Short descriptions
 
-| Time | Visual Shot | Voiceover (EN) |
-| :--- | :--- | :--- |
-| **0–3s** | Split-focus close-up: left thumb dragging a game joystick in PiP while main screen replies to a chat. | "One Android phone. Five screens working at once. Watch this." |
-| **3–12s** | Multi-screen wall lights up with 4 isolated 1080p displays. | "Sol Next opens up to four private virtual phones inside the handset you already hold. No cloud-phone rent. Your logins never leave your device." |
-| **12–28s** | Landscape game rotates to portrait, then brand-new game canvas runs at 60 FPS; cyan touch points show joystick + skill combo. | "It plays any mobile game — landscape, portrait, even titles dropped this morning. Hold the joystick with your left thumb, cast with your right, or hand it to Sol with one tap. Top-ups stay locked." |
-| **28–42s** | Unaccelerated 26.2s Taobao clip speeds across 20 steps while user types normally on main screen. | "For daily errands, give it one sentence across 460+ apps. Your keyboard never drops, pop-ups get handled, and only real payments ask you to slide to confirm." |
-| **42–53s** | Flash Mini-App Studio creates an offline timer & pins it to Home. | "Describe a tool or mini-game in one sentence — it runs offline in seconds. Bring any model key you want." |
-| **53–60s** | Clean end card with `Sol Next v0.3.5 · Android 10–17 · 191.1 MiB` & QR/URL. | "Sol Next 0.3.0 is live on GitHub right now. Link in bio." |
+Sol Next puts conversation and app controls in one place on Android. In version 0.3.6, you can compare up to six images, choose the part of a photo to look up and turn a recording into editable notes. On compatible devices, you can watch tasks on up to four virtual screens.
 
----
+Sol Next 把对话和应用操作放在一起。0.3.6 版支持按顺序比较最多六张图片、圈选照片中的对象，还能把录音整理成可校对的笔记。设备支持时，可在最多四块虚拟屏上分别查看任务。
 
-## 3. 中文全平台宣发即发包
+Sol Next 0.3.6, Build 1035, adds 17 personal assistant tools to its Android app. A reader can import a recording, correct the transcript, extract key sentences and save them in Notes. Recording transcription runs on the device after a separate speech pack is installed. Other features can use a configured model or search service. On supported phones, tasks can run across up to four virtual screens. Each shows its own progress, including unfinished work. A usage panel separates streaming throughput from token and cache counts reported by the model provider.
 
-### 3.1 小红书（图文爆款包）
+Sol Next 0.3.6（构建号 1035）在安卓端提供 17 项个人助手工具。用户可以导入录音、校对转写、提取关键原句，再送到笔记中保存。录音转写需要先下载本机语音包。其他功能可使用配置的模型或搜索服务。在兼容设备上，任务可分到最多四块虚拟屏，每块屏单独显示进度和未完成事项。用量面板将流式传输速度与模型服务商返回的令牌和缓存数据分开显示。
 
-**5 个高点击标题备选**：
-1. `一台手机，硬生生多出四块屏`
-2. `我把备用机卖了，因为这台手机能一心五用`
-3. `左手摇杆右手放技能，主屏还在回消息`
-4. `云手机月租省了，账号还都在自己手机里`
-5. `安卓党今年最值得装的一次性生产力工具`
+## What reviewers can check
 
-**正文**：
-```text
-先说结论：它不是又一个只会聊天的 AI，它是一个真的会替你动手的「口袋里的生产力智能体」。
+| Feature | Try this | Check before publishing |
+| --- | --- | --- |
+| Personal assistant | Open /assist or tap ＋, then Personal assistant. The 17 tools include notes, transcription, travel and photo editing. | Try /notes with a reminder to yourself. Save it, then look for it in My notes. Saving a plain note needs no model. |
+| Images | Attach 1–6 images in order. With /circle, check the proposed region or draw your own before searching. | A vision model can receive images. Text-only models use numbered text extracted locally. Search can send keywords, and a vision lookup may send the approved crop. |
+| Audio | Import a recording with /meeting. The offline dictation pack is about 239 MB. Translation uses separate language packs. | Confirm names and dates before saving. Live calls require a compatible Android 12+ phone, permissions and an accessible call audio path. |
+| Virtual screens | On compatible devices, open /screens to follow up to four virtual screens. Pause one task or take control. | Available screens depend on permissions, device resources and app restrictions. An unfinished step stays visible for follow-up. |
+| Usage | The task meter shows streaming bytes per second. It can also show input, output and cache reads reported by the provider. | A dash indicates missing data. Text removed from previous messages is recorded separately. Check provider invoices for actual charges. |
+| Test scope | The project reports 1,031 distinct unit tests passed and selected workflow checks on Android 13 and 16 ARM64 emulators. | An Android 16 upgrade retained the test file. Repeat checks on your own phone for call audio, third-party sign-in and display support. |
 
-📱 一台手机 = 五块屏
-主屏留给你自己，后台最多再开四部独立的 1080p 虚拟手机。真实应用、真实账号，全部跑在自己手机上，不是租来的云手机，所以月租为零。
+The emulator results are project tests. The 1,031 total counts each unit test once across build variants. In one controlled Android 16 emulator test, a button took about 700 ms to change the screen. Across 20 trials Build 1035 produced one activation per trial. A different app can acknowledge a tap on a different schedule. [Test notes in Chinese](guides/v036-verification.md)
 
-🎮 打游戏这件事被重新定义了
-放大画中画之后，左手拇指按住摇杆走位，右手同时瞄准放技能。横屏、竖屏、局中旋转都跟得上，昨天刚上线的新游戏也认得，社区用户实测《问道》手游 App 版也能直接挂机/代玩。还自带游戏充值锁，代玩绝不会误充。
+Some workflows require a model. Remote providers can receive relevant text and images and may charge for use. For a local demonstration, save a plain note and open it again. [Privacy policy](../PRIVACY_POLICY.md)
 
-🧠 主屏一点不被打扰
-后台同时跑四件事：比价、挂机、查资料、整理文档。你在主屏照常打字、聊天、刷视频，键盘不会跳出来抢焦点。
+## Media with suggested captions
 
-⏱ 4 段 60fps 真机原速实录，没有加速
-· 5.9 秒后台搜抖音 + 120Hz 实时画中画并出汇总
-· 15 步淘宝自动按销量排序并比价前三名
-· 0.1 秒离线查本机电量/存储 + 淘宝/京东双屏同屏并发
-· 26.2 秒淘宝 20 步讲价原速录像（Android 13 / 16 / 17 实机均已验证）
+[![Build 1035 on an Android emulator](media/v036/overview.png)](https://solnext.app/media/v036/overview.png)
 
-🔐 只有动钱才停下来问你
-日常操作直接办完，只有真实付款、转账、结账才需要滑动确认，遇到验证码直接交还给你。
+The five current images are Android emulator captures. The circle example uses a synthetic picture. The fourth task in the four-screen demonstration was intentionally left incomplete. Credit the product as **Sol Next**. Keep the capture type and test context in captions.
 
-✨ 还能一句话造自己的小工具
-说一句「做个背单词卡片」或「做个番茄钟」，几秒生成、断网也能用，还能直接固定到桌面。自带 54+ 个离线工具零额度消耗，支持 36 种语言。
+| Asset | Caption |
+| --- | --- |
+| [Build 1035 at a glance](https://solnext.app/media/v036/overview.png) | Four emulator captures showing the conversation, tools, selected area and task wall. |
+| [Starting a conversation](https://solnext.app/media/v036/home.png) | Android emulator capture of the home screen. |
+| [Personal assistant](https://solnext.app/media/v036/assist.png) | The tool picker opened from the conversation. |
+| [Checking a selection](https://solnext.app/media/v036/circle.png) | A synthetic example used to show how a search region is chosen. |
+| [Four task results](https://solnext.app/media/v036/wall.png) | The fourth task was deliberately left unfinished to show partial completion. |
+| [Sol Next icon](https://solnext.app/media/v030/sol-next-pink-logo-512.png) | Square PNG for an article or video credit. |
+| [Archive · AskTao](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | An earlier Android gameplay recording from the v031 collection. |
+| [Archive · Search](https://solnext.app/media/v030/demo-v030-douyin.mp4) | Search in Douyin from the v030 collection. |
+| [Archive · Two screens](https://solnext.app/media/v030/demo-v030-multiscreen.mp4) | Two Android app views from the v030 collection. |
+| [Archive · Shopping](https://solnext.app/media/v030/demo-v030-taobao.mp4) | A Taobao workflow from the v030 collection. |
+| [Archive · Picture in picture](https://solnext.app/media/v030/demo-v030-asktao.mp4) | An earlier AskTao session from the v030 collection. |
 
-安卓 10–17 可装，ARM64 安装包 191.1 MiB，老版本 App 内检查更新即可直接升级。链接放评论区！
-```
-**标签**：`#安卓神器 #效率工具 #生产力工具 #虚拟手机 #云手机平替 #手游 #数码好物 #AI助手 #独立开发`
-**6 图顺序**：`a17-multiscreen-wall.png` → `a17-game-landscape-pip.png` → `showcase-vscreen-connectors.png` → `03-flash-miniapp-studio.png` → `06-global-36-languages.png` → `sol-next-v030-banner-light.png`。
+The archive contains earlier recordings. Use their original context if you include them in a retrospective. For current performance claims, record a fresh run and give the device, Android version, provider and task.
 
-### 3.2 B站 / 抖音（60 秒实机爆款脚本）
+## Posts in 12 languages
 
-- **标题**：`一台手机五块屏：我把备用机卖了，游戏和办公同时进行｜Sol Next v0.3.5 真机实录`
-- **完整分镜口播稿**：已同步内置于交互媒体页 `press.html`「B站 / 抖音」标签（一键复制），覆盖 `0–3s 黄金钩子 → 3–10s 痛点 → 10–20s 四虚拟屏 → 20–35s 五指游戏画中画 → 35–45s 主屏零打断 → 45–55s 26.2秒原速证据 → 55–60s 下载引导`。
+The copy below is available in English, Simplified Chinese, Japanese, Korean, Spanish, German, French, Arabic, Russian, Brazilian Portuguese, Indonesian and Hindi. Choose a matching channel, identify any project affiliation and respect the community’s posting rules. The [interactive press page](https://solnext.app/press.html#copy) has a copy button for each block.
 
-### 3.3 知乎（高赞深度回答成稿）
+### X / Twitter
 
-- **推荐切入问题**：《为什么手机上的 AI 助手，用起来总像玩具？》《2026 年有哪些真正好用的安卓效率神器？》《有没有不用月租的本地虚拟手机方案？》
-- **核心金句**：*「不在你的屏幕前面做事，而在你的屏幕后面做事。」*（完整 900 字客观成稿已同步内置于 `press.html`「知乎」标签，坦诚说明中端机日常开 2 屏最稳、4 屏适合短时爆发，极易获得知乎高赞信任。）
+**Release post**
 
-### 3.4 V2EX / 少数派 / 即刻 / 微信公众号
+On Android, Sol Next 0.3.6 lets you pick one object in a photo, review a transcript or take over a task while it runs. Try the 17 personal assistant tools with /assist. https://solnext.app/press.html#download
 
-**V2EX（`/go/share` 或 `/go/android`）**：
-```text
-标题：Sol Next v0.3.5 发布：一台安卓机后台跑 4 部独立 1080p 虚拟手机，不抢主屏、免云手机月租
+**Screen tour**
 
-折腾了很久的独立项目 Sol Next 发 0.3.0 正式版了，分享给大家拍砖。
+What does a partly finished task look like? Open the four-screen view in Sol Next 0.3.6. The fourth task in this emulator example deliberately stops short, so you can see where to step in. https://solnext.app/media/v036/wall.png
 
-一句话定位：口袋里的生产力智能体。
-和市面上常见的聊天 AI 或前台无障碍脚本不同，Sol Next 直接在你的实体手机后台拉起最多 4 块独立的 1080p 虚拟屏，真实应用和游戏就在后台跑，主屏照常回消息、打字、刷视频，键盘和焦点一次不抢。
+**Image selection**
 
-v0.3.5 几个比较实在的变化：
-1. 任何手游都能玩：不靠白名单，横竖屏和局中旋转都跟得上；放大画中画能左手压摇杆右手放技能，自带充值锁防误充，社区用户已实测畅玩《问道》手游 App 版。
-2. 4 屏并发跨应用办事 + 120Hz 实时画中画：支持 460+ 应用流程，仓库内附 3 段最新 Android 16 60fps 真机实录（5.9 秒搜抖音、15 步淘宝按销量比价前三名、0.1 秒本机统计 + 淘宝/京东双屏同屏）。日常不烦人，只有真实付款/转账/结账才弹滑动确认。
-3. 闪应用工坊：一句话生成离线可运行的小工具（倒计时/记账/卡片/小游戏），可固定桌面。
-4. 零云手机月租、无广告、无追踪：模型完全 BYOK，54+ 本地工具零 Token 消耗。
+Two lookalike objects in one photo? Open /circle in Sol Next 0.3.6 and check the selected area before searching. You can draw your own box or choose an offline lookup. https://solnext.app/
 
-支持 Android 10–17（不含鸿蒙/iOS），ARM64 包 191.1 MiB，已过 Android 13 / 16 / 17 实机验证。老版本 App 内检查更新即可原地升级。
+### Hacker News
 
-项目仓库：https://github.com/chongyangzhang92-hub/Sol-Next
-演示官网（含 4 段原速视频）：https://solnext.app/
-国内加速直链：https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk
+**Show HN title**
 
-欢迎各路机型实测反馈，特别是续航发热和冷门游戏的适配情况！
-```
+Show HN: Sol Next, an Android assistant with inspectable virtual screens
 
-**即刻 / 朋友圈短帖**：
-```text
-Sol Next v0.3.5 正式上线了——口袋里的生产力智能体。
+**Project introduction**
 
-一台安卓手机后台最多同时开 4 部独立 1080p 虚拟手机：左边画中画左手摇杆右手放技能玩游戏，后台三块屏同时比价、查资料、改文档，主屏继续回微信，键盘一次都不被抢。
+Sol Next 0.3.6 lets you interrupt an Android task and inspect its progress screen by screen. The example in the repository deliberately leaves one branch unfinished.
 
-零云手机月租，模型自己挑，只有动钱才请你滑动确认。
-官网与原速演示：https://solnext.app/?lang=zh
-```
+One engineering problem is when to retry a tap. In a test app that updates about 700 ms after a click, Build 1035 received one activation in each of 20 main-screen trials. That is a controlled test. I’d be interested in cases where an app acknowledges an action but takes much longer to show the result.
 
-**微信公众号推文标题备选**：
-1. `我把备用机收进了抽屉：一台手机同时开 4 块后台屏，游戏与办事互不打扰`
-2. `为什么大多数手机 AI 像玩具？因为它们在抢你的屏幕，而不是在屏幕背后干活`
-3. `Sol Next v0.3.5 正式发布：口袋里的生产力智能体，全游戏通用 + 四屏后台并行`
-
----
-
-## 4. Global Multilingual Launch Waves
-
-### 日本語 (X / Zenn / Qiita)
-```text
-スマホ1台が、5画面に。
-
-Sol Next v0.3.5 は、本体のなかに最大4つの独立した1080p仮想スマホを立ち上げます。本物のアプリも、どんなゲームもバックグラウンドで。あなたの画面・キーボード・集中は、そのまま。
-
-クラウドスマホの月額は0円。広告も追跡もなし。Android 10–17。
-https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5
-```
-
-### 한국어 (GeekNews / Clien / X)
-```text
-휴대폰 한 대가 다섯 개의 화면이 됩니다.
-
-Sol Next v0.3.5은 내 기기 안에 최대 4개의 독립된 1080p 가상 폰을 띄웁니다. 진짜 앱, 진짜 게임이 백그라운드에서 돌아가는 동안 내 화면과 키보드, 집중력은 그대로 내 것입니다.
-
-클라우드 폰 월세 0원. 광고 없음, 추적 없음. Android 10–17.
-https://solnext.app/
-```
-
-### Español (X / Reddit / Comunidades Tech)
-```text
-Tu teléfono tiene una pantalla. Sol Next v0.3.5 le da cuatro más.
-
-Hasta cuatro teléfonos virtuales de 1080p corren aplicaciones reales y cualquier juego en segundo plano, mientras tu pantalla, tu teclado y tu atención siguen siendo tuyos.
-
-Sin alquiler de teléfono en la nube. Sin anuncios. Sin rastreo. Android 10–17.
 https://github.com/chongyangzhang92-hub/Sol-Next
-```
 
-### Deutsch (Heise / Reddit / X)
-```text
-Ein Smartphone. Fünf Bildschirme.
+### Product Hunt
 
-Sol Next v0.3.5 startet bis zu vier isolierte 1080p-Virtual-Phones direkt auf deinem Android-Gerät. Echte Apps und beliebige Spiele laufen im Hintergrund — dein Hauptbildschirm und deine Tastatur bleiben jederzeit frei.
+**Tagline**
 
-Keine Cloud-Phone-Miete. Keine Werbung. BYOK. Android 10–17.
+An Android assistant you can pause and take over
+
+**Description**
+
+Sol Next 0.3.6 combines 17 personal tools with Android app control. Pick an object to look up, turn a recording into notes or compare screenshots. On supported phones, follow tasks on up to four virtual screens and take over when needed.
+
+**A place to start**
+
+Try /notes first. Save a sentence and open My notes to check it. Then try /meeting with a short recording you have permission to use. After installing the speech pack, you can correct the transcript and save the lines you want to keep. Which part would you want to review before moving on?
+
+**Gallery captions**
+
+1. Sol Next 0.3.6 on an Android emulator
+2. Begin in a conversation
+3. Choose a personal assistant tool
+4. Review the region selected in a synthetic image
+5. Find the unfinished task among four virtual screens
+
+### Reddit
+
+**r/Android**
+
+Sol Next 0.3.6 can show up to four virtual screens on compatible Android devices. I’m interested in what happens after a rotation or when a task needs input. If you try /screens, which phone, Android version and number of screens worked for you?
+
+https://github.com/chongyangzhang92-hub/Sol-Next
+
+**r/androidapps**
+
+For anyone organizing meeting recordings on Android, Sol Next 0.3.6 has a local transcription workflow. Open /meeting, download the offline dictation pack, import a recording and correct the text. You can extract sentences and send them to Notes to save. The pack is about 239 MB.
+
 https://solnext.app/
-```
 
-### Français (X / Frandroid / Communautés Tech)
-```text
-Un téléphone. Cinq écrans.
+**r/LocalLLaMA**
 
-Sol Next v0.3.5 lance jusqu’à quatre téléphones virtuels 1080p isolés directement sur votre Android. Vos vraies apps et tous vos jeux tournent en arrière-plan pendant que votre écran principal et votre clavier restent entièrement libres.
+Sol Next 0.3.6 separates streaming throughput from provider-reported tokens and cache reads. A missing count appears as a dash. I’m curious which local endpoints report cache usage reliably when a response includes tool calls.
 
-Zéro loyer de téléphone cloud. Sans publicité. Modèle au choix (BYOK). Android 10–17.
-https://solnext.app/
-```
+https://github.com/chongyangzhang92-hub/Sol-Next
 
-### العربية (X / مجتمعات أندرويد)
-```text
-هاتف واحد… وخمس شاشات تعمل في الوقت نفسه.
+### 小红书
 
-يشغّل Sol Next v0.3.5 حتى أربعة هواتف افتراضية مستقلة بدقة 1080p داخل جهازك الأندرويد. التطبيقات الحقيقية وأي لعبة تعمل في الخلفية بينما تبقى شاشتك ولوحة مفاتيحك حرة تمامًا.
+**标题**
 
-بلا إيجار شهري لهاتف سحابي، بلا إعلانات، وبدعم كامل للغة العربية (RTL). Android 10–17:
-https://solnext.app/
-```
+一段会议录音，怎样整理成能核对的笔记？
 
----
+**正文**
 
-## 5. 7-Day Synchronized Global Launch Calendar
+在安卓手机上打开 Sol Next 0.3.6，输入 /meeting。先下载约 239 MB 的离线听写包，再选一段已获授权的录音。
 
-| Day | Window (UTC / Beijing) | Actions & Channels | Goal |
-| :--- | :--- | :--- | :--- |
-| **Day 0** | Pre-flight | Verify all APK direct links, China mirror, in-app OTA from v0.2.0, `index.html`, `creator.html`, `press.html`. Record 1 crisp 60s vertical video on a real phone. | Zero broken links, instant first-impression proof. |
-| **Day 1** | 07:00 UTC (15:00 BJT) · 13:00 UTC (21:00 BJT) | **Global Wave 1**: Publish X 8-tweet thread + **Product Hunt** (07:01 UTC) + **Show HN** (13:00 UTC) + **V2EX / 即刻 / 少数派** (15:00 BJT). Reply to every comment honestly within 15 minutes. | Capture GitHub Stars spike + developer/early-adopter momentum. |
-| **Day 2** | 12:00 UTC (20:00 BJT) | **Visual Wave**: Post **B站 / 抖音 / YouTube Shorts / TikTok** 60s split-screen video + **小红书** 6-image carousel. | Breakout consumer & mobile-gamer viral reach. |
-| **Day 3** | 14:00 UTC (22:00 BJT) | **Deep-Dive Wave**: Publish **知乎** long-form answer + **Reddit** (`r/Android`, `r/androidapps`, `r/LocalLLaMA`). Share honest battery/heat tips. | High-trust SEO & evergreen search traffic. |
-| **Day 4** | 01:00 UTC (09:00 BJT / 10:00 JST/KST) | **APAC Wave**: Post **日本語 (X + Zenn)** and **한국어 (GeekNews + Clien)** native write-ups. | Tap strong Android power-user & mobile-gaming markets in JP/KR. |
-| **Day 5** | 15:00 UTC (23:00 BJT) | **EMEA & LATAM Wave**: Post **Español / Deutsch / Français / العربية** editions + outreach to 15 Android / AI YouTube reviewers linking directly to `press.html`. | Press coverage & international review videos. |
-| **Day 6–7** | Continuous | Collect real device reports in GitHub Discussions, highlight top community-built Flash Mini-Apps, and publish a Week-1 recap thread thanking early testers. | Convert launch spike into a self-sustaining global community. |
+转写出来后，我建议先对照原声改好人名、日期和金额。点“提取摘要”，看看哪些原句提到了决定和待办。最后点“送到笔记”，补上负责人再保存。
+
+只想先试记事，也可以输入 /notes 写一句话，在“我的笔记”里确认保存成功。
+
+**话题**
+
+#安卓应用 #会议记录 #开源软件 #SolNext
+
+**配图顺序**
+
+首页 → 个人助手 → 圈选示例 → 四屏任务 → 界面总览。图注请标明安卓模拟器截图，圈选使用合成示例图。
+
+### B站 / 抖音
+
+**口播稿**
+
+同一张照片里有两个很像的东西，怎么告诉手机你想查哪一个？打开 Sol Next 0.3.6，输入 /circle。这里用的是合成示例图。先看候选框，如果选偏了，就自己重新画框。确认要查的区域，再决定是否联网。搜索会用到关键词，视觉模型也可能收到你确认的裁片。
+
+再看这张模拟器截图。四块虚拟屏都有各自的结果。我们特意让第四个任务停下来，看看还有哪一步没完成。设备支持时，你可以接管其中一块屏，处理好以后再交还。
+
+**视频简介**
+
+Sol Next 0.3.6 安卓体验｜先看圈选范围，再看四屏任务怎么接手
+演示素材来自 Android 模拟器。屏幕数量、权限和功能支持因设备而异。https://solnext.app/press.html?lang=zh
+
+### 知乎
+
+**怎样判断手机助手有没有把任务做完？**
+
+可以把任务拆成可以分别核对的结果。例如，让助手查两款商品的保修期，注明出处，找到资料后就停下。先看能否打开出处，再看有一项没找到时，界面能不能把缺口指出来。
+
+Sol Next 0.3.6 的多屏示例中，第四项被刻意设置成未完成。其他结果仍可查看，需要处理的那一步也保留下来。支持虚拟屏的设备上，可用 /screens 暂停或接管，再用 /results 复查成果。
+
+如果还要比较费用，请把流式传输速度、服务商返回的令牌数量和最终账单分开核对。没有回传的数据会显示横线。
+
+https://solnext.app/press.html?lang=zh#facts
+
+### International editions
+
+**日本語**
+
+Android 用の Sol Next 0.3.6 では、写真の一部を囲んで検索したり、録音の文字起こしを確認してメモに保存したりできます。対応端末では最大4つの仮想画面で作業の進み具合を確認できます。https://solnext.app/
+
+**日本語 · Zenn / Qiita**
+
+ボタンを押しても表示がすぐに変わらないとき、アプリはどう判断すべきでしょうか。Sol Next 0.3.6 では、操作の受け付けと結果の確認を分けています。リポジトリには Android の実装とテストが公開されています。https://github.com/chongyangzhang92-hub/Sol-Next
+
+**한국어**
+
+안드로이드용 Sol Next 0.3.6에서 사진의 원하는 부분을 직접 표시해 검색하거나, 녹음 내용을 글로 옮겨 확인한 뒤 메모로 저장해 보세요. 지원 기기에서는 가상 화면을 최대 4개까지 확인할 수 있습니다. https://solnext.app/
+
+**Español**
+
+Con Sol Next 0.3.6 para Android puedes marcar una zona de una foto para buscarla o revisar una transcripción antes de guardarla en tus notas. En dispositivos compatibles puedes seguir las tareas en hasta cuatro pantallas virtuales. https://solnext.app/
+
+**Deutsch**
+
+Mit Sol Next 0.3.6 für Android kannst du einen Bildausschnitt für die Suche markieren und Transkripte vor dem Speichern prüfen. Auf geeigneten Geräten lassen sich Aufgaben auf bis zu vier virtuellen Bildschirmen verfolgen. https://solnext.app/
+
+**Français**
+
+Sol Next 0.3.6 pour Android permet de sélectionner une zone dans une photo et de relire une transcription avant de la conserver dans ses notes. Sur les appareils compatibles, on peut suivre les tâches sur quatre écrans virtuels au maximum. https://solnext.app/
+
+**العربية**
+
+مع Sol Next 0.3.6 على أندرويد، يمكنك تحديد جزء من صورة للبحث عنه ومراجعة نص التسجيل قبل حفظه في الملاحظات. وعلى الأجهزة المتوافقة، يمكنك متابعة المهام على ما يصل إلى أربع شاشات افتراضية. https://solnext.app/
+
+**Русский**
+
+В Sol Next 0.3.6 для Android можно выделить область фотографии для поиска и проверить расшифровку записи перед сохранением в заметках. На совместимых устройствах доступны до четырёх виртуальных экранов. https://solnext.app/
+
+**Português**
+
+Com o Sol Next 0.3.6 para Android, dá para selecionar parte de uma foto para pesquisar e revisar a transcrição de um áudio antes de salvá-la nas notas. Em aparelhos compatíveis, acompanhe até quatro telas virtuais. https://solnext.app/
+
+**Bahasa Indonesia**
+
+Di Sol Next 0.3.6 untuk Android, pilih bagian foto yang ingin dicari atau periksa transkrip rekaman sebelum menyimpannya ke catatan. Perangkat yang mendukung fitur ini dapat menampilkan hingga empat layar virtual. https://solnext.app/
+
+**हिन्दी**
+
+Android के लिए Sol Next 0.3.6 में आप तस्वीर का कोई हिस्सा चुनकर खोज सकते हैं और रिकॉर्डिंग से बने पाठ को नोट्स में सहेजने से पहले जाँच सकते हैं। जिन फ़ोन में यह सुविधा उपलब्ध है, उन पर चार वर्चुअल स्क्रीन तक देख सकते हैं। https://solnext.app/
+
+### YouTube Shorts, TikTok and Reels
+
+**Opening shot** · Show two similar objects in a picture you have permission to use.
+
+> Which one should the assistant look up? In Sol Next 0.3.6 on Android, open /circle. Check the suggested region, or draw your own. Decide whether you want to send search keywords or keep this lookup offline.
+
+**Second shot** · Cut to the four-screen emulator example and label it on screen.
+
+> Look at the fourth screen. We deliberately interrupted one task so you can see what still needs attention. On supported devices, you can pick a screen, take over and hand it back.
+
+**Closing shot** · Show the assistant menu and the release link.
+
+> If you want to start without a model, try /notes. Save a sentence and check it in My notes. You can find the Android package and its checksum at solnext.app/press.html.
+
+### V2EX · 少数派 · 即刻 · 公众号
+
+**手机助手做了一半，怎么接着做？**
+
+让手机查两家店的同一款商品，列出价格、保修期和出处，在结算前停下。如果一家店进不去，先看另一家的结果能否保留，再判断还缺什么。Sol Next 0.3.6 的四屏示例特意保留了第四项未完成的状态。兼容设备上，可以打开 /screens 选中一块屏，暂停、接管，再交还。
+
+想从更简单的操作开始，可以在输入框打 /assist，试试 17 项个人助手工具。普通笔记无需配置模型。录音转写要先下载离线听写包，在线搜索和远程模型会用到网络。
+
+[安卓安装包与校验值](https://solnext.app/press.html?lang=zh#download) · [中文指南](guides/v036.md)
+
+## Credits
+
+Sol Next © 2026 重阳 (Chongyang). See the [Apache-2.0 license](../LICENSE) and [NOTICE](../NOTICE). Third-party components and the research manuscript retain their own terms.

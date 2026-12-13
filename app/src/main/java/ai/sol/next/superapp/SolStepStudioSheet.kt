@@ -52,6 +52,8 @@ fun SolStepStudioSheet(app:SolNextApp,initialGoal:String,initialSteps:List<Strin
     val keys=remember(lines,useTemplate){if(useTemplate)LocalTeaching.parameters(lines) else emptyList()}
     val expanded=remember(lines,inputs,useTemplate){if(useTemplate)LocalTeaching.fill(lines,inputs) else lines}
     val locked=state!=null || running || busy
+    val dependencyPlan=remember(expanded,lines,independent) {PlanDependencies.compile(expanded ?: lines,independent)}
+    val planValid=state!=null || dependencyPlan.valid
     LaunchedEffect(state,editing) {
         if(editing.isNotEmpty() && state?.steps?.none { it.definition.id==editing && it.status in setOf(StepStatus.PENDING,StepStatus.WAITING_APPROVAL,StepStatus.FAILED) }!=false) editing=""
     }
@@ -92,16 +94,23 @@ fun SolStepStudioSheet(app:SolNextApp,initialGoal:String,initialSteps:List<Strin
             }
             if(state==null && lines.isNotEmpty()) {
                 WorkSection(tr("步骤预览","Step preview","Предпросмотр шагов"),lines.size)
-                WorkPanel {(expanded ?: lines).forEachIndexed { i,line->WorkStep(i+1,line)}}
+                if(!dependencyPlan.valid)Text(tr("第 ${dependencyPlan.invalidLine} 行依赖无效，请只引用前面的步骤。","Invalid dependency at line ${dependencyPlan.invalidLine}. Reference earlier steps only.","Проверьте зависимости в строке ${dependencyPlan.invalidLine}."),color=MaterialTheme.colorScheme.error)
+                else WorkPanel {dependencyPlan.steps.forEachIndexed { i,step->
+                    WorkStep(i+1,step.instruction)
+                    val sources=dependencyPlan.sources(step)
+                    if(dependencyPlan.explicit) Text(if(sources.isEmpty())tr("可独立执行","Independent","Независимый шаг")
+                        else tr("等待核验","Requires","Требуются шаги")+" · "+sources.joinToString(", "),style=MaterialTheme.typography.labelMedium)
+                }}
             }
-            if(!locked && lines.size>1) {
+            if(!locked && lines.size>1 && !dependencyPlan.explicit) {
                 Row(verticalAlignment=Alignment.CenterVertically) {Checkbox(independent,{independent=it;checked=false})
                     Text(tr("各步骤相互独立。某项受阻时，继续下一项。","Steps are independent. Continue when one is blocked.","Шаги независимы. Продолжать после препятствия."))}
             }
-            Row(verticalAlignment=Alignment.CenterVertically) {Checkbox(reviewed,{checked=it;reviewedRevision=state?.revision ?: 1},enabled=!running && !busy && expanded!=null);Text(tr("我已审核并授权执行以上步骤；付款和系统授权仍单独确认。","I reviewed and authorize these steps. Payment and system permissions still require separate approval.","Я проверил и разрешаю эти шаги. Оплата и системные разрешения подтверждаются отдельно."))}
-            Button(modifier=Modifier.fillMaxWidth(),enabled=reviewed && !running && !busy && title.isNotBlank() && !expanded.isNullOrEmpty() && editing.isEmpty() && (state==null || state.steps.any{it.status==StepStatus.PENDING || it.status==StepStatus.WAITING_APPROVAL}),onClick={launch {
+            Row(verticalAlignment=Alignment.CenterVertically) {Checkbox(reviewed,{checked=it;reviewedRevision=state?.revision ?: 1},enabled=!running && !busy && expanded!=null && planValid);Text(tr("我已审核并授权执行以上步骤；付款和系统授权仍单独确认。","I reviewed and authorize these steps. Payment and system permissions still require separate approval.","Я проверил и разрешаю эти шаги. Оплата и системные разрешения подтверждаются отдельно."))}
+            Button(modifier=Modifier.fillMaxWidth(),enabled=reviewed && planValid && !running && !busy && title.isNotBlank() && !expanded.isNullOrEmpty() && editing.isEmpty() && (state==null || state.steps.any{it.status==StepStatus.PENDING || it.status==StepStatus.WAITING_APPROVAL}),onClick={launch {
                 val actual=controller ?: run {
-                    val definitions=checkNotNull(expanded).mapIndexed { i,line->StepDefinition("step-$i",line,dependsOn=if(i==0 || independent)emptyList() else listOf("step-${i-1}"),confirmationRequired=true) }
+                    val definitions=dependencyPlan.steps
+                    check(dependencyPlan.valid)
                     SolStepSessionRunner.bind(app,store.open(UUID.randomUUID().toString(),title,definitions)).also{controller=it}
                 }
                 check(actual.start(reviewed=reviewed,reviewedRevision=reviewedRevision))
@@ -142,6 +151,12 @@ fun SolStepStudioSheet(app:SolNextApp,initialGoal:String,initialSteps:List<Strin
                 state.steps.forEachIndexed { i,row ->
                     WorkPanel {
                     WorkStep(i+1,row.definition.instruction)
+                    if(row.status==StepStatus.PENDING) {
+                        val waiting=state.steps.mapIndexedNotNull { n,other ->
+                            if(other.definition.id in row.definition.dependsOn && other.status!=StepStatus.VERIFIED)n+1 else null
+                        }
+                        if(waiting.isNotEmpty())Text(tr("等待前置步骤","Waiting for","Ожидает шаги")+" · "+waiting.joinToString(", "),style=MaterialTheme.typography.labelMedium)
+                    }
                     Text(status(row.status),style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold,
                         color=if(row.status==StepStatus.FAILED)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
                     if(row.message.isNotBlank())Text(row.message)
@@ -153,7 +168,7 @@ fun SolStepStudioSheet(app:SolNextApp,initialGoal:String,initialSteps:List<Strin
                             OutlinedButton(enabled=!busy && editText.isNotBlank() && editText.trim()!=row.definition.instruction,onClick={launch {
                                 val updated=checkNotNull(control).runner.amendPending(stepId,state.revision,editText)
                                 if(updated) {
-                                    text=checkNotNull(control).runner.progress.value.steps.joinToString("\n"){it.definition.instruction}
+                                    text=PlanDependencies.serialize(checkNotNull(control).runner.progress.value.steps.map{it.definition})
                                     useTemplate=false;checked=false
                                     message=tr("已保留核验结果。请重新审核后继续，正在执行的步骤会先完成。","Verified results are saved. Review again to continue after the current step finishes.","Результаты сохранены. После текущего шага проверьте план заново.")
                                     library=store.library()
@@ -182,7 +197,9 @@ fun SolStepStudioSheet(app:SolNextApp,initialGoal:String,initialSteps:List<Strin
                 }
             }
             OutlinedButton(modifier=Modifier.fillMaxWidth(),enabled=!running && !busy && title.isNotBlank() && lines.isNotEmpty(),onClick={launch {
-                var skill=TaughtSkill(UUID.randomUUID().toString(),store.ownerScope(),title,lines)
+                val rawPlan=PlanDependencies.compile(lines,independent)
+                check(rawPlan.valid)
+                var skill=TaughtSkill(UUID.randomUUID().toString(),store.ownerScope(),title,PlanDependencies.serialize(rawPlan.steps).lines())
                 if(checked && keys.isEmpty())skill=LocalTeaching.confirm(skill,store.ownerScope(),LocalTeaching.digest(skill))
                 store.saveSkill(skill);library=store.library();message=tr("已保存到本地教学库","Saved in the local teaching library","Сохранено в локальную библиотеку")
             }}){Text(tr("另存为本地技能","Save as a local skill","Сохранить как локальный навык"))}
@@ -195,7 +212,7 @@ fun SolStepStudioSheet(app:SolNextApp,initialGoal:String,initialSteps:List<Strin
                 WorkGrid(lib.runs) { saved ->
                     WorkEntry(saved.goal,StepExecution.label(saved,lang),OrbitIconKind.HISTORY,enabled=!running) {launch {
                     val restored=store.open(saved.id,saved.goal,saved.steps.map{it.definition})
-                    editing="";inputs=emptyMap();readbacks=emptyMap();independent=saved.steps.size>1 && saved.steps.all{it.definition.dependsOn.isEmpty()};useTemplate=false;controller=SolStepSessionRunner.bind(app,restored);title=saved.goal;text=saved.steps.joinToString("\n"){it.definition.instruction};checked=false
+                    editing="";inputs=emptyMap();readbacks=emptyMap();independent=saved.steps.size>1 && saved.steps.all{it.definition.dependsOn.isEmpty()};useTemplate=false;controller=SolStepSessionRunner.bind(app,restored);title=saved.goal;text=PlanDependencies.serialize(saved.steps.map{it.definition});checked=false
                     }}
                 }
                 WorkSection(tr("本地技能","Local skills","Локальные навыки"),lib.skills.size)

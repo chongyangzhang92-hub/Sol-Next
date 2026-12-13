@@ -65,6 +65,9 @@ data class SomElement(
     val yNorm: Int,
 )
 
+/** Absolute milliseconds from the start of the whole gesture, in screen-normalized units. */
+data class MultiTouchPoint(val x: Int, val y: Int, val atMs: Long)
+
 data class MultiTouchTrack(
     val x1: Int,
     val y1: Int,
@@ -72,7 +75,42 @@ data class MultiTouchTrack(
     val y2: Int,
     val startMs: Long = 0L,
     val endMs: Long = 350L,
-)
+    val points: List<MultiTouchPoint> = emptyList(),
+) {
+    /** A complete polyline, including down and up. Legacy straight tracks need no extra fields. */
+    fun timedPoints(): List<MultiTouchPoint> {
+        val first = MultiTouchPoint(x1, y1, startMs)
+        val last = MultiTouchPoint(x2, y2, endMs)
+        if (points.isEmpty()) return listOf(first, last)
+        if (points.first() == first && points.last() == last) return points
+        return buildList {
+            add(first)
+            points.filterTo(this) { it.atMs > startMs && it.atMs < endMs }
+            add(last)
+        }
+    }
+
+    /** Time-based linear interpolation, including exact stationary holds and delayed fingers. */
+    fun sampleAt(timeMs: Long): Pair<Float, Float> {
+        if (timeMs <= startMs) return x1.toFloat() to y1.toFloat()
+        if (timeMs >= endMs) return x2.toFloat() to y2.toFloat()
+        var ax = x1
+        var ay = y1
+        var at = startMs
+        var bx = x2
+        var by = y2
+        var bt = endMs
+        if (points.isNotEmpty()) {
+            val index = points.binarySearchBy(timeMs) { it.atMs }
+            if (index >= 0) return points[index].let { it.x.toFloat() to it.y.toFloat() }
+            val next = -index - 1
+            points.getOrNull(next - 1)?.takeIf { it.atMs > startMs }?.let { ax = it.x; ay = it.y; at = it.atMs }
+            points.getOrNull(next)?.takeIf { it.atMs < endMs }?.let { bx = it.x; by = it.y; bt = it.atMs }
+        }
+        val p = (timeMs - at).toFloat() / (bt - at).coerceAtLeast(1L)
+        return (ax + (bx - ax) * p) to (ay + (by - ay) * p)
+    }
+}
 
 data class RealtimePlayParams(
     val app: String = "",

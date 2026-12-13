@@ -554,7 +554,7 @@ class SolBrowserAgentEngine(private val app: SolNextApp) {
                 }
                 var ok = true
                 when (op) {
-                    "submit" -> ok = act.ref > 0 && browser.submitRef(act.ref)
+                    "submit" -> ok = act.ref > 0 && browser.submitRef(act.ref, revision=dom.revision)
                     "open", "goto", "navigate" -> {
                         val cleanUrl = sanitizeAndValidateHttpUrl(act.url)
                         ok = if (cleanUrl != null && isRunCurrent()) {
@@ -565,38 +565,38 @@ class SolBrowserAgentEngine(private val app: SolNextApp) {
                     }
                     "type", "input", "fill" -> {
                         if (act.ref > 0 && isRunCurrent()) {
-                            ok = browser.typeRef(act.ref, act.text, submit = act.submit)
+                            ok = browser.typeRef(act.ref, act.text, submit = act.submit, revision=dom.revision)
                             if (act.submit && isRunCurrent()) browser.waitForPageSettle()
                         } else ok = false
                     }
                     "click" -> {
                         if (act.ref > 0 && isRunCurrent()) {
-                            ok = browser.clickRef(act.ref)
+                            ok = browser.clickRef(act.ref, revision=dom.revision)
                             if (ok && isRunCurrent()) browser.waitForPageSettle()
                         } else ok = false
                     }
                     "click_text" -> {
                         if (isRunCurrent()) {
-                            val hit = browser.clickByText(act.text.ifBlank { "first_result" })
+                            val hit = if(act.text.equals("first_result",true) && !Regex("""第一条|第一个|第一项|first\s+result""",RegexOption.IGNORE_CASE).containsMatchIn(task)) "" else browser.clickByText(act.text,dom.revision)
                             ok = hit.isNotBlank()
                             if (ok && isRunCurrent()) browser.waitForPageSettle()
                         } else ok = false
                     }
                     "select" -> {
                         if (act.ref > 0 && isRunCurrent()) {
-                            ok = browser.selectRef(act.ref, act.text)
+                            ok = browser.selectRef(act.ref, act.text, revision=dom.revision)
                             if (ok && isRunCurrent()) browser.waitForPageSettle()
                         } else ok = false
                     }
                     "press_key", "key" -> {
                         if (isRunCurrent()) {
                             val keyName = act.key.ifBlank { act.text }.ifBlank { "Enter" }
-                            ok = browser.pressKey(keyName)
+                            ok = browser.pressKey(keyName, revision=dom.revision)
                             if (ok && isRunCurrent()) browser.waitForPageSettle()
                         } else ok = false
                     }
                     "hover" -> {
-                        ok = act.ref > 0 && isRunCurrent() && browser.hoverRef(act.ref)
+                        ok = act.ref > 0 && isRunCurrent() && browser.hoverRef(act.ref, revision=dom.revision)
                     }
                     "wait" -> {
                         val waitMs = act.ms.coerceIn(250L, 6000L)
@@ -806,7 +806,7 @@ class SolBrowserAgentEngine(private val app: SolNextApp) {
                 }
                 val s0 = System.nanoTime()
                 browser.setAgentHud(true, "⚡ Sol 极速操作浏览器", "点击元素 [$refNum]")
-                val ok = browser.clickRef(refNum)
+                val ok = browser.clickRef(refNum, revision=dom.revision)
                 if (!ok) hadFailedExplicitAction = true
                 if (ok && isRunCurrent()) browser.waitForPageSettle()
                 controller.updateStep(
@@ -829,7 +829,7 @@ class SolBrowserAgentEngine(private val app: SolNextApp) {
             }
             val s0 = System.nanoTime()
             browser.setAgentHud(true, "⚡ Sol 极速操作浏览器", "点开第一条主结果…")
-            val clickedLabel = browser.clickByText("first_result")
+            val clickedLabel = browser.clickByText("first_result", revision=dom.revision)
             if (clickedLabel.isBlank()) hadFailedExplicitAction = true
             if (clickedLabel.isNotBlank() && isRunCurrent()) browser.waitForPageSettle()
             controller.updateStep(

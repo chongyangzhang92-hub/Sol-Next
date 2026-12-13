@@ -950,6 +950,26 @@ class SolNextApp : Application() {
         )
     }
 
+    private val executionReview by lazy {
+        ai.sol.next.core.agent.SolGroundedReview(
+            owner = {
+                val uid = auth.account.value?.uid.orEmpty()
+                val thread = conversations.activeThreadId.value
+                session.liveTurn.value?.takeIf { it.active && !it.conversational && it.threadId == thread }
+                    ?.let { ai.sol.next.core.agent.SolGroundedReview.Owner(uid, thread, it.id) }
+            },
+            available = {
+                hasConfiguredModelApi() && java.io.File(
+                    applicationInfo.nativeLibraryDir, ai.sol.next.bridge.SolEmbeddedAgentRuntime.BINARY_NAME,
+                ).let { it.isFile && it.canExecute() }
+            },
+            planner = { prompt ->
+                ai.sol.next.bridge.SolCodexPlanner(this@SolNextApp, timeoutMs = 5_800L)
+                    .run(prompt, emptyList(), planning = true, onEvent = {}, onText = {})
+            },
+        )
+    }
+
     val groundedAgent: ai.sol.next.core.agent.SolGroundedAgent by lazy {
         createGroundedAgentForOs(rawOs = dualDriver)
     }
@@ -1245,7 +1265,7 @@ class SolNextApp : Application() {
                     else -> "不支持的 device_clipboard_file op：$op"
                 }
             },
-        )
+        ).also { it.readOnlyReview = executionReview }
 
     private fun runOnMainThreadSafely(block: () -> Boolean): Boolean {
         val isMain = runCatching {

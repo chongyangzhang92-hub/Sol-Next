@@ -231,6 +231,7 @@ class SolCanvasActivity : ComponentActivity() {
     private val requestedTab = mutableStateOf<SolTab?>(null)
     private val openCallsTrigger = mutableStateOf(false)
     private val openStarPetTrigger = mutableStateOf(false)
+    private val mirrorPanelRequest = mutableStateOf("")
     private val openDesktopCliTrigger = mutableStateOf(false)
     private val openPluginPlazaTrigger = mutableStateOf(false)
     private val permissionRefreshTick = mutableIntStateOf(0)
@@ -491,6 +492,8 @@ class SolCanvasActivity : ComponentActivity() {
                             openStarPetInitially = openStarPetTrigger.value,
                             onConsumeOpenStarPet = { openStarPetTrigger.value = false },
                             openDesktopCliInitially = openDesktopCliTrigger.value,
+                            mirrorPanel = mirrorPanelRequest.value,
+                            onConsumeMirrorPanel = { mirrorPanelRequest.value = "" },
                             onConsumeOpenDesktopCli = { openDesktopCliTrigger.value = false },
                             openPluginPlazaInitially = openPluginPlazaTrigger.value,
                             onConsumeOpenPluginPlaza = { openPluginPlazaTrigger.value = false },
@@ -1043,6 +1046,17 @@ class SolCanvasActivity : ComponentActivity() {
                 intent.removeExtra(EXTRA_OPEN_STAR_PET)
                 consumed = true
             }
+            // Explicit navigation from Sol Next Mirror. A panel name never starts a task
+            // and can carry no prompt, attachment, approval, account or device selection.
+            if (intent.hasExtra("sol_mirror_panel")) {
+                val target = intent.getStringExtra("sol_mirror_panel")
+                if (target != null && (target in setOf("desk", "screens", "results", "followups", "codex", "duty") ||
+                    (verifiedInternal && target.startsWith("assist/") && target.substringAfter('/') in ai.sol.next.assist.AssistCatalog.byId))) {
+                    mirrorPanelRequest.value = target
+                }
+                intent.removeExtra("sol_mirror_panel")
+                consumed = true
+            }
             if (intent.getBooleanExtra(EXTRA_OPEN_DESKTOP_CLI, false)) {
                 openDesktopCliTrigger.value = true
                 intent.removeExtra(EXTRA_OPEN_DESKTOP_CLI)
@@ -1198,6 +1212,9 @@ class SolCanvasActivity : ComponentActivity() {
                 clip.getItemAt(i)?.uri?.let { found.add(it) }
             }
         }
+        if(found.size>8) android.widget.Toast.makeText(this,
+            ai.sol.next.i18n.SolLabels.show("一次共享最多读取 8 项，另有 ${found.size-8} 项未加入，请分批共享"),
+            android.widget.Toast.LENGTH_LONG).show()
         return found.take(8).toList()
     }
 

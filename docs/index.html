@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sol Next v0.3.5 · Pocket Productivity Agent for Android</title>
-<meta name="description" id="metaDesc" content="Sol Next v0.3.5 (Build 1026) is a pocket productivity agent for Android 10–16+. Four private 1080p virtual phones with 144Hz control, 200-step planning, universal game co-pilot, and encrypted desktop bridge — on your device, with zero cloud-phone rent.">
+<title>Sol Next v0.3.6 · Personal AI Assistant for Android</title>
+<meta name="description" id="metaDesc" content="Sol Next v0.3.6 (Build 1035) for Android 10+. Explore 17 assistant tools, circle search, live token usage and up to four virtual screens.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101726">
 <link rel="canonical" href="https://solnext.app/">
@@ -15,16 +15,16 @@
 <link rel="alternate" type="application/atom+xml" title="Sol Next Releases" href="feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sol Next">
-<meta property="og:title" content="Sol Next v0.3.5 · Pocket Productivity Agent">
-<meta property="og:description" content="Four virtual phones in one hand. 144Hz control, 200-step planning, any-game co-pilot, encrypted desktop bridge, and your main screen stays yours.">
+<meta property="og:title" content="Sol Next v0.3.6 · Pocket Productivity Agent">
+<meta property="og:description" content="Sol Next v0.3.6 (Build 1035) for Android 10+. Explore 17 assistant tools, circle search, live token usage and up to four virtual screens.">
 <meta property="og:url" content="https://solnext.app/">
-<meta property="og:image" content="https://solnext.app/media/og-solnext-v033.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sol Next v0.3.5 — Open-Source Android AI OS with Multi-Virtual-Screen, Rust 2024 Kernel & 36 Languages">
-<meta name="twitter:image" content="https://solnext.app/media/og-solnext-v033.png">
-<meta name="twitter:title" content="Sol Next v0.3.5 · Your Android Phone, Autonomous.">
-<meta name="twitter:description" content="4 background virtual phones on one Android device. Rust 2024 kernel, 36 languages, BYOK, global Email OTP, QR share posters & payment-only safety guard.">
+<meta property="og:image" content="https://solnext.app/media/v036/overview.png">
+<meta property="og:image:width" content="2016">
+<meta property="og:image:height" content="1416">
+<meta property="og:image:alt" content="Sol Next 0.3.6 on an Android emulator · Workspace, assistant, circle search and virtual screens">
+<meta name="twitter:image" content="https://solnext.app/media/v036/overview.png">
+<meta name="twitter:title" content="Sol Next v0.3.6 · Personal assistant for Android">
+<meta name="twitter:description" content="Sol Next v0.3.6 (Build 1035) for Android 10+. Explore 17 assistant tools, circle search, live token usage and up to four virtual screens.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 (() => {
@@ -251,7 +251,7 @@ html[data-theme="dark"] .vp-foot.done{color:#6fd3a3}
 .ticks svg{width:14px;height:14px;color:var(--accent);margin-top:3px;flex:none}
 .badge-abs{position:absolute;top:14px;inset-inline-start:14px;padding:.3rem .62rem;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:.68rem;font-weight:650;backdrop-filter:blur(10px)}
 
-/* ---------- v0.3.5 highlights strip ---------- */
+/* ---------- v0.3.6 highlights strip ---------- */
 .v32-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(20px,3vw,30px)}
 .v32-card{padding:22px 20px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
 .v32-card .tag{display:inline-block;font-family:var(--mono);font-size:.68rem;font-weight:700;color:var(--accent);background:var(--wash);padding:.2rem .55rem;border-radius:999px;margin-bottom:12px}
@@ -485,6 +485,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   .lb-foot{font-size:.7rem}
 }
 </style>
+<link rel="stylesheet" href="assets/home-036.css">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -492,11 +493,11 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   "alternateName": "Sol Next Android AI Agent OS",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Android 10, Android 11, Android 12, Android 13, Android 14, Android 15, Android 16",
-  "softwareVersion": "0.3.5",
+  "softwareVersion": "0.3.6",
   "url": "https://solnext.app/",
-  "downloadUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk",
-  "image": "https://solnext.app/media/og-solnext-v033.png",
-  "screenshot": "https://solnext.app/media/v030/hero-v030-light.png",
+  "downloadUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk",
+  "image": "https://solnext.app/media/v036/overview.png",
+  "screenshot": "https://solnext.app/media/v036/home.png",
   "inLanguage": [
     "en",
     "zh",
@@ -570,9 +571,10 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   <nav class="nav wrap" aria-label="Primary navigation">
     <a class="brand" href="index.html"><img src="media/v030/sol-next-pink-logo-512.png" width="32" height="32" alt="">Sol Next</a>
     <div class="links">
+      <a href="#assistant" data-i18n="assist">Assistant</a>
       <a href="#compare" data-i18n="navCompare">Compare</a>
       <a href="#games" data-i18n="navGames">Games &amp; Tasks</a>
-      <a href="#demos" data-i18n="navDemos">Demos</a>
+      <a href="#demos" data-i18n="navDemos">Earlier demos</a>
       <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
       <a href="creator.html" data-i18n="navCreator">Creator</a>
       <a href="#download" data-i18n="navDownload">Download</a>
@@ -598,44 +600,85 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   <section class="hero wrap" aria-labelledby="heroTitle">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="pulse"></span><span data-i18n="heroPill">Sol Next v0.3.5 (Build 1026) · Android 10–16+</span></span>
-        <h1 id="heroTitle"><span data-i18n="heroH1a">Your personal assistant.</span><em data-i18n="heroH1b">One workspace on Android.</em></h1>
-        <p class="lede" data-i18n="heroLede">Ask Sol Next to plan a task, choose how to run it and check each result. Use up to four virtual displays with your approval.</p>
+        <a class="pill" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6"><span class="pulse"></span><span data-i18n="heroPill">Sol Next v0.3.6 (Build 1035) · Android 10+</span></a>
+        <h1 id="heroTitle"><span data-i18n="heroH1a">One request.</span><em data-i18n="heroH1b">See every step.</em></h1>
+        <p class="lede" data-i18n="heroLede">Turn a meeting into notes, search part of a photo or run tasks on up to four virtual screens. Follow each result in one Android workspace.</p>
         <div class="cta-row">
-          <a class="btn primary" href="https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk">
+          <a class="btn primary" href="https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk">
             <svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="heroDlArm64">Download ARM64</span><span class="sub">APK</span>
           </a>
-          <a class="btn" href="obtainium://add/https://github.com/chongyangzhang92-hub/Sol-Next">
-            <svg class="icon sm" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="heroObtainium">Obtainium Auto-Updates</span>
-          </a>
-          <a class="btn ghost" href="#download" data-i18n="heroAllDl">All downloads &amp; checksums</a>
+          <a class="btn" href="#assistant"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="assist">Assistant</span> · 17</a>
         </div>
-        <p class="status">
-          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="heroSt1">No account required, install directly</span></span>
-          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="heroSt2">36-language payment-only guard</span></span>
-          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="heroSt3">BYOK + 54+ offline tools</span></span>
-        </p>
-        <a class="watch" href="#demos"><span class="ring"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span data-i18n="heroWatch">Watch uncut real-phone demos</span></a>
+        <div class="subnav36">
+          <a href="#download"><svg class="icon sm" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="heroAllDl">All downloads &amp; checksums</span></a>
+          <a href="obtainium://add/https://github.com/chongyangzhang92-hub/Sol-Next"><svg class="icon sm" aria-hidden="true"><use href="#i-refresh"/></svg>Obtainium</a>
+          <a href="#demos"><svg class="icon sm" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="navDemos">Earlier demos</span></a>
+        </div>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div class="halo"></div>
-        <div class="device one"><img src="media/v035/home.png" width="1080" height="2400" alt="Sol Next · light mode"></div>
-        <div class="device two"><img src="media/v035/night.png" width="1080" height="2400" alt="Sol Next · dark mode"></div>
-        <div class="float-card a"><span class="led"></span><div><strong data-i18n="floatA1">Home</strong><small data-i18n="floatA2">Daylight</small></div></div>
-        <div class="float-card b"><span class="led"></span><div><strong data-i18n="floatB1">Home</strong><small data-i18n="floatB2">Midnight</small></div></div>
-        <span class="stage-note" data-i18n="stageNote">Android app · screenshots from a test emulator</span>
-      </div>
+      <figure class="preview36">
+        <div class="sky36">
+          <svg viewBox="0 0 500 515" aria-hidden="true" fill="none">
+            <g stroke="#f7f9ff" stroke-opacity=".38" transform="rotate(-24 250 278)">
+              <ellipse cx="250" cy="278" rx="244" ry="91"/>
+              <ellipse cx="250" cy="278" rx="244" ry="117" stroke-dasharray="2 6"/>
+              <ellipse cx="250" cy="278" rx="217" ry="168" stroke-opacity=".2"/>
+            </g>
+            <path d="M398 114q0 17 17 17-17 0-17 17 0-17-17-17 17 0 17-17" fill="#ffe1a0"/>
+            <circle cx="60" cy="307" r="4" fill="#ffd894"/><circle cx="431" cy="349" r="2" fill="#fff"/>
+          </svg>
+          <button type="button" class="frame36" id="previewOpen" aria-haspopup="dialog"><img id="previewImage" src="media/v036/home.png" width="1080" height="2400" fetchpriority="high" alt="Workspace"></button>
+        </div>
+        <div class="pick36"><button type="button" data-view="home" data-i18n="home" aria-pressed="true">Workspace</button><button type="button" data-view="assist" data-i18n="assist" aria-pressed="false">Assistant</button><button type="button" data-view="circle" data-i18n="circle" aria-pressed="false">Circle search</button><button type="button" data-view="wall" data-i18n="wall" aria-pressed="false">Screens</button></div>
+        <figcaption data-i18n="stageNote">Android emulator captures · Tap to enlarge</figcaption>
+      </figure>
     </div>
   </section>
 
   <div class="metrics">
     <dl class="wrap">
-      <div><dt><span>4</span> × 1080p</dt><dd data-i18n="m1">isolated background screens</dd></div>
-      <div><dt><span>144</span> Hz</dt><dd data-i18n="m2">ultra-responsive control &amp; preview</dd></div>
-      <div><dt><span>200</span></dt><dd data-i18n="m3">step long-horizon task planning</dd></div>
-      <div><dt>¥0</dt><dd data-i18n="m4">cloud-phone monthly rent</dd></div>
+      <div><dt>4</dt><dd data-i18n="m1">virtual screens, up to</dd></div>
+      <div><dt>17</dt><dd data-i18n="m2">assistant tools</dd></div>
+      <div><dt>36</dt><dd data-i18n="m3">app languages</dd></div>
+      <div><dt>1,031</dt><dd data-i18n="m4">Android unit tests passed</dd></div>
     </dl>
   </div>
+
+  <section id="assistant" class="section wrap" aria-labelledby="assistantTitle">
+    <div class="update36">
+      <div>
+        <p class="kicker"><b>v0.3.6</b> Build 1035 · Android</p>
+        <h2 class="h2" id="assistantTitle" data-i18n="toolHeading">17 tools, one shortcut.</h2>
+        <p class="lede" data-i18n="toolIntro">Open + in chat or type /assist. Select a command below to copy it, then paste it into Sol Next without attachments.</p>
+        <div class="detail36">
+          <div><h3 data-i18n="circle">Circle search</h3><p data-i18n="circleInfo">Choose a region and confirm before searching. Text clues go to search services. If needed, the selected model can receive the crop.</p></div>
+          <div><h3 data-i18n="usage">Usage by task</h3><p data-i18n="usageInfo">Check throughput, reported tokens and cache reads. Verified text reductions are separate from billing. Missing figures stay blank.</p></div>
+        </div>
+      </div>
+      <button class="wide" type="button" data-full="media/v036/overview.png">
+        <img src="media/v036/overview.png" width="2016" height="1416" loading="lazy" alt="Sol Next · Build 1035 · Android">
+      </button>
+    </div>
+    <div class="commands36">
+      <button type="button" data-copy="/brief"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="cmd_brief">Daily brief</span><code dir="ltr">/brief</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/call"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span data-i18n="cmd_call">Call assistant</span><code dir="ltr">/call</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/speech"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span data-i18n="cmd_speech">Interpreter</span><code dir="ltr">/speech</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/meeting"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="cmd_meeting">Meeting assistant</span><code dir="ltr">/meeting</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/travel"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="cmd_travel">Travel assistant</span><code dir="ltr">/travel</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/write"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="cmd_write">Writing assistant</span><code dir="ltr">/write</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/notes"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="cmd_notes">Notes</span><code dir="ltr">/notes</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/transcript"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><span data-i18n="cmd_transcript">Transcription</span><code dir="ltr">/transcript</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/social"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span data-i18n="cmd_social">Social editor</span><code dir="ltr">/social</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/browse"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="cmd_browse">Web reader</span><code dir="ltr">/browse</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/ask"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cmd_ask">Ask AI</span><code dir="ltr">/ask</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/read"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="cmd_read">Touch reader</span><code dir="ltr">/read</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/clipboard"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="cmd_clipboard">Clipboard</span><code dir="ltr">/clipboard</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/photo"><svg class="icon" aria-hidden="true"><use href="#i-img"/></svg><span data-i18n="cmd_photo">Photo assistant</span><code dir="ltr">/photo</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/creative"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="cmd_creative">Creative studio</span><code dir="ltr">/creative</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/clean"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><span data-i18n="cmd_clean">Audio cleanup</span><code dir="ltr">/clean</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" data-copy="/wallpaper"><svg class="icon" aria-hidden="true"><use href="#i-img"/></svg><span data-i18n="cmd_wallpaper">Wallpaper</span><code dir="ltr">/wallpaper</code><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+    </div>
+    <p class="note36" data-i18n="toolNote">Notes and audio cleanup work locally. Dictation needs a language pack. Online searches and cloud models receive the content you submit and may incur fees.</p>
+  </section>
 
   <!-- SCENARIOS -->
   <section class="section wrap" id="scenes" aria-labelledby="scenesTitle">
@@ -644,14 +687,14 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
         <p class="kicker"><b>01</b><span data-i18n="s1Kicker">Happening at once</span></p>
         <h2 class="h2" id="scenesTitle"><span data-i18n="s1H2a">Four virtual phones,</span><br><em data-i18n="s1H2b">one main screen.</em></h2>
       </div>
-      <p class="lede" data-i18n="s1Lede">Pick a real moment. Your main screen stays free on the left; four isolated 1080p phones carry on to the right — separate, simultaneous, and out of your way.</p>
+      <p class="lede" data-i18n="s1Lede">Choose a scenario to explore how separate tasks can share one phone. These are illustrations. The available screens depend on your device and apps.</p>
     </div>
     <div class="scenes reveal">
       <div class="scene-list" role="tablist" aria-label="Scenarios" id="sceneList"></div>
       <div class="scene-stage">
         <div class="stage-head">
           <h3 id="sceneName" aria-live="polite">Gaming + Chatting</h3>
-          <p data-i18n="s1StageSub">5 screens · concurrent · fully on-device</p>
+          <p data-i18n="s1StageSub">Illustration</p>
         </div>
         <div class="screens" id="sceneScreens"></div>
       </div>
@@ -662,10 +705,10 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   <section class="section wrap" id="compare" aria-labelledby="compareTitle">
     <div class="head reveal">
       <div>
-        <p class="kicker"><b>02</b><span data-i18n="s2Kicker">Why the others feel like toys</span></p>
+        <p class="kicker"><b>02</b><span data-i18n="s2Kicker">Compare approaches</span></p>
         <h2 class="h2" id="compareTitle"><span data-i18n="s2H2a">Talking is easy.</span><br><em data-i18n="s2H2b">Doing is the point.</em></h2>
       </div>
-      <p class="lede" data-i18n="s2Lede">A chatbot describes steps. A rented cloud phone lends you a distant screen. Only Sol Next executes inside real apps, multitasks across four displays, and keeps your logins on the phone in your hand.</p>
+      <p class="lede" data-i18n="s2Lede">Compare common setups. Permissions, cost and data sharing depend on the model, provider and apps you use.</p>
     </div>
     <div class="reveal">
       <div class="tabs" id="cmpTabs" role="group" aria-label="Filter by alternative"></div>
@@ -674,80 +717,44 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     </div>
   </section>
 
-  <!-- PILLARS + v0.3.5 HIGHLIGHTS -->
-  <section class="section" aria-label="Version 0.3.5 update">
-    <div class="wrap"><p class="kicker">v0.3.5 · Build 1026</p>
-      <h2>Sol Next Workspace · 从对话到交付</h2>
-      <p>Review a task plan, assign tools and monitor each screen from one workspace. Projects, inbox rules, file snapshots and reminders are now together. Apache-2.0.</p>
-      <p>在工作区审核执行计划，选择单屏或多屏，查看每步进度。管理插件、值守规则、技能模板和文件版本。项目自有代码采用 Apache-2.0。</p>
-      <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5">v0.3.5 Release</a>
-    </div>
-  </section>
   <section class="section wrap" id="games" aria-labelledby="gamesTitle">
     <div class="head reveal">
       <div>
         <p class="kicker"><b>03</b><span data-i18n="s3Kicker">Built for real games and real errands</span></p>
         <h2 class="h2" id="gamesTitle"><span data-i18n="s3H2a">Play on.</span><br><em data-i18n="s3H2b">Work gets done.</em></h2>
       </div>
-      <p class="lede" data-i18n="s3Lede">Two plain questions: can it play the mobile game you actually play, and can it complete complex cross-app errands without getting stuck? In v0.3.5, both are faster, steadier, and smarter every day.</p>
+      <p class="lede" data-i18n="s3Lede">Choose one screen or several, watch the task and take over when needed. Each screen reports its own outcome, including unfinished work.</p>
     </div>
     <div class="pillars">
       <article class="pillar reveal">
         <div class="pillar-media">
-          <span class="badge-abs" data-i18n="p1Badge">Any title · up to 144Hz</span>
+          <span class="badge-abs" data-i18n="p1Badge">PiP · Android</span>
           <img src="media/v030/a17-game-landscape-pip.png" width="640" height="1422" alt="Game running in an enlarged picture-in-picture window" loading="lazy">
         </div>
         <div class="pillar-body">
-          <h3><span data-i18n="p1H3a">Plays</span> <em data-i18n="p1H3b">any</em> <span data-i18n="p1H3c">mobile game</span></h3>
-          <p data-i18n="p1Desc">Landscape, portrait, mid-rotation, or a brand-new title released today. Enlarge the live PiP to play with five-finger joystick &amp; skill controls, or hand it to Sol with one tap. In-game top-ups stay locked automatically.</p>
-          <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1T1">Any mobile game canvas, no allow-list (user-verified on AskTao / 《问道》)</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1T2">Up to 144Hz touch control &amp; five-finger PiP co-driving</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1T3">Automatic in-game recharge lock prevents accidental spending</span></li>
-          </ul>
+          <h3><span data-i18n="p1H3a">Play in</span> <em data-i18n="p1H3b">picture-in-picture</em> <span data-i18n="p1H3c">mode</span></h3>
+          <p data-i18n="p1Desc">Open a landscape or portrait game and enlarge the floating preview to take control. Compatibility varies by game and device.</p>
         </div>
       </article>
       <article class="pillar reveal">
         <div class="pillar-media">
-          <span class="badge-abs" data-i18n="p2Badge">200-step planning · 460+ apps</span>
-          <img src="media/v030/05-multi-virtual-screen.png" width="640" height="1422" alt="Multiple virtual screens running real apps" loading="lazy">
+          <span class="badge-abs" data-i18n="p2Badge">Sol Next · 0.3.6</span>
+          <img src="media/v036/wall.png" width="1080" height="2400" alt="Sol Next v0.3.6 · Android emulator" loading="lazy">
         </div>
         <div class="pillar-body">
-          <h3><span data-i18n="p2H3a">Cross-app errands,</span> <em data-i18n="p2H3b">finished</em></h3>
-          <p data-i18n="p2Desc">Plans up to 200 steps ahead across 460+ real apps, adapting instantly when a pop-up or screen change appears. Checks the live screen before finishing, and pauses only when real money is about to move.</p>
-          <ul class="ticks">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p2T1">200-step lookahead planning with instant local re-planning</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p2T2">Continuous local skill learning makes frequent apps faster over time</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p2T3">36-language payment-only confirmation &amp; automatic CAPTCHA handoff</span></li>
-          </ul>
+          <h3><span data-i18n="p2H3a">Tasks across</span> <em data-i18n="p2H3b">apps</em></h3>
+          <p data-i18n="p2Desc">A task can continue when one branch fails. Review completed work, check what is still open and decide which steps to retry.</p>
         </div>
       </article>
     </div>
 
-    <div class="v32-grid reveal">
-      <article class="v32-card">
-        <span class="tag">v0.3.5 · 144Hz + 200 STEPS</span>
-        <h3 data-i18n="v32c1t">144Hz Fluid Control &amp; 200-Step Planning</h3>
-        <p data-i18n="v32c1d">Direct virtual-screen rendering keeps multi-screen previews and swipes crisp at up to 144Hz, while long-horizon planning orchestrates complex multi-app workflows smoothly with low-power standby.</p>
-      </article>
-      <article class="v32-card">
-        <span class="tag">v0.3.5 · SELF-IMPROVING</span>
-        <h3 data-i18n="v32c2t">Gets Faster &amp; Steadier Every Run</h3>
-        <p data-i18n="v32c2d">Reviews your completed runs offline on-device to distill reliable navigation patterns and avoid repeated mistakes, so the apps you open daily finish in fewer steps.</p>
-      </article>
-      <article class="v32-card">
-        <span class="tag">v0.3.5 · SOL-BRIDGE v2</span>
-        <h3 data-i18n="v32c3t">Encrypted Desktop Bridge + Compute Check</h3>
-        <p data-i18n="v32c3d">Pair your Mac (Apple Silicon) or Linux workstation via single-binary sol-bridge using solbridge://v2 encryption to steer repos and terminals from your phone, plus check ARM64 &amp; Vulkan capabilities live.</p>
-      </article>
-    </div>
   </section>
 
   <!-- PROOF -->
   <section class="section wrap" id="demos" aria-labelledby="demosTitle">
     <div class="head reveal">
       <div>
-        <p class="kicker"><b>04</b><span data-i18n="s4Kicker">Real-user live proof</span></p>
+        <p class="kicker"><b>04</b><span data-i18n="s4Kicker">Earlier releases · 0.3.0–0.3.1</span></p>
         <h2 class="h2" id="demosTitle"><span data-i18n="s4H2a">One prompt.</span><br><em data-i18n="s4H2b">Plays AskTao (《问道》) live.</em></h2>
       </div>
       <p class="lede" data-i18n="s4Lede">Unaccelerated real-phone footage: type or speak a short command and watch Sol Next run live MMORPG quests, combat, video search, and multi-app price comparisons inside background virtual screens while the main display stays free.</p>
@@ -755,7 +762,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     <div class="proof reveal">
       <figure>
         <div class="video-card">
-          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-asktao-poster.png" aria-label="Real user recording: Sol Next playing AskTao mobile MMORPG in background virtual screen">
+          <video controls preload="none" playsinline poster="media/v030/demo-v030-asktao-poster.png" aria-label="Real user recording: Sol Next playing AskTao mobile MMORPG in background virtual screen">
             <source src="media/v030/demo-v030-asktao.mp4" type="video/mp4">
           </video>
         </div>
@@ -763,9 +770,9 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       </figure>
       <figure>
         <div class="video-card">
-          <video controls preload="metadata" playsinline poster="media/v031/demo-v031-asktao-quests-poster.png" aria-label="2m21s unedited real-phone demo: voice command in AskTao mobile MMORPG">
+          <video controls preload="none" playsinline poster="media/v031/demo-v031-asktao-quests-poster.png" aria-label="2m21s unedited real-phone demo: voice command in AskTao mobile MMORPG">
             <source src="media/v031/demo-v031-asktao-quests.mp4" type="video/mp4">
-            <source src="https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4" type="video/mp4">
+
           </video>
         </div>
         <figcaption class="proof-caption"><b data-i18n="d2b">2m21s uncut · Voice-guided AskTao (《问道》)</b><span data-i18n="d2s">Voice command → 32+ autonomous steps &amp; ranked Arena battles</span></figcaption>
@@ -781,7 +788,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     <div class="proof-trio reveal">
       <figure>
         <div class="video-card">
-          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-douyin-poster.png" aria-label="5.9s real Android 16 Douyin PiP demo">
+          <video controls preload="none" playsinline poster="media/v030/demo-v030-douyin-poster.png" aria-label="5.9s real Android 16 Douyin PiP demo">
             <source src="media/v030/demo-v030-douyin.mp4" type="video/mp4">
           </video>
         </div>
@@ -789,7 +796,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       </figure>
       <figure>
         <div class="video-card">
-          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-taobao-poster.png" aria-label="15-step real Android 16 Taobao price comparison demo">
+          <video controls preload="none" playsinline poster="media/v030/demo-v030-taobao-poster.png" aria-label="15-step real Android 16 Taobao price comparison demo">
             <source src="media/v030/demo-v030-taobao.mp4" type="video/mp4">
           </video>
         </div>
@@ -797,7 +804,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       </figure>
       <figure>
         <div class="video-card">
-          <video controls preload="metadata" playsinline poster="media/v030/demo-v030-multiscreen-poster.png" aria-label="0.1s local stats and dual virtual screens demo">
+          <video controls preload="none" playsinline poster="media/v030/demo-v030-multiscreen-poster.png" aria-label="0.1s local stats and dual virtual screens demo">
             <source src="media/v030/demo-v030-multiscreen.mp4" type="video/mp4">
           </video>
         </div>
@@ -810,15 +817,21 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   <section class="section wrap" id="screens" aria-labelledby="screensTitle">
     <div class="gal-head reveal">
       <div>
-        <p class="kicker"><b>05</b><span data-i18n="s5Kicker">Clean captures only</span></p>
-        <h2 class="h2" id="screensTitle"><span data-i18n="s5H2a">Every frame,</span> <em data-i18n="s5H2b">from a real phone</em></h2>
+        <p class="kicker"><b>05</b><span data-i18n="s5Kicker">Gallery · 0.3.6 + archive</span></p>
+        <h2 class="h2" id="screensTitle"><span data-i18n="s5H2a">Explore</span> <em data-i18n="s5H2b">the app.</em></h2>
       </div>
       <div class="gal-ctrl">
         <button class="arrow" type="button" id="shotPrev" aria-label="Previous screenshots"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
         <button class="arrow" type="button" id="shotNext" aria-label="Next screenshots"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
     </div>
+    <p class="gallery36" data-i18n="stageNote">Android emulator captures · Tap to enlarge</p>
     <div class="rail reveal" id="shotRail" aria-label="Screenshot gallery">
+      <figure><button class="shot" type="button" data-shot="home" data-full="media/v036/home.png"><img src="media/v036/home.png" width="1080" height="2400" alt="Workspace" loading="lazy"></button><figcaption>0.3.6 · <span data-i18n="home">Workspace</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-shot="assist" data-full="media/v036/assist.png"><img src="media/v036/assist.png" width="1080" height="2400" alt="Assistant" loading="lazy"></button><figcaption>0.3.6 · <span data-i18n="assist">Assistant</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-shot="circle" data-full="media/v036/circle.png"><img src="media/v036/circle.png" width="1080" height="2400" alt="Circle search" loading="lazy"></button><figcaption>0.3.6 · <span data-i18n="circle">Circle search</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-shot="wall" data-full="media/v036/wall.png"><img src="media/v036/wall.png" width="1080" height="2400" alt="Screens" loading="lazy"></button><figcaption>0.3.6 · <span data-i18n="wall">Screens</span></figcaption></figure>
+
       <figure><button class="shot" type="button" data-full="media/v030/a17-game-landscape-pip.png"><img src="media/v030/a17-game-landscape-pip.png" width="640" height="1422" alt="Landscape game in picture-in-picture with joystick" loading="lazy"></button><figcaption data-i18n="g1">Landscape game · PiP joystick</figcaption></figure>
       <figure><button class="shot" type="button" data-full="media/v030/a17-game-portrait-pip.png"><img src="media/v030/a17-game-portrait-pip.png" width="640" height="1422" alt="Portrait game in picture-in-picture" loading="lazy"></button><figcaption data-i18n="g2">Portrait game · PiP</figcaption></figure>
       <figure><button class="shot" type="button" data-full="media/v030/a17-game-unknown-pkg.png"><img src="media/v030/a17-game-unknown-pkg.png" width="640" height="1422" alt="A brand-new unlisted game package running" loading="lazy"></button><figcaption data-i18n="g3">New package · no integration</figcaption></figure>
@@ -882,8 +895,8 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
         <p class="kicker"><b>07</b><span data-i18n="s7Kicker">The lines we do not cross</span></p>
         <h2 class="h2" id="privacyTitle"><span data-i18n="s7H2a">Private by construction.</span><br><em data-i18n="s7H2b">Yours by design.</em></h2>
         <div class="pr-list">
-          <div class="pr"><span class="no">01</span><div><h3 data-i18n="pr1t">Local-first, zero IP logging</h3><p data-i18n="pr1d">Tasks execute on your phone. Zero ads, zero behavioral tracking, and zero IP logging — only anonymized 2-letter region counters for mirror health.</p></div></div>
-          <div class="pr"><span class="no">02</span><div><h3 data-i18n="pr2t">36-language payment-only guard</h3><p data-i18n="pr2d">Routine actions run smoothly; real payments, transfers, and checkouts always wait for your manual slide, and CAPTCHAs return straight to you.</p></div></div>
+          <div class="pr"><span class="no">01</span><div><h3 data-i18n="pr1t">Local and online tools</h3><p data-i18n="pr1d">Local tools can work offline. Search services and remote models receive relevant parts of your request. Check your inputs before sending.</p></div></div>
+          <div class="pr"><span class="no">02</span><div><h3 data-i18n="pr2t">Sensitive actions</h3><p data-i18n="pr2d">Review requests for payments, sign-ins or permissions yourself. Check the app and the amount before confirming.</p></div></div>
           <div class="pr"><span class="no">03</span><div><h3 data-i18n="pr3t">Hardware-encrypted BYOK keys</h3><p data-i18n="pr3d">API keys stay encrypted in Android Keystore on your device and are never uploaded to Sol Next servers. Connect any compatible API or private local model.</p></div></div>
           <div class="pr"><span class="no">04</span><div><h3 data-i18n="pr4t">Opt-in Accessibility &amp; instant deletion</h3><p data-i18n="pr4d">Accessibility assistance is strictly user-initiated with zero silent capture. Optional cloud accounts can be permanently deleted any time.</p></div></div>
         </div>
@@ -907,37 +920,37 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     <div class="dl reveal">
       <div class="dl-grid">
         <div>
-          <p class="kicker"><b>08</b><span data-i18n="dlKicker">v0.3.5 (Build 1026) · Official Release</span></p>
-          <h2 id="dlTitle"><span data-i18n="dlH2a">One file.</span> <em data-i18n="dlH2b">Four more phones.</em></h2>
-          <p class="lede" style="margin-top:18px" data-i18n="dlLede">Supports Android 10–16+ (minSdk 29). Pick ARM64 for modern handsets, GitHub Releases for an alternate download, Obtainium for 1-click auto-updates, or Universal for broadest compatibility.</p>
+          <p class="kicker"><b>08</b><span data-i18n="dlKicker">v0.3.6 (Build 1035) · Official Release</span></p>
+          <h2 id="dlTitle"><span data-i18n="dlH2a">Get</span> <em data-i18n="dlH2b">Sol Next.</em></h2>
+          <p class="lede" style="margin-top:18px" data-i18n="dlLede">Android 10 and up. Choose ARM64 for most phones. Universal includes both ARM64 and x86_64. Both packages use the same app ID and signing lineage.</p>
           <div class="dl-meta">
-            <span class="chip">v0.3.5 · Build 1026</span>
+            <span class="chip">v0.3.6 · Build 1035</span>
             <span class="chip">ai.sol.next</span>
-            <span class="chip">minSdk 29 (Android 10–16+)</span>
+            <span class="chip">minSdk 29 (Android 10+)</span>
             <span class="chip">16 KB page-size ready</span>
             <a class="chip" href="privacy.html" data-i18n="dlPrivChip">Privacy Policy</a>
           </div>
           <div class="ver">
-            <span><b data-i18n="verLbl">Version</b> v0.3.5 (1026)</span>
+            <span><b data-i18n="verLbl">Version</b> v0.3.6 (1035)</span>
             <span><b data-i18n="abiLbl">ABI</b> arm64-v8a / universal</span>
-            <span><b data-i18n="osLbl">OS</b> Android 10–16+</span>
+            <span><b data-i18n="osLbl">OS</b> Android 10+</span>
           </div>
-          <div class="ota"><b data-i18n="otaB">Upgrading from an earlier release:</b> <span data-i18n="otaT">open Sol Next → Settings → Check for updates, or subscribe via Obtainium. Your local data and settings stay intact.</span></div>
+          <div class="ota"><b data-i18n="otaB">Upgrading from an earlier release:</b> <span data-i18n="otaT">Save your work and install over the existing app. Do not uninstall or clear data. Use Settings → Check for updates or Obtainium.</span></div>
         </div>
         <div>
           <div class="dl-cards">
-            <a class="dl-card primary" href="https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk">
-              <span class="l"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span><span data-i18n="dlArmTitle">ARM64 APK (Recommended)</span><small data-i18n="dlArmSub">Modern 64-bit Android phones · 191.1 MiB</small></span></span>
+            <a class="dl-card primary" href="https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk">
+              <span class="l"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span><span data-i18n="dlArmTitle">ARM64 APK (Recommended)</span><small data-i18n="dlArmSub">Modern 64-bit Android phones · 200.1 MiB</small></span></span>
               <span class="r">APK</span>
             </a>
             <div class="dl-card">
               <div class="top-row">
-                <a class="l" style="color:inherit;text-decoration:none" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span><span data-i18n="dlCnTitle">GitHub Releases</span><small data-i18n="dlCnSub">v0.3.5 · Build 1026</small></span></a>
+                <a class="l" style="color:inherit;text-decoration:none" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span><span data-i18n="dlCnTitle">GitHub Releases</span><small data-i18n="dlCnSub">v0.3.6 · Build 1035</small></span></a>
                 <span class="r">GitHub</span>
               </div>
               <div class="sub-links">
-                <a class="dl-sub" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk" data-i18n="dlCnArm">ARM64 APK</a>
-                <a class="dl-sub" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk" data-i18n="dlCnUni">Universal APK</a>
+                <a class="dl-sub" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk" data-i18n="dlCnArm">ARM64 APK</a>
+                <a class="dl-sub" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk" data-i18n="dlCnUni">Universal APK</a>
               </div>
             </div>
             <div class="dl-card">
@@ -950,8 +963,8 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
                 <a class="dl-sub" href="obtainium/sol-next.json" data-i18n="dlObtJson">sol-next.json Config</a>
               </div>
             </div>
-            <a class="dl-card" style="grid-column:span 2;flex-direction:row;align-items:center" href="https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk">
-              <span class="l"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span><span data-i18n="dlUniTitle">Universal APK</span><small data-i18n="dlUniSub">ARM64 · x86_64 · 336.0 MiB</small></span></span>
+            <a class="dl-card" style="grid-column:span 2;flex-direction:row;align-items:center" href="https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk">
+              <span class="l"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span><span data-i18n="dlUniTitle">Universal APK</span><small data-i18n="dlUniSub">ARM64 · x86_64 · 353.0 MiB</small></span></span>
               <span class="r">APK</span>
             </a>
           </div>
@@ -962,22 +975,23 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
               <span>solbridge://v2 · E2EE</span>
             </div>
             <div class="bridge-btns">
-              <a class="bridge-btn" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-darwin-arm64">
+              <a class="bridge-btn" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/sol-bridge-darwin-arm64">
                 <span data-i18n="dlBridgeMac">macOS Apple Silicon</span>
                 <small>darwin-arm64</small>
               </a>
-              <a class="bridge-btn" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-linux-x86_64">
+              <a class="bridge-btn" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/sol-bridge-linux-x86_64">
                 <span data-i18n="dlBridgeLin">Linux x86_64</span>
                 <small>linux-x86_64</small>
               </a>
             </div>
           </div>
 
+          <a class="mac36" href="https://github.com/chongyangzhang92-hub/Sol-Next/tree/v0.3.6/mirror-macos" data-i18n="macNote">Sol Next Mirror for Apple silicon · macOS 14+ · Separate preview, not notarized by Apple. View source ↗</a>
           <p class="mirror"><svg class="icon sm" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="dlMirrorNote">Direct downloads and GitHub Releases carry the same signed APKs. Verify your file with the SHA-256 values below.</span></p>
           <div class="shas">
-            <div class="sha-row"><span>ARM64 APK</span><code>2c662509bc6bc4a3ef7f6f5898933c018a8000356f14aad79b55582653dc945c</code><button type="button" data-copy="2c662509bc6bc4a3ef7f6f5898933c018a8000356f14aad79b55582653dc945c" aria-label="Copy ARM64 SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
-            <div class="sha-row"><span>Universal APK</span><code>e31e71e60cd2aedbf47be9aa463671c784babbb6bc4f8936d8317c2a21aacbb4</code><button type="button" data-copy="e31e71e60cd2aedbf47be9aa463671c784babbb6bc4f8936d8317c2a21aacbb4" aria-label="Copy Universal SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
-            <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5">v0.3.5 · SHA-256</a>
+            <div class="sha-row"><span>ARM64 APK</span><code>48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2</code><button type="button" data-copy="48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2" aria-label="Copy ARM64 SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <div class="sha-row"><span>Universal APK</span><code>6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91</code><button type="button" data-copy="6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91" aria-label="Copy Universal SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">v0.3.6 · SHA-256</a>
             <div class="sha-row"><span>macOS Bridge</span><code>059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3</code><button type="button" data-copy="059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3" aria-label="Copy macOS bridge SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
             <div class="sha-row"><span>Linux Bridge</span><code>00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824</code><button type="button" data-copy="00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824" aria-label="Copy Linux bridge SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
             <div class="sha-row"><span>Cert (Android 13+)</span><code>0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4</code><button type="button" data-copy="0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4" aria-label="Copy Signing Cert SHA-256"><svg class="icon sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
@@ -994,13 +1008,14 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html"><img src="media/v030/sol-next-pink-logo-512.png" width="32" height="32" alt="">Sol Next</a>
-        <p data-i18n="footTag">Pocket productivity agent. Four virtual phones, your main screen stays yours.</p>
+        <p data-i18n="footTag">Turn a meeting into notes, search part of a photo or run tasks on up to four virtual screens. Follow each result in one Android workspace.</p>
       </div>
       <div class="foot-col">
         <h4 data-i18n="footProd">Product</h4>
-        <a href="#compare" data-i18n="navCompare">Compare</a>
+        <a href="#assistant" data-i18n="assist">Assistant</a>
+      <a href="#compare" data-i18n="navCompare">Compare</a>
         <a href="#games" data-i18n="navGames">Games &amp; Tasks</a>
-        <a href="#demos" data-i18n="navDemos">Demos</a>
+        <a href="#demos" data-i18n="navDemos">Earlier demos</a>
         <a href="#download" data-i18n="navDownload">Download</a>
       </div>
       <div class="foot-col">
@@ -1014,7 +1029,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       <div class="foot-col">
         <h4 data-i18n="footComm">Community</h4>
         <a href="https://github.com/chongyangzhang92-hub/Sol-Next">GitHub</a>
-        <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5">v0.3.5 Release</a>
+        <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">v0.3.6 Release</a>
         <a href="https://github.com/chongyangzhang92-hub/Sol-Next/discussions">Discussions</a>
         <a href="creator.html" data-i18n="navCreator">Creator</a>
         <a href="mailto:chongyangzhang92@gmail.com">Email</a>
@@ -1030,12 +1045,13 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
 
 <!-- mobile menu -->
 <dialog class="drawer left" id="menuDialog" aria-label="Menu">
-  <div class="dr-top"><b>Sol Next v0.3.5</b><button class="x" type="button" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="dr-top"><b>Sol Next v0.3.6</b><button class="x" type="button" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="dr-body">
     <div class="menu-links">
+      <a href="#assistant"><span data-i18n="assist">Assistant</span><span>17</span></a>
       <a href="#compare"><span data-i18n="navCompare">Compare</span><span>01</span></a>
       <a href="#games"><span data-i18n="navGames">Games &amp; Tasks</span><span>02</span></a>
-      <a href="#demos"><span data-i18n="navDemos">Demos</span><span>03</span></a>
+      <a href="#demos"><span data-i18n="navDemos">Earlier demos</span><span>03</span></a>
       <a href="privacy.html"><span data-i18n="navPrivacy">Privacy Policy</span><span>↗</span></a>
       <a href="creator.html"><span data-i18n="navCreator">Creator</span><span>↗</span></a>
       <a href="#download"><span data-i18n="navDownload">Download</span><span>04</span></a>
@@ -1123,44 +1139,56 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
 
   const I18N = {
     en: {
-      title:'Sol Next v0.3.5 · Pocket Productivity Agent for Android',
-      desc:'Sol Next v0.3.5 (Build 1026) is a pocket productivity agent for Android 10–16+. Four private 1080p virtual phones with 144Hz control, 200-step planning, universal game co-pilot, and encrypted desktop bridge.',
-      skip:'Skip to content', navCompare:'Compare', navGames:'Games & Tasks', navDemos:'Demos', navPrivacy:'Privacy', navCreator:'Creator', navDownload:'Download',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'Your personal assistant.', heroH1b:'One workspace on Android.',
-      heroLede:'Ask Sol Next to plan a task, choose how to run it and check each result. Use up to four virtual displays with your approval.',
+      home:"Workspace",
+      assist:"Assistant",
+      circle:"Circle search",
+      wall:"Screens",
+      toolHeading:"17 tools, one shortcut.",
+      toolIntro:"Open + in chat or type /assist. Select a command below to copy it, then paste it into Sol Next without attachments.",
+      toolNote:"Notes and audio cleanup work locally. Dictation needs a language pack. Online searches and cloud models receive the content you submit and may incur fees.",
+      cmd_brief:"Daily brief",
+      cmd_call:"Call assistant",
+      cmd_speech:"Interpreter",
+      cmd_meeting:"Meeting assistant",
+      cmd_travel:"Travel assistant",
+      cmd_write:"Writing assistant",
+      cmd_notes:"Notes",
+      cmd_transcript:"Transcription",
+      cmd_social:"Social editor",
+      cmd_browse:"Web reader",
+      cmd_ask:"Ask AI",
+      cmd_read:"Touch reader",
+      cmd_clipboard:"Clipboard",
+      cmd_photo:"Photo assistant",
+      cmd_creative:"Creative studio",
+      cmd_clean:"Audio cleanup",
+      cmd_wallpaper:"Wallpaper",
+      usage:"Usage by task",
+      usageInfo:"Check throughput, reported tokens and cache reads. Verified text reductions are separate from billing. Missing figures stay blank.",
+      circleInfo:"Choose a region and confirm before searching. Text clues go to search services. If needed, the selected model can receive the crop.",
+      macNote:"Sol Next Mirror for Apple silicon · macOS 14+ · Separate preview, not notarized by Apple. View source ↗",
+      title:'Sol Next v0.3.6 · Personal AI Assistant for Android',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · Turn a meeting into notes, search part of a photo or run tasks on up to four virtual screens. Follow each result in one Android workspace.",
+      skip:'Skip to content', navCompare:'Compare', navGames:'Games & Tasks', navDemos:"Earlier demos", navPrivacy:'Privacy', navCreator:'Creator', navDownload:'Download',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"One request.", heroH1b:"See every step.",
+      heroLede:"Turn a meeting into notes, search part of a photo or run tasks on up to four virtual screens. Follow each result in one Android workspace.",
       heroDlArm64:'Download ARM64', heroObtainium:'Obtainium Auto-Updates', heroAllDl:'All downloads & checksums',
-      heroSt1:'No account required, install directly', heroSt2:'36-language payment-only guard', heroSt3:'BYOK + 54+ offline tools',
-      heroWatch:'Watch uncut real-phone demos',
-      floatA1:'Home', floatA2:'Daylight',
-      floatB1:'Home', floatB2:'Midnight',
-      stageNote:'Android app · screenshots from a test emulator',
-      m1:'isolated background screens', m2:'ultra-responsive control & preview', m3:'step long-horizon task planning', m4:'cloud-phone monthly rent',
+      stageNote:"Android emulator captures · Tap to enlarge",
+      m1:"virtual screens, up to", m2:"assistant tools", m3:"app languages", m4:"Android unit tests passed",
       s1Kicker:'Happening at once', s1H2a:'Four virtual phones,', s1H2b:'one main screen.',
-      s1Lede:'Pick a real moment. Your main screen stays free on the left; four isolated 1080p phones carry on to the right — separate, simultaneous, and out of your way.',
-      s1StageSub:'5 screens · concurrent · fully on-device',
-      s2Kicker:'Why the others feel like toys', s2H2a:'Talking is easy.', s2H2b:'Doing is the point.',
-      s2Lede:'A chatbot describes steps. A rented cloud phone lends you a distant screen. Only Sol Next executes inside real apps, multitasks across four displays, and keeps your logins on the phone in your hand.',
+      s1Lede:"Choose a scenario to explore how separate tasks can share one phone. These are illustrations. The available screens depend on your device and apps.",
+      s1StageSub:"Illustration",
+      s2Kicker:"Compare approaches", s2H2a:'Talking is easy.', s2H2b:'Doing is the point.',
+      s2Lede:"Compare common setups. Permissions, cost and data sharing depend on the model, provider and apps you use.",
       verdict:'Verdict',
       s3Kicker:'Built for real games and real errands', s3H2a:'Play on.', s3H2b:'Work gets done.',
-      s3Lede:'Two plain questions: can it play the mobile game you actually play, and can it complete complex cross-app errands without getting stuck? In v0.3.5, both are faster, steadier, and smarter every day.',
-      p1Badge:'Any title · up to 144Hz', p1H3a:'Plays', p1H3b:'any', p1H3c:'mobile game',
-      p1Desc:'Landscape, portrait, mid-rotation, or a brand-new title released today. Enlarge the live PiP to play with five-finger joystick & skill controls, or hand it to Sol with one tap. In-game top-ups stay locked automatically.',
-      p1T1:'Any mobile game canvas, no allow-list (user-verified on AskTao / 《问道》)',
-      p1T2:'Up to 144Hz touch control & five-finger PiP co-driving',
-      p1T3:'Automatic in-game recharge lock prevents accidental spending',
-      p2Badge:'200-step planning · 460+ apps', p2H3a:'Cross-app errands,', p2H3b:'finished',
-      p2Desc:'Plans up to 200 steps ahead across 460+ real apps, adapting instantly when a pop-up or screen change appears. Checks the live screen before finishing, and pauses only when real money is about to move.',
-      p2T1:'200-step lookahead planning with instant local re-planning',
-      p2T2:'Continuous local skill learning makes frequent apps faster over time',
-      p2T3:'36-language payment-only confirmation & automatic CAPTCHA handoff',
-      v32c1t:'144Hz Fluid Control & 200-Step Planning',
-      v32c1d:'Direct virtual-screen rendering keeps multi-screen previews and swipes crisp at up to 144Hz, while long-horizon planning orchestrates complex multi-app workflows smoothly with low-power standby.',
-      v32c2t:'Gets Faster & Steadier Every Run',
-      v32c2d:'Reviews your completed runs offline on-device to distill reliable navigation patterns and avoid repeated mistakes, so the apps you open daily finish in fewer steps.',
-      v32c3t:'Encrypted Desktop Bridge + Compute Check',
-      v32c3d:'Pair your Mac (Apple Silicon) or Linux workstation via single-binary sol-bridge using solbridge://v2 encryption to steer repos and terminals from your phone, plus check ARM64 & Vulkan capabilities live.',
-      s4Kicker:'Real-user live proof', s4H2a:'One prompt.', s4H2b:'Plays AskTao (《问道》) live.',
+      s3Lede:"Choose one screen or several, watch the task and take over when needed. Each screen reports its own outcome, including unfinished work.",
+      p1Badge:"PiP · Android", p1H3a:"Play in", p1H3b:"picture-in-picture", p1H3c:"mode",
+      p1Desc:"Open a landscape or portrait game and enlarge the floating preview to take control. Compatibility varies by game and device.",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"Tasks across", p2H3b:"apps",
+      p2Desc:"A task can continue when one branch fails. Review completed work, check what is still open and decide which steps to retry.",
+      s4Kicker:"Earlier releases · 0.3.0–0.3.1", s4H2a:'One prompt.', s4H2b:'Plays AskTao (《问道》) live.',
       s4Lede:'Unaccelerated real-phone footage: type or speak a short command and watch Sol Next run live MMORPG quests, combat, video search, and multi-app price comparisons inside background virtual screens while the main display stays free.',
       d1b:'Real-user gameplay · AskTao (《问道》)', d1s:'Autonomous quests & turn-based combat in draggable landscape PiP',
       d2b:'2m21s uncut · Voice-guided AskTao (《问道》)', d2s:'Voice command → 32+ autonomous steps & ranked Arena battles',
@@ -1168,7 +1196,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5.9s · Background Video PiP', d4s:'One sentence → live search, playback & summary',
       d5b:'15 steps · Live Price Compare', d5s:'Sales sort + exact top-3 price extraction',
       d6b:'0.1s Local Stats + Dual Screens', d6s:'Two shopping apps running side by side',
-      s5Kicker:'Clean captures only', s5H2a:'Every frame,', s5H2b:'from a real phone',
+      s5Kicker:"Gallery · 0.3.6 + archive", s5H2a:"Explore", s5H2b:"the app.",
       g1:'Landscape game · PiP joystick', g2:'Portrait game · PiP', g3:'New package · no integration', g4:'Multi-screen wall', g5:'PiP settings', g6:'Sidebar', g7:'Four screens at once', g8:'Mini-app studio', g9:'Built, then running', g10:'36 languages + RTL',
       tri1:'Gaming × multi-screen', tri2:'Virtual screens × connectors', tri3:'Workbench × mini-apps',
       s6Kicker:'More than four screens', s6H2a:'One companion,', s6H2b:'ten everyday lives.',
@@ -1184,27 +1212,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ offline tools & compute check', e9d:'Zero-token daily utilities plus live ARM64 vector & Vulkan GPU self-check.',
       e10t:'Multi-screen matrix & plugins', e10d:'Manage four 1080p screens at a glance, install plugins, and auto-update GKD ad-skip rules.',
       s7Kicker:'The lines we do not cross', s7H2a:'Private by construction.', s7H2b:'Yours by design.',
-      pr1t:'Local-first, zero IP logging', pr1d:'Tasks execute on your phone. Zero ads, zero behavioral tracking, and zero IP logging — only anonymized 2-letter region counters for mirror health.',
-      pr2t:'36-language payment-only guard', pr2d:'Routine actions run smoothly; real payments, transfers, and checkouts always wait for your manual slide, and CAPTCHAs return straight to you.',
+      pr1t:"Local and online tools", pr1d:"Local tools can work offline. Search services and remote models receive relevant parts of your request. Check your inputs before sending.",
+      pr2t:"Sensitive actions", pr2d:"Review requests for payments, sign-ins or permissions yourself. Check the app and the amount before confirming.",
       pr3t:'Hardware-encrypted BYOK keys', pr3d:'API keys stay encrypted in Android Keystore on your device and are never uploaded to Sol Next servers. Connect any compatible API or private local model.',
       pr4t:'Opt-in Accessibility & instant deletion', pr4d:'Accessibility assistance is strictly user-initiated with zero silent capture. Optional cloud accounts can be permanently deleted any time.',
       prLink:'Read the complete Privacy Policy →',
       grEyebrow:'Compute grants', grH3a:'Grants with', grH3b:'no strings',
       grDesc:'For underprivileged children under 16, teachers, and students anywhere in the world. Write a short email in your own language about what you want to build or learn; I will take it from there.',
       copyEmail:'Copy email', grNote:'Your details are used for this grant request only.',
-      dlKicker:'v0.3.5 (Build 1026) · Official Release', dlH2a:'One file.', dlH2b:'Four more phones.',
-      dlLede:'Supports Android 10–16+ (minSdk 29). Pick ARM64 for modern handsets, GitHub Releases for an alternate download, Obtainium for 1-click auto-updates, or Universal for broadest compatibility.',
+      dlKicker:'v0.3.6 (Build 1035) · Official Release', dlH2a:"Get", dlH2b:"Sol Next.",
+      dlLede:"Android 10 and up. Choose ARM64 for most phones. Universal includes both ARM64 and x86_64. Both packages use the same app ID and signing lineage.",
       dlPrivChip:'Privacy Policy', verLbl:'Version', abiLbl:'ABI', osLbl:'OS',
-      otaB:'Upgrading from an earlier release:', otaT:'open Sol Next → Settings → Check for updates, or subscribe via Obtainium. Your local data and settings stay intact.',
-      dlArmTitle:'ARM64 APK (Recommended)', dlArmSub:'Modern 64-bit Android phones · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'Upgrading from an earlier release:', otaT:"Save your work and install over the existing app. Do not uninstall or clear data. Use Settings → Check for updates or Obtainium.",
+      dlArmTitle:'ARM64 APK (Recommended)', dlArmSub:'Modern 64-bit Android phones · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium 1-Click Auto-Updates', dlObtSub:'Track official GitHub ARM64 releases automatically',
       dlObtAdd:'Open in Obtainium', dlObtJson:'sol-next.json Config',
-      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'sol-bridge Desktop Companion', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'Direct downloads and GitHub Releases carry the same signed APKs. Verify your file with the SHA-256 values below.',
-      footTag:'Pocket productivity agent. Four virtual phones, your main screen stays yours.',
+      footTag:"Turn a meeting into notes, search part of a photo or run tasks on up to four virtual screens. Follow each result in one Android workspace.",
       footProd:'Product', footDist:'Distribution & Trust', footComm:'Community', footLicense:'License',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 live languages · 36 in app',
@@ -1215,47 +1243,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'Open original', copied:'Copied to clipboard', copyFail:'Copy failed — select manually',
       mainScreen:'Your main screen', mainFree:'100% free', mainYours:'Yours to use', virtualLbl:'Virtual',
       stRun:'Running', stDone:'Done', stQueue:'Queued', capCol:'Capability', tabAll:'All',
-      cmpDefaultNote:'Same phone, four more screens, and a pair of hands that actually taps.'
+      cmpDefaultNote:"Compare common setups. Permissions, cost and data sharing depend on the model, provider and apps you use."
     },
     zh: {
-      title:'Sol Next v0.3.5 · 口袋里的生产力智能体',
-      desc:'Sol Next v0.3.5 (Build 1026) 面向 Android 10–16+：四部私有 1080p 独立虚拟屏、144Hz 极速操控、200 步长程规划、全游戏副驾与加密桌面桥接，全程本机运行，零云手机月租。',
-      skip:'跳至正文', navCompare:'对比', navGames:'游戏与任务', navDemos:'实机演示', navPrivacy:'隐私政策', navCreator:'创作者', navDownload:'下载',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'你的个人助理。', heroH1b:'从一句话，到办好一件事。',
-      heroLede:'把目标交给 Sol Next，逐步查看进度，随时补充要求，核对每一项成果。最多可用四块虚拟屏，开启多屏前先征询你的选择。',
+      home:"工作区",
+      assist:"个人助理",
+      circle:"即圈即搜",
+      wall:"四屏矩阵",
+      toolHeading:"17 个工具，一个入口。",
+      toolIntro:"从对话旁的加号进入，或输入 /assist。点选下方指令即可复制，粘贴到没有附件的 Sol Next 输入框中使用。",
+      toolNote:"笔记和音频降噪在本机完成。离线听写需先下载听写包。联网搜索或云端模型会收到你提交的内容，服务可能计费。",
+      cmd_brief:"今日简报",
+      cmd_call:"通话助手",
+      cmd_speech:"语音翻译",
+      cmd_meeting:"会议助手",
+      cmd_travel:"旅行助手",
+      cmd_write:"写作助手",
+      cmd_notes:"笔记助手",
+      cmd_transcript:"转录助手",
+      cmd_social:"社交编辑器",
+      cmd_browse:"浏览助手",
+      cmd_ask:"询问 AI",
+      cmd_read:"触控助手",
+      cmd_clipboard:"智能剪贴板",
+      cmd_photo:"相片助手",
+      cmd_creative:"创意工作室",
+      cmd_clean:"音频消除器",
+      cmd_wallpaper:"生成式壁纸",
+      usage:"按任务查看用量",
+      usageInfo:"查看吞吐、Token 用量与缓存读取。少发量只统计核验过的文本，不能抵扣账单。未收到的数字留空。",
+      circleInfo:"先圈选，再确认。文字线索用于联网搜索，必要时仅把选区图片交给当前模型。",
+      macNote:"Sol Next Mirror · Apple 芯片与 macOS 14 以上 · 独立试用版，未经 Apple 公证。查看源码 ↗",
+      title:'Sol Next v0.3.6 · 口袋里的生产力智能体',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · 把会议录音整理成笔记，圈出照片里想查的内容，或把任务分给最多四块虚拟屏。在同一个工作区查看每项结果。",
+      skip:'跳至正文', navCompare:'对比', navGames:'游戏与任务', navDemos:"往期演示", navPrivacy:'隐私政策', navCreator:'创作者', navDownload:'下载',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"说一句。", heroH1b:"每一步都看得见。",
+      heroLede:"把会议录音整理成笔记，圈出照片里想查的内容，或把任务分给最多四块虚拟屏。在同一个工作区查看每项结果。",
       heroDlArm64:'下载 ARM64', heroObtainium:'Obtainium 一键自动更新', heroAllDl:'全部下载与校验',
-      heroSt1:'无需账号，直接安装', heroSt2:'36 国语言仅付款确认门控', heroSt3:'BYOK + 54 项零消耗离线工具',
-      heroWatch:'观看真实手机原速演示',
-      floatA1:'新版首页', floatA2:'日间模式',
-      floatB1:'新版首页', floatB2:'夜间模式',
-      stageNote:'Android 应用界面 · 隔离模拟器实测',
-      m1:'独立后台虚拟屏', m2:'极速触控与直通预览', m3:'步超长程任务规划', m4:'云手机月租',
+      stageNote:"安卓模拟器实测截图 · 点按放大",
+      m1:"最多可用虚拟屏", m2:"个人助理工具", m3:"应用语言", m4:"项 Android 单元测试通过",
       s1Kicker:'同时发生', s1H2a:'四部虚拟手机，', s1H2b:'一块主屏。',
-      s1Lede:'选一个真实场景：左边是你的主屏，右边四部 1080p 虚拟手机各自有条不紊。它们互不打扰，也都不占用你的视线。',
-      s1StageSub:'5 块屏幕 · 同时运行 · 全程本机',
-      s2Kicker:'为什么别的手感像玩具', s2H2a:'会聊天，', s2H2b:'能办事，才算数。',
-      s2Lede:'聊天机器人能描述步骤，云手机能借你一块远方屏幕。只有 Sol Next 在你自己的手机上，同时执行、同时多开、同时守住账号与隐私。',
+      s1Lede:"选择一个示例，看看多项任务如何共用一台手机。下方为演示场景，可用屏幕数量受机型和应用限制。",
+      s1StageSub:"场景示意",
+      s2Kicker:"方案对比", s2H2a:'会聊天，', s2H2b:'能办事，才算数。',
+      s2Lede:"对照常见使用方式。权限、费用和数据传输范围取决于所选模型、服务商与应用。",
       verdict:'结论',
       s3Kicker:'为真实手游与真实办事而生', s3H2a:'游戏照打，', s3H2b:'事情照办。',
-      s3Lede:'没有技术黑话，只有两个朴素的问题：能不能玩我想玩的手游？能不能把 200 步跨应用的事一次办完？在 v0.3.5 里，两件事都更快、更稳，而且越用越顺手。',
-      p1Badge:'任意游戏 · 最高 144Hz', p1H3a:'玩转', p1H3b:'任何一款', p1H3c:'手机游戏',
-      p1Desc:'横屏、竖屏、半路旋转，甚至今早刚上线的新游戏。放大实时画中画可五指摇杆并肩操作，也能一键交回给 Sol 继续托管；游戏期间充值入口自动锁定。',
-      p1T1:'任意游戏画面直接上手，无需白名单（用户实测可玩《问道》手游）',
-      p1T2:'最高 144Hz 极速触控与画中画五指人机协作',
-      p1T3:'自动游戏防充值锁，彻底防止误触扣款',
-      p2Badge:'200 步预判 · 460+ 应用', p2H3a:'跨应用的事，', p2H3b:'一次办完',
-      p2Desc:'提前规划多达 200 步跨应用路径，覆盖 460+ 真实软件。遇弹窗与页面变化即时重规划，完成前核对实时屏幕，平时不打扰，只停在真实付款前等你确认。',
-      p2T1:'200 步超长程预判规划与页面变动即时重规划',
-      p2T2:'本地持续自我进化，常用 App 越用越快、越用越稳',
-      p2T3:'36 国语言“仅付款询问用户”全局门控，遇验证码自动交回人工',
-      v32c1t:'144Hz 极速操控 & 200 步规划',
-      v32c1d:'独立虚拟屏直通渲染让多屏预览与滑屏切换丝滑跟手，200 步长程任务链批量推进且支持超低功耗静默待机。',
-      v32c2t:'持续自我进化，越用越顺手',
-      v32c2d:'在本机离线复盘已完成任务轨迹，自动提炼可靠策略并规避重复失误，让你每天高频使用的软件执行更干脆。',
-      v32c3t:'跨平台加密桌面桥接 + 算力自检',
-      v32c3d:'通过单文件 sol-bridge 与 solbridge://v2 端到端加密配对 Mac/Linux 电脑，手机随时操控代码库与终端，并可实时查看 ARM64 与 Vulkan 加速状态。',
-      s4Kicker:'真实用户原速实录', s4H2a:'一句「去做任务」，', s4H2b:'后台全自动玩《问道》手游。',
+      s3Lede:"分配单屏或多屏后，随时查看任务并接管。每个屏幕都单独报告结果，未完成的部分会保留标记。",
+      p1Badge:"PiP · Android", p1H3a:"在", p1H3b:"画中画", p1H3c:"里操作游戏",
+      p1Desc:"横竖屏都可以放大悬浮预览，自己接管游戏操作。实际兼容性取决于机型和游戏。",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"跨应用", p2H3b:"任务",
+      p2Desc:"一个分支失败时，其他可执行的任务仍能继续。核对已完成结果，查看遗留项，再决定是否重试。",
+      s4Kicker:"往期演示 · 0.3.0–0.3.1", s4H2a:'一句「去做任务」，', s4H2b:'后台全自动玩《问道》手游。',
       s4Lede:'真实手机原速录屏，未加速、无特效：一句话或语音指令，Sol Next 在独立后台虚拟屏自动跑任务、打竞技场、搜视频与比价，主屏全程零抢占。',
       d1b:'真实用户实录 · 《问道》手游', d1s:'后台独立虚拟屏自动跑任务与回合制战斗，横屏画中画随手可拖',
       d2b:'2 分 21 秒完整实录 · 语音指挥《问道》', d2s:'语音指令 → 32+ 步连贯清日常与竞技场实战',
@@ -1263,7 +1303,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5.9 秒 · 后台视频画中画', d4s:'一句话完成搜视频、实时播放与总结',
       d5b:'15 步 · 实时电商比价', d5s:'销量排序并精准提取前三到手价',
       d6b:'0.1 秒直连 + 双虚拟屏矩阵', d6s:'两家购物软件同时在独立屏幕运行',
-      s5Kicker:'干净的实机截图', s5H2a:'每一帧，', s5H2b:'都来自真机',
+      s5Kicker:"界面图库 · 0.3.6 与往期版本", s5H2a:"浏览", s5H2b:"应用界面",
       g1:'横屏游戏 · 画中画摇杆', g2:'竖屏游戏 · 画中画', g3:'全新包体 · 无需适配', g4:'多虚拟屏矩阵墙', g5:'画中画设置', g6:'侧边栏', g7:'四屏同开', g8:'闪应用工坊', g9:'生成后即刻运行', g10:'36 国语言与 RTL',
       tri1:'游戏 × 多屏', tri2:'虚拟屏 × 连接器', tri3:'工作台 × 闪应用',
       s6Kicker:'不止四块屏幕', s6H2a:'一个伙伴，', s6H2b:'十种日常。',
@@ -1279,27 +1319,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ 离线工具与算力自检', e9d:'零 token 消耗日常工具，并可实时查看本机 ARM64 与 Vulkan 加速管线。',
       e10t:'多虚拟屏墙与插件规则', e10d:'四块 1080p 屏幕一屏总览，支持开放插件与 GKD 跳广告规则自动更新。',
       s7Kicker:'底线，写在前面', s7H2a:'隐私在底层，', s7H2b:'选择权在你手里。',
-      pr1t:'本机优先 · 零 IP 记录', pr1d:'任务全在你的手机上执行。零广告、零行为追踪、零 IP 日志，仅统计完全匿名的两位地区代码用于镜像健康监测。',
-      pr2t:'36 国语言仅付款门控', pr2d:'日常操作顺畅直达；涉及真实付款、转账或结账前必定停步等你手动滑动确认，验证码自动交由人工。',
+      pr1t:"本机与在线工具", pr1d:"部分本机工具可离线使用。联网检索与远程模型会收到相关内容，发送前请核对输入。",
+      pr2t:"敏感操作", pr2d:"付款、登录和授权请亲自核对。确认前检查目标应用、收款人和金额。",
       pr3t:'硬件加密 BYOK 密钥', pr3d:'个人 API 密钥仅通过 Android Keystore 硬件加密存于本机，绝不上传至 Sol Next 服务器，可自由连接任意兼容接口或私有模型。',
       pr4t:'可选无障碍与随时彻底删号', pr4d:'无障碍辅助完全由你主动触发，绝不静默采集。可选云端账号可随时一键或通过接口永久注销删除。',
       prLink:'阅读完整《隐私政策》 →',
       grEyebrow:'公益算力资助', grH3a:'算力资助，', grH3b:'不附条件',
       grDesc:'面向全球 16 岁以下困境儿童、教师与学生。用你的母语写一封简短邮件，告诉我们你想学或想做什么，剩下的交给我。',
       copyEmail:'复制邮箱', grNote:'你的信息仅用于本次资助申请，绝不做任何营销。',
-      dlKicker:'v0.3.5 (Build 1026) · 正式发布', dlH2a:'一个安装包，', dlH2b:'四部额外手机。',
-      dlLede:'支持 Android 10–16+（minSdk 29）。现代机型首选 ARM64，国内访问可选高速加速直链，或使用 Obtainium 一键自动追更，通用包提供 ARM64 和 x86_64 基础支持。',
+      dlKicker:'v0.3.6 (Build 1035) · 正式发布', dlH2a:"下载", dlH2b:"Sol Next",
+      dlLede:"支持 Android 10 及以上。大多数手机选 ARM64，通用版另含 x86_64。两者沿用同一应用 ID 和签名链。",
       dlPrivChip:'隐私政策', verLbl:'版本', abiLbl:'架构', osLbl:'系统',
-      otaB:'从旧版本升级：', otaT:'打开 Sol Next → 设置 → 检查更新，或使用 Obtainium 自动订阅更新。本地聊天记录与设置完整保留。',
-      dlArmTitle:'ARM64 安装包（推荐）', dlArmSub:'绝大多数现代 64 位安卓手机 · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'从旧版本升级：', otaT:"先保存草稿，直接覆盖安装。请勿卸载或清除数据。可在设置中检查更新，或使用 Obtainium。",
+      dlArmTitle:'ARM64 安装包（推荐）', dlArmSub:'绝大多数现代 64 位安卓手机 · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium 一键自动更新', dlObtSub:'自动追踪 GitHub 官方 ARM64 新版本',
       dlObtAdd:'在 Obtainium 中打开', dlObtJson:'sol-next.json 配置',
-      dlUniTitle:'通用安装包 (Universal APK)', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'通用安装包 (Universal APK)', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'sol-bridge 跨平台桌面伴侣', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'所有镜像均原样分发 GitHub 官方签名二进制，请使用下方 SHA-256 校验值与签名证书指纹核对。',
-      footTag:'口袋里的生产力智能体。四部虚拟手机，主屏留给你。',
+      footTag:"把会议录音整理成笔记，圈出照片里想查的内容，或把任务分给最多四块虚拟屏。在同一个工作区查看每项结果。",
       footProd:'产品', footDist:'分发与合规', footComm:'社区', footLicense:'许可协议',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 种官网实时语言 · App 内置 36 种语言',
@@ -1310,44 +1350,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'查看原图', copied:'已复制到剪贴板', copyFail:'复制失败，请手动选择',
       mainScreen:'你的主屏', mainFree:'100% 空闲', mainYours:'随时可用', virtualLbl:'虚拟屏',
       stRun:'运行中', stDone:'已完成', stQueue:'排队中', capCol:'能力', tabAll:'全部',
-      cmpDefaultNote:'同样的手机，多出四块屏幕，与一双真正会点按的手。'
+      cmpDefaultNote:"对照常见使用方式。权限、费用和数据传输范围取决于所选模型、服务商与应用。"
     },
     ja: {
-      title:'Sol Next v0.3.5 · Android 向けポケット生産性エージェント',
-      desc:'Sol Next v0.3.5 (Build 1026) は Android 10–16+ 対応。最大 144Hz 操作・200 ステップ計画・4 つの 1080p 仮想スマホ・暗号化デスクトップ連携を端末内で完結。',
-      skip:'本文へスキップ', navCompare:'比較', navGames:'ゲームと作業', navDemos:'実機デモ', navPrivacy:'プライバシー', navCreator:'開発者', navDownload:'ダウンロード',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'あなただけのアシスタント。', heroH1b:'Android のワークスペース。',
-      heroLede:'Sol Next に計画を依頼し、途中で指示を追加して結果を確認できます。同意した場合に限り、最大 4 画面で実行します。',
+      home:"作業スペース",
+      assist:"アシスタント",
+      circle:"囲んで検索",
+      wall:"複数画面",
+      toolHeading:"17のツールを一か所に。",
+      toolIntro:"チャットの＋か /assist で開きます。下のコマンドをタップしてコピーし、添付なしで Sol Next に貼り付けます。",
+      toolNote:"ノートとノイズ低減は端末内で動作。オフライン音声入力にはパックが必要です。検索やクラウドモデルに送った内容には料金がかかる場合があります。",
+      cmd_brief:"今日の予定",
+      cmd_call:"通話",
+      cmd_speech:"通訳",
+      cmd_meeting:"会議",
+      cmd_travel:"旅行",
+      cmd_write:"文章作成",
+      cmd_notes:"ノート",
+      cmd_transcript:"文字起こし",
+      cmd_social:"投稿編集",
+      cmd_browse:"ウェブ閲覧",
+      cmd_ask:"AI に質問",
+      cmd_read:"画面読み上げ",
+      cmd_clipboard:"クリップボード",
+      cmd_photo:"写真",
+      cmd_creative:"創作スタジオ",
+      cmd_clean:"ノイズ低減",
+      cmd_wallpaper:"壁紙",
+      usage:"タスク別の使用量",
+      usageInfo:"速度、トークン数、キャッシュ読込を表示。確認済みの削減量は値引きではありません。未報告の値は空欄です。",
+      circleInfo:"範囲を選択して確認すると、テキストが検索に使われます。必要に応じて選択範囲の画像をモデルに送ります。",
+      macNote:"Sol Next Mirror · Apple シリコン、macOS 14 以降。独立プレビュー版、Apple 未公証。ソース ↗",
+      title:'Sol Next v0.3.6 · Android 向けポケット生産性エージェント',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · 会議をノートにまとめ、写真の一部を囲んで検索。最大4つの仮想画面に作業を割り振り、結果を一か所で確認できます。",
+      skip:'本文へスキップ', navCompare:'比較', navGames:'ゲームと作業', navDemos:"過去のデモ", navPrivacy:'プライバシー', navCreator:'開発者', navDownload:'ダウンロード',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"ひとことで、", heroH1b:"手順が見える。",
+      heroLede:"会議をノートにまとめ、写真の一部を囲んで検索。最大4つの仮想画面に作業を割り振り、結果を一か所で確認できます。",
       heroDlArm64:'ARM64 をダウンロード', heroObtainium:'Obtainium 自動更新', heroAllDl:'すべてのダウンロードと検証',
-      heroSt1:'アカウント不要ですぐ利用可能', heroSt2:'36 言語対応の決済専用確認ガード', heroSt3:'BYOK + 54 種のオフラインツール',
-      heroWatch:'無加工の実機デモを見る',
-      floatA1:'ホーム', floatA2:'ライト',
-      floatB1:'ホーム', floatB2:'ダーク',
-      stageNote:'Android エミュレータでの画面',
-      m1:'独立バックグラウンド画面', m2:'超高速タッチ＆プレビュー', m3:'ステップ先読みタスク計画', m4:'クラウドスマホ月額',
+      stageNote:"Android エミュレータの画面・タップで拡大",
+      m1:"仮想画面の上限", m2:"アシスタントツール", m3:"アプリの言語", m4:"Android 単体テスト合格数",
       s1Kicker:'すべてを同時に', s1H2a:'4 台の仮想スマホ、', s1H2b:'1 枚のメイン画面。',
-      s1Lede:'実生活のシーンを選んでみてください。左のメイン画面は自由なまま、右の 4 つの 1080p 仮想スマホが並行して作業を進めます。',
-      s1StageSub:'5 画面同時稼働 · 完全オンデバイス',
-      s2Kicker:'他との決定的な違い', s2H2a:'話すのは簡単。', s2H2b:'実行できてこそ価値がある。',
-      s2Lede:'チャットボットは手順を語るだけ。クラウドスマホは毎月課金されます。Sol Next だけがあなたの端末上でアプリを直接操作し、プライバシーを守ります。',
+      s1Lede:"シナリオを選択して並行作業の例をご覧ください。使える画面数は端末やアプリによって異なります。",
+      s1StageSub:"使用例",
+      s2Kicker:"方式を比較", s2H2a:'話すのは簡単。', s2H2b:'実行できてこそ価値がある。',
+      s2Lede:"一般的な構成の比較です。権限、料金、送信内容はモデル、提供元、アプリで異なります。",
       verdict:'結論',
       s3Kicker:'ゲームも日常タスクも妥協しない', s3H2a:'ゲームは続く。', s3H2b:'仕事も片づく。',
-      s3Lede:'遊びたいゲームをそのまま遊べるか？複数アプリをまたぐ作業を最後まで終えられるか？v0.3.5 ではどちらもさらに速く、安定しました。',
-      p1Badge:'あらゆるゲーム · 最大 144Hz', p1H3a:'どんなスマホゲームも', p1H3b:'そのまま', p1H3c:'プレイ',
-      p1Desc:'縦画面・横画面・回転にも対応。拡大 PiP で 5 本指操作の同時プレイも、ワンタップでお任せも可能。プレイ中は課金画面を自動ロックします。',
-      p1T1:'ホワイトリスト不要であらゆるゲーム画面に対応',
-      p1T2:'最大 144Hz 応答と拡大 PiP での 5 本指同時操作',
-      p1T3:'誤課金を防ぐ自動チャージロック搭載',
-      p2Badge:'200 ステップ計画 · 460+ アプリ', p2H3a:'複数アプリ作業を、', p2H3b:'最後まで完了',
-      p2Desc:'460 以上のアプリで最大 200 ステップを先読み計画。ポップアップや画面変化にも即座に再計画し、完了前に画面を確認。送金・決済時のみ確認を求めます。',
-      p2T1:'200 ステップ先読みと画面変化時の即時再計画',
-      p2T2:'端末内での継続的スキル学習で使うほど高速・安定',
-      p2T3:'36 言語対応の決済専用確認＆認証（CAPTCHA）自動引き継ぎ',
-      v32c1t:'144Hz 高速制御 & 200 ステップ計画', v32c1d:'仮想画面のダイレクト描画で最大 144Hz の滑らかなプレビューと操作を実現。長手順タスクも低消費電力待機と両立します。',
-      v32c2t:'使うほど速く、安定する進化エンジン', v32c2d:'完了した実行履歴を端末内で振り返り、よく使うアプリの操作手順を自動で磨いてミスを減らします。',
-      v32c3t:'暗号化デスクトップ連携 + 端末演算診断', v32c3d:'Mac (Apple Silicon) や Linux と単一バイナリ sol-bridge で E2EE 接続。ARM64/Vulkan 加速状況も確認できます。',
-      s4Kicker:'実機ノーカット映像', s4H2a:'ひと言の指示で、', s4H2b:'実機ゲームを自動攻略。',
+      s3Lede:"画面を選び、作業を見守り、必要なら操作を引き継ぎます。未完了も画面ごとに確認できます。",
+      p1Badge:"PiP · Android", p1H3a:"ゲームを", p1H3b:"小窓で", p1H3c:"操作",
+      p1Desc:"縦画面でも横画面でもプレビューを拡大して操作できます。対応状況はゲームと端末によります。",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"アプリをまたぐ", p2H3b:"タスク",
+      p2Desc:"一部の処理が失敗しても続行可能な作業を進め、未完了の項目を確認して再試行できます。",
+      s4Kicker:"過去のデモ · 0.3.0–0.3.1", s4H2a:'ひと言の指示で、', s4H2b:'実機ゲームを自動攻略。',
       s4Lede:'早送りなしの実機録画。短い指示だけでバックグラウンド仮想画面が MMORPG クエスト、動画検索、価格比較を自律実行します。',
       d1b:'実機プレイ · AskTao (《问道》)', d1s:'ドラッグ可能な横画面 PiP でクエストとバトルを自動進行',
       d2b:'2 分 21 秒ノーカット · 音声操作デモ', d2s:'音声指示から 32 ステップ以上のクエスト・アリーナ戦を完走',
@@ -1355,7 +1410,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5.9 秒 · バックグラウンド動画 PiP', d4s:'ひと言で動画検索・再生・要約まで完了',
       d5b:'15 ステップ · リアルタイム価格比較', d5s:'売上順ソートから上位 3 商品の価格を自動抽出',
       d6b:'0.1 秒端末診断 + デュアル仮想画面', d6s:'2 つのショッピングアプリを同時に並列実行',
-      s5Kicker:'実機スクリーンショット', s5H2a:'すべての画面が、', s5H2b:'本物のスマホから',
+      s5Kicker:"ギャラリー · 0.3.6 と過去の版", s5H2a:"アプリの", s5H2b:"画面",
       g1:'横画面ゲーム · PiP 操作', g2:'縦画面ゲーム · PiP', g3:'未登録ゲームも即対応', g4:'マルチ画面ウォール', g5:'PiP 設定', g6:'サイドバー', g7:'4 画面同時稼働', g8:'ミニアプリ工房', g9:'生成して即実行', g10:'36 言語・RTL 対応',
       tri1:'ゲーム × マルチ画面', tri2:'仮想画面 × 連携', tri3:'ワークベンチ × ミニアプリ',
       s6Kicker:'4 画面だけではない', s6H2a:'ひとつの相棒、', s6H2b:'10 の日常。',
@@ -1371,27 +1426,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ オフラインツール & 演算診断', e9d:'トークン消費ゼロの日用品ツールと ARM64/Vulkan 診断。',
       e10t:'マルチ画面管理 & プラグイン', e10d:'4 画面を一望し、プラグイン導入や広告スキップ規則の自動更新が可能。',
       s7Kicker:'譲れない原則', s7H2a:'設計からプライベート。', s7H2b:'主導権はあなたに。',
-      pr1t:'ローカル優先・IP ログゼロ', pr1d:'すべて端末内で処理。広告・行動追跡・IP ログなし。ミラー稼働確認用の匿名 2 文字地域カウンタのみ。',
-      pr2t:'36 言語決済専用ガード', pr2d:'日常操作は止めず、実際の支払い・送金前だけ必ず手動スライド確認。CAPTCHA は自動であなたに戻します。',
+      pr1t:"端末内とオンライン", pr1d:"一部のツールはオフラインで動作します。検索や外部モデルに送る内容を事前に確認してください。",
+      pr2t:"重要な操作", pr2d:"支払い、ログイン、権限を自分で確認してください。承認前にアプリと金額を確かめてください。",
       pr3t:'端末暗号化 BYOK キー', pr3d:'API キーは Android Keystore で暗号化保存され、Sol Next サーバーへは一切送信されません。',
       pr4t:'オプトイン補助機能と即時削除', pr4d:'ユーザー補助機能は明示的な操作時のみ作動。任意アカウントはいつでも完全削除できます。',
       prLink:'プライバシーポリシー全文を読む →',
       grEyebrow:'教育・公益支援', grH3a:'条件なしの', grH3b:'計算リソース助成',
       grDesc:'世界中の 16 歳未満の支援が必要な子ども、教師、学生を対象に無償支援を行います。学びたいことや作りたいものを母語でメールしてください。',
       copyEmail:'メールをコピー', grNote:'いただいた情報は助成審査のみに使用します。',
-      dlKicker:'v0.3.5 (Build 1026) · 正式リリース', dlH2a:'ひとつの APK で、', dlH2b:'4 台分の自由を。',
-      dlLede:'Android 10–16+ (minSdk 29) 対応。最新端末には ARM64、自動更新には Obtainium、幅広い端末には Universal APK をお選びください。',
+      dlKicker:'v0.3.6 (Build 1035) · 正式リリース', dlH2a:"Android 版", dlH2b:"Sol Next",
+      dlLede:"Android 10 以降。通常は ARM64 を、x86_64 ではユニバーサル版を選択します。アプリ ID と署名系統は共通です。",
       dlPrivChip:'プライバシーポリシー', verLbl:'バージョン', abiLbl:'ABI', osLbl:'OS',
-      otaB:'旧バージョンからの更新：', otaT:'アプリ内「設定 → アップデート確認」または Obtainium でデータそのまま更新できます。',
-      dlArmTitle:'ARM64 APK（推奨）', dlArmSub:'最新の 64-bit Android 端末向け · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'旧バージョンからの更新：', otaT:"下書きを保存し、アンインストールやデータ削除をせずに上書きしてください。設定の更新確認か Obtainium を利用できます。",
+      dlArmTitle:'ARM64 APK（推奨）', dlArmSub:'最新の 64-bit Android 端末向け · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium ワンクリック自動更新', dlObtSub:'GitHub 公式 ARM64 リリースを自動追跡',
       dlObtAdd:'Obtainium で開く', dlObtJson:'sol-next.json 設定',
-      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'sol-bridge デスクトップ連携', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'すべてのミラーは GitHub 公式署名バイナリと完全一致します。以下の SHA-256 と署名証明書で検証できます。',
-      footTag:'ポケットの生産性エージェント。4 台の仮想スマホ、メイン画面はあなたのまま。',
+      footTag:"会議をノートにまとめ、写真の一部を囲んで検索。最大4つの仮想画面に作業を割り振り、結果を一か所で確認できます。",
       footProd:'製品', footDist:'配布と信頼', footComm:'コミュニティ', footLicense:'ライセンス',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 言語即時切替 · アプリ内 36 言語',
@@ -1402,44 +1457,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'元画像を開く', copied:'コピーしました', copyFail:'コピーに失敗しました',
       mainScreen:'メイン画面', mainFree:'100% 自由', mainYours:'そのまま使用中', virtualLbl:'仮想画面',
       stRun:'実行中', stDone:'完了', stQueue:'待機中', capCol:'機能', tabAll:'すべて',
-      cmpDefaultNote:'同じスマホに 4 枚の画面と、実際に操作してくれる手を。'
+      cmpDefaultNote:"一般的な構成の比較です。権限、料金、送信内容はモデル、提供元、アプリで異なります。"
     },
     ko: {
-      title:'Sol Next v0.3.5 · 안드로이드 포켓 생산성 에이전트',
-      desc:'Sol Next v0.3.5 (Build 1026) — Android 10–16+ 지원. 최대 144Hz 제어, 200단계 계획, 4개의 1080p 백그라운드 가상 폰, 암호화 데스크톱 브리지를 기기에서 직접 실행합니다.',
-      skip:'본문으로 건너뛰기', navCompare:'비교', navGames:'게임 및 작업', navDemos:'실기 데모', navPrivacy:'개인정보', navCreator:'개발자', navDownload:'다운로드',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'나만의 비서.', heroH1b:'Android 작업 공간.',
-      heroLede:'Sol Next에 일을 맡기고 진행 상황과 결과를 확인하세요. 동의하면 최대 4개의 가상 화면을 사용합니다.',
+      home:"작업 공간",
+      assist:"도우미",
+      circle:"영역 검색",
+      wall:"멀티 화면",
+      toolHeading:"한곳에서 만나는 도구 17개",
+      toolIntro:"채팅에서 +를 누르거나 /assist를 입력하세요. 아래 명령을 눌러 복사한 후 첨부 파일 없이 Sol Next에 붙여 넣으세요.",
+      toolNote:"메모와 잡음 제거는 기기에서 처리합니다. 오프라인 받아쓰기에는 언어 팩이 필요합니다. 검색이나 클라우드 모델에 제출한 내용은 외부로 전송되며 요금이 발생할 수 있습니다.",
+      cmd_brief:"오늘의 브리핑",
+      cmd_call:"통화",
+      cmd_speech:"통역",
+      cmd_meeting:"회의",
+      cmd_travel:"여행",
+      cmd_write:"글쓰기",
+      cmd_notes:"노트",
+      cmd_transcript:"녹취",
+      cmd_social:"게시글 작성",
+      cmd_browse:"웹 읽기",
+      cmd_ask:"AI 질문",
+      cmd_read:"화면 읽기",
+      cmd_clipboard:"클립보드",
+      cmd_photo:"사진",
+      cmd_creative:"창작실",
+      cmd_clean:"잡음 제거",
+      cmd_wallpaper:"배경화면",
+      usage:"작업별 사용량",
+      usageInfo:"처리량과 토큰, 캐시 읽기를 확인하세요. 확인된 텍스트 절감량은 요금 할인이 아닙니다. 미보고 값은 비워 둡니다.",
+      circleInfo:"영역을 선택하고 확인하세요. 검색에 텍스트를 사용하며 필요하면 선택 영역만 모델에 보냅니다.",
+      macNote:"Sol Next Mirror · Apple Silicon 및 macOS 14 이상 · 별도 체험판, Apple 공증 없음. 소스 ↗",
+      title:'Sol Next v0.3.6 · 안드로이드 포켓 생산성 에이전트',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · 회의를 노트로 정리하고 사진 일부를 검색하세요. 최대 4개의 가상 화면에 작업을 나누고 결과를 한곳에서 확인하세요.",
+      skip:'본문으로 건너뛰기', navCompare:'비교', navGames:'게임 및 작업', navDemos:"이전 시연", navPrivacy:'개인정보', navCreator:'개발자', navDownload:'다운로드',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"한마디로 시작해", heroH1b:"단계별로 확인해요.",
+      heroLede:"회의를 노트로 정리하고 사진 일부를 검색하세요. 최대 4개의 가상 화면에 작업을 나누고 결과를 한곳에서 확인하세요.",
       heroDlArm64:'ARM64 다운로드', heroObtainium:'Obtainium 자동 업데이트', heroAllDl:'전체 다운로드 및 체크섬',
-      heroSt1:'계정 없이 바로 설치', heroSt2:'36개 언어 결제 전용 확인 가드', heroSt3:'BYOK + 54개 오프라인 도구',
-      heroWatch:'무편집 실기 데모 보기',
-      floatA1:'홈', floatA2:'라이트',
-      floatB1:'홈', floatB2:'다크',
-      stageNote:'Android 에뮬레이터 화면',
-      m1:'독립 백그라운드 화면', m2:'초고속 터치 및 미리보기', m3:'단계 장기 작업 계획', m4:'클라우드 폰 월 임대료',
+      stageNote:"Android 에뮬레이터 화면 · 탭하여 확대",
+      m1:"최대 가상 화면 수", m2:"도우미 도구", m3:"앱 지원 언어", m4:"Android 단위 테스트 통과",
       s1Kicker:'동시에 진행되는 일상', s1H2a:'네 대의 가상 폰,', s1H2b:'하나의 메인 화면.',
-      s1Lede:'실제 상황을 선택해 보세요. 왼쪽 메인 화면은 자유롭게 쓰면서 오른쪽 네 개의 1080p 가상 화면이 동시에 작업을 마칩니다.',
-      s1StageSub:'5개 화면 동시 실행 · 100% 온디바이스',
-      s2Kicker:'기존 도구와의 차이', s2H2a:'말하는 건 쉽습니다.', s2H2b:'직접 해내는 것이 핵심입니다.',
-      s2Lede:'챗봇은 방법만 알려주고, 클라우드 폰은 매달 요금을 청구합니다. Sol Next는 내 휴대폰 안에서 직접 앱을 실행하고 개인정보를 지킵니다.',
+      s1Lede:"한 휴대전화에서 작업을 나누는 예시입니다. 지원 화면 수는 기기와 앱에 따라 다릅니다.",
+      s1StageSub:"예시",
+      s2Kicker:"방식 비교", s2H2a:'말하는 건 쉽습니다.', s2H2b:'직접 해내는 것이 핵심입니다.',
+      s2Lede:"일반적인 구성 비교입니다. 권한, 비용, 데이터 공유는 모델과 서비스, 앱에 따라 달라집니다.",
       verdict:'결론',
       s3Kicker:'게임도 업무도 빈틈없이', s3H2a:'게임은 계속되고,', s3H2b:'일은 끝납니다.',
-      s3Lede:'원하는 모바일 게임을 대신 플레이하고, 복잡한 여러 앱 작업을 끝까지 마칠 수 있을까요? v0.3.5에서 더 빠르고 안정적으로 진화했습니다.',
-      p1Badge:'모든 게임 · 최대 144Hz', p1H3a:'어떤 모바일 게임도', p1H3b:'자유롭게', p1H3c:'플레이',
-      p1Desc:'가로·세로·화면 회전은 물론 신작 게임까지 지원. 확대 PiP에서 5손가락으로 함께 조작하거나 원탭으로 맡기세요. 인앱 결제창은 자동 잠금됩니다.',
-      p1T1:'화이트리스트 없이 모든 게임 화면 지원',
-      p1T2:'최대 144Hz 제어 및 확대 PiP 5손가락 협동 플레이',
-      p1T3:'오결제를 막아주는 자동 충전 잠금 장치',
-      p2Badge:'200단계 계획 · 460+ 앱', p2H3a:'여러 앱 업무를', p2H3b:'한 번에 완료',
-      p2Desc:'460개 이상의 앱에서 최대 200단계를 미리 계획하고 팝업이나 화면 변화에 즉시 대응합니다. 실제 결제·송금 직전에만 확인을 요청합니다.',
-      p2T1:'200단계 선행 계획 및 화면 변화 시 즉시 재계획',
-      p2T2:'기기 내 지속 학습으로 자주 쓰는 앱이 점점 더 빠르고 안정적으로',
-      p2T3:'36개 언어 결제 전용 확인 가드 & CAPTCHA 자동 인계',
-      v32c1t:'144Hz 초고속 제어 & 200단계 계획', v32c1d:'직접 가상 화면 렌더링으로 최대 144Hz 미리보기와 스와이프를 구현하며 초저전력 대기를 지원합니다.',
-      v32c2t:'쓸수록 빨라지는 자가 개선 엔진', v32c2d:'완료된 작업을 기기 내에서 오프라인으로 복기해 자주 쓰는 앱의 성공 전략을 다듬습니다.',
-      v32c3t:'암호화 데스크톱 브리지 + 연산 자가 진단', v32c3d:'Mac(Apple Silicon)·Linux와 solbridge://v2 종단간 암호화 페어링으로 코드와 터미널을 원격 제어하고 ARM64/Vulkan 상태를 실시간 확인하세요.',
-      s4Kicker:'실제 기기 무가속 녹화', s4H2a:'짧은 명령 하나로,', s4H2b:'실제 게임과 작업을 자동 실행.',
+      s3Lede:"화면 수를 고른 후 작업을 확인하고 언제든 직접 조작하세요. 미완료 항목도 화면별로 표시됩니다.",
+      p1Badge:"PiP · Android", p1H3a:"게임을", p1H3b:"작은 화면으로", p1H3c:"즐기세요",
+      p1Desc:"가로 또는 세로 미리보기를 확대해 조작하세요. 기기와 게임에 따라 지원 여부가 다릅니다.",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"여러 앱", p2H3b:"작업",
+      p2Desc:"한 작업이 실패해도 나머지 작업은 계속할 수 있습니다. 완료된 항목과 남은 항목을 확인하고 재시도할 작업을 선택하세요.",
+      s4Kicker:"이전 버전 · 0.3.0–0.3.1", s4H2a:'짧은 명령 하나로,', s4H2b:'실제 게임과 작업을 자동 실행.',
       s4Lede:'배속이나 연출 없는 실기 영상. 짧은 명령으로 백그라운드 가상 화면에서 MMORPG 퀘스트, 영상 검색, 가격 비교를 완수합니다.',
       d1b:'실제 사용자 플레이 · AskTao (《问道》)', d1s:'드래그 가능한 가로 PiP에서 퀘스트와 전투 자동 수행',
       d2b:'2분 21초 무편집 · 음성 명령 데모', d2s:'음성 지시 → 32단계 이상 퀘스트 및 아레나 전투 완료',
@@ -1447,7 +1517,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5.9초 · 백그라운드 영상 PiP', d4s:'한 문장으로 검색·실시간 재생·요약 완료',
       d5b:'15단계 · 실시간 가격 비교', d5s:'판매량 정렬 및 상위 3개 최저가 추출',
       d6b:'0.1초 로컬 진단 + 듀얼 가상 화면', d6s:'두 쇼핑 앱을 독립 화면에서 동시 실행',
-      s5Kicker:'실기 스크린샷', s5H2a:'모든 화면은', s5H2b:'실제 휴대폰에서',
+      s5Kicker:"갤러리 · 0.3.6 및 이전 버전", s5H2a:"앱", s5H2b:"화면",
       g1:'가로 게임 · PiP 조이스틱', g2:'세로 게임 · PiP', g3:'신규 게임 즉시 대응', g4:'멀티 스크린 월', g5:'PiP 설정', g6:'사이드바', g7:'4화면 동시 실행', g8:'미니앱 스튜디오', g9:'생성 후 즉시 실행', g10:'36개 언어 + RTL',
       tri1:'게임 × 멀티 스크린', tri2:'가상 화면 × 커넥터', tri3:'워크벤치 × 미니앱',
       s6Kicker:'네 개의 화면 그 이상', s6H2a:'하나의 동반자,', s6H2b:'열 가지 일상.',
@@ -1463,27 +1533,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ 오프라인 도구 & 연산 진단', e9d:'토큰 소모 없는 일상 도구와 실시간 ARM64/Vulkan 진단 패널.',
       e10t:'멀티 화면 관리 & 플러그인', e10d:'4개 1080p 화면 한눈에 제어, 오픈 플러그인 및 광고 건너뛰기 자동 갱신.',
       s7Kicker:'우리가 지키려는 원칙', s7H2a:'설계부터 프라이버시.', s7H2b:'주권은 당신에게.',
-      pr1t:'로컬 우선 · IP 로깅 제로', pr1d:'모든 작업은 기기에서 실행됩니다. 광고·행동 추적·IP 기록 없이 미러 상태 확인용 익명 2자리 지역 카운터만 사용합니다.',
-      pr2t:'36개 언어 결제 전용 가드', pr2d:'일상 작업은 중단 없이 진행하고, 실제 결제·송금 직전에만 수동 슬라이드 확인을 요청합니다. CAPTCHA는 즉시 사용자에게 넘깁니다.',
+      pr1t:"기기 및 온라인 도구", pr1d:"일부 도구는 오프라인에서 작동합니다. 검색 서비스 및 원격 모델에 보낼 내용을 확인하세요.",
+      pr2t:"민감한 작업", pr2d:"결제, 로그인 및 권한 요청을 직접 검토하세요. 확인 전에 앱과 금액을 확인하세요.",
       pr3t:'하드웨어 암호화 BYOK 키', pr3d:'API 키는 Android Keystore에 암호화 보관되며 Sol Next 서버로 절대 업로드되지 않습니다.',
       pr4t:'선택형 접근성 & 즉시 계정 삭제', pr4d:'접근성 보조는 사용자가 시작한 작업에만 작동합니다. 선택 계정은 언제든 영구 삭제할 수 있습니다.',
       prLink:'전체 개인정보 처리방침 읽기 →',
       grEyebrow:'공익 컴퓨팅 지원', grH3a:'조건 없는', grH3b:'컴퓨팅 그랜트',
       grDesc:'전 세계 16세 미만 취약 계층 어린이, 교사, 학생을 지원합니다. 배우거나 만들고 싶은 내용을 모국어로 짧게 메일 보내주세요.',
       copyEmail:'이메일 복사', grNote:'제출하신 정보는 지원 심사 용도로만 사용됩니다.',
-      dlKicker:'v0.3.5 (Build 1026) · 공식 릴리스', dlH2a:'파일 하나로,', dlH2b:'네 대의 폰을 더.',
-      dlLede:'Android 10–16+(minSdk 29) 지원. 최신 기기는 ARM64, 자동 업데이트는 Obtainium, 광범위한 호환성은 Universal APK를 선택하세요.',
+      dlKicker:'v0.3.6 (Build 1035) · 공식 릴리스', dlH2a:"Android용", dlH2b:"Sol Next",
+      dlLede:"Android 10 이상. 대부분의 휴대전화는 ARM64를 선택하세요. 범용 버전에는 x86_64도 포함됩니다. 앱 ID와 서명 계보는 같습니다.",
       dlPrivChip:'개인정보 처리방침', verLbl:'버전', abiLbl:'ABI', osLbl:'OS',
-      otaB:'이전 버전에서 업그레이드:', otaT:'앱 내 설정 → 업데이트 확인 또는 Obtainium을 이용하면 데이터 손실 없이 업데이트됩니다.',
-      dlArmTitle:'ARM64 APK (권장)', dlArmSub:'최신 64비트 안드로이드 기기 · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'이전 버전에서 업그레이드:', otaT:"먼저 작업을 저장하고 기존 앱 위에 설치하세요. 앱이나 데이터를 삭제하지 마세요. 설정에서 업데이트를 확인하거나 Obtainium을 이용하세요.",
+      dlArmTitle:'ARM64 APK (권장)', dlArmSub:'최신 64비트 안드로이드 기기 · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium 원클릭 자동 업데이트', dlObtSub:'공식 GitHub ARM64 릴리스 자동 추적',
       dlObtAdd:'Obtainium에서 열기', dlObtJson:'sol-next.json 설정',
-      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'sol-bridge 데스크톱 컴패니언', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'모든 미러는 GitHub 공식 서명 바이너리와 완전히 동일합니다. 아래 SHA-256 및 서명 인증서로 검증하세요.',
-      footTag:'주머니 속 생산성 에이전트. 네 대의 가상 폰, 메인 화면은 당신의 것.',
+      footTag:"회의를 노트로 정리하고 사진 일부를 검색하세요. 최대 4개의 가상 화면에 작업을 나누고 결과를 한곳에서 확인하세요.",
       footProd:'제품', footDist:'배포 및 신뢰', footComm:'커뮤니티', footLicense:'라이선스',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'웹 8개 언어 즉시 전환 · 앱 36개 언어',
@@ -1494,44 +1564,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'원본 보기', copied:'클립보드에 복사됨', copyFail:'복사 실패 — 직접 선택해 주세요',
       mainScreen:'메인 화면', mainFree:'100% 자유', mainYours:'바로 사용 가능', virtualLbl:'가상 화면',
       stRun:'실행 중', stDone:'완료', stQueue:'대기 중', capCol:'기능', tabAll:'전체',
-      cmpDefaultNote:'같은 휴대폰에 네 개의 화면과 직접 탭하는 손이 더해집니다.'
+      cmpDefaultNote:"일반적인 구성 비교입니다. 권한, 비용, 데이터 공유는 모델과 서비스, 앱에 따라 달라집니다."
     },
     ar: {
-      title:'Sol Next v0.3.5 · وكيل الإنتاجية الذكي لأندرويد',
-      desc:'Sol Next v0.3.5 (Build 1026) لأندرويد 10–16+. أربعة هواتف افتراضية بدقة 1080p، تحكم حتى 144Hz، تخطيط حتى 200 خطوة، مساعد للألعاب وجسر سطح مكتب مشفّر — بالكامل على جهازك.',
-      skip:'تخطي إلى المحتوى', navCompare:'المقارنة', navGames:'الألعاب والمهام', navDemos:'العروض الحية', navPrivacy:'الخصوصية', navCreator:'المطوّر', navDownload:'التحميل',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · أندرويد 10–16+',
-      heroH1a:'مساعدك الشخصي.', heroH1b:'مساحة عمل على أندرويد.',
-      heroLede:'اطلب من Sol Next إعداد خطة وتابع الخطوات وراجع النتائج. يمكن استخدام أربع شاشات افتراضية كحد أقصى بعد موافقتك.',
+      home:"مساحة العمل",
+      assist:"المساعد",
+      circle:"بحث بالتحديد",
+      wall:"الشاشات",
+      toolHeading:"١٧ أداة في مكان واحد",
+      toolIntro:"افتح زر + في المحادثة أو اكتب ‎/assist. اضغط على أمر لنسخه ثم الصقه في Sol Next من دون مرفقات.",
+      toolNote:"تعمل الملاحظات وتنقية الصوت محليًا. يلزم تنزيل حزمة للإملاء. تتلقى محركات البحث والنماذج السحابية ما ترسله وقد تُفرض رسوم.",
+      cmd_brief:"ملخص اليوم",
+      cmd_call:"المكالمات",
+      cmd_speech:"الترجمة الصوتية",
+      cmd_meeting:"الاجتماعات",
+      cmd_travel:"السفر",
+      cmd_write:"الكتابة",
+      cmd_notes:"الملاحظات",
+      cmd_transcript:"التفريغ الصوتي",
+      cmd_social:"المنشورات",
+      cmd_browse:"تصفح الويب",
+      cmd_ask:"اسأل الذكاء الاصطناعي",
+      cmd_read:"قارئ الشاشة",
+      cmd_clipboard:"الحافظة",
+      cmd_photo:"الصور",
+      cmd_creative:"استوديو الإبداع",
+      cmd_clean:"تنقية الصوت",
+      cmd_wallpaper:"الخلفيات",
+      usage:"الاستهلاك لكل مهمة",
+      usageInfo:"راجع معدل التدفق والرموز وقراءات التخزين المؤقت. تقليل النص لا يعني خصمًا من الفاتورة. تُترك القيم المجهولة فارغة.",
+      circleInfo:"حدد المنطقة ثم أكّد البحث. يُستخدم النص للبحث وعند الحاجة تُرسل الصورة المقصوصة إلى النموذج المختار.",
+      macNote:"Sol Next Mirror لأجهزة Apple silicon بنظام macOS 14 أو أحدث. نسخة تجريبية مستقلة لم توثقها Apple. المصدر ↗",
+      title:'Sol Next v0.3.6 · وكيل الإنتاجية الذكي لأندرويد',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · حوّل الاجتماع إلى ملاحظات أو ابحث عن جزء من صورة. وزّع المهام على أربع شاشات افتراضية كحد أقصى وتابع النتائج في مكان واحد.",
+      skip:'تخطي إلى المحتوى', navCompare:'المقارنة', navGames:'الألعاب والمهام', navDemos:"عروض سابقة", navPrivacy:'الخصوصية', navCreator:'المطوّر', navDownload:'التحميل',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · أندرويد ‎10+‎',
+      heroH1a:"طلب واحد.", heroH1b:"كل خطوة أمامك.",
+      heroLede:"حوّل الاجتماع إلى ملاحظات أو ابحث عن جزء من صورة. وزّع المهام على أربع شاشات افتراضية كحد أقصى وتابع النتائج في مكان واحد.",
       heroDlArm64:'تحميل ARM64', heroObtainium:'تحديث تلقائي عبر Obtainium', heroAllDl:'كل التنزيلات والتحقق',
-      heroSt1:'بدون حساب، ثبّت مباشرة', heroSt2:'حماية الدفع بـ 36 لغة', heroSt3:'مفتاحك الخاص + 54 أداة دون إنترنت',
-      heroWatch:'شاهد عروضاً حقيقية بدون تسريع',
-      floatA1:'الرئيسية', floatA2:'نهار',
-      floatB1:'الرئيسية', floatB2:'ليل',
-      stageNote:'لقطات من محاكي أندرويد',
-      m1:'شاشات خلفية معزولة', m2:'تحكم ومعاينة فائقة السلاسة', m3:'خطوة تخطيط مسبق للمهام', m4:'إيجار سحابي شهري',
+      stageNote:"لقطات من محاكي أندرويد · اضغط للتكبير",
+      m1:"الحد الأقصى للشاشات الافتراضية", m2:"أداة مساعدة", m3:"لغة في التطبيق", m4:"اختبار وحدة ناجح لأندرويد",
       s1Kicker:'كل شيء في وقت واحد', s1H2a:'أربعة هواتف افتراضية،', s1H2b:'وشاشة رئيسية واحدة.',
-      s1Lede:'اختر موقفاً حقيقياً: تبقى شاشتك الرئيسية حرة بالكامل بينما تعمل أربعة هواتف 1080p في الخلفية بشكل متزامن ومنفصل.',
-      s1StageSub:'5 شاشات معاً · محلي بالكامل على جهازك',
-      s2Kicker:'لماذا تبدو البدائل محدودة', s2H2a:'الكلام سهل.', s2H2b:'التنفيذ هو الأساس.',
-      s2Lede:'روبوت الدردشة يشرح الخطوات فقط، والهاتف السحابي يفرض اشتراكاً شهرياً. وحده Sol Next ينفّذ داخل تطبيقاتك الحقيقية ويحفظ خصوصيتك على هاتفك.',
+      s1Lede:"اختر مثالاً لتوزيع المهام على هاتف واحد. يعتمد عدد الشاشات المتاحة على الجهاز والتطبيقات.",
+      s1StageSub:"مثال توضيحي",
+      s2Kicker:"قارن الخيارات", s2H2a:'الكلام سهل.', s2H2b:'التنفيذ هو الأساس.',
+      s2Lede:"تعتمد الأذونات والتكلفة ومشاركة البيانات على النموذج ومزود الخدمة والتطبيقات.",
       verdict:'الخلاصة',
       s3Kicker:'للألعاب الحقيقية والمهام اليومية', s3H2a:'واصل اللعب.', s3H2b:'والمهام تُنجز.',
-      s3Lede:'سؤالان بسيطان: هل يشغّل لعبتك المفضلة؟ وهل ينجز المهام المعقدة عبر التطبيقات دون توقف؟ في v0.3.5 أصبح كلاهما أسرع وأكثر استقراراً.',
-      p1Badge:'أي لعبة · حتى 144Hz', p1H3a:'يلعب', p1H3b:'أي', p1H3c:'لعبة موبايل',
-      p1Desc:'أفقية أو عمودية أو عند التدوير أو لعبة صدرت اليوم. كبّر نافذة PiP للعب المشترك بـ 5 أصابع أو سلّم التحكم بلمسة واحدة، مع قفل تلقائي لعمليات الشحن.',
-      p1T1:'يدعم جميع ألعاب أندرويد دون قوائم محدودة',
-      p1T2:'استجابة لمس حتى 144Hz ولعب مشترك بـ 5 أصابع داخل PiP',
-      p1T3:'قفل تلقائي للشحن داخل الألعاب لحماية محفظتك',
-      p2Badge:'تخطيط 200 خطوة · +460 تطبيقاً', p2H3a:'مهام متعددة التطبيقات،', p2H3b:'مكتملة بدقة',
-      p2Desc:'يخطط حتى 200 خطوة مسبقاً عبر أكثر من 460 تطبيقاً ويتأقلم فوراً مع النوافذ المنبثقة. يتحقق من الشاشة الحية قبل الإنهاء ولا يتوقف إلا عند الدفع الحقيقي.',
-      p2T1:'تخطيط بعيد المدى حتى 200 خطوة مع إعادة تخطيط فورية',
-      p2T2:'تعلّم محلي مستمر يجعل تطبيقاتك اليومية أسرع وأكثر ثباتاً',
-      p2T3:'تأكيد حصري للدفع بـ 36 لغة وتسليم فوري لرموز التحقق CAPTCHA',
-      v32c1t:'تحكم 144Hz وتخطيط 200 خطوة', v32c1d:'عرض مباشر للشاشات الافتراضية يمنحك معاينة وتفاعلاً فائق السلاسة مع وضع استعداد موفر للطاقة.',
-      v32c2t:'أسرع وأكثر ثباتاً مع كل استخدام', v32c2d:'يراجع المهام المكتملة محلياً دون إنترنت لصقل الخطوات وتجنب الأخطاء المتكررة في تطبيقاتك اليومية.',
-      v32c3t:'جسر سطح مكتب مشفّر + فحص العتاد', v32c3d:'اربط حاسوب Mac أو Linux عبر sol-bridge بتشفير solbridge://v2 لتحكم آمن بالملفات والطرفية، وافحص تسريع ARM64 وVulkan مباشرة.',
-      s4Kicker:'دليل حي من هواتف حقيقية', s4H2a:'أمر واحد قصير.', s4H2b:'ويبدأ التنفيذ المباشر.',
+      s3Lede:"اختر شاشة واحدة أو أكثر وتولّ التحكم عند الحاجة. تعرض كل شاشة نتيجتها بما فيها المهمات غير المكتملة.",
+      p1Badge:"PiP · Android", p1H3a:"العب في", p1H3b:"نافذة عائمة", p1H3c:"صغيرة",
+      p1Desc:"كبّر معاينة اللعبة الأفقية أو العمودية للتحكم بها. يختلف الدعم باختلاف الجهاز واللعبة.",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"مهام عبر", p2H3b:"التطبيقات",
+      p2Desc:"إذا تعثّر جزء من المهمة يمكن للمهام الأخرى المتابعة. راجع ما اكتمل وحدّد ما تريد إعادة محاولته.",
+      s4Kicker:"إصدارات سابقة · 0.3.0–0.3.1", s4H2a:'أمر واحد قصير.', s4H2b:'ويبدأ التنفيذ المباشر.',
       s4Lede:'تسجيلات حقيقية بدون تسريع: أمر نصي أو صوتي واحد يدير مهام الألعاب والبحث والمقارنة في الشاشات الخلفية بينما شاشتك حرة تماماً.',
       d1b:'لعب حقيقي · AskTao', d1s:'مهام ومعارك تلقائية داخل نافذة PiP أفقية قابلة للسحب',
       d2b:'دقيقتان و21 ثانية بلا قص · تحكم صوتي', d2s:'أمر صوتي ← أكثر من 32 خطوة تلقائية ومعارك ساحة',
@@ -1539,7 +1624,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5.9 ثانية · نافذة فيديو خلفية', d4s:'جملة واحدة ← بحث وتشغيل حي وملخص',
       d5b:'15 خطوة · مقارنة أسعار حية', d5s:'فرز المبيعات واستخراج أفضل 3 أسعار بدقة',
       d6b:'0.1 ثانية فحص محلي + شاشتان معاً', d6s:'تشغيل تطبيقي تسوق بالتوازي على شاشتين منفصلتين',
-      s5Kicker:'لقطات حقيقية فقط', s5H2a:'كل إطار', s5H2b:'من هاتف حقيقي',
+      s5Kicker:"معرض · 0.3.6 والأرشيف", s5H2a:"استكشف", s5H2b:"التطبيق",
       g1:'لعبة أفقية · تحكم PiP', g2:'لعبة عمودية · PiP', g3:'لعبة جديدة بدون تهيئة', g4:'جدار الشاشات المتعددة', g5:'إعدادات PiP', g6:'القائمة الجانبية', g7:'أربع شاشات معاً', g8:'استوديو التطبيقات المصغّرة', g9:'تطبيق مصغّر يعمل محلياً', g10:'36 لغة مع RTL كامل',
       tri1:'الألعاب × تعدد الشاشات', tri2:'الشاشات الافتراضية × الروابط', tri3:'مساحة العمل × التطبيقات المصغّرة',
       s6Kicker:'أكثر من أربع شاشات', s6H2a:'رفيق واحد،', s6H2b:'لعشر مهام يومية.',
@@ -1555,27 +1640,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ أداة دون إنترنت وفحص عتاد', e9d:'أدوات يومية بلا استهلاك رموز مع فحص ARM64 وVulkan.',
       e10t:'جدار الشاشات والإضافات', e10d:'تحكم بأربع شاشات 1080p وتحديث تلقائي لقواعد تخطي الإعلانات.',
       s7Kicker:'خطوط حمراء لا نتجاوزها', s7H2a:'خصوصية في الجوهر.', s7H2b:'القرار بيدك دائماً.',
-      pr1t:'محلي أولاً · بلا تسجيل IP', pr1d:'كل المهام تعمل على جهازك. لا إعلانات، لا تتبع سلوكي، ولا تسجيل لعنوان IP — فقط عداد منطقة مجهول من حرفين.',
-      pr2t:'حماية الدفع بـ 36 لغة', pr2d:'المهام العادية تمر بسلاسة، بينما تتوقف أي عملية دفع أو تحويل بانتظار تأكيدك اليدوي.',
+      pr1t:"الأدوات المحلية وعبر الإنترنت", pr1d:"تعمل بعض الأدوات دون اتصال. راجع المحتوى المرسل إلى خدمات البحث والنماذج البعيدة.",
+      pr2t:"الإجراءات الحساسة", pr2d:"راجع بنفسك طلبات الدفع وتسجيل الدخول والأذونات. تحقق من التطبيق والمبلغ قبل التأكيد.",
       pr3t:'مفاتيح BYOK مشفّرة عتادياً', pr3d:'مفاتيح API مشفّرة داخل Android Keystore على هاتفك ولا تُرفع أبداً إلى خوادم Sol Next.',
       pr4t:'إمكانية وصول اختيارية وحذف فوري', pr4d:'خدمة إمكانية الوصول تعمل فقط بطلبك دون أي جمع صامت، ويمكن حذف أي حساب اختياري نهائياً في أي وقت.',
       prLink:'اقرأ سياسة الخصوصية الكاملة ←',
       grEyebrow:'منح الحوسبة المجتمعية', grH3a:'منح', grH3b:'بلا شروط',
       grDesc:'للأطفال دون 16 عاماً من الفئات المحتاجة وللمعلمين والطلاب في جميع أنحاء العالم. راسلني بلغتك حول ما تريد تعلمه أو بناءه.',
       copyEmail:'نسخ البريد', grNote:'تُستخدم بياناتك لطلب المنحة فقط.',
-      dlKicker:'v0.3.5 (Build 1026) · الإصدار الرسمي', dlH2a:'ملف واحد.', dlH2b:'وأربعة هواتف إضافية.',
-      dlLede:'يدعم Android 10–16+ (minSdk 29). اختر ARM64 للأجهزة الحديثة أو Obtainium للتحديث التلقائي أو Universal للتوافق الأوسع.',
+      dlKicker:'v0.3.6 (Build 1035) · الإصدار الرسمي', dlH2a:"تحميل", dlH2b:"Sol Next",
+      dlLede:"أندرويد 10 أو أحدث. اختر ARM64 لمعظم الهواتف. تشمل النسخة العامة x86_64 أيضًا وتشترك النسختان بمعرّف التطبيق وسلسلة التوقيع.",
       dlPrivChip:'سياسة الخصوصية', verLbl:'الإصدار', abiLbl:'المعمارية', osLbl:'النظام',
-      otaB:'الترقية من إصدار سابق:', otaT:'افتح Sol Next ← الإعدادات ← التحقق من التحديثات، أو اشترك عبر Obtainium دون فقدان بياناتك.',
-      dlArmTitle:'ملف ARM64 APK (موصى به)', dlArmSub:'لمعظم هواتف أندرويد 64-بت الحديثة · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'الترقية من إصدار سابق:', otaT:"احفظ عملك وثبّت التحديث فوق النسخة الحالية دون حذف التطبيق أو بياناته. ابحث عن التحديثات في الإعدادات أو عبر Obtainium.",
+      dlArmTitle:'ملف ARM64 APK (موصى به)', dlArmSub:'لمعظم هواتف أندرويد 64-بت الحديثة · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'تحديث تلقائي بنقرة عبر Obtainium', dlObtSub:'يتابع إصدارات ARM64 الرسمية على GitHub تلقائياً',
       dlObtAdd:'فتح في Obtainium', dlObtJson:'ملف sol-next.json',
-      dlUniTitle:'ملف Universal APK', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'ملف Universal APK', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'تطبيق سطح المكتب sol-bridge', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'تقدّم جميع المرايا نفس الملف الموقّع من GitHub. تحقق من بصمات SHA-256 وشهادة التوقيع أدناه.',
-      footTag:'وكيل الإنتاجية في جيبك. أربعة هواتف افتراضية وشاشتك تبقى لك.',
+      footTag:"حوّل الاجتماع إلى ملاحظات أو ابحث عن جزء من صورة. وزّع المهام على أربع شاشات افتراضية كحد أقصى وتابع النتائج في مكان واحد.",
       footProd:'المنتج', footDist:'التوزيع والثقة', footComm:'المجتمع', footLicense:'الترخيص',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 لغات فورية · 36 لغة بالتطبيق',
@@ -1586,44 +1671,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'فتح الأصل', copied:'تم النسخ', copyFail:'تعذّر النسخ — انسخ يدوياً',
       mainScreen:'شاشتك الرئيسية', mainFree:'حرة 100%', mainYours:'متاحة لك دائماً', virtualLbl:'افتراضية',
       stRun:'قيد التشغيل', stDone:'مكتمل', stQueue:'بالانتظار', capCol:'الميزة', tabAll:'الكل',
-      cmpDefaultNote:'الهاتف نفسه، أربع شاشات إضافية، وأيدٍ تنفّذ فعلياً.'
+      cmpDefaultNote:"تعتمد الأذونات والتكلفة ومشاركة البيانات على النموذج ومزود الخدمة والتطبيقات."
     },
     es: {
-      title:'Sol Next v0.3.5 · Agente de productividad de bolsillo para Android',
-      desc:'Sol Next v0.3.5 (Build 1026) para Android 10–16+. Cuatro teléfonos virtuales 1080p con control hasta 144Hz, planificación de 200 pasos, copiloto para juegos y puente de escritorio cifrado.',
-      skip:'Saltar al contenido', navCompare:'Comparar', navGames:'Juegos y tareas', navDemos:'Demos', navPrivacy:'Privacidad', navCreator:'Creador', navDownload:'Descargar',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'Tu asistente personal.', heroH1b:'Un espacio de trabajo en Android.',
-      heroLede:'Pide un plan, ajusta los pasos y revisa los resultados. Sol Next puede usar hasta cuatro pantallas virtuales con tu permiso.',
+      home:"Espacio",
+      assist:"Asistente",
+      circle:"Buscar área",
+      wall:"Pantallas",
+      toolHeading:"17 herramientas, un acceso.",
+      toolIntro:"Pulsa + en el chat o escribe /assist. Toca un comando para copiarlo y pégalo en Sol Next sin adjuntos.",
+      toolNote:"Las notas y la limpieza de audio son locales. El dictado sin conexión requiere una descarga. Las búsquedas y los modelos en la nube reciben lo enviado y pueden tener coste.",
+      cmd_brief:"Resumen diario",
+      cmd_call:"Llamadas",
+      cmd_speech:"Intérprete",
+      cmd_meeting:"Reuniones",
+      cmd_travel:"Viajes",
+      cmd_write:"Redacción",
+      cmd_notes:"Notas",
+      cmd_transcript:"Transcripción",
+      cmd_social:"Publicaciones",
+      cmd_browse:"Lector web",
+      cmd_ask:"Preguntar a la IA",
+      cmd_read:"Lector de pantalla",
+      cmd_clipboard:"Portapapeles",
+      cmd_photo:"Fotos",
+      cmd_creative:"Estudio creativo",
+      cmd_clean:"Limpiar audio",
+      cmd_wallpaper:"Fondos",
+      usage:"Uso por tarea",
+      usageInfo:"Consulta el flujo, los tokens y la caché. La reducción de texto verificada no equivale a un descuento. Los datos ausentes quedan en blanco.",
+      circleInfo:"Selecciona una zona y confirma. Se busca con texto y, si hace falta, se envía el recorte al modelo elegido.",
+      macNote:"Sol Next Mirror · Apple silicon y macOS 14+ · Versión de prueba independiente sin notarización de Apple. Código ↗",
+      title:'Sol Next v0.3.6 · Agente de productividad de bolsillo para Android',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · Convierte reuniones en notas, busca una parte de una foto o reparte tareas entre hasta cuatro pantallas virtuales. Revisa cada resultado en Android.",
+      skip:'Saltar al contenido', navCompare:'Comparar', navGames:'Juegos y tareas', navDemos:"Demos previas", navPrivacy:'Privacidad', navCreator:'Creador', navDownload:'Descargar',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"Una petición.", heroH1b:"Cada paso a la vista.",
+      heroLede:"Convierte reuniones en notas, busca una parte de una foto o reparte tareas entre hasta cuatro pantallas virtuales. Revisa cada resultado en Android.",
       heroDlArm64:'Descargar ARM64', heroObtainium:'Autoactualización Obtainium', heroAllDl:'Descargas y checksums',
-      heroSt1:'Sin cuenta, instala al instante', heroSt2:'Confirmación exclusiva de pagos en 36 idiomas', heroSt3:'BYOK + 54 herramientas offline',
-      heroWatch:'Ver demos reales sin cortes',
-      floatA1:'Inicio', floatA2:'Día',
-      floatB1:'Inicio', floatB2:'Noche',
-      stageNote:'Capturas del emulador Android',
-      m1:'pantallas aisladas en segundo plano', m2:'control y vista previa fluidos', m3:'pasos de planificación anticipada', m4:'alquiler de nube mensual',
+      stageNote:"Capturas del emulador Android · Pulsa para ampliar",
+      m1:"pantallas virtuales como máximo", m2:"herramientas del asistente", m3:"idiomas en la app", m4:"pruebas unitarias superadas en Android",
       s1Kicker:'Todo a la vez', s1H2a:'Cuatro teléfonos virtuales,', s1H2b:'una pantalla principal.',
-      s1Lede:'Elige una situación real: tu pantalla principal sigue libre mientras cuatro teléfonos 1080p trabajan en paralelo en segundo plano.',
-      s1StageSub:'5 pantallas simultáneas · 100% en tu dispositivo',
-      s2Kicker:'Por qué los demás se quedan cortos', s2H2a:'Hablar es fácil.', s2H2b:'Hacerlo es lo que cuenta.',
-      s2Lede:'Un chatbot solo da instrucciones y un teléfono en la nube cobra alquiler mensual. Solo Sol Next ejecuta dentro de tus apps reales manteniendo tus sesiones en tu mano.',
+      s1Lede:"Elige un ejemplo para explorar tareas en paralelo. Las pantallas disponibles dependen del dispositivo y las apps.",
+      s1StageSub:"Ejemplo",
+      s2Kicker:"Comparativa", s2H2a:'Hablar es fácil.', s2H2b:'Hacerlo es lo que cuenta.',
+      s2Lede:"Compara configuraciones habituales. Los permisos, el coste y los datos compartidos dependen del modelo, proveedor y apps.",
       verdict:'Veredicto',
       s3Kicker:'Para juegos reales y tareas reales', s3H2a:'Sigue jugando.', s3H2b:'El trabajo se hace.',
-      s3Lede:'¿Puede jugar al título que disfrutas hoy? ¿Puede terminar una gestión compleja entre varias apps sin atascarse? En v0.3.5 ambos son más rápidos y estables.',
-      p1Badge:'Cualquier juego · hasta 144Hz', p1H3a:'Juega a', p1H3b:'cualquier', p1H3c:'juego móvil',
-      p1Desc:'Horizontal, vertical o al rotar. Amplía el PiP para jugar con 5 dedos junto a Sol o cede el control con un toque. El bloqueo de recargas impide gastos accidentales.',
-      p1T1:'Cualquier juego móvil sin listas blancas',
-      p1T2:'Control hasta 144Hz y juego cooperativo de 5 dedos en PiP',
-      p1T3:'Bloqueo automático de recargas y compras dentro del juego',
-      p2Badge:'200 pasos · 460+ apps', p2H3a:'Gestiones multi-app,', p2H3b:'terminadas',
-      p2Desc:'Planifica hasta 200 pasos en más de 460 apps, replanificando al instante ante ventanas emergentes. Verifica la pantalla real antes de finalizar y solo se detiene ante pagos reales.',
-      p2T1:'Planificación anticipada de 200 pasos con replanificación instantánea',
-      p2T2:'Mejora continua local: tus apps frecuentes van cada vez más rápido',
-      p2T3:'Guardia de pagos en 36 idiomas y devolución automática de CAPTCHAs',
-      v32c1t:'Control 144Hz y planificación de 200 pasos', v32c1d:'Renderizado directo en pantalla virtual hasta 144Hz con modo de espera de bajo consumo.',
-      v32c2t:'Más rápido y fiable en cada uso', v32c2d:'Revisa tareas completadas sin conexión en el dispositivo para pulir rutas y evitar errores repetidos.',
-      v32c3t:'Puente de escritorio cifrado + diagnóstico local', v32c3d:'Empareja Mac (Apple Silicon) o Linux con sol-bridge mediante cifrado solbridge://v2 e inspecciona ARM64 y Vulkan en vivo.',
-      s4Kicker:'Pruebas reales en vídeo', s4H2a:'Una sola orden.', s4H2b:'Ejecución real en directo.',
+      s3Lede:"Elige una o varias pantallas y toma el control cuando quieras. Cada una indica también qué ha quedado pendiente.",
+      p1Badge:"PiP · Android", p1H3a:"Juega en", p1H3b:"una ventana", p1H3c:"flotante",
+      p1Desc:"Amplía la vista previa vertical u horizontal para tomar el control. La compatibilidad depende del juego y del dispositivo.",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"Tareas entre", p2H3b:"apps",
+      p2Desc:"Si falla una rama, las demás pueden seguir. Revisa los resultados y decide qué pasos volver a intentar.",
+      s4Kicker:"Versiones anteriores · 0.3.0–0.3.1", s4H2a:'Una sola orden.', s4H2b:'Ejecución real en directo.',
       s4Lede:'Grabaciones reales sin acelerar: una frase o comando de voz ejecuta misiones de MMORPG, búsquedas y comparativas de precios en segundo plano.',
       d1b:'Juego real · AskTao', d1s:'Misiones y combate autónomo en PiP horizontal arrastrable',
       d2b:'2m21s sin cortes · Control por voz', d2s:'Orden de voz → 32+ pasos autónomos y combates en Arena',
@@ -1631,7 +1731,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5.9s · Vídeo PiP en segundo plano', d4s:'Una frase → búsqueda, reproducción en vivo y resumen',
       d5b:'15 pasos · Comparador de precios', d5s:'Orden por ventas y extracción exacta del top 3',
       d6b:'0.1s diagnóstico + pantalla doble', d6s:'Dos tiendas abiertas simultáneamente en pantallas separadas',
-      s5Kicker:'Solo capturas reales', s5H2a:'Cada imagen,', s5H2b:'de un teléfono real',
+      s5Kicker:"Galería · 0.3.6 y archivo", s5H2a:"Explora", s5H2b:"la aplicación.",
       g1:'Juego horizontal · PiP', g2:'Juego vertical · PiP', g3:'Juego nuevo sin integración', g4:'Muro multipantalla', g5:'Ajustes PiP', g6:'Barra lateral', g7:'Cuatro pantallas a la vez', g8:'Estudio de mini-apps', g9:'Creada y en marcha', g10:'36 idiomas + RTL',
       tri1:'Juegos × multipantalla', tri2:'Pantallas virtuales × conectores', tri3:'Mesa de trabajo × mini-apps',
       s6Kicker:'Mucho más que cuatro pantallas', s6H2a:'Un compañero,', s6H2b:'diez usos diarios.',
@@ -1647,27 +1747,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ herramientas offline y diagnóstico', e9d:'Utilidades sin tokens y comprobación local de ARM64 y Vulkan.',
       e10t:'Matriz multipantalla y plugins', e10d:'Gestiona 4 pantallas 1080p, plugins abiertos y actualización automática de reglas GKD.',
       s7Kicker:'Líneas que nunca cruzamos', s7H2a:'Privado desde la base.', s7H2b:'Tuyo por diseño.',
-      pr1t:'Local primero · cero registro de IP', pr1d:'Todo corre en tu teléfono. Sin anuncios, sin rastreo ni logs de IP; solo contadores regionales anónimos de 2 letras.',
-      pr2t:'Guardia exclusivo de pagos (36 idiomas)', pr2d:'Las tareas cotidianas avanzan sin pausas; los pagos y transferencias reales siempre esperan tu confirmación manual.',
+      pr1t:"Herramientas locales y en línea", pr1d:"Algunas herramientas funcionan sin conexión. Revisa lo que envías a buscadores y modelos remotos.",
+      pr2t:"Acciones sensibles", pr2d:"Revisa los pagos, inicios de sesión y permisos. Comprueba la app y el importe antes de confirmar.",
       pr3t:'Claves BYOK cifradas en hardware', pr3d:'Tus claves API se cifran en Android Keystore y nunca se suben a servidores de Sol Next.',
       pr4t:'Accesibilidad opcional y borrado inmediato', pr4d:'La asistencia de accesibilidad solo actúa cuando tú la inicias. Las cuentas opcionales se eliminan de forma permanente cuando quieras.',
       prLink:'Leer la Política de Privacidad completa →',
       grEyebrow:'Becas de cómputo', grH3a:'Ayudas', grH3b:'sin condiciones',
       grDesc:'Para menores de 16 años en situación vulnerable, docentes y estudiantes de todo el mundo. Escribe un breve correo en tu idioma contando qué quieres aprender o crear.',
       copyEmail:'Copiar correo', grNote:'Tus datos solo se usan para esta solicitud.',
-      dlKicker:'v0.3.5 (Build 1026) · Lanzamiento oficial', dlH2a:'Un archivo.', dlH2b:'Cuatro teléfonos más.',
-      dlLede:'Compatible con Android 10–16+ (minSdk 29). Elige ARM64 para móviles modernos, espejo de alta velocidad, Obtainium para autoactualizaciones o Universal.',
+      dlKicker:'v0.3.6 (Build 1035) · Lanzamiento oficial', dlH2a:"Descarga", dlH2b:"Sol Next.",
+      dlLede:"Android 10 o posterior. Elige ARM64 para la mayoría de los móviles. Universal incluye también x86_64. Ambos usan el mismo identificador y cadena de firma.",
       dlPrivChip:'Privacidad', verLbl:'Versión', abiLbl:'ABI', osLbl:'Sistema',
-      otaB:'Al actualizar desde una versión previa:', otaT:'abre Sol Next → Ajustes → Buscar actualizaciones o usa Obtainium. Tus datos permanecen intactos.',
-      dlArmTitle:'APK ARM64 (Recomendado)', dlArmSub:'Móviles Android de 64 bits · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'Al actualizar desde una versión previa:', otaT:"Guarda tu trabajo e instala sobre la versión actual sin desinstalar ni borrar datos. Busca actualizaciones en Ajustes o usa Obtainium.",
+      dlArmTitle:'APK ARM64 (Recomendado)', dlArmSub:'Móviles Android de 64 bits · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium Autoactualización 1 clic', dlObtSub:'Sigue lanzamientos oficiales ARM64 en GitHub',
       dlObtAdd:'Abrir en Obtainium', dlObtJson:'Config sol-next.json',
-      dlUniTitle:'APK Universal', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'APK Universal', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'sol-bridge para escritorio', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'Todos los espejos distribuyen el binario oficial firmado de GitHub. Comprueba las sumas SHA-256 y el certificado abajo.',
-      footTag:'Agente de productividad de bolsillo. Cuatro teléfonos virtuales y tu pantalla principal siempre libre.',
+      footTag:"Convierte reuniones en notas, busca una parte de una foto o reparte tareas entre hasta cuatro pantallas virtuales. Revisa cada resultado en Android.",
       footProd:'Producto', footDist:'Distribución y confianza', footComm:'Comunidad', footLicense:'Licencia',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 idiomas en vivo · 36 en la app',
@@ -1678,44 +1778,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'Abrir original', copied:'Copiado al portapapeles', copyFail:'Error al copiar — selecciona manualmente',
       mainScreen:'Tu pantalla principal', mainFree:'100% libre', mainYours:'Siempre disponible', virtualLbl:'Virtual',
       stRun:'En curso', stDone:'Listo', stQueue:'En cola', capCol:'Capacidad', tabAll:'Todos',
-      cmpDefaultNote:'El mismo teléfono, cuatro pantallas más y manos que ejecutan de verdad.'
+      cmpDefaultNote:"Compara configuraciones habituales. Los permisos, el coste y los datos compartidos dependen del modelo, proveedor y apps."
     },
     fr: {
-      title:'Sol Next v0.3.5 · Agent de productivité de poche pour Android',
-      desc:'Sol Next v0.3.5 (Build 1026) pour Android 10–16+. Quatre téléphones virtuels 1080p jusqu’à 144Hz, planification sur 200 étapes, copilote de jeu et pont bureau chiffré — en local.',
-      skip:'Aller au contenu', navCompare:'Comparer', navGames:'Jeux et tâches', navDemos:'Démos', navPrivacy:'Confidentialité', navCreator:'Créateur', navDownload:'Télécharger',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'Votre assistant personnel.', heroH1b:'Un espace de travail sur Android.',
-      heroLede:'Confiez une tâche à Sol Next, suivez chaque étape et vérifiez les résultats. Avec votre accord, il peut utiliser quatre écrans virtuels.',
+      home:"Espace",
+      assist:"Assistant",
+      circle:"Recherche ciblée",
+      wall:"Écrans",
+      toolHeading:"17 outils, un raccourci.",
+      toolIntro:"Dans la discussion, touchez + ou tapez /assist. Touchez une commande pour la copier et collez-la dans Sol Next sans pièce jointe.",
+      toolNote:"Notes et réduction du bruit fonctionnent en local. La dictée hors ligne nécessite un téléchargement. Les services en ligne reçoivent le contenu soumis et peuvent être payants.",
+      cmd_brief:"Résumé du jour",
+      cmd_call:"Appels",
+      cmd_speech:"Interprète",
+      cmd_meeting:"Réunions",
+      cmd_travel:"Voyages",
+      cmd_write:"Rédaction",
+      cmd_notes:"Notes",
+      cmd_transcript:"Transcription",
+      cmd_social:"Publications",
+      cmd_browse:"Lecture web",
+      cmd_ask:"Interroger l’IA",
+      cmd_read:"Lecture d’écran",
+      cmd_clipboard:"Presse-papiers",
+      cmd_photo:"Photos",
+      cmd_creative:"Studio créatif",
+      cmd_clean:"Nettoyage audio",
+      cmd_wallpaper:"Fonds d’écran",
+      usage:"Consommation par tâche",
+      usageInfo:"Suivez le débit, les jetons et le cache. La réduction de texte mesurée ne garantit pas de remise. Les valeurs inconnues restent vides.",
+      circleInfo:"Sélectionnez une zone puis confirmez. La recherche utilise des indices textuels. Le modèle choisi peut recevoir le recadrage si nécessaire.",
+      macNote:"Sol Next Mirror · Puce Apple et macOS 14+ · Aperçu indépendant sans notarisation Apple. Code source ↗",
+      title:'Sol Next v0.3.6 · Agent de productivité de poche pour Android',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · Transformez une réunion en notes, cherchez un détail sur une photo ou répartissez vos tâches sur quatre écrans virtuels maximum. Retrouvez les résultats au même endroit.",
+      skip:'Aller au contenu', navCompare:'Comparer', navGames:'Jeux et tâches', navDemos:"Anciennes démos", navPrivacy:'Confidentialité', navCreator:'Créateur', navDownload:'Télécharger',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"Une demande.", heroH1b:"Chaque étape en vue.",
+      heroLede:"Transformez une réunion en notes, cherchez un détail sur une photo ou répartissez vos tâches sur quatre écrans virtuels maximum. Retrouvez les résultats au même endroit.",
       heroDlArm64:'Télécharger ARM64', heroObtainium:'Mises à jour Obtainium', heroAllDl:'Téléchargements et sommes SHA-256',
-      heroSt1:'Sans compte, installation directe', heroSt2:'Validation exclusive des paiements (36 langues)', heroSt3:'BYOK + 54 outils hors ligne',
-      heroWatch:'Voir les démos réelles sans montage',
-      floatA1:'Accueil', floatA2:'Jour',
-      floatB1:'Accueil', floatB2:'Nuit',
-      stageNote:'Captures de l’émulateur Android',
-      m1:'écrans isolés en arrière-plan', m2:'contrôle et aperçu ultra-fluides', m3:'étapes de planification avancée', m4:'loyer de téléphone cloud',
+      stageNote:"Émulateur Android · Touchez pour agrandir",
+      m1:"écrans virtuels au maximum", m2:"outils de l’assistant", m3:"langues dans l’application", m4:"tests unitaires Android réussis",
       s1Kicker:'Tout en même temps', s1H2a:'Quatre téléphones virtuels,', s1H2b:'un seul écran principal.',
-      s1Lede:'Choisissez une scène réelle : votre écran principal reste disponible pendant que quatre téléphones 1080p avancent en parallèle.',
-      s1StageSub:'5 écrans simultanés · 100% sur votre appareil',
-      s2Kicker:'Pourquoi les alternatives déçoivent', s2H2a:'Parler est facile.', s2H2b:'Agir fait la différence.',
-      s2Lede:'Un chatbot donne des conseils. Un téléphone cloud facture un loyer mensuel. Seul Sol Next agit dans vos vraies apps tout en gardant vos sessions en local.',
+      s1Lede:"Choisissez un exemple de tâches parallèles. Le nombre d’écrans disponibles dépend du téléphone et des applications.",
+      s1StageSub:"Illustration",
+      s2Kicker:"Comparaison", s2H2a:'Parler est facile.', s2H2b:'Agir fait la différence.',
+      s2Lede:"Comparez des configurations courantes. Les autorisations, les tarifs et les données partagées dépendent des services choisis.",
       verdict:'Verdict',
       s3Kicker:'Pensé pour les jeux et les vraies tâches', s3H2a:'Jouez librement.', s3H2b:'Le travail avance.',
-      s3Lede:'Peut-il jouer à votre jeu mobile et boucler des démarches complexes sur plusieurs apps ? Dans la v0.3.5, les deux sont encore plus rapides et stables.',
-      p1Badge:'Tous les jeux · jusqu’à 144Hz', p1H3a:'Joue à', p1H3b:'n’importe quel', p1H3c:'jeu mobile',
-      p1Desc:'Paysage, portrait ou rotation en pleine partie. Agrandissez le PiP pour jouer à 5 doigts avec Sol ou passez-lui la main en un geste. Les achats intégrés restent verrouillés.',
-      p1T1:'Tout jeu Android sans liste blanche requise',
-      p1T2:'Contrôle jusqu’à 144Hz et pilotage 5 doigts en PiP',
-      p1T3:'Verrouillage automatique des recharges en jeu',
-      p2Badge:'200 étapes · 460+ apps', p2H3a:'Tâches multi-apps,', p2H3b:'terminées',
-      p2Desc:'Planifie jusqu’à 200 étapes sur plus de 460 apps et s’adapte instantanément aux pop-ups. Vérifie l’écran réel avant de conclure et ne s’arrête qu’avant un vrai paiement.',
-      p2T1:'Planification sur 200 étapes avec replanification locale immédiate',
-      p2T2:'Amélioration continue en local : vos apps habituelles deviennent plus rapides',
-      p2T3:'Garde de paiement en 36 langues et retour automatique des CAPTCHAs',
-      v32c1t:'Contrôle 144Hz et planification 200 étapes', v32c1d:'Rendu direct jusqu’à 144Hz sur écrans virtuels et veille basse consommation.',
-      v32c2t:'Plus rapide et plus fiable à chaque tâche', v32c2d:'Analyse localement hors ligne les trajets réussis pour éviter les erreurs répétitives.',
-      v32c3t:'Pont bureau chiffré + diagnostic matériel', v32c3d:'Associez Mac (Apple Silicon) ou Linux via sol-bridge chiffré solbridge://v2 et inspectez ARM64/Vulkan en direct.',
-      s4Kicker:'Preuves réelles sur téléphone', s4H2a:'Une seule consigne.', s4H2b:'Exécution réelle en direct.',
+      s3Lede:"Choisissez un ou plusieurs écrans et reprenez la main à tout moment. Chaque écran indique aussi les tâches inachevées.",
+      p1Badge:"PiP · Android", p1H3a:"Jouez en", p1H3b:"fenêtre", p1H3c:"flottante",
+      p1Desc:"Agrandissez la fenêtre en mode portrait ou paysage pour reprendre la main. La compatibilité dépend du jeu et de l’appareil.",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"Tâches entre", p2H3b:"applications",
+      p2Desc:"Si une branche échoue, les autres peuvent continuer. Vérifiez les résultats puis choisissez les étapes à relancer.",
+      s4Kicker:"Versions antérieures · 0.3.0–0.3.1", s4H2a:'Une seule consigne.', s4H2b:'Exécution réelle en direct.',
       s4Lede:'Vidéos non accélérées : une commande écrite ou vocale pilote des quêtes MMORPG, des recherches vidéo et des comparatifs de prix en arrière-plan.',
       d1b:'Jeu réel · AskTao', d1s:'Quêtes et combats autonomes dans un PiP paysage déplaçable',
       d2b:'2m21s sans coupure · Commande vocale', d2s:'Voix → 32+ étapes autonomes et combats en Arène',
@@ -1723,7 +1838,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5,9 s · PiP vidéo en arrière-plan', d4s:'Une phrase → recherche, lecture directe et résumé',
       d5b:'15 étapes · Comparatif de prix réel', d5s:'Tri par ventes et extraction précise du top 3',
       d6b:'0,1 s stats locales + double écran', d6s:'Deux boutiques exécutées côte à côte en direct',
-      s5Kicker:'Captures authentiques', s5H2a:'Chaque image,', s5H2b:'issue d’un vrai téléphone',
+      s5Kicker:"Galerie · 0.3.6 et archives", s5H2a:"Découvrez", s5H2b:"l’application.",
       g1:'Jeu paysage · joystick PiP', g2:'Jeu portrait · PiP', g3:'Nouveau jeu sans config', g4:'Mur multi-écrans', g5:'Réglages PiP', g6:'Barre latérale', g7:'Quatre écrans actifs', g8:'Studio mini-apps', g9:'Créée et active', g10:'36 langues + RTL',
       tri1:'Jeux × multi-écrans', tri2:'Écrans virtuels × connecteurs', tri3:'Bureau × mini-apps',
       s6Kicker:'Bien plus que quatre écrans', s6H2a:'Un compagnon,', s6H2b:'dix usages quotidiens.',
@@ -1739,27 +1854,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ outils hors ligne et diagnostic', e9d:'Utilitaires sans jetons et diagnostic local ARM64/Vulkan.',
       e10t:'Matrice multi-écrans et plugins', e10d:'Pilotez 4 écrans 1080p, plugins ouverts et mise à jour auto des règles GKD.',
       s7Kicker:'Nos engagements fermes', s7H2a:'Privé par architecture.', s7H2b:'À vous par conception.',
-      pr1t:'Local d’abord · zéro journal IP', pr1d:'Tout s’exécute sur votre appareil. Zéro pub, zéro pistage, zéro log IP — seuls des compteurs régionaux anonymes à 2 lettres.',
-      pr2t:'Garde exclusif paiement (36 langues)', pr2d:'Les actions courantes filent sans gêne ; tout vrai paiement attend votre glissement manuel et les CAPTCHAs vous reviennent.',
+      pr1t:"Outils locaux et en ligne", pr1d:"Certains outils fonctionnent hors ligne. Vérifiez les éléments envoyés aux moteurs de recherche et aux modèles distants.",
+      pr2t:"Actions sensibles", pr2d:"Vérifiez vous-même les paiements, connexions et autorisations. Contrôlez l’application et le montant avant de confirmer.",
       pr3t:'Clés BYOK chiffrées matériellement', pr3d:'Vos clés API restent chiffrées dans Android Keystore et ne sont jamais envoyées aux serveurs Sol Next.',
       pr4t:'Accessibilité optionnelle et suppression immédiate', pr4d:'L’assistance d’accessibilité ne s’active qu’à votre demande. Tout compte optionnel peut être supprimé définitivement.',
       prLink:'Lire la Politique de confidentialité complète →',
       grEyebrow:'Bourses de calcul', grH3a:'Des bourses', grH3b:'sans condition',
       grDesc:'Pour les enfants défavorisés de moins de 16 ans, les enseignants et les étudiants partout dans le monde. Écrivez-moi dans votre langue.',
       copyEmail:'Copier l’e-mail', grNote:'Vos informations servent uniquement à cette demande.',
-      dlKicker:'v0.3.5 (Build 1026) · Version officielle', dlH2a:'Un fichier.', dlH2b:'Quatre téléphones en plus.',
-      dlLede:'Android 10–16+ (minSdk 29). Choisissez ARM64 pour les appareils récents, le miroir rapide, Obtainium pour les mises à jour automatiques ou Universal.',
+      dlKicker:'v0.3.6 (Build 1035) · Version officielle', dlH2a:"Télécharger", dlH2b:"Sol Next.",
+      dlLede:"Android 10 ou plus. Choisissez ARM64 pour la plupart des téléphones. La version universelle inclut aussi x86_64. L’identifiant et la chaîne de signature restent les mêmes.",
       dlPrivChip:'Confidentialité', verLbl:'Version', abiLbl:'ABI', osLbl:'OS',
-      otaB:'Mise à jour depuis une ancienne version :', otaT:'ouvrez Sol Next → Paramètres → Vérifier les mises à jour ou abonnez-vous via Obtainium sans perdre vos données.',
-      dlArmTitle:'APK ARM64 (Recommandé)', dlArmSub:'Smartphones Android 64 bits récents · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'Mise à jour depuis une ancienne version :', otaT:"Enregistrez votre travail et mettez à jour sans désinstaller ni effacer les données. Vérifiez les mises à jour dans les réglages ou via Obtainium.",
+      dlArmTitle:'APK ARM64 (Recommandé)', dlArmSub:'Smartphones Android 64 bits récents · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium Auto-mises à jour 1 clic', dlObtSub:'Suit automatiquement les sorties ARM64 GitHub',
       dlObtAdd:'Ouvrir dans Obtainium', dlObtJson:'Config sol-next.json',
-      dlUniTitle:'APK Universal', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'APK Universal', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'Compagnon bureau sol-bridge', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'Chaque miroir fournit exactement le binaire signé de GitHub. Vérifiez les empreintes SHA-256 et le certificat ci-dessous.',
-      footTag:'Agent de productivité de poche. Quatre téléphones virtuels, votre écran principal reste à vous.',
+      footTag:"Transformez une réunion en notes, cherchez un détail sur une photo ou répartissez vos tâches sur quatre écrans virtuels maximum. Retrouvez les résultats au même endroit.",
       footProd:'Produit', footDist:'Distribution et confiance', footComm:'Communauté', footLicense:'Licence',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 langues en direct · 36 dans l’app',
@@ -1770,44 +1885,59 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'Ouvrir l’original', copied:'Copié dans le presse-papiers', copyFail:'Échec de copie — sélectionnez manuellement',
       mainScreen:'Votre écran principal', mainFree:'100% libre', mainYours:'Toujours à vous', virtualLbl:'Virtuel',
       stRun:'En cours', stDone:'Terminé', stQueue:'En attente', capCol:'Capacité', tabAll:'Tous',
-      cmpDefaultNote:'Le même téléphone, quatre écrans de plus et des mains qui agissent vraiment.'
+      cmpDefaultNote:"Comparez des configurations courantes. Les autorisations, les tarifs et les données partagées dépendent des services choisis."
     },
     de: {
-      title:'Sol Next v0.3.5 · Produktivitäts-Agent für Android',
-      desc:'Sol Next v0.3.5 (Build 1026) für Android 10–16+. Vier isolierte 1080p-Virtuell-Smartphones mit bis zu 144Hz, 200-Schritte-Planung, Spiele-Copilot und verschlüsselter Desktop-Bridge.',
-      skip:'Zum Inhalt springen', navCompare:'Vergleich', navGames:'Spiele & Aufgaben', navDemos:'Demos', navPrivacy:'Datenschutz', navCreator:'Entwickler', navDownload:'Download',
-      heroPill:'Sol Next v0.3.5 (Build 1026) · Android 10–16+',
-      heroH1a:'Dein persönlicher Assistent.', heroH1b:'Ein Arbeitsbereich auf Android.',
-      heroLede:'Plane Aufgaben, passe Schritte an und prüfe Ergebnisse. Mit deiner Zustimmung kann Sol Next bis zu vier virtuelle Bildschirme verwenden.',
+      home:"Arbeitsbereich",
+      assist:"Assistent",
+      circle:"Bildsuche",
+      wall:"Bildschirme",
+      toolHeading:"17 Werkzeuge an einem Ort.",
+      toolIntro:"Im Chat auf + tippen oder /assist eingeben. Unten einen Befehl kopieren und ohne Anhang in Sol Next einfügen.",
+      toolNote:"Notizen und Rauschfilter laufen lokal. Offline-Diktat erfordert ein Sprachpaket. Suchdienste und Cloud-Modelle erhalten die übermittelten Inhalte und können Kosten verursachen.",
+      cmd_brief:"Tagesübersicht",
+      cmd_call:"Anrufe",
+      cmd_speech:"Dolmetscher",
+      cmd_meeting:"Meetings",
+      cmd_travel:"Reisen",
+      cmd_write:"Schreiben",
+      cmd_notes:"Notizen",
+      cmd_transcript:"Transkription",
+      cmd_social:"Beiträge",
+      cmd_browse:"Webseiten",
+      cmd_ask:"KI fragen",
+      cmd_read:"Bildschirmleser",
+      cmd_clipboard:"Zwischenablage",
+      cmd_photo:"Fotos",
+      cmd_creative:"Kreativstudio",
+      cmd_clean:"Rauschfilter",
+      cmd_wallpaper:"Hintergrund",
+      usage:"Verbrauch je Aufgabe",
+      usageInfo:"Durchsatz, Token und Cache-Treffer prüfen. Weniger gesendeter Text ist kein Rechnungsrabatt. Fehlende Werte bleiben leer.",
+      circleInfo:"Bereich wählen und bestätigen. Die Suche erhält Texthinweise, das gewählte Modell bei Bedarf den Bildausschnitt.",
+      macNote:"Sol Next Mirror · Apple Silicon, macOS 14+ · Separate Testversion ohne Apple-Notarisierung. Quellcode ↗",
+      title:'Sol Next v0.3.6 · Produktivitäts-Agent für Android',
+      desc:"Sol Next v0.3.6 · Build 1035 · Android 10+ · Besprechungen in Notizen verwandeln, Bildausschnitte suchen oder Aufgaben auf bis zu vier virtuelle Bildschirme verteilen. Alle Ergebnisse an einem Ort.",
+      skip:'Zum Inhalt springen', navCompare:'Vergleich', navGames:'Spiele & Aufgaben', navDemos:"Frühere Demos", navPrivacy:'Datenschutz', navCreator:'Entwickler', navDownload:'Download',
+      heroPill:'Sol Next v0.3.6 (Build 1035) · Android 10+',
+      heroH1a:"Ein Auftrag.", heroH1b:"Jeder Schritt im Blick.",
+      heroLede:"Besprechungen in Notizen verwandeln, Bildausschnitte suchen oder Aufgaben auf bis zu vier virtuelle Bildschirme verteilen. Alle Ergebnisse an einem Ort.",
       heroDlArm64:'ARM64 herunterladen', heroObtainium:'Obtainium Auto-Updates', heroAllDl:'Alle Downloads & Prüfsummen',
-      heroSt1:'Kein Konto nötig, direkt installieren', heroSt2:'Zahlungsschutz in 36 Sprachen', heroSt3:'BYOK + 54 Offline-Werkzeuge',
-      heroWatch:'Ungeschnittene Echtgeräte-Demos ansehen',
-      floatA1:'Start', floatA2:'Tag',
-      floatB1:'Start', floatB2:'Nacht',
-      stageNote:'Aufnahmen aus dem Android-Emulator',
-      m1:'isolierte Hintergrund-Screens', m2:'reaktionsschnelle Steuerung & Vorschau', m3:'Schritte Langzeit-Planung', m4:'Cloud-Phone-Miete',
+      stageNote:"Android-Emulator · Zum Vergrößern antippen",
+      m1:"virtuelle Bildschirme maximal", m2:"Assistenzwerkzeuge", m3:"App-Sprachen", m4:"bestandene Android-Unit-Tests",
       s1Kicker:'Alles gleichzeitig', s1H2a:'Vier virtuelle Phones,', s1H2b:'ein Hauptbildschirm.',
-      s1Lede:'Wähle eine Alltagssituation: Dein Hauptbildschirm bleibt frei, während vier isolierte 1080p-Displays parallel Aufgaben erledigen.',
-      s1StageSub:'5 Bildschirme gleichzeitig · komplett lokal',
-      s2Kicker:'Warum andere Lösungen nicht reichen', s2H2a:'Reden ist leicht.', s2H2b:'Erledigen zählt.',
-      s2Lede:'Ein Chatbot liefert nur Text. Ein gemietetes Cloud-Phone kostet monatlich Geld. Nur Sol Next bedient echte Apps direkt auf deinem Gerät und schützt deine Logins.',
+      s1Lede:"Ein Beispiel zeigt parallele Aufgaben auf einem Handy. Die verfügbaren Bildschirme hängen von Gerät und Apps ab.",
+      s1StageSub:"Beispiel",
+      s2Kicker:"Vergleich", s2H2a:'Reden ist leicht.', s2H2b:'Erledigen zählt.',
+      s2Lede:"Typische Konfigurationen im Vergleich. Berechtigungen, Kosten und Datenweitergabe hängen von Modell, Anbieter und Apps ab.",
       verdict:'Fazit',
       s3Kicker:'Für echte Spiele und echte Aufgaben', s3H2a:'Weiterspielen.', s3H2b:'Aufgaben erledigen.',
-      s3Lede:'Kann es dein aktuelles Mobile-Game spielen und mehrstufige Aufgaben über mehrere Apps abschließen? In v0.3.5 klappt beides noch schneller und stabiler.',
-      p1Badge:'Jedes Spiel · bis 144Hz', p1H3a:'Spielt', p1H3b:'jedes', p1H3c:'Mobile-Game',
-      p1Desc:'Querformat, Hochformat oder Drehung im Spiel. Vergrößere das PiP für 5-Finger-Steuerung mit Sol oder übergib mit einem Tipp. In-Game-Aufladungen bleiben automatisch gesperrt.',
-      p1T1:'Jedes Android-Spiel ohne Allow-List',
-      p1T2:'Bis 144Hz Steuerung & 5-Finger-PiP-Co-Driving',
-      p1T3:'Automatische Aufladesperre verhindert Fehlkäufe',
-      p2Badge:'200-Schritte-Planung · 460+ Apps', p2H3a:'App-übergreifend,', p2H3b:'fertig erledigt',
-      p2Desc:'Plant bis zu 200 Schritte in über 460 Apps voraus und reagiert sofort auf Pop-ups. Prüft das Live-Bild vor Abschluss und stoppt nur vor echten Zahlungen.',
-      p2T1:'200-Schritte-Vorausschau mit sofortiger lokaler Neuplanung',
-      p2T2:'Lokale Selbstverbesserung macht häufige Apps stetig schneller',
-      p2T3:'Zahlungsschutz in 36 Sprachen & automatische CAPTCHA-Übergabe',
-      v32c1t:'144Hz Steuerung & 200-Schritte-Planung', v32c1d:'Direktes Virtual-Screen-Rendering bis 144Hz bei extrem sparsamem Standby.',
-      v32c2t:'Mit jedem Durchlauf schneller & stabiler', v32c2d:'Wertet erledigte Läufe offline auf dem Gerät aus, um Abläufe in Alltags-Apps kontinuierlich zu verbessern.',
-      v32c3t:'Verschlüsselte Desktop-Bridge + Hardware-Check', v32c3d:'Kopple Mac (Apple Silicon) oder Linux per sol-bridge (solbridge://v2) für Code & Terminal und prüfe ARM64/Vulkan live.',
-      s4Kicker:'Echte Geräte-Nachweise', s4H2a:'Ein kurzer Befehl.', s4H2b:'Läuft live auf dem Gerät.',
+      s3Lede:"Einen oder mehrere Bildschirme wählen und bei Bedarf übernehmen. Auch unerledigte Aufgaben werden pro Bildschirm angezeigt.",
+      p1Badge:"PiP · Android", p1H3a:"Spielen im", p1H3b:"Bild-in-Bild", p1H3c:"Modus",
+      p1Desc:"Vorschau im Hoch- oder Querformat vergrößern und selbst steuern. Die Unterstützung hängt von Spiel und Gerät ab.",
+      p2Badge:"Sol Next · 0.3.6", p2H3a:"Aufgaben über", p2H3b:"Apps hinweg",
+      p2Desc:"Schlägt ein Teil fehl, können andere Aufgaben weiterlaufen. Ergebnisse prüfen und offene Schritte gezielt wiederholen.",
+      s4Kicker:"Frühere Versionen · 0.3.0–0.3.1", s4H2a:'Ein kurzer Befehl.', s4H2b:'Läuft live auf dem Gerät.',
       s4Lede:'Unbeschleunigte Echtgeräte-Videos: Ein kurzer Text- oder Sprachbefehl steuert MMORPG-Quests, Videosuche und Preisvergleiche im Hintergrund.',
       d1b:'Echtes Gameplay · AskTao', d1s:'Autonome Quests & Kämpfe im verschiebbaren Querformat-PiP',
       d2b:'2m21s ungeschnitten · Sprachsteuerung', d2s:'Sprachbefehl → 32+ autonome Schritte & Arena-Kämpfe',
@@ -1815,7 +1945,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       d4b:'5,9s · Hintergrund-Video-PiP', d4s:'Ein Satz → Suche, Live-Wiedergabe & Zusammenfassung',
       d5b:'15 Schritte · Live-Preisvergleich', d5s:'Sortierung nach Verkäufen + Top-3-Preise',
       d6b:'0,1s Systemcheck + Dual-Screen', d6s:'Zwei Shopping-Apps parallel auf zwei virtuellen Displays',
-      s5Kicker:'Nur echte Screenshots', s5H2a:'Jedes Bild,', s5H2b:'von einem echten Smartphone',
+      s5Kicker:"Galerie · 0.3.6 und Archiv", s5H2a:"Entdecke", s5H2b:"die App.",
       g1:'Querformat-Spiel · PiP', g2:'Hochformat-Spiel · PiP', g3:'Neues Spiel ohne Setup', g4:'Multi-Screen-Wand', g5:'PiP-Einstellungen', g6:'Seitenleiste', g7:'Vier Screens aktiv', g8:'Mini-App-Studio', g9:'Erstellt & aktiv', g10:'36 Sprachen + RTL',
       tri1:'Gaming × Multi-Screen', tri2:'Virtuelle Screens × Konnektoren', tri3:'Workbench × Mini-Apps',
       s6Kicker:'Mehr als vier Bildschirme', s6H2a:'Ein Begleiter,', s6H2b:'zehn Alltagshelfer.',
@@ -1831,27 +1961,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       e9t:'54+ Offline-Tools & Hardware-Check', e9d:'Null-Token-Alltagshelfer plus Live-Prüfung für ARM64 & Vulkan.',
       e10t:'Multi-Screen-Wall & Plugins', e10d:'Vier 1080p-Screens im Überblick, offene Plugins und automatische GKD-Regel-Updates.',
       s7Kicker:'Unsere klaren Grenzen', s7H2a:'Privat von Grund auf.', s7H2b:'Unter deiner Kontrolle.',
-      pr1t:'Lokal zuerst · kein IP-Logging', pr1d:'Alle Aufgaben laufen auf deinem Gerät. Keine Werbung, kein Tracking, keine IP-Logs — nur anonyme 2-Buchstaben-Regionszähler.',
-      pr2t:'Zahlungsschutz in 36 Sprachen', pr2d:'Normale Aufgaben laufen durch; echte Zahlungen warten immer auf dein manuelles Bestätigen, CAPTCHAs gehen an dich zurück.',
+      pr1t:"Lokale und Online-Werkzeuge", pr1d:"Einige Werkzeuge arbeiten offline. Prüfen Sie die Inhalte vor der Übermittlung an Suchdienste oder externe Modelle.",
+      pr2t:"Sensible Aktionen", pr2d:"Zahlungen, Anmeldungen und Berechtigungen selbst prüfen. Vor dem Bestätigen App und Betrag kontrollieren.",
       pr3t:'Hardware-verschlüsselte BYOK-Keys', pr3d:'API-Schlüssel bleiben im Android Keystore verschlüsselt und werden niemals an Sol-Next-Server gesendet.',
       pr4t:'Optionale Bedienungshilfe & Sofort-Löschung', pr4d:'Die Bedienungshilfe läuft nur auf deinen Befehl ohne stille Datenerfassung. Optionale Konten lassen sich jederzeit endgültig löschen.',
       prLink:'Vollständige Datenschutzerklärung lesen →',
       grEyebrow:'Rechenzeit-Stipendien', grH3a:'Förderung', grH3b:'ohne Bedingungen',
       grDesc:'Für benachteiligte Kinder unter 16, Lehrkräfte und Studierende weltweit. Schreib einfach kurz in deiner Sprache, was du lernen oder bauen möchtest.',
       copyEmail:'E-Mail kopieren', grNote:'Deine Angaben werden ausschließlich für diese Anfrage verwendet.',
-      dlKicker:'v0.3.5 (Build 1026) · Offizielles Release', dlH2a:'Eine Datei.', dlH2b:'Vier Phones dazu.',
-      dlLede:'Für Android 10–16+ (minSdk 29). Wähle ARM64 für moderne Geräte, den China-High-Speed-Mirror, Obtainium für 1-Klick-Updates oder Universal.',
+      dlKicker:'v0.3.6 (Build 1035) · Offizielles Release', dlH2a:"Download für", dlH2b:"Android",
+      dlLede:"Ab Android 10. Für die meisten Smartphones eignet sich ARM64. Universal enthält zusätzlich x86_64. Beide verwenden dieselbe App-ID und Signaturkette.",
       dlPrivChip:'Datenschutz', verLbl:'Version', abiLbl:'ABI', osLbl:'System',
-      otaB:'Upgrade von älterer Version:', otaT:'Sol Next → Einstellungen → Nach Updates suchen oder Obtainium nutzen. Daten bleiben erhalten.',
-      dlArmTitle:'ARM64 APK (Empfohlen)', dlArmSub:'Moderne 64-Bit-Android-Geräte · 191.1 MiB',
-      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.5 · Build 1026',
+      otaB:'Upgrade von älterer Version:', otaT:"Arbeit speichern und bestehende Installation aktualisieren. App und Daten nicht löschen. In den Einstellungen nach Updates suchen oder Obtainium nutzen.",
+      dlArmTitle:'ARM64 APK (Empfohlen)', dlArmSub:'Moderne 64-Bit-Android-Geräte · 200.1 MiB',
+      dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.6 · Build 1035',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
       dlObtTitle:'Obtainium 1-Klick Auto-Updates', dlObtSub:'Verfolgt offizielle GitHub-ARM64-Releases automatisch',
       dlObtAdd:'In Obtainium öffnen', dlObtJson:'sol-next.json Config',
-      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 336.0 MiB',
+      dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.0 MiB',
       dlBridgeTitle:'sol-bridge Desktop-Begleiter', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
       dlMirrorNote:'Jeder Mirror liefert exakt das signierte GitHub-Binary. Prüfe SHA-256-Summen und Signaturzertifikat unten.',
-      footTag:'Produktivitäts-Agent für die Hosentasche. Vier virtuelle Phones, dein Hauptbildschirm bleibt frei.',
+      footTag:"Besprechungen in Notizen verwandeln, Bildausschnitte suchen oder Aufgaben auf bis zu vier virtuelle Bildschirme verteilen. Alle Ergebnisse an einem Ort.",
       footProd:'Produkt', footDist:'Verteilung & Vertrauen', footComm:'Community', footLicense:'Lizenz',
       footRights:'Apache License 2.0 · LICENSE / NOTICE',
       footLangBtn:'8 Live-Sprachen · 36 in der App',
@@ -1862,7 +1992,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       openOriginal:'Original öffnen', copied:'In die Zwischenablage kopiert', copyFail:'Kopieren fehlgeschlagen — bitte manuell markieren',
       mainScreen:'Dein Hauptbildschirm', mainFree:'100% frei', mainYours:'Jederzeit nutzbar', virtualLbl:'Virtuell',
       stRun:'Läuft', stDone:'Fertig', stQueue:'Warteschlange', capCol:'Fähigkeit', tabAll:'Alle',
-      cmpDefaultNote:'Dasselbe Smartphone, vier weitere Displays und Hände, die wirklich handeln.'
+      cmpDefaultNote:"Typische Konfigurationen im Vergleich. Berechtigungen, Kosten und Datenweitergabe hängen von Modell, Anbieter und Apps ab."
     }
   };
 
@@ -1922,10 +2052,10 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   /* ---- comparison data ---- */
   const DIMS = [
     { k:'exec', en:'Execution', zh:'执行', solEn:'Acts inside real apps up to 200 steps', solZh:'真机应用内执行，支持 200 步长程规划' },
-    { k:'multi', en:'Multitasking', zh:'多任务', solEn:'4 virtual phones at up to 144Hz', solZh:'四部虚拟手机并行，最高 144Hz 响应' },
-    { k:'priv', en:'Privacy', zh:'隐私', solEn:'On-device; hardware-encrypted BYOK, zero IP log', solZh:'全程本机；硬件加密密钥，零 IP 日志' },
+    { k:'multi', en:'Multitasking', zh:'多任务', solEn:'Up to 4 virtual screens', solZh:'最多四块虚拟屏' },
+    { k:'priv', en:'Privacy', zh:'隐私', solEn:'Local controls, optional cloud models', solZh:'本机控制，按需使用云端模型' },
     { k:'cost', en:'Cost', zh:'成本', solEn:'¥0 rent · bring your own key', solZh:'¥0 云手机月租 · 自带模型密钥' },
-    { k:'free', en:'Freedom', zh:'自由', solEn:'Any app, any model, Mac/Linux bridge', solZh:'任意应用、任意模型、跨平台桌面桥接' }
+    { k:'free', en:'Freedom', zh:'自由', solEn:'Compatible apps and models, Mac/Linux bridge', solZh:'兼容的应用和模型、跨平台桌面桥接' }
   ];
   const RIVALS = [
     { id:'chat', en:'Cloud chatbots', zh:'云端聊天机器人', noteEn:'They can talk about your phone. They cannot touch it.', noteZh:'它们很会聊你的手机，却碰不到它。',
@@ -1988,7 +2118,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   }
   function renderTable() {
     const shown = rivalId === 'all' ? RIVALS : RIVALS.filter(r => r.id === rivalId);
-    const head = '<thead><tr><th scope="col">' + msg('capCol') + '</th><th scope="col" class="sol">Sol Next v0.3.5</th>' +
+    const head = '<thead><tr><th scope="col">' + msg('capCol') + '</th><th scope="col" class="sol">Sol Next v0.3.6</th>' +
       shown.map(r => '<th scope="col">' + tz(r.en, r.zh) + '</th>').join('') + '</tr></thead>';
     const body = '<tbody>' + DIMS.map(d =>
       '<tr><th scope="row">' + tz(d.en, d.zh) + '</th><td class="sol"><span class="mark">' + glyph('check', 'sm') + '<span>' + tz(d.solEn, d.solZh) + '</span></span></td>' +
@@ -2047,6 +2177,9 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       const val = msg(n.dataset.i18n);
       if (val) n.textContent = val;
     });
+    selectPreview($('[data-view][aria-pressed="true"]').dataset.view);
+    $('.update36 img').alt = 'Sol Next · 1035 · ' + msg('stageNote');
+    langBtn.setAttribute('aria-label', msg('chooseLang'));
     langCode.textContent = meta.badge;
     document.title = msg('title');
     $('#metaDesc').content = msg('desc');
@@ -2155,20 +2288,27 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     const ok = await copyText(btn.dataset.copy);
     showToast(ok ? msg('copied') : msg('copyFail'));
+    if (ok && btn.closest('.commands36')) {
+      btn.classList.add('is-copied');
+      setTimeout(() => btn.classList.remove('is-copied'), 1100);
+    }
   }));
 
-  /* ---- hero parallax ---- */
-  const stage = $('.stage');
-  if (stage && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
-    stage.addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - .5) * 14;
-      ty = ((e.clientY - r.top) / r.height - .5) * 12;
-      if (!raf) raf = requestAnimationFrame(() => { mx += (tx - mx) * .12; my += (ty - my) * .12; stage.style.setProperty('--mx', mx.toFixed(2)); stage.style.setProperty('--my', my.toFixed(2)); raf = 0; });
-    });
-    stage.addEventListener('pointerleave', () => { stage.style.setProperty('--mx', 0); stage.style.setProperty('--my', 0); });
+  /* The enlarged view uses the same gallery item as the selected tab. */
+  function selectPreview(view) {
+    const item = $('[data-shot="' + view + '"]');
+    if (!item) return;
+    const image = $('#previewImage');
+    image.src = item.dataset.full;
+    image.alt = msg(view) + ' · ' + msg('stageNote');
+    $$('[data-view]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === view)));
+    $$('[data-shot]').forEach(shot => { $('img',shot).alt = '0.3.6 · ' + msg(shot.dataset.shot); });
   }
+  $$('[data-view]').forEach(btn => btn.addEventListener('click', () => selectPreview(btn.dataset.view)));
+  $('#previewOpen').addEventListener('click', () => {
+    const view = $('[data-view][aria-pressed="true"]').dataset.view;
+    $('[data-shot="' + view + '"]').click();
+  });
 
   /* ---- reveal ---- */
   if ('IntersectionObserver' in window) {

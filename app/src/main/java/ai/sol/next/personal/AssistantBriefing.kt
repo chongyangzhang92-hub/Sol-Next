@@ -43,9 +43,13 @@ object AssistantBriefing {
         memory.entries.value.filter { it.thread==accountThread }.forEach {
             tasks+=Task("team/"+it.batch+"/"+it.worker,it.goal,it.state,it.at)
         }
+        val followUps=if(kind(text)==Kind.UNFINISHED) AssistantFollowUps.briefing(app,now) else ""
         val base=render(text,app.routineStore.routines.value,tasks,now,ZoneId.systemDefault(),app.routineStore.loadFailed)
         val reminders=AssistantMemory.briefing(app)
-        return if(reminders.isBlank()) base else base+"\n\n个人提醒与待办\n"+reminders
+        if(followUps.isBlank() && reminders.isBlank()) return base
+        return listOfNotNull(base?.removeSuffix("现有记录中没有未完成任务。")?.trimEnd(),
+            followUps.takeIf { it.isNotBlank() },
+            reminders.takeIf { it.isNotBlank() }?.let { "个人提醒与待办\n"+it }).joinToString("\n\n")
     }
 
     fun render(text:String,routines:List<SolRoutine>,tasks:List<Task>,now:Long,zone:ZoneId,storeLocked:Boolean=false):String? {

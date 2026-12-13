@@ -27,6 +27,7 @@ class SolCodexPlanner(
     private val app:SolNextApp,
     private val synthetic: (suspend (List<SolMeshClient.ChatMessage>,(String)->Unit)->String)? = null,
     private val timeoutMs:Long=180_000L,
+    private val measuredHistory:List<ai.sol.next.core.net.TextBaseline> = emptyList(),
 ) {
     suspend fun run(text:String,history:List<Pair<String,String>>,planning:Boolean,
                     onEvent:(String)->Unit,onText:(String)->Unit):String = withContext(Dispatchers.IO) {
@@ -52,7 +53,8 @@ class SolCodexPlanner(
         val visible=StringBuilder()
         val bodyLimit=1024*1024
         val parent=currentCoroutineContext()[Job]
-        val modelScope=CoroutineScope(SupervisorJob(parent)+Dispatchers.IO)
+        // The local HTTP listener starts on a plain thread. Carry only the caller's usage binding.
+        val modelScope=CoroutineScope(SupervisorJob(parent)+Dispatchers.IO+ai.sol.next.core.net.LiveUsage.capture())
         fun stillOwner()=app.auth.account.value?.uid.orEmpty()==account
         fun safe(value:String)=SolPrivacyRedactor.redactStrict(value.replace(token,"[local credential]"))
         fun event(value:String){if(alive.get() && stillOwner())onEvent(value)}
@@ -108,7 +110,13 @@ class SolCodexPlanner(
                                                 check(n>0){"请求不完整"};offset+=n
                                             }
                                             val request=Json.parseToJsonElement(bytes.decodeToString()).jsonObject
-                                            val messages=SolEmbeddedAgentRuntime.readOnlyMessages(request)
+                                            val unpacked=SolEmbeddedAgentRuntime.readOnlyMessages(request)
+                                            val messages=if(measuredHistory.isEmpty())unpacked else {
+                                                val last=unpacked.indexOfLast { it.role=="user" }
+                                                unpacked.mapIndexed { i,m ->
+                                                    if(i!=last)m else m.copy(measuredSource=ai.sol.next.core.net.TextBaseline.embedded(m.content,prompt,measuredHistory))
+                                                }
+                                            }
                                             check(messages.isNotEmpty())
                                             val splitter=SolUniversalModelAdapter.ThinkTagStreamSplitter()
                                             event(if(planning)"Sol Next 正在整理待审阅步骤…" else "Sol Next 正在回复…")
@@ -213,6 +221,7 @@ class SolCodexPlanner(
             appendLine(if(planning)
                 "只根据用户给出的信息规划。不要执行任何操作、调用工具、读取本地文件或访问网站。每行只写一条可执行步骤，保留限制、依赖、指定应用和过夜要求。缺失事实应成为核对步骤，不编造票价、库存或执行结果。不要标题、序号、Markdown、说明、开场白或结束语，不要输出等待用户审阅之类的句子。"
                 else "当前是纯文字连续对话。不要调用工具、读取文件或执行外部操作。根据当前问题和下列对话上下文回答，不声称做过未执行的操作。")
+            if(planning)appendLine("多步骤时，每行开头标注依赖：[after:none] 表示可独立执行，[after:1,2] 表示必须先核验第1和第2项，[after:all] 表示依赖此前全部步骤。编号以行号从1开始，只引用前面的行。无关任务分开。各步骤写明要操作的应用、硬性要求、怎样核实完成，不能用猜测代替前置结果。")
             if(history.isNotEmpty()) {
                 appendLine("以下为本次明确提供的历史对话")
                 history.forEach { (role,content)->appendLine(JsonObject(mapOf("role" to JsonPrimitive(role),"content" to JsonPrimitive(content))).toString()) }

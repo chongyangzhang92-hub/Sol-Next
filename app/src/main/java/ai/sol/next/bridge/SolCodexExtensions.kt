@@ -169,30 +169,38 @@ class SolCodexExtensions(private val app:SolNextApp) {
         val args=listOf("-c","approval_policy=\"never\"","-c","sandbox_mode=\"workspace-write\"","exec")+
             if(resumeId==null)listOf("--json","--sandbox","workspace-write","--skip-git-repo-check","-C",workspace.absolutePath,"-")
             else listOf("resume","--json","--skip-git-repo-check",resumeId,"-")
-        val result=raw(args,networkTargets(listOf(text)),text,false,600_000L) {line->
-            val obj=runCatching {Json.parseToJsonElement(line).jsonObject}.getOrNull()
-            if(obj==null){onEvent(safe(line));return@raw}
-            when(obj["type"]?.jsonPrimitive?.contentOrNull) {
-                "thread.started" -> {
-                    sessionId=obj["thread_id"]?.jsonPrimitive?.contentOrNull
-                    sessionId?.let {noteSession(it,text)}
-                    onEvent("Codex 原生会话已启动")
+        val usage=SolCliUsage.begin()
+        var exitedCleanly=false
+        try {
+            val result=raw(args,networkTargets(listOf(text)),text,false,600_000L) {line->
+                val obj=runCatching {Json.parseToJsonElement(line).jsonObject}.getOrNull()
+                if(obj==null){onEvent(safe(line));return@raw}
+                usage?.event(obj)
+                when(obj["type"]?.jsonPrimitive?.contentOrNull) {
+                    "thread.started" -> {
+                        sessionId=obj["thread_id"]?.jsonPrimitive?.contentOrNull
+                        sessionId?.let {noteSession(it,text)}
+                        onEvent("Codex 原生会话已启动")
+                    }
+                    "item.started" -> onEvent("Codex 正在处理…")
+                    "item.completed" -> {
+                        val item=obj["item"] as? JsonObject ?: return@raw
+                        val type=item["type"]?.jsonPrimitive?.contentOrNull
+                        if(type=="agent_message") {
+                            val message=item["text"]?.jsonPrimitive?.contentOrNull.orEmpty()
+                            if(answer.isNotEmpty())answer.append("\n\n")
+                            answer.append(message);onText(safe(message))
+                        } else onEvent("Codex · "+type.orEmpty())
+                    }
+                    "turn.completed" -> onEvent("Codex 本轮结束")
+                    "error","turn.failed" -> onEvent(safe(obj["message"]?.jsonPrimitive?.contentOrNull ?: "Codex 本轮未完成"))
                 }
-                "item.started" -> onEvent("Codex 正在处理…")
-                "item.completed" -> {
-                    val item=obj["item"] as? JsonObject ?: return@raw
-                    val type=item["type"]?.jsonPrimitive?.contentOrNull
-                    if(type=="agent_message") {
-                        val message=item["text"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                        if(answer.isNotEmpty())answer.append("\n\n")
-                        answer.append(message);onText(safe(message))
-                    } else onEvent("Codex · "+type.orEmpty())
-                }
-                "turn.completed" -> onEvent("Codex 本轮结束")
-                "error","turn.failed" -> onEvent(safe(obj["message"]?.jsonPrimitive?.contentOrNull ?: "Codex 本轮未完成"))
             }
+            exitedCleanly=result.exitCode==0
+            ExecutionResult(sessionId,safe(answer.toString()),result.exitCode)
+        } finally {
+            usage?.close(exitedCleanly)
         }
-        ExecutionResult(sessionId,safe(answer.toString()),result.exitCode)
     }
     private suspend fun raw(args:List<String>,targets:Set<String>,input:String?,login:Boolean,limit:Long,
                             output:(String)->Unit):CommandResult=withContext(Dispatchers.IO) {

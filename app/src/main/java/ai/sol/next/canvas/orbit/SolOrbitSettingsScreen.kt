@@ -401,7 +401,7 @@ fun SolOrbitSettingsScreen(
     val directSavingsCount = tokenStats.zeroTokenHits + tokenStats.cacheHits
     val superHubBadge = when {
         directSavingsCount > 0L -> "省流直达 $directSavingsCount 次"
-        tokenStats.estimatedTokensSaved > 0L -> "智能省流中"
+        tokenStats.compactionsRun > 0L -> "已精简 ${tokenStats.compactionsRun} 次"
         else -> "效率加速"
     }
 

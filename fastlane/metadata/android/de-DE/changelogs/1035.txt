@@ -1,0 +1,2 @@
+Sol Next 0.3.6
+Fragen und Aufgaben in einem Chat. Mit /assist öffnen Sie 17 Werkzeuge. Mit /circle wählen Sie einen Bildausschnitt für die Suche. Verfolgen Sie den Durchsatz und die vom Anbieter gemeldete Token-Nutzung.

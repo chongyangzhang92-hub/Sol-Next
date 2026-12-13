@@ -22,7 +22,6 @@ object LocalScreenAgent {
     private val check=Regex("""^(?:确认显示|检查是否有|查看是否有|确认页面包含|verify\s+|check for\s+)(.{1,64})$""",RegexOption.IGNORE_CASE)
     private val read=Regex("""^(?:读屏|识别当前屏幕|(?:读取|查看)(?:当前)?(?:页面|屏幕|界面)(?:文字|内容)?|提取(?:当前)?(?:页面|屏幕)文字|read (?:the )?(?:page|screen)|extract text)$""",RegexOption.IGNORE_CASE)
     private val search=Regex("""^(?:搜索|搜一下|搜|检索|search (?:for )?)(.{1,72})$""",RegexOption.IGNORE_CASE)
-    private val searchField=Regex("""搜索|查找|search|query|検索|검색|buscar|recherch|suchen""",RegexOption.IGNORE_CASE)
     private val restricted=Regex("""密码|验证码|授权|付款|支付|登录|转账|购买|取消订单|发送|移除|清空|重置|卸载|允许|确认订单|订阅|充值|兑换|分享|领取|保存|[Pp]assword|pin code|one.time|passcode|sign in|permission|checkout|allow|subscribe|erase|reset|install|confirm|save|share""",RegexOption.IGNORE_CASE)
     private val splitApp=Regex("""^((?:打开|启动)[\p{L}\d._-]{2,26}?)(?:里|中|并)?((?:搜索|搜一下|点击|查找|读取|查看(?=(?:当前)?(?:页面|屏幕|界面)(?:文字|内容)?$)|找到).+)$""")
     private val ordinal=Regex("""^(?:第?[一二三四五六七八九十\d]+个|这[个里]|它|任意|随便|全部|first|any|it)$""",RegexOption.IGNORE_CASE)
@@ -215,11 +214,19 @@ object LocalScreenAgent {
                         }
                         val follow=plan.steps.getOrNull(index+1)
                         val missing="无法唯一定位「${cmd.target}」，请补充控件名称。"
-                        val initial=ranker.choose(frame,cmd.target)
-                        if(initial==null) {
-                            frame=refresh(frame) { ranker.choose(it,cmd.target)!=null } ?: return@withContext end(missing)
+                        fun unique(snapshot:UiSnapshot):LocalActionRanker.Choice? {
+                            val choice=ranker.choose(snapshot,cmd.target) ?: return null
+                            val name=LocalActionRanker.normalize(choice.element.label)
+                            if(snapshot.elements.any { it.id!=choice.element.id && it.enabled && it.clickable && it.bounds.isValid &&
+                                LocalActionRanker.normalize(it.label)==name && it.bounds.centerDistanceTo(choice.element.bounds)>28 })
+                                return null
+                            return choice
                         }
-                        var selected=initial ?: ranker.choose(frame,cmd.target) ?: return@withContext end(missing)
+                        val initial=unique(frame)
+                        if(initial==null) {
+                            frame=refresh(frame) { unique(it)!=null } ?: return@withContext end(missing)
+                        }
+                        var selected=initial ?: unique(frame) ?: return@withContext end(missing)
                         var relocated=false
                         while(true) {
                             val target=selected.element
@@ -227,16 +234,17 @@ object LocalScreenAgent {
                                 SolSensitiveGuard.evaluateAction("ui_click",target.label,frame.pkg,frame.ocrSummary,policy)?.requiresConfirmation==true)
                                 return@withContext end("该操作需要人工确认。")
                             if(!gate() || !os.currentForegroundPackage().equals(frame.pkg,true)) return@withContext end("页面发生变化。")
-                            val result=os.groundedClick(id=target.id)
+                            val result=os.clickObserved(frame,id=target.id)
                             if(result.ok) break
                             // Only the driver's explicit pre-dispatch miss allows re-acquisition.
                             if(relocated || result.method!="missing_handle" || result.tappedCoord!=null || result.escalatedToGesture)
                                 return@withContext end("操作未核验，不重复点击。")
-                            frame=refresh(frame) { ranker.choose(it,cmd.target)?.element?.id?.let { id->id!=target.id }==true }
+                            frame=refresh(frame) { unique(it)?.element?.id?.let { id->id!=target.id }==true }
                                 ?: return@withContext end(missing)
-                            val replacement=ranker.choose(frame,cmd.target) ?: return@withContext end(missing)
+                            val replacement=unique(frame) ?: return@withContext end(missing)
                             val newTarget=replacement.element
                             if(newTarget.id==target.id || newTarget.resourceId!=target.resourceId ||
+                                (target.resourceId.isBlank() && newTarget.bounds.centerDistanceTo(target.bounds)>48) ||
                                 LocalActionRanker.normalize(newTarget.label)!=LocalActionRanker.normalize(target.label))
                                 return@withContext end(missing)
                             selected=replacement
@@ -261,21 +269,9 @@ object LocalScreenAgent {
                         answers+=if(cmd.verb==Verb.BACK)"已返回" else "页面已滚动"
                     }
                     Verb.SEARCH -> {
-                        fun fields(snapshot:UiSnapshot)=snapshot.elements.filter { it.enabled &&
-                            searchField.containsMatchIn(it.label+" "+it.hint+" "+it.resourceId) }
-                        var field=fields(frame).singleOrNull{it.editable}
-                        if(field==null) {
-                            val button=fields(frame).singleOrNull{it.clickable && !it.editable}
-                                ?: return@withContext end("未定位唯一搜索入口。")
-                            if(!gate() || !os.groundedClick(id=button.id).ok) return@withContext end("搜索入口未打开。")
-                            frame=next(frame) ?: return@withContext end("没有出现搜索框。")
-                            field=fields(frame).singleOrNull{it.editable} ?: return@withContext end("没有出现可核验的搜索框。")
-                        }
-                        if(!gate() || !os.groundedType(id=field.id,text=cmd.target,clear=true,submit=true).ok)
-                            return@withContext end("搜索请求未核验。")
-                        frame=next(frame) ?: return@withContext end("搜索后页面未变化。")
-                        val evidence=findLine(frame,cmd.target) ?: return@withContext end("已输入关键词，尚未看到匹配的结果。")
-                        answers+=safe(evidence)
+                        val result=VerifiedSearch.run(frame,cmd.target,os,gate)
+                        frame=result.frame ?: return@withContext end(result.reason)
+                        answers+=safe(result.evidence ?: return@withContext end("未看到已核验的新搜索结果。"))
                     }
                 }
                 current=frame

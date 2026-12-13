@@ -46,16 +46,17 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
         userText:String,systemBasePrompt:String,
         history:List<ai.sol.next.core.net.SolMeshClient.ChatMessage>,
         imageBase64Png:String?,imageMime:String,allowTools:Boolean,
-        onStatus:(String)->Unit,onLog:(String)->Unit,onToken:(String)->Unit,
+        onStatus:(String)->Unit,onLog:(String)->Unit,
+        imageBatch:List<ai.sol.next.core.net.SolInputImage> = emptyList(),onToken:(String)->Unit,
     ):SolWorkbenchCliEngine.WorkbenchRunResult {
         val specialist=allowTools && (SolWorkbenchCliEngine.shouldEnableWorkbenchTools(userText) ||
             SolWorkbenchCliEngine.isSoftwareBuildIntent(userText) ||
             SolWorkbenchCliEngine.isHybridTaskControlIntent(userText))
-        val directText=!specialist && allowTools && imageBase64Png.isNullOrBlank() && userText.length<=24_000 &&
+        val directText=!specialist && allowTools && imageBatch.isEmpty() && imageBase64Png.isNullOrBlank() && userText.length<=24_000 &&
             app.hasConfiguredModelApi() && embeddedRuntime.isAvailable()
         if(!directText) return engine.runChatSession(
             userText=userText,systemBasePrompt=systemBasePrompt,history=history,
-            imageBase64Png=imageBase64Png,imageMime=imageMime,allowTools=allowTools,
+            imageBase64Png=imageBase64Png,imageMime=imageMime,allowTools=allowTools,imageBatch=imageBatch,
             onStatus=onStatus,onLog=onLog,onToken=onToken)
         val start=android.os.SystemClock.elapsedRealtime()
         val context=buildList {
@@ -64,7 +65,8 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
                 if(entry.role=="user" || entry.role=="assistant")add(entry.role to entry.content.take(1800))
             }
         }
-        val reply=SolCodexPlanner(app).run(userText,context,false,
+        val evidence=history.takeLast(18).filter { it.role=="assistant" && it.content.length<=1800 }.mapNotNull { it.measuredSource }
+        val reply=SolCodexPlanner(app,measuredHistory=evidence).run(userText,context,false,
             onEvent={onStatus(ai.sol.next.i18n.SolLabels.show(it))},onText=onToken)
         return SolWorkbenchCliEngine.WorkbenchRunResult(reply,emptyList(),emptyList(),emptyList(),0,
             (android.os.SystemClock.elapsedRealtime()-start).coerceAtLeast(1L),"Sol Next")

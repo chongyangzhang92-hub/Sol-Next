@@ -30,12 +30,13 @@ import java.util.Date
     val owner by app.auth.account.collectAsState()
     val first=remember {owner?.uid}
     if(owner?.uid!=first){LaunchedEffect(Unit){onDismiss()};return}
+    var following by remember {mutableStateOf(false)}
     val cfg=state.config
     val scope=rememberCoroutineScope()
     var source by remember(cfg) {mutableStateOf(cfg.target)}
     var targets by remember {mutableStateOf<List<SolDutyDesk.Target>>(emptyList())}
     var draft by remember(cfg) {mutableStateOf(cfg.rules.joinToString("\n"){"${it.keyword} => ${it.answer}"})}
-    var sample by remember {mutableStateOf("")}
+    var samples by remember {mutableStateOf("")}
     var update by remember {mutableIntStateOf(0)}
     var task by remember {mutableStateOf(false)}
     var hint by remember {mutableStateOf("")}
@@ -55,10 +56,9 @@ import java.util.Date
             finally {task=false}
         }
     }
-    LaunchedEffect(access,update) {targets=withContext(Dispatchers.IO){runCatching {hub.targets()}.getOrDefault(emptyList())}}
+    LaunchedEffect(access,update) {targets=if(!access)emptyList() else withContext(Dispatchers.IO){runCatching {hub.targets()}.getOrDefault(emptyList())}}
     LaunchedEffect(Unit){while(isActive){clock=System.currentTimeMillis();delay(15000)}}
-    val script=remember(draft){runCatching{SolDutyDesk.parseRules(draft)}.getOrNull()}
-    val preview=remember(script,sample){script?.let {SolDutyDesk.preview(it,sample)}}
+    val script=remember(draft){runCatching{SolDutyDesk.parseRules(draft)}.getOrNull()?.takeIf { SolDutyDesk.validRules(it) }}
     val range=remember(window) {
         Regex("""([01][0-9]|2[0-3]):([0-5][0-9])-([01][0-9]|2[0-4]):([0-5][0-9])""").matchEntire(window.trim())?.let {
             val v=it.groupValues.drop(1).map(String::toInt)
@@ -76,6 +76,10 @@ import java.util.Date
     val pause=t("立即接管","Take over","Взять управление")
     val enabled=source!=null && source in targets && access && range!=null && script!=null && !task && !owner?.uid.isNullOrBlank()
     val accepted=t("已更新","Updated","Обновлено")
+    if(following) {
+        SolFollowUpSheet(app) { following=false }
+        return
+    }
     OrbitWorkSheet(onDismiss) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(.92f).navigationBarsPadding().imePadding().padding(horizontal=18.dp,vertical=10.dp)
             .testTag("sol-duty"),verticalArrangement=Arrangement.spacedBy(10.dp)) {
@@ -95,6 +99,20 @@ import java.util.Date
             }
             if(state.error.isNotBlank() || hint.isNotBlank())Text(state.error.ifBlank{hint})
             Column(Modifier.fillMaxWidth().weight(1f,false).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                WorkSection(t("回复规则","Reply rules","Правила ответов"))
+                WorkPanel {
+                Text(t("每行一条规则，多个关键词同时命中时不自动发。","One rule per line. Multiple matches require review.","По одному правилу в строке. Несколько совпадений требуют проверки."))
+                OutlinedTextField(draft,{draft=it.take(16000)},modifier=Modifier.fillMaxWidth().testTag("sol-duty-rules"),minLines=3,maxLines=6,
+                    label={Text(t("关键词 => 已核对的答复","Keyword => Reviewed reply","Ключ => Проверенный ответ"))})
+                if(draft.isBlank()) OutlinedButton({
+                    val example=SolDutyReplay.example(lang)
+                    draft=example.after
+                    if(samples.isBlank())samples=example.samples
+                }){
+                    Text(t("试用示例规则","Try sample","Попробовать пример"))
+                }
+                }
+                SolDutyReplayPanel(cfg.rules,script,samples) { samples=it }
                 WorkSection(t("值守会话","Conversations","Диалоги"),targets.size)
                 Text(t("只匹配选中的可回复通知。收款、退款、验证码和歧义内容交给人工。模型只起草，经你确认才发。",
                     "Uses only the chosen notification. Payments, account codes and uncertain matches need review. AI replies stay in drafts.",
@@ -103,24 +121,12 @@ import java.util.Date
                     Text(t("管理通知权限","Notification access","Доступ к уведомлениям"))
                 }
                 TextButton({update++}){Text(t("刷新可回复会话","Refresh conversations","Обновить диалоги"))}
-                if(targets.isEmpty()) Text(t("收到新消息后再选择会话，也可以先试跑脚本。","Choose a conversation after a message arrives or test a rule below.","Выберите диалог после сообщения или проверьте правило."))
+                if(targets.isEmpty()) Text(t("收到新消息后，可在这里选择值守会话。","Choose a conversation here when a message arrives.","Выберите диалог после получения сообщения."))
                 WorkGrid(targets.take(40)) { target->
                     WorkEntry(target.label,"",OrbitIconKind.CHAT_BACK,selected=source==target){source=target}
                 }
-                WorkSection(t("时段与规则","Hours and rules","Время и правила"))
-                WorkPanel {
+                WorkSection(t("应用规则","Apply rules","Применить правила"))
                 OutlinedTextField(window,{window=it.take(11)},label={Text(t("生效时段","Hours","Время работы"))},modifier=Modifier.fillMaxWidth(),singleLine=true)
-                Text(t("每行一条规则，多个关键词同时命中时不自动发。","One rule per line. Multiple matches require review.","По одному правилу в строке. Несколько совпадений требуют проверки."))
-                OutlinedTextField(draft,{draft=it.take(16000)},modifier=Modifier.fillMaxWidth(),minLines=3,maxLines=6,
-                    label={Text(t("关键词 => 已核对的答复","Keyword => Reviewed reply","Ключ => Проверенный ответ"))})
-                OutlinedButton({draft=t("营业时间 => 您好，我们的服务时间是每天 9 点至 18 点。","opening hours => We are open from 9 am to 6 pm.","часы работы => Мы работаем с 9 до 18 часов.")
-                    sample=t("请问营业时间？","What are your opening hours?","Уточните часы работы")},enabled=draft.isBlank()){
-                    Text(t("试用示例规则","Try sample","Попробовать пример"))
-                }
-                }
-                WorkSection(t("本地试跑","Test locally","Проверка на устройстве"))
-                OutlinedTextField(sample,{sample=it.take(700)},label={Text(t("本地试跑，不发送","Dry run, no sending","Проверка без отправки"))},modifier=Modifier.fillMaxWidth())
-                if(sample.isNotBlank()) Text(preview?.draft ?: preview?.let {describe(it.status)} ?: t("请检查规则格式","Check rule syntax","Проверьте формат"))
                 if(!cfg.enabled && script!=null && range!=null && script.isNotEmpty()) {
                     OutlinedButton({run {
                         hub.configure(SolDutyDesk.Config(false,source,script,0L,range.first,range.second))
@@ -143,6 +149,7 @@ import java.util.Date
                     },enabled=enabled && script.isNotEmpty(),modifier=Modifier.fillMaxWidth()){Text(auto)}
                 }
                 if(range==null || script==null) Text(t("请核对时间和规则格式","Invalid time or rules","Проверьте время и правила"))
+                FollowUpEntry(app) { following=true }
                 WorkSection(t("最近处理","Recent activity","Недавние действия"),state.events.take(40).size)
                 state.events.take(40).forEach {event->
                     WorkPanel {

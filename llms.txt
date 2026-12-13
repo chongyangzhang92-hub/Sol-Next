@@ -1,50 +1,31 @@
-# Sol Next v0.3.5 (Build 1026)
+# Sol Next for Android · v0.3.6 · Build 1035
 
-> An on-device autonomous mobile productivity agent and super companion for Android 10–16+ (`minSdk 29`, package `ai.sol.next`). Sol reads the screen, acts across real apps and mobile games, and checks live outcomes across up to four isolated 1080p background virtual phones while your main display stays 100% free.
+An open-source Android assistant with a unified conversation for questions, files and device tasks. Virtual displays are optional. Users choose multi-screen mode. Maximum display count and performance depend on the device. Third-party tools, accounts, permissions, models and downloaded language packs have separate requirements.
 
-## Updated in v0.3.5
+- Website https://solnext.app/
+- Source https://github.com/chongyangzhang92-hub/Sol-Next
+- Release https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6
+- English guide https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036-en.md
+- 中文指南 https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036.md
+- Verification https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036-verification.md
+- Current update manifest https://dl.solnext.app/latest.json
+- Privacy https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/PRIVACY_POLICY.md
+- Component notices https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/NOTICE
+- License https://www.apache.org/licenses/LICENSE-2.0
 
-- The redesigned home, sign-in, navigation and composer share a new light and dark palette. Open the workspace from home for planning, step-by-step workflows, virtual screens, automations, files and the paired desktop. Search tools and organize conversations into projects.
-- Includes Codex CLI 0.173.0, a catalog of 65 entries, the existing model settings and local visual cues. Some plugins require accounts, Git, a desktop or additional software.
-- Test reply rules locally. Inbox duty is off by default. Template replies require an explicit, time-limited opt-in. Model suggestions stay in drafts until reviewed.
-- Sol Next project code is now available under Apache-2.0. Third-party software retains its licenses.
-- Sol explains the proposed screen assignments before starting. Choose one screen, opt into parallel work or cancel. No reply in 30 seconds defaults to one screen.
-- Independent steps continue when one step is blocked. Review individual results, retry eligible unfinished queries, and control individual screens from the floating panel.
-- Task Center adds scoped memories, reminders, notification review and itinerary date comparisons. Some new screens and commands are currently in Chinese.
-- Use 12 built-in skill templates, editable steps and local OCR for images or the first three pages of each PDF. Check amounts, correct duplicates and export reviewed expenses with a source report.
-- Compare public tabs, match receipts to calendar dates, export tables and excerpts, review file versions, track a desktop handoff or measure manual tap accuracy. Drag text or a readable image to the floating panel for review. Double-tap the companion for voice input.
+## Install
 
-## Other Available Features
+Android 10 or newer. The app package is ai.sol.next. Install over a prior official version to retain local data. Save drafts first. Do not install test or beta packages over the public app.
 
-- **144Hz Control & Direct Virtual-Screen Preview**: Run up to four independent 1080p background screens with up to 144Hz touch responsiveness, smooth live previews, instant manual takeover, and ultra-low-power standby.
-- **200-Step Long-Horizon Task Planning**: Plan and execute complex cross-app workflows up to 200 steps ahead across 460+ apps, with immediate local re-planning whenever pop-ups or page layouts change.
-- **Continuous Local Self-Improvement**: Review completed runs offline on-device to distill faster, steadier navigation patterns for the apps you use every day.
-- **36-Language Payment-Only Guard**: Routine tasks finish without interruption. Slide-to-confirm triggers strictly before real payments, money transfers, or checkouts; CAPTCHAs return automatically to you; in-game top-ups stay locked during gameplay.
-- **Cross-Platform Encrypted Desktop Bridge (`sol-bridge`)**: Single-binary companion for macOS Apple Silicon and Linux x86_64 with `solbridge://v2` end-to-end encryption to steer code repos, terminals, and files from your phone.
-- **Full Companion Suite**: Universal mobile game co-pilot with 5-finger PiP controls, Live Voice co-driving, AI phone calls, local Office (DOCX/XLSX/PPTX/PDF), built-in browser with desktop/mobile toggle, offline maps + automatic car-link projection, Hi-Res audio + adaptive video, Flash Mini-App Studio, 3D roaming companion pet, 54+ zero-token offline tools, on-device ARM64/Vulkan compute check, and WeChat/Feishu/Telegram/WhatsApp remote control.
+- ARM64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk
+- Alternative download https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk
+- SHA-256 48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2
+- Universal ARM64 + x86_64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk
+- Alternative download https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk
+- SHA-256 6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91
 
-## Privacy & Freedom
+## Start
 
-- Hardware-encrypted BYOK API keys stay on-device (never uploaded to Sol Next servers); connect any compatible API or private local server.
-- Zero ads, zero behavioral tracking, zero IP logging (only anonymized 2-letter region counters for mirror health).
-- Optional Accessibility Service is strictly user-initiated with zero silent capture. Optional cloud accounts can be permanently deleted via `DELETE /v1/auth/account`.
+Use /assist for 17 tools, /brief to review reminders and schedules, /circle for local region selection, /steps for a plan and /results for files. Upload up to six pictures in a question. Check the selection before sending it to a model. Search can use text clues. A text-only model receives extracted information. Results may require confirmation and verification.
 
-## Release Downloads (v0.3.5 · Build 1026)
-
-- Package ID is `ai.sol.next`, version `0.3.5`, version code `1026`, minimum Android SDK `29`.
-- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
-- [ARM64 APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)
-- [Universal APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk)
-- [Obtainium configuration](https://solnext.app/obtainium/sol-next.json)
-- [macOS desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-darwin-arm64)
-- [Linux desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-linux-x86_64)
-- [Machine-readable facts](https://solnext.app/ai-facts.json)
-- [Privacy policy](https://solnext.app/privacy.html)
-
-Compare downloaded files with the checksums attached to the v0.3.5 release before installation.
-
-## Global Compute Grants
-
-Dedicated public-welfare compute grants are available worldwide for underprivileged children under 16, teachers, and students. Contact [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com).
-
-© 2026 重阳 (Chongyang). Sol Next is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/LICENSE)
+The conversation shows reported usage and cache reads, measured stream bytes and verified history reductions. Missing counters remain unknown. Cache hits may be billed. This is not an invoice or a universal speed guarantee.

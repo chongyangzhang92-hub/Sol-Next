@@ -1,0 +1,248 @@
+package ai.sol.next.core.net
+
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.json.*
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
+import java.util.concurrent.atomic.AtomicBoolean
+
+/** Null denotes an absent measurement, including for a cache miss without an explicit count. */
+data class LiveStats(
+    val requests:Int,val active:Int,val reported:Int,val incomplete:Boolean,
+    val input:Long?,val output:Long?,val total:Long?,
+    val cacheRead:Long?,val cacheWrite:Long?,val cachePercent:Double?,
+    val bytes:Long,val bytesPerSecond:Double?,val tokensPerSecond:Double?,
+    val savedTokens:Long?,val savedPercent:Double?,
+)
+
+private class UsageOwner(val id:String):AbstractCoroutineContextElement(Key) {
+    companion object Key:CoroutineContext.Key<UsageOwner>
+}
+
+/** No response text, input text, keys or model credentials are stored in this registry. */
+object LiveUsage {
+    private val book=UsageBook { System.nanoTime() }
+    private val pump=CoroutineScope(SupervisorJob()+Dispatchers.Default)
+    private val running=AtomicBoolean()
+    val snapshots:StateFlow<Map<String,LiveStats>> = book.flow
+    fun scope(turnId:String):CoroutineContext.Element=UsageOwner(turnId)
+    suspend fun capture():CoroutineContext=currentCoroutineContext()[UsageOwner] ?: EmptyCoroutineContext
+    suspend fun begin(modelId:String="",messages:List<SolMeshClient.ChatMessage> = emptyList()):LiveRequest? {
+        val id=currentCoroutineContext()[UsageOwner]?.id?.takeIf {it.isNotBlank()} ?: return null
+        val request=book.begin(id)
+        tick()
+        TextEconomy.check(modelId,messages)?.let { measurement ->
+            pump.launch { measurement()?.let { (old,new) -> request.measured(old,new) } }
+        }
+        return request
+    }
+    private fun tick() {
+        if (!running.compareAndSet(false,true))return
+        pump.launch {
+            try {
+                do { delay(200) } while(book.publish())
+            } finally {
+                running.set(false)
+                if(book.hasRunning()) tick()
+            }
+        }
+    }
+}
+
+private fun JsonObject.obj(key:String)=get(key) as? JsonObject
+private fun JsonObject.count(key:String)=(get(key) as? JsonPrimitive)?.longOrNull?.takeIf { it>=0 }
+private fun add(left:Long?,right:Long?):Long? =
+    if(left!=null && right!=null && left<=Long.MAX_VALUE-right) left+right else null
+
+/** One cumulative receipt for one physical request. A repeated SSE usage snapshot replaces itself. */
+internal class Receipt {
+    var prompt:Long?=null
+    var generated:Long?=null
+    var all:Long?=null
+    var read:Long?=null
+    var written:Long?=null
+    var anthropic=false
+    var gemini=false
+    var thoughts:Long?=null
+    var tools:Long?=null
+    var finished=false
+    var successful=false
+    var save:Long?=null
+    var original:Long?=null
+    private var emittedTotal=false
+
+    fun update(event:JsonObject) {
+        val kind=(event["type"] as? JsonPrimitive)?.contentOrNull
+        val g=event.obj("usageMetadata")
+        val u=g ?: event.obj("usage") ?: event.obj("message")?.obj("usage") ?:
+            event.obj("response")?.obj("usage") ?: event.obj("result")?.obj("usage") ?: event
+        if(g!=null || "promptTokenCount" in u || "candidatesTokenCount" in u) {
+            gemini=true
+            u.count("promptTokenCount")?.let{prompt=it}
+            u.count("toolUsePromptTokenCount")?.let{tools=it}
+            u.count("candidatesTokenCount")?.let{generated=it}
+            u.count("thoughtsTokenCount")?.let{thoughts=it}
+            u.count("totalTokenCount")?.let{all=it;emittedTotal=true}
+            u.count("cachedContentTokenCount")?.let{read=it}
+        } else {
+            if(kind in setOf("message_start","message_delta","message") || "cache_read_input_tokens" in u ||
+                "cache_creation_input_tokens" in u) anthropic=true
+            val details=u.obj("prompt_tokens_details") ?: u.obj("input_tokens_details")
+            (u.count("prompt_tokens") ?: u.count("input_tokens"))?.let {prompt=it}
+            (u.count("completion_tokens") ?: u.count("output_tokens"))?.let {generated=it}
+            (u.count("cache_read_input_tokens") ?: u.count("prompt_cache_hit_tokens") ?:
+                u.count("cached_input_tokens") ?: details?.count("cached_tokens"))?.let {read=it}
+            (u.count("cache_creation_input_tokens") ?: details?.count("cache_write_tokens"))?.let {written=it}
+            u.count("total_tokens")?.let {all=it;emittedTotal=true}
+            val hit=u.count("prompt_cache_hit_tokens")
+            val miss=u.count("prompt_cache_miss_tokens")
+            if(prompt==null && hit!=null && miss!=null) prompt=add(hit,miss)
+        }
+    }
+    val input:Long? get()=when {
+        anthropic->add(add(prompt,read?:0L),written?:0L)
+        gemini->add(prompt,tools?:0L)
+        else->prompt
+    }
+    val output:Long? get()=if(gemini) add(generated,thoughts?:0L) else generated
+    val total:Long? get()=if(emittedTotal)all else add(input,output)
+    val reported:Boolean get()=prompt!=null || generated!=null || all!=null
+}
+
+class LiveRequest internal constructor(private val book:UsageBook,private val turn:UsageTurn) {
+    internal val receipt=Receipt()
+    fun observe(json:JsonObject) = book.change(turn) {
+        if(!receipt.finished) receipt.update(json)
+    }
+    fun output(delta:String) {
+        if(delta.isEmpty())return
+        val count=delta.toByteArray(Charsets.UTF_8).size.toLong()
+        book.change(turn) { now -> if(!receipt.finished)turn.append(now,count) }
+    }
+    fun finish(success:Boolean) = book.change(turn,true) { now->
+        if(!receipt.finished) {
+            receipt.successful=success
+            receipt.finished=true
+            turn.close(receipt,now)
+        }
+    }
+    internal fun measured(original:Long,actual:Long) = book.change(turn,true) {
+        if(original>=actual && actual>=0 && receipt.save==null) {
+            receipt.save=original-actual
+            receipt.original=original
+            if(receipt.finished && receipt.successful) turn.savings(receipt)
+        }
+    }
+}
+
+/** Sum per-request fields only when known. Missing receipts never become zero. */
+private class UsageSum {
+    var input:Long?=0L
+    var output:Long?=0L
+    var total:Long?=0L
+    var read:Long?=0L
+    var written:Long?=0L
+    var reported=0
+    var partial=false
+    fun include(r:Receipt) {
+        if(r.reported) reported++
+        if(!r.finished || !r.successful || r.total==null || r.input==null || r.output==null) partial=true
+        input=add(input,r.input)
+        output=add(output,r.output)
+        total=add(total,r.total)
+        read=add(read,r.read?.takeIf {v->r.input?.let{v<=it}!=false})
+        written=add(written,r.written?.takeIf {v->r.input?.let{v<=it}!=false})
+    }
+    fun fork()=UsageSum().also {
+        it.input=input;it.output=output;it.total=total;it.read=read;it.written=written
+        it.reported=reported;it.partial=partial
+    }
+}
+
+internal class UsageTurn(val id:String) {
+    private val closed=UsageSum()
+    private val open=mutableSetOf<Receipt>()
+    private val samples=ArrayDeque<Pair<Long,Long>>()
+    private var count=0
+    private var bytes=0L
+    private var rolling=0L
+    private var activeSince=0L
+    private var activeNanos=0L
+    private var saved:Long?=null
+    private var baseline:Long?=null
+    val active get()=open.isNotEmpty()
+    var settled:LiveStats?=null
+    fun start(receipt:Receipt,now:Long) {
+        settled=null
+        if(open.isEmpty())activeSince=now
+        open.add(receipt);count++
+    }
+    fun savings(receipt:Receipt) {
+        val delta=receipt.save ?:return
+        settled=null
+        saved=add(saved?:0L,delta)
+        baseline=add(baseline?:0L,receipt.original)
+    }
+    fun close(r:Receipt,now:Long) {
+        if(!open.remove(r))return
+        closed.include(r)
+        if(r.successful)savings(r)
+        if(!active) {
+            activeNanos+=(now-activeSince).coerceAtLeast(0L)
+            samples.clear();rolling=0L
+        }
+    }
+    fun append(now:Long,n:Long) {
+        bytes+=n;rolling+=n
+        samples.addLast(now to n)
+        expire(now)
+    }
+    private fun expire(now:Long) {
+        while(samples.isNotEmpty()&&now-samples.first().first>=1_000_000_000L)
+            rolling-=samples.removeFirst().second
+    }
+    fun snapshot(now:Long):LiveStats {
+        settled?.let{return it}
+        expire(now)
+        val totals=if(active)closed.fork().also {s->open.forEach{s.include(it)}} else closed
+        val nanos=activeNanos+if(active)(now-activeSince).coerceAtLeast(0L) else 0L
+        fun average(n:Long?)=if(n!=null && nanos>0)n*1e9/nanos else null
+        fun ratio(v:Long?,den:Long?)=if(v!=null && den!=null && den>0 && v<=den) v*100.0/den else null
+        return LiveStats(count,open.size,totals.reported,totals.partial,totals.input,totals.output,
+            totals.total,totals.read,totals.written,ratio(totals.read,totals.input),
+            bytes,if(active)rolling.toDouble() else average(bytes),
+            if(active || totals.partial)null else average(totals.output),
+            saved,ratio(saved,baseline)).also { if(!active) settled=it }
+    }
+}
+
+internal class UsageBook(private val clock:()->Long) {
+    private val turns=LinkedHashMap<String,UsageTurn>(32,0.75f,true)
+    private val visible=MutableStateFlow<Map<String,LiveStats>>(emptyMap())
+    val flow=visible.asStateFlow()
+    @Synchronized fun begin(id:String):LiveRequest {
+        val t=turns.getOrPut(id){UsageTurn(id)}
+        val request=LiveRequest(this,t)
+        t.start(request.receipt,clock())
+        while(turns.size>96){
+            val old=turns.entries.firstOrNull{!it.value.active} ?: break
+            turns.remove(old.key)
+        }
+        publish()
+        return request
+    }
+    @Synchronized fun change(t:UsageTurn,flush:Boolean=false,update:(Long)->Unit) {
+        update(clock())
+        if(flush && turns[t.id]===t)publish()
+    }
+    @Synchronized fun hasRunning()=turns.values.any{it.active}
+    @Synchronized fun publish():Boolean {
+        val now=clock()
+        visible.value=turns.mapValues { (_,t)->t.snapshot(now) }
+        return hasRunning()
+    }
+}

@@ -224,7 +224,10 @@ class SolEmbeddedAgentRuntime(
         env["PATH"] = if (curPath.isBlank()) extraPath else "$curPath:$extraPath"
 
         var process: Process? = null
+        var usage: SolCliUsage? = null
+        var exitedCleanly = false
         try {
+            usage = SolCliUsage.begin()
             process = pb.start()
             // Close stdin immediately so runtime never blocks waiting for interactive input.
             runCatching { process.outputStream.close() }
@@ -246,7 +249,7 @@ class SolEmbeddedAgentRuntime(
             BufferedReader(InputStreamReader(process.inputStream, Charsets.UTF_8)).use { reader ->
                 var line: String?
                 while (reader.readLine().also { line = it } != null) {
-                    val parsed = parseEventLine(line!!.trim(), json) ?: continue
+                    val parsed = parseEventLine(line!!.trim(), json, usage) ?: continue
                     when (parsed.kind) {
                         EventKind.COMMAND -> {
                             toolCalls++
@@ -290,6 +293,7 @@ class SolEmbeddedAgentRuntime(
             if (!finished) {
                 process.destroyForcibly()
             }
+            exitedCleanly = finished && process.exitValue() == 0
             runCatching { stderrThread.join(1000) }
 
             val fileMsg = if (lastMsgFile.isFile) runCatching { lastMsgFile.readText(Charsets.UTF_8).trim() }.getOrDefault("") else ""
@@ -315,6 +319,7 @@ class SolEmbeddedAgentRuntime(
             null
         } finally {
             activeTurn.compareAndSet(turnCtx, null)
+            usage?.close(exitedCleanly)
             runCatching { lastMsgFile.delete() }
         }
     }
@@ -666,9 +671,7 @@ class SolEmbeddedAgentRuntime(
                     )
                 }
             }
-            val inTok = obj["usage"]?.jsonObject?.get("input_tokens")?.jsonPrimitive?.intOrNull ?: 0
-            val outTok = obj["usage"]?.jsonObject?.get("output_tokens")?.jsonPrimitive?.intOrNull ?: 0
-            return buildResponsesSse(textParts.joinToString(""), toolCalls, inTok, outTok)
+            return translatedSse(textParts.joinToString(""), toolCalls, obj)
         }
     }
 
@@ -769,7 +772,7 @@ class SolEmbeddedAgentRuntime(
                     )
                 }
             }
-            return buildResponsesSse(textBuf.toString(), calls, 0, 0)
+            return translatedSse(textBuf.toString(), calls, obj)
         }
     }
 
@@ -1338,10 +1341,31 @@ class SolEmbeddedAgentRuntime(
                     arguments = fn["arguments"]?.jsonPrimitive?.contentOrNull ?: "{}",
                 )
             }.orEmpty()
-            val usage = chatResp["usage"]?.jsonObject
-            val inTok = usage?.get("prompt_tokens")?.jsonPrimitive?.intOrNull ?: 0
-            val outTok = usage?.get("completion_tokens")?.jsonPrimitive?.intOrNull ?: 0
-            return buildResponsesSse(text, calls, inTok, outTok)
+            return translatedSse(text, calls, chatResp)
+        }
+
+        // Preserve provider-supplied cache counts when converting to the CLI Responses wire format.
+        // Only the resulting turn.completed is metered, never both sides of the proxy.
+        internal fun translatedSse(text: String, calls: List<ParsedToolCall>, response: JsonObject): String {
+            val gemini = response["usageMetadata"] as? JsonObject
+            val usage = gemini ?: response["usage"] as? JsonObject
+            fun count(key: String, from: JsonObject? = usage): Int? =
+                (from?.get(key) as? JsonPrimitive)?.intOrNull?.takeIf { it >= 0 }
+            val read = count("cache_read_input_tokens")
+            val hit = count("cachedContentTokenCount") ?: read ?: count("prompt_cache_hit_tokens")
+                ?: count("cached_tokens", usage?.get("prompt_tokens_details") as? JsonObject)
+                ?: count("cached_input_tokens")
+            val input = if (gemini != null) {
+                count("promptTokenCount")?.plus(count("toolUsePromptTokenCount") ?: 0)
+            } else count("prompt_tokens") ?: count("input_tokens")?.let {
+                it + (read ?: 0) + (count("cache_creation_input_tokens") ?: 0)
+            }
+            val output = if (gemini != null) {
+                count("candidatesTokenCount")?.plus(count("thoughtsTokenCount") ?: 0)
+            } else count("completion_tokens") ?: count("output_tokens")
+            if (input == null || output == null || input < 0 || output < 0 || input > Int.MAX_VALUE - output)
+                return buildResponsesSse(text, calls, 0, 0)
+            return buildResponsesSse(text, calls, input, output, hit?.takeIf { it <= input })
         }
 
         internal fun buildResponsesSse(
@@ -1349,6 +1373,7 @@ class SolEmbeddedAgentRuntime(
             toolCalls: List<ParsedToolCall>,
             inputTokens: Int,
             outputTokens: Int,
+            cachedTokens: Int? = null,
         ): String {
             val respId = "resp_${UUID.randomUUID().toString().replace("-", "").take(16)}"
             val sb = StringBuilder()
@@ -1466,6 +1491,9 @@ class SolEmbeddedAgentRuntime(
                     put("output", buildJsonArray { completedItems.forEach { add(it) } })
                     put("usage", buildJsonObject {
                         put("input_tokens", inputTokens)
+                        if (cachedTokens != null) put("input_tokens_details", buildJsonObject {
+                            put("cached_tokens", cachedTokens)
+                        })
                         put("output_tokens", outputTokens)
                         put("total_tokens", inputTokens + outputTokens)
                     })
@@ -1477,9 +1505,11 @@ class SolEmbeddedAgentRuntime(
         internal fun parseEventLine(
             line: String,
             json: Json = Json { ignoreUnknownKeys = true; isLenient = true },
+            usage: SolCliUsage? = null,
         ): ParsedEvent? {
             if (!line.startsWith("{")) return null
             val obj = runCatching { json.parseToJsonElement(line).jsonObject }.getOrNull() ?: return null
+            usage?.event(obj)
             val type = obj["type"]?.jsonPrimitive?.contentOrNull.orEmpty()
             if (type == "item.completed") {
                 val item = obj["item"]?.jsonObject ?: return null

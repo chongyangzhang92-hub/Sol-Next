@@ -32,6 +32,12 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.view.inputmethod.InputMethodManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -1439,6 +1445,27 @@ class SolOsAccessibilityService : AccessibilityService() {
         var keptFreshNode: AccessibilityNodeInfo? = null
         try {
             val topRoot = roots.firstOrNull()
+            val currentPkg = topRoot?.packageName?.toString().orEmpty().ifBlank { foregroundPackageForDisplay(displayId) }
+            if (handle.pkg.isNotBlank() && currentPkg != handle.pkg) {
+                return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
+            }
+            fun compatible(node: AccessibilityNodeInfo): Boolean {
+                if (!node.isVisibleToUser || !node.isEnabled || !GroundedClickSafety.sameWindow(
+                        handle.pkg, node.packageName?.toString().orEmpty(), handle.windowId, node.windowId)) return false
+                val el = handle.element
+                val text = if (node.isPassword) "" else node.text?.toString()?.trim().orEmpty()
+                val desc = if (node.isPassword) "" else node.contentDescription?.toString()?.trim().orEmpty()
+                val label = when {
+                    desc.equals(el.label, true) && desc.isNotBlank() -> desc
+                    text.isNotBlank() -> text
+                    desc.isNotBlank() -> desc
+                    !node.isPassword && node.childCount in 1..12 && el.label.isNotBlank() -> collectConciseChildText(node)
+                    else -> ""
+                }
+                return GroundedClickSafety.sameIdentity(el.label,label,el.resourceId,
+                    node.viewIdResourceName?.substringAfterLast('/').orEmpty(),el.editable,
+                    el.className,node.className?.toString()?.substringAfterLast('.').orEmpty())
+            }
             val topWinBounds = Rect().also { b ->
                 if (topRoot != null) {
                     val topWin = runCatching { topRoot.window }.getOrNull()
@@ -1457,7 +1484,7 @@ class SolOsAccessibilityService : AccessibilityService() {
             val liveNode = handle.node
             if (liveNode != null) {
                 val refreshed = runCatching { liveNode.refresh() }.getOrDefault(false)
-                if (refreshed && liveNode.isVisibleToUser) {
+                if (refreshed && compatible(liveNode)) {
                     val r = Rect()
                     liveNode.getBoundsInScreen(r)
                     val coveredByNewModal = handle.windowId != -1 &&
@@ -1504,7 +1531,7 @@ class SolOsAccessibilityService : AccessibilityService() {
                 // Re-locate by closest live screen Rect + matching resId/label (supports vertical layout shift up to 380px!)
                 var best: Pair<AccessibilityNodeInfo, Rect>? = null
                 var bestDist = Int.MAX_VALUE
-                var labelMatchCount = 0
+                var matchCount = 0
                 val r = Rect()
                 val q = ArrayDeque<AccessibilityNodeInfo>()
                 roots.take(2).forEach(q::addLast)
@@ -1529,21 +1556,21 @@ class SolOsAccessibilityService : AccessibilityService() {
                     val sameId = handle.element.resourceId.isNotBlank() && rid == handle.element.resourceId
                     val sameLabel = handle.element.label.isNotBlank() &&
                         (txt.equals(handle.element.label, true) || desc.equals(handle.element.label, true))
-                    if (!sameId && !sameLabel) continue
+                    if ((!sameId && !sameLabel) || !compatible(n)) continue
                     n.getBoundsInScreen(r)
                     if (r.isEmpty || r.right <= 0 || r.bottom <= 0 || r.left >= dw || r.top >= dh) continue
                     val dist = kotlin.math.abs(r.centerX() - handle.boundsPx.centerX()) +
                         kotlin.math.abs(r.centerY() - handle.boundsPx.centerY())
                     val maxAllowedDist = if (sameLabel) 380 else 150
                     if (dist <= maxAllowedDist) {
-                        if (sameLabel) labelMatchCount++
+                        matchCount++
                         if (dist < bestDist) {
                             bestDist = dist
                             best = n to Rect(r)
                         }
                     }
                 }
-                if (best != null && (bestDist <= 160 || labelMatchCount == 1)) {
+                if (best != null && matchCount == 1) {
                     keptFreshNode = best.first
                     return ResolvedGroundedHandle(best.first, best.second, handle, ownedByCaller = true)
                 }
@@ -1556,26 +1583,34 @@ class SolOsAccessibilityService : AccessibilityService() {
             if (handle.pkg.isNotBlank() && curTopPkg.isNotBlank() && !curTopPkg.equals(handle.pkg, ignoreCase = true)) {
                 return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
             }
-            val maxAgeMs = if (handle.element.fromOcr) 15_000L else 20_000L
-            if (SystemClock.uptimeMillis() - handle.capturedAtMs > maxAgeMs) {
+            val age = SystemClock.uptimeMillis() - handle.capturedAtMs
+            if (age !in 0L..5000L || handle.boundsPx.isEmpty || handle.boundsPx.centerX() !in 0 until dw ||
+                handle.boundsPx.centerY() !in 0 until dh) {
                 return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
             }
-            if (handle.element.fromOcr) {
-                if (handle.activity.isNotBlank()) {
-                    val liveAct = foregroundActivityForDisplay(displayId)
-                    if (liveAct.isNotBlank() && !liveAct.equals(handle.activity, ignoreCase = true)) {
-                        return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
-                    }
-                }
-            } else if (handle.structuralHash.isNotBlank()) {
-                val liveHash = readActivityAndHierarchyHash(displayId, bypassCache = true).third
-                if (liveHash.isNotBlank() && liveHash != handle.structuralHash) {
-                    return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
-                }
+            val (_, liveAct, liveHash) = readActivityAndHierarchyHash(displayId, bypassCache = true)
+            if ((handle.activity.isNotBlank() && liveAct != handle.activity) ||
+                (handle.structuralHash.isNotBlank() && liveHash != handle.structuralHash)) {
+                return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
             }
             return ResolvedGroundedHandle(null, Rect(handle.boundsPx), handle, ownedByCaller = false)
         } finally {
             recycleNodesExcluding(allocated, keep = keptFreshNode)
+        }
+    }
+
+    /** Resolve without dispatching, so games cannot skip the same stale-window checks. */
+    internal fun liveGroundedCenter(displayId: Int, id: Int, expected: LiveElementHandle, point: Pair<Int,Int>? = null): Pair<Int, Int>? {
+        val resolved = resolveLiveGroundedHandle(displayId,id) ?: return null
+        try {
+            if (resolved.handle !== expected || resolved.liveRect.isEmpty || peekGroundedHandle(displayId,id) !== expected) return null
+            val (w,h) = displaySizeFor(displayId)
+            val visible = Rect(resolved.liveRect)
+            if (!visible.intersect(0,0,w,h)) return null
+            if (point != null && !visible.contains(point.first,point.second)) return null
+            return visible.centerX() to visible.centerY()
+        } finally {
+            if (resolved.ownedByCaller) resolved.node?.let { safeRecycleNode(it) }
         }
     }
 
@@ -1585,6 +1620,7 @@ class SolOsAccessibilityService : AccessibilityService() {
         id: Int,
         longPress: Boolean = false,
         preferEditable: Boolean = false,
+        expected: LiveElementHandle? = null,
     ): GroundedHandleClickAttempt? {
         val resolved = resolveLiveGroundedHandle(displayId, id) ?: return null
         val node = resolved.node
@@ -1592,7 +1628,8 @@ class SolOsAccessibilityService : AccessibilityService() {
         val handle = resolved.handle
         try {
             val label = "#$id ${handle.element.displayName.take(24)}".trim()
-            if (liveRect.isEmpty) {
+            if (liveRect.isEmpty || (expected != null && expected !== handle) ||
+                peekGroundedHandle(displayId,id) !== handle) {
                 return GroundedHandleClickAttempt(
                     dispatched = false,
                     method = "stale_handle_blocked",
@@ -3478,34 +3515,120 @@ class SolOsAccessibilityService : AccessibilityService() {
         return if (ok) "已通过无障碍双指缩放（中心 $cxNorm,$cyNorm · $dir）" else "双指缩放被系统取消"
     }
 
-    /** Zero-ADB concurrent multi-touch (up to 4 fingers) via native Accessibility GestureDescription. */
+    private val complexTouchLock = Mutex()
+
+    /** Timed multi-touch on an already authorized service. A failed phase is never replayed. */
     suspend fun performMultiTouchNorm(
         tracks: List<ai.sol.next.core.graph.MultiTouchTrack>,
         displayId: Int = Display.DEFAULT_DISPLAY,
     ): String {
-        if (tracks.isEmpty()) return "多指轨迹为空"
-        if (!canDispatchGestureOnDisplay(displayId)) {
-            return "多指并发触控失败：Android 10 不支持无障碍向副屏(#$displayId)派发手势"
-        }
-        val builder = newGestureBuilder(displayId) ?: return "多指并发触控失败：副屏(#$displayId)手势不可用"
-        val (w, h) = displaySizeFor(displayId)
-        var added = 0
-        for (t in tracks.take(4)) {
-            val sx = (t.x1.coerceIn(0, 999) * (w - 1) / 999f).coerceIn(1f, w - 1f)
-            val sy = (t.y1.coerceIn(0, 999) * (h - 1) / 999f).coerceIn(1f, h - 1f)
-            val ex = (t.x2.coerceIn(0, 999) * (w - 1) / 999f).coerceIn(1f, w - 1f)
-            val ey = (t.y2.coerceIn(0, 999) * (h - 1) / 999f).coerceIn(1f, h - 1f)
-            val start = t.startMs.coerceIn(0L, 4_000L)
-            val dur = (t.endMs - t.startMs).coerceIn(40L, 4_000L)
-            val path = Path().apply {
-                moveTo(sx, sy)
-                if (sx != ex || sy != ey) lineTo(ex, ey) else lineTo((sx + 0.5f).coerceAtMost(w - 1f), sy)
+        if (displayId < 0 || !canDispatchGestureOnDisplay(displayId) || instance !== this)
+            return "多指并发触控失败：无障碍服务或目标屏幕不可用"
+        if (!complexTouchLock.tryLock()) return "多指并发触控失败：已有手势正在执行"
+        try {
+            val size = displaySizeFor(displayId)
+            val plan = AccessibilityTouchPlan.build(tracks, size.first, size.second)
+            val display = getSystemService(android.hardware.display.DisplayManager::class.java)?.getDisplay(displayId)
+            val rotation = display?.rotation
+            val main = displayId == Display.DEFAULT_DISPLAY
+            val overlay = if (main) capsuleOverlay else null
+            val guard = if (main) touchGuardOverlay else null
+            val execute: suspend () -> Boolean = {
+                withContext(Dispatchers.Main.immediate) {
+                    runTimedGesture(plan,displayId) {
+                        instance === this@SolOsAccessibilityService && display?.isValid != false &&
+                            rotation == display?.rotation && size == displaySizeFor(displayId)
+                    }
+                }
             }
-            builder.addStroke(GestureDescription.StrokeDescription(path, start, dur))
-            added++
+            // Keep the existing pass-through windows stable across continuation boundaries.
+            val guarded: suspend () -> Boolean = {
+                if (guard != null) guard.passThroughForGesture(execute) else execute()
+            }
+            val ok = if (overlay != null) overlay.passThroughForGesture(guarded) else guarded()
+            if (!ok) return "多指并发触控被取消或派发失败，可能已执行部分轨迹，请重新核对画面"
+            val timing = if (plan.maxSkewMs > 8.0) " · 分段近似" else ""
+            return "已通过无障碍派发 ${tracks.size} 指触控（${plan.phases.size} 段$timing），请核对画面"
+        } catch (c: CancellationException) {
+            throw c
+        } catch (_: IllegalArgumentException) {
+            return "多指并发触控失败：需要 1 至 5 条坐标和时间有效的轨迹"
+        } catch (_: Exception) {
+            return "多指并发触控失败，请重新核对画面"
+        } finally {
+            complexTouchLock.unlock()
         }
-        val ok = if (added > 0) dispatchAsync(builder.build(), targetDisplayId = displayId) else false
-        return if (ok) "已通过无障碍执行 $added 指并发触控（免无线调试满血支持）" else "多指并发触控被系统取消"
+    }
+
+    private suspend fun runTimedGesture(
+        plan: AccessibilityTouchPlan.Plan, displayId: Int, stillCurrent: () -> Boolean,
+    ): Boolean {
+        data class Held(val stroke: GestureDescription.StrokeDescription, val end: AccessibilityTouchPlan.Pixel)
+        var held = emptyMap<Int,Held>()
+        val origin = SystemClock.uptimeMillis()
+        try {
+            for (phase in plan.phases) {
+                currentCoroutineContext().ensureActive()
+                if (!stillCurrent()) return false
+                val builder = newGestureBuilder(displayId) ?: return false
+                val next = linkedMapOf<Int,Held>()
+                val adjust = phase.correction(SystemClock.uptimeMillis()-origin)
+                for (part in phase.strokes) {
+                    val path = Path()
+                    val first = part.path.first()
+                    path.moveTo(first.x,first.y)
+                    for (i in 1 until part.path.size) {
+                        val point = part.path[i]
+                        if (point != part.path[i-1]) path.lineTo(point.x,point.y)
+                    }
+                    val delay = (part.start-phase.start-adjust).coerceAtLeast(0)
+                    val duration = part.end-phase.start-adjust-delay
+                    val stroke = if (part.fromPrevious) {
+                        val prior = held[part.finger] ?: return false
+                        if (prior.end != first) return false
+                        prior.stroke.continueStroke(path,delay,duration,part.continues)
+                    } else GestureDescription.StrokeDescription(path,delay,duration,part.continues)
+                    builder.addStroke(stroke)
+                    if (part.continues) next[part.finger] = Held(stroke,part.path.last())
+                }
+                val complete = withTimeoutOrNull(phase.end-phase.start+1200L) {
+                    awaitNativeGesture(builder.build(),onAccepted={held=next},onInterrupted={held=emptyMap()})
+                }
+                if (complete != true) return false
+            }
+            return held.isEmpty()
+        } finally {
+            // If interrupted between dispatches, end only our own unfinished stroke IDs in place.
+            // No new finger, tap, or retry is generated during cleanup.
+            if (held.isNotEmpty() && instance === this) withContext(NonCancellable) {
+                runCatching {
+                    val release = newGestureBuilder(displayId) ?: return@runCatching
+                    for (finger in held.values) {
+                        val path = Path().apply { moveTo(finger.end.x,finger.end.y) }
+                        release.addStroke(finger.stroke.continueStroke(path,0L,1L,false))
+                    }
+                    withTimeoutOrNull(300L) { awaitNativeGesture(release.build()) }
+                }
+            }
+        }
+    }
+
+    private suspend fun awaitNativeGesture(
+        desc:GestureDescription, onAccepted:()->Unit={}, onInterrupted:()->Unit={},
+    ):Boolean = suspendCancellableCoroutine { continuation ->
+        if (!continuation.isActive) return@suspendCancellableCoroutine
+        val accepted = dispatchGesture(desc,object: GestureResultCallback() {
+            override fun onCompleted(gestureDescription:GestureDescription?) {
+                if (continuation.isActive)continuation.resume(true)
+            }
+            override fun onCancelled(gestureDescription:GestureDescription?) {
+                if (continuation.isActive) {
+                    onInterrupted()
+                    continuation.resume(false)
+                }
+            }
+        },null)
+        if (accepted) onAccepted() else if (continuation.isActive)continuation.resume(false)
     }
 
     /** Bilingual candidate click on [displayId] (Zero-ADB HarmonyOS / HyperOS parity!). */
@@ -4025,6 +4148,12 @@ class SolOsAccessibilityService : AccessibilityService() {
 
             override suspend fun swipe(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long): String =
                 instance?.performSwipeNorm(x1, y1, x2, y2, durationMs) ?: "OS 驱动未连接"
+
+            override suspend fun multiTouch(tracks: List<ai.sol.next.core.graph.MultiTouchTrack>): String =
+                instance?.performMultiTouchNorm(tracks) ?: "多指并发触控需要无障碍服务"
+
+            override suspend fun pinch(cxNorm:Int,cyNorm:Int,scale:Float,durationMs:Long):String =
+                instance?.performPinchNorm(cxNorm,cyNorm,scale,durationMs) ?: "双指缩放需要无障碍服务"
 
             override suspend fun clickText(query: String): String =
                 instance?.performClickText(query) ?: "OS 驱动未连接"

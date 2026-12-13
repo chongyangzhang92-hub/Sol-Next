@@ -5,6 +5,9 @@
 
 package ai.sol.next.bg
 
+import ai.sol.next.canvas.SolPointerEvents
+import ai.sol.next.core.graph.MultiTouchPoint
+import ai.sol.next.core.graph.MultiTouchTrack
 import ai.sol.next.core.graph.ScreenSnapshot
 import ai.sol.next.kernel.SolNativeKernel
 import ai.sol.next.vision.SolVisionEngine
@@ -351,6 +354,7 @@ class SolVirtualDisplay(
     private val lastObservedGpuFrameCount = AtomicLong(0L)
     private val pendingQueuedFrames = AtomicInteger(0)
     private val multiTouchSeq = AtomicLong(0L)
+    private val pointerVisualSequence = AtomicLong(0L)
 
     @Volatile
     private var hostingActiveGame: Boolean = false
@@ -525,6 +529,7 @@ class SolVirtualDisplay(
 
     /** Clears any stale cached frame immediately so moved-out tasks or FLAG_SECURE windows never freeze ghost frames. */
     fun clearStaleFrame(newState: DisplayContentState = DisplayContentState.TASK_MOVED_OR_EMPTY) {
+        clearPointerVisual()
         handler.removeCallbacks(blackFrameAuditRunnable)
         synchronized(frameLock) {
             fullFrame?.takeIf { !it.isRecycled }?.recycle()
@@ -540,8 +545,13 @@ class SolVirtualDisplay(
         _lastPixelHash.set(0L)
         latestSignatureHex = ""
         signatureComputedEpoch = -1L
+        gpuTee?.invalidatePreviewFrame()
+        synchronized(previewRing) {
+            // Retire the slots without recycling bitmaps held by readers or Compose.
+            previewRing.clearReferencesOnly()
+            _liveFrames.value = null
+        }
         _displayState.value = newState
-        _liveFrames.value = null
         _frameSeq.value = _frameSeq.value + 1L
     }
 
@@ -563,6 +573,7 @@ class SolVirtualDisplay(
                 val prev = rotationTracker.cachedRotation()
                 val updated = resolveRotation(forceShellPoll = true)
                 if (updated != prev) {
+                    clearPointerVisual()
                     lastOrientationSwitchAtMs = SystemClock.uptimeMillis()
                     val geom = SolDisplayGeometry(bufferWidth, bufferHeight, updated)
                     val vp = geom.resolveRenderAndInputViewport(
@@ -1341,10 +1352,10 @@ class SolVirtualDisplay(
 
     /** Executes [block] with a leased immutable preview reference pinned in [previewRing] (zero Bitmap copy). */
     fun <T> withPinnedLivePreview(block: (Bitmap) -> T): T? {
-        if (destroyed) return null
+        if (destroyed || _displayState.value==DisplayContentState.SECURE_CONTENT) return null
         val bmp = previewRing.pinCurrentPublished() ?: return null
         return try {
-            block(bmp)
+            if (_liveFrames.value !== bmp) null else block(bmp)
         } finally {
             previewRing.unpin(bmp)
         }
@@ -1456,9 +1467,11 @@ class SolVirtualDisplay(
                     gpuTee?.setPreviewRotation(previewRotationFor(rot))
                 }
             }
-            if (preview != null && previewRing.markPublished(preview, nowMs)) {
-                _liveFrames.value = preview
-                _frameSeq.value = _frameSeq.value + 1L
+            if (preview != null) synchronized(previewRing) {
+                if (previewRing.markPublished(preview, nowMs)) {
+                    _liveFrames.value = preview
+                    _frameSeq.value = _frameSeq.value + 1L
+                }
             }
         }.onFailure {
             Log.w(TAG, "republishPreviewIfCached failed: ${it.javaClass.simpleName}: ${it.message}")
@@ -1817,8 +1830,8 @@ class SolVirtualDisplay(
                 }
                 if (publishFromRing) {
                     if (reflexMode) lastReflexPreviewPublishMs = nowMs
-                    if (previewRing.markPublished(preview, nowMs)) {
-                        _liveFrames.value = preview
+                    synchronized(previewRing) {
+                        if (previewRing.markPublished(preview, nowMs)) _liveFrames.value = preview
                     }
                 }
                 _frameSeq.value = _frameSeq.value + 1L
@@ -2044,8 +2057,7 @@ class SolVirtualDisplay(
             directSurfaceRef = surface
             directSurfaceWidth = safeW
             directSurfaceHeight = safeH
-            // _directGpuActive is toggled authoritatively via gpuTee.onPreviewStateChanged upon actual
-            // eglCreateWindowSurface success on glThread (prevents permanent black screen if EGL fails!).
+            // The GL thread publishes readiness only after the new surface accepts its first buffer.
             Log.i(TAG, "VirtualDisplay #$displayId queued 120Hz zero-copy EGL GPU Tee preview (${safeW}x${safeH})")
         } else {
             directSurfaceRef = null
@@ -2057,13 +2069,15 @@ class SolVirtualDisplay(
     }
 
     /** Updates the attached direct GPU preview viewport size without recreating the EGL window surface. */
-    fun resizeDirectSurface(width: Int, height: Int) {
+    fun resizeDirectSurface(width: Int, height: Int, expected: Surface? = null) {
         if (destroyed || width <= 0 || height <= 0) return
         synchronized(surfaceSwitchLock) {
+            val current=directSurfaceRef ?: return
+            if (expected!=null && current !== expected) return
             directSurfaceWidth = width
             directSurfaceHeight = height
+            gpuTee?.resizePreviewSurface(width, height, current)
         }
-        gpuTee?.resizePreviewSurface(width, height)
     }
 
     /**
@@ -2159,7 +2173,8 @@ class SolVirtualDisplay(
      * direct GPU preview is active, avoiding 10.37 MB full-resolution OOM spikes. Caller should recycle it.
      */
     fun latestPreviewBitmapCopy(): Bitmap? {
-        if (destroyed) return null
+        if (destroyed || _displayState.value in setOf(DisplayContentState.SECURE_CONTENT,DisplayContentState.TASK_MOVED_OR_EMPTY,
+                DisplayContentState.STANDBY_EMPTY,DisplayContentState.DISPLAY_POWER_OFF)) return null
         val pinnedCopy = withPinnedLivePreview { cur ->
             if (!cur.isRecycled && cur.width > 0 && cur.height > 0) {
                 try {
@@ -2340,6 +2355,97 @@ class SolVirtualDisplay(
         }
     }
 
+    private fun clearPointerVisual() {
+        pointerVisualSequence.incrementAndGet()
+        runCatching { SolPointerEvents.clear(displayId) }
+    }
+
+    /** Publish a visual hint at the actual dispatch boundary. Rendering never controls the input result. */
+    private inline fun dispatchPointer(visual: () -> Unit, inject: () -> Boolean): Boolean {
+        val sequence = pointerVisualSequence.incrementAndGet()
+        runCatching {
+            if (SolPointerEvents.visible && !destroyed && !removedBySystem.get() && !isSecureProtected) visual()
+        }
+        var accepted = false
+        try {
+            accepted = runCatching(inject).onFailure(::handleShellError).getOrDefault(false)
+            return accepted
+        } finally {
+            // A late failure from an earlier dispatch must not erase a newer gesture.
+            if (!accepted && pointerVisualSequence.compareAndSet(sequence, sequence + 1L)) {
+                runCatching { SolPointerEvents.clear(displayId) }
+            }
+        }
+    }
+
+    /** Inverse of normToPx, using the logical input region, not the preview or host window. */
+    private fun pointerNorm(pixel: Float, extent: Int): Int =
+        (pixel.toDouble() * 999.0 / (extent - 1).coerceAtLeast(1)).roundToInt().coerceIn(0, 999)
+
+    private fun dispatchTap(px: Int, py: Int, width: Int, height: Int): Boolean =
+        dispatchPointer({
+            // Match SolBgShellService's 14 ms MOVE + 14 ms UP. The visual tail is independent.
+            SolPointerEvents.tap(displayId, pointerNorm(px.toFloat(), width), pointerNorm(py.toFloat(), height), 28L)
+        }) { shell.injectTap(displayId, px, py) }
+
+    /** Preserve the exact submitted curve, including the anchor and settle phases of a drag. */
+    private fun dispatchStroke(
+        xs: IntArray, ys: IntArray, times: LongArray, width: Int, height: Int, hold: Boolean = false,
+    ): Boolean = dispatchPointer({
+        if (xs.isNotEmpty() && xs.size == ys.size && xs.size == times.size) {
+            val x = pointerNorm(xs.first().toFloat(), width)
+            val y = pointerNorm(ys.first().toFloat(), height)
+            when {
+                hold || xs.size == 1 -> SolPointerEvents.tap(displayId, x, y, times.last())
+                xs.size == 2 -> SolPointerEvents.swipe(displayId, x, y,
+                    pointerNorm(xs.last().toFloat(), width), pointerNorm(ys.last().toFloat(), height), times.last())
+                else -> {
+                    val points = ArrayList<MultiTouchPoint>(times.size)
+                    for (i in times.indices) {
+                        val point = MultiTouchPoint(pointerNorm(xs[i].toFloat(), width),
+                            pointerNorm(ys[i].toFloat(), height), times[i])
+                        when {
+                            points.isEmpty() || point.atMs > points.last().atMs -> points += point
+                            point.atMs == points.last().atMs && point.atMs > 0L -> points[points.lastIndex] = point
+                        }
+                    }
+                    val last = points.last()
+                    SolPointerEvents.show(displayId, listOf(MultiTouchTrack(x, y, last.x, last.y,
+                        points.first().atMs, last.atMs, points)))
+                }
+            }
+        }
+    }) { shell.injectStroke(displayId, xs, ys, times) }
+
+    /** Mirrors the existing shell pinch's diagonal axis, span limits and minimum-jerk timestamps. */
+    private fun showPinch(
+        cx: Int, cy: Int, startHalf: Int, endHalf: Int, duration: Long, width: Int, height: Int,
+    ) {
+        val steps = (duration / 16L).toInt().coerceIn(8, 36)
+        val from = startHalf.coerceIn(24, 900).toFloat()
+        val to = endHalf.coerceIn(24, 900).toFloat()
+        val paths = List(2) { index ->
+            val sign = if (index == 0) -1f else 1f
+            fun at(span: Float, ms: Long) = MultiTouchPoint(
+                pointerNorm((cx + sign * .72f * span).coerceAtLeast(2f), width),
+                pointerNorm((cy + sign * .69f * span).coerceAtLeast(2f), height), ms)
+            val points = buildList {
+                if (index == 0) add(at(from, 0L))
+                add(at(from, 12L))
+                for (i in 1..steps) {
+                    val u = i.toFloat() / steps
+                    val smooth = u * u * u * (10f + u * (-15f + 6f * u))
+                    add(at(from + (to - from) * smooth, 12L + (duration * u).toLong()))
+                }
+                add(at(to, duration + if (index == 0) 46L else 36L))
+            }
+            val first = points.first()
+            val last = points.last()
+            MultiTouchTrack(first.x, first.y, last.x, last.y, first.atMs, last.atMs, points)
+        }
+        SolPointerEvents.show(displayId, paths)
+    }
+
     /** Multi-touch 2-finger pinch/zoom centered at normalized `(cxNorm, cyNorm)` with `scale` (>1 zoom-in, <1 zoom-out). */
     fun injectPinchNorm(cxNorm: Int, cyNorm: Int, scale: Float, durationMs: Long = 320L): Boolean {
         if (destroyed) return false
@@ -2358,9 +2464,10 @@ class SolVirtualDisplay(
             val s1 = (s0 * clampedScale).roundToInt().coerceIn((minDim * 0.08f).roundToInt(), s0 - 36)
             s0 to s1
         }
-        return runCatching {
-            shell.injectPinch(displayId, cx, cy, startHalf, endHalf, durationMs.coerceIn(140L, 2_500L))
-        }.onFailure(::handleShellError).getOrDefault(false)
+        val duration = durationMs.coerceIn(140L, 2_500L)
+        return dispatchPointer({ showPinch(cx, cy, startHalf, endHalf, duration, vp.inputWidth, vp.inputHeight) }) {
+            shell.injectPinch(displayId, cx, cy, startHalf, endHalf, duration)
+        }
     }
 
     /** Atomically clears focused input text (`Ctrl+A` + `DEL`) on this VirtualDisplay. */
@@ -2381,33 +2488,48 @@ class SolVirtualDisplay(
         val endMs: Long = 350L,
     )
 
-    /**
-     * Real-Time 60Hz Multi-Touch Concurrent Control (up to 4 simultaneous fingers: e.g. left joystick
-     * hold-move + right camera pan + simultaneous jump/action taps!).
-     */
+    /** Existing endpoint-only callers retain their original ABI. Never truncate the fifth pointer. */
     fun injectMultiTouchNorm(tracks: List<TouchTrackNorm>): Boolean {
-        if (destroyed || tracks.isEmpty()) return false
-        notifyActivityInteraction()
-        val vp = currentViewport()
-        val clamped = tracks.take(4)
-        val flat = IntArray(clamped.size * 6)
-        var maxEnd = 32L
-        for (i in clamped.indices) {
-            val tr = clamped[i]
-            val b = i * 6
-            flat[b] = normToPx(tr.x1, vp.inputWidth)
-            flat[b + 1] = normToPx(tr.y1, vp.inputHeight)
-            flat[b + 2] = normToPx(tr.x2, vp.inputWidth)
-            flat[b + 3] = normToPx(tr.y2, vp.inputHeight)
-            val s = tr.startMs.coerceIn(0L, 4_500L)
-            val e = tr.endMs.coerceIn(s + 16L, 5_000L)
-            flat[b + 4] = s.toInt()
-            flat[b + 5] = e.toInt()
-            if (e > maxEnd) maxEnd = e
+        if (tracks.size !in 1..5) return false
+        return injectTimedMultiTouchNorm(tracks.map { t ->
+            val start = t.startMs.coerceIn(0L, 4500L)
+            MultiTouchTrack(t.x1.coerceIn(0,999), t.y1.coerceIn(0,999),
+                t.x2.coerceIn(0,999), t.y2.coerceIn(0,999), start, t.endMs.coerceIn(start + 1L, 5000L))
+        })
+    }
+
+    private val timedInputAvailable by lazy {
+        // The previous helper rejects all arrays shorter than six before injecting any event.
+        runCatching { shell.injectMultiTouch(displayId, intArrayOf(SolTouchTimeline.MAGIC), 0L) }.getOrDefault(false)
+    }
+
+    /** Synchronous shell receipt. Only a real completed sequence (all UPs accepted) returns true. */
+    fun injectTimedMultiTouchNorm(tracks: List<MultiTouchTrack>): Boolean {
+        if (destroyed || removedBySystem.get() || isSecureProtected || tracks.size !in 1..5) return false
+        val vp = currentViewport(forceShellPoll = true)
+        if (vp.inputWidth < 2 || vp.inputHeight < 2) return false
+        val paths = tracks.map { track ->
+            if (track.points.size > 510) return false
+            SolTouchTimeline.Path(track.timedPoints().map { point ->
+                if (point.x !in 0..999 || point.y !in 0..999) return false
+                SolTouchTimeline.Point(
+                    (point.x.toDouble() * (vp.inputWidth - 1) / 999.0).toFloat(),
+                    (point.y.toDouble() * (vp.inputHeight - 1) / 999.0).toFloat(), point.atMs)
+            })
         }
-        return runCatching { shell.injectMultiTouch(displayId, flat, maxEnd) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        val encoded = SolTouchTimeline.encode(SolTouchTimeline.Plan(vp.rotation, paths)) ?: return false
+        val packet = if (timedInputAvailable) encoded else {
+            if (tracks.size > 4 || tracks.any { it.points.isNotEmpty() }) return false
+            tracks.flatMap { t -> listOf(normToPx(t.x1, vp.inputWidth), normToPx(t.y1, vp.inputHeight),
+                normToPx(t.x2, vp.inputWidth), normToPx(t.y2, vp.inputHeight),
+                t.startMs.toInt(), t.endMs.toInt()) }.toIntArray()
+        }
+        if (destroyed || removedBySystem.get() || isSecureProtected || liveInputViewport() != vp) return false
+        notifyActivityInteraction()
+        return dispatchPointer({ SolPointerEvents.show(displayId, tracks) }) {
+            shell.injectMultiTouch(displayId, packet, paths.maxOf { it.end }) &&
+                !destroyed && !removedBySystem.get() && liveInputViewport() == vp
+        }
     }
 
     /** Starts the persistent 60Hz Live-Pointer Servo ("see-while-acting" zero-lift dual-thumb engine). */
@@ -2630,9 +2752,7 @@ class SolVirtualDisplay(
         val vp = currentViewport()
         val safeX = px.coerceIn(0, (vp.inputWidth - 1).coerceAtLeast(0))
         val safeY = py.coerceIn(0, (vp.inputHeight - 1).coerceAtLeast(0))
-        return runCatching { shell.injectTap(displayId, safeX, safeY) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchTap(safeX, safeY, vp.inputWidth, vp.inputHeight)
     }
 
     /** Direct sub-pixel fraction tap (`0f..1f`) without intermediate `0..999` quantization. */
@@ -2642,9 +2762,7 @@ class SolVirtualDisplay(
         val vp = currentViewport()
         val px = fracToPx(xFrac, vp.inputWidth)
         val py = fracToPx(yFrac, vp.inputHeight)
-        return runCatching { shell.injectTap(displayId, px, py) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchTap(px, py, vp.inputWidth, vp.inputHeight)
     }
 
     fun injectTapNorm(xNorm: Int, yNorm: Int): Boolean {
@@ -2653,9 +2771,7 @@ class SolVirtualDisplay(
         val vp = currentViewport()
         val px = normToPx(xNorm, vp.inputWidth)
         val py = normToPx(yNorm, vp.inputHeight)
-        return runCatching { shell.injectTap(displayId, px, py) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchTap(px, py, vp.inputWidth, vp.inputHeight)
     }
 
     /** Direct sub-pixel fraction swipe (`0f..1f`) without intermediate `0..999` quantization. */
@@ -2727,9 +2843,7 @@ class SolVirtualDisplay(
             }
             times[i] = ((dur * i) / (points - 1).coerceAtLeast(1))
         }
-        return runCatching { shell.injectStroke(displayId, xs, ys, times) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchStroke(xs, ys, times, logicalW, logicalH)
     }
 
     /**
@@ -2824,9 +2938,7 @@ class SolVirtualDisplay(
             times[outIdx] = (moveEndTime + (settle * s) / settleSteps).coerceAtLeast(times[outIdx - 1] + 1L)
             outIdx++
         }
-        return runCatching { shell.injectStroke(displayId, xs, ys, times) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchStroke(xs, ys, times, inputW, inputH)
     }
 
     /**
@@ -2875,9 +2987,7 @@ class SolVirtualDisplay(
             ys[idx] = rimY
             times[idx] = pushMs + (holdSpanMs * j) / holdSteps
         }
-        return runCatching { shell.injectStroke(displayId, xs, ys, times) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchStroke(xs, ys, times, inputW, inputH)
     }
 
     /** Hardware-accurate stationary long-press (`80ms..5000ms`, supporting short game charge holds & Jump-Jump!). */
@@ -2896,9 +3006,7 @@ class SolVirtualDisplay(
             val xs = IntArray(segs + 1) { safeXInt }
             val ys = IntArray(segs + 1) { safeYInt }
             val ts = LongArray(segs + 1) { k -> (clampedDur * k) / segs }
-            return runCatching { shell.injectStroke(displayId, xs, ys, ts) }
-                .onFailure(::handleShellError)
-                .getOrDefault(false)
+            return dispatchStroke(xs, ys, ts, inputW, inputH, hold = true)
         }
         val traj = SolNativeKernel.generatePrecisionLongPress(
             x = safeXInt.toFloat(),
@@ -2907,9 +3015,7 @@ class SolVirtualDisplay(
             maxY = (inputH - 1).toFloat(),
             durationMs = clampedDur,
         )
-        return runCatching { shell.injectStroke(displayId, traj.xs, traj.ys, traj.timesMs) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchStroke(traj.xs, traj.ys, traj.timesMs, inputW, inputH, hold = true)
     }
 
     fun injectLongPressFraction(xFrac: Float, yFrac: Float, durationMs: Long = 750L): Boolean {
@@ -2957,9 +3063,7 @@ class SolVirtualDisplay(
             moveMs = moveMs,
             settleMs = settleMs,
         )
-        return runCatching { shell.injectStroke(displayId, traj.xs, traj.ys, traj.timesMs) }
-            .onFailure(::handleShellError)
-            .getOrDefault(false)
+        return dispatchStroke(traj.xs, traj.ys, traj.timesMs, inputW, inputH)
     }
 
     fun injectDragFraction(
@@ -3148,6 +3252,7 @@ class SolVirtualDisplay(
             true
         }
         if (!shouldDestroy) return
+        clearPointerVisual()
         // Drain any pending images from ImageReader on handler thread FIRST (while shuttingDownForTeeRelease
         // keeps a drain-and-discard listener active) so glThread cannot deadlock inside
         // eglSwapBuffers(aiEglSurface) waiting for a free BufferQueue slot during gpuTee.release()!

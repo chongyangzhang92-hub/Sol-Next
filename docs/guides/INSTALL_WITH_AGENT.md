@@ -8,7 +8,7 @@
 
 ---
 
-## 给 AI Agent 的确定性执行步骤（零交互 · 零幻觉）
+## 安装前检查与验证步骤
 
 1. **编译零依赖 Rust 2024 CLI 并检查设备状态**
    ```bash
@@ -21,8 +21,8 @@
    ```bash
    ./target/release/sol-cli install --verify-sha256 --grant-permissions --json
    ```
-   - `v0.3.5` ARM64 SHA-256 为 `2c662509bc6bc4a3ef7f6f5898933c018a8000356f14aad79b55582653dc945c`，文件 `Sol-Next-v0.3.5-arm64.apk`，`200,420,734` bytes。
-   - `v0.3.5` Universal SHA-256 为 `e31e71e60cd2aedbf47be9aa463671c784babbb6bc4f8936d8317c2a21aacbb4`，文件 `Sol-Next-v0.3.5-universal.apk`，`352,284,821` bytes。
+   - `v0.3.6` ARM64 SHA-256 为 `48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2`，文件 `Sol-Next-v0.3.6-arm64.apk`，`200,420,734` bytes。
+   - `v0.3.6` Universal SHA-256 为 `6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91`，文件 `Sol-Next-v0.3.6-universal.apk`，`352,284,821` bytes。
    - Android 13 及以上签名证书的 SHA-256 为 `0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4`。
    - Android 10 至 12L 签名证书的 SHA-256 为 `d7a6fed0ff42843a20329944f2b1741060048610546df6cf2ad8179cfe335478`。
    - 安装包名：`ai.sol.next`（公开版不含任何内置 API 密钥、零广告、零追踪）

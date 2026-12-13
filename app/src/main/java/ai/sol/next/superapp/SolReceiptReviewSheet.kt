@@ -127,7 +127,7 @@ import java.io.File
                         }
                         val calendarReport=if(calendarSource!=null && calendarZone!=null)ReceiptCalendar.report(snapshot,checkNotNull(calendarSource),checkNotNull(calendarZone),language) else calendarEvidence.ifBlank {tr("日历尚未读取，未核对票据与日程的关系。","Calendar not read; receipt-to-event relation was not checked.","Календарь не прочитан. Связь расходов с событиями не проверена.")}
                         val timestamp=java.time.Instant.now().toString()
-                        val output=withContext(Dispatchers.IO) {
+                        val output=withContext(ai.sol.next.os.SolWorkQueues.documentIo) {
                             check(current())
                             val a=app.fileAssistant.saveBytes("docs","票据报销","csv",csv.toByteArray(),"text/csv","用户逐行确认 · $timestamp",false)
                             val b=app.fileAssistant.saveBytes("docs","票据核对与来源","txt",("$timestamp\nCSV ${a.name}\n\n$audit\n\n$calendarReport\n\n"+ReceiptReview.evidence(snapshot)).toByteArray(),"text/plain","本机 OCR 候选与人工修订 · $timestamp",false)
@@ -147,7 +147,7 @@ import java.io.File
 }
 
 internal object ReceiptLocalOcr {
-    suspend fun read(app:SolNextApp,entry:SolFileAssistantManager.SolFileEntry,maxPages:Int):List<ReceiptReview.Row> = withContext(Dispatchers.IO) {
+    suspend fun read(app:SolNextApp,entry:SolFileAssistantManager.SolFileEntry,maxPages:Int):List<ReceiptReview.Row> = withContext(ai.sol.next.os.SolWorkQueues.documentIo) {
         val file=File(entry.filePath)
         val root=File(app.filesDir,"sol_files").canonicalPath+File.separator
         require(file.canonicalPath.startsWith(root) && file.length()<=20*1024*1024)

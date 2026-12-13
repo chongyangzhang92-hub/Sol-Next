@@ -88,15 +88,6 @@ fun SolSuperHubSheet(
     var clipSuggestion by remember { mutableStateOf<SolSuperHubEngine.ClipboardSuggestion?>(null) }
 
     val directHits = tokenStats.zeroTokenHits + tokenStats.cacheHits
-    val savedEffortLabel = remember(tokenStats.estimatedTokensSaved) {
-        val saved = tokenStats.estimatedTokensSaved
-        when {
-            saved >= 10_000L -> String.format(Locale.US, "%.1f万字", saved / 10_000.0)
-            saved > 0L -> "${saved} 字"
-            else -> "已就绪"
-        }
-    }
-
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -641,7 +632,7 @@ fun SolSuperHubSheet(
                                 HubStat("智能直达次数", "$directHits", palette.blue, palette.ink2)
                                 HubStat("本地秒算", "${tokenStats.zeroTokenHits}", palette.green, palette.ink2)
                                 HubStat("智能缓存", "${tokenStats.cacheHits}", palette.ink, palette.ink2)
-                                HubStat("已优化算力", savedEffortLabel, palette.green, palette.ink2)
+                                HubStat("精简次数", tokenStats.compactionsRun.toString(), palette.green, palette.ink2)
                             }
                         }
                     }

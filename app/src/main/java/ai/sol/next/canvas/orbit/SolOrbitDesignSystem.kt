@@ -5,6 +5,10 @@
 
 package ai.sol.next.canvas.orbit
 
+import ai.sol.next.canvas.LocalPhotoDraft
+import ai.sol.next.canvas.LocalScreenAttachment
+import ai.sol.next.canvas.ComposerPhotoStrip
+
 import ai.sol.next.canvas.v8.SolOrbitLogoMark
 import ai.sol.next.canvas.v8.SolVirtualScreenStatus
 import ai.sol.next.canvas.v8.dawnPressable
@@ -953,10 +957,10 @@ internal fun OrbitTopBar(
 
 /** Flat mode tabs share one baseline with the active display and the screen wall. */
 @Composable
-internal fun OrbitModeSwitcherPills(
+internal fun OrbitConversationTools(
     palette: OrbitPalette,
-    mode: SolOrbitMode,
-    onSelectMode: (SolOrbitMode) -> Unit,
+    onWorkspace: () -> Unit,
+    onProgress: () -> Unit,
     virtualScreen: SolVirtualScreenStatus? = null,
     isTaskRunning: Boolean = false,
     onOpenVirtualScreen: (() -> Unit)? = null,
@@ -964,27 +968,24 @@ internal fun OrbitModeSwitcherPills(
     onOpenMultiVirtualScreen: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val activeLang = ai.sol.next.i18n.LocalSolLanguage.current
-    val globalCopy = remember(activeLang) { ai.sol.next.i18n.SolGlobalEqualityCopy.forLanguage(activeLang) }
     BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         val width = maxWidth
         val density = LocalDensity.current.fontScale
-        val showStatus = mode == SolOrbitMode.TASK && virtualScreen != null && onOpenVirtualScreen != null
+        val showStatus = virtualScreen != null && onOpenVirtualScreen != null
         val allowLabels = maxWidth >= (if (showStatus) 442.dp else 316.dp) * density.coerceAtLeast(1f)
         val statusLimit = if (showStatus && width >= 352.dp && density <= 1.15f) width * .26f else 44.dp
         val reserve = (if (showStatus) statusLimit else 0.dp) +
             (if (onOpenMultiVirtualScreen == null) 0.dp else if (allowLabels) 122.dp else 58.dp)
-        val tabLimit = ((width - reserve - 8.dp) / 2f).coerceIn(48.dp, 160.dp)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(Modifier.selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
-                OrbitModeTab(palette, globalCopy.modeChat, mode == SolOrbitMode.CHAT, tabLimit,
-                    { onSelectMode(SolOrbitMode.CHAT) }, "orbit-mode-chat")
-                Spacer(Modifier.width(6.dp))
-                OrbitModeTab(palette, globalCopy.modeTask, mode == SolOrbitMode.TASK, tabLimit,
-                    { onSelectMode(SolOrbitMode.TASK) }, "orbit-mode-task")
+        val labelLimit = (width-reserve-6.dp).coerceIn(48.dp,212.dp)
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            val label=if(isTaskRunning)dockText("查看进度","Progress","Ход задачи") else dockText("工作区","Workspace","Рабочая область")
+            Row(Modifier.widthIn(min=48.dp,max=labelLimit).heightIn(min=44.dp)
+                .testTag("orbit-conversation-tools")
+                .dawnPressable(onClick=if(isTaskRunning)onProgress else onWorkspace,label=label)
+                .padding(horizontal=5.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+                OrbitIcon(if(isTaskRunning)OrbitIconKind.CLOCK else OrbitIconKind.GRID_LIBRARY,palette.blue,19.dp)
+                if(labelLimit>78.dp)Text(label,color=palette.blue,fontSize=14.sp,fontWeight=FontWeight.Medium,
+                    maxLines=1,overflow=TextOverflow.Ellipsis)
             }
             Spacer(Modifier.weight(1f))
             if (showStatus) {
@@ -1045,41 +1046,6 @@ internal fun OrbitModeSwitcherPills(
     }
 }
 
-@Composable
-private fun OrbitModeTab(
-    palette: OrbitPalette,
-    label: String,
-    selected: Boolean,
-    limit: Dp,
-    onClick: () -> Unit,
-    tag: String,
-) {
-    val duration = if (ai.sol.next.ui.theme.SolTheme.reduceMotion) 0 else 190
-    val tint by animateColorAsState(
-        if (selected) palette.blue else palette.ink2, tween(duration), label = "modeInk",
-    )
-    val indicator by animateFloatAsState(
-        if (selected) 1f else 0f, tween(duration), label = "modeRule",
-    )
-    Box(
-        Modifier.widthIn(min = 48.dp, max = limit.coerceAtLeast(48.dp)).heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(9.dp)).selectable(selected, role = Role.Tab, onClick = onClick)
-            .testTag(tag).padding(horizontal = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label, color = tint, fontSize = 15.sp, lineHeight = 20.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
-        )
-        Box(
-            Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp)
-                .size(width = 24.dp * indicator, height = 2.5.dp)
-                .clip(CircleShape).background(palette.blue.copy(alpha = indicator)),
-        )
-    }
-}
-
 /**
  * Sol Next `+` Material 3 `ModalBottomSheet` for attachments and quick OS capabilities.
  */
@@ -1091,6 +1057,8 @@ internal fun OrbitPlusToolsBottomSheet(
     notificationReadoutEnabled: Boolean,
     onDismiss: () -> Unit,
     onPickPhoto: () -> Unit = {},
+    onCircleSearch: () -> Unit = {},
+    onAssist: () -> Unit = {},
     onPickFile: () -> Unit = {},
     onOpenVirtualScreen: () -> Unit,
     onToggleLiveVoice: () -> Unit,
@@ -1137,6 +1105,8 @@ internal fun OrbitPlusToolsBottomSheet(
         )
         val sections = listOf(
             dockText("工作与资料","Work and files","Работа и файлы") to listOf(
+                OrbitSheetAction(OrbitIconKind.BRAIN, dockText("个人助理","Personal assistant","Помощник"),onAssist),
+                OrbitSheetAction(OrbitIconKind.SEARCH, dockText("即圈即搜","Circle to search","Обвести и найти"), onCircleSearch),
                 OrbitSheetAction(OrbitIconKind.SEARCH, dockText("深度研究","Deep research","Исследования"), onOpenFrontierHub),
                 OrbitSheetAction(OrbitIconKind.GRID_LIBRARY, dockText("报告与文档库","Reports and files","Отчёты и файлы"), onOpenReportArchive),
                 OrbitSheetAction(OrbitIconKind.FILE, dockText("Sol 办公套件","Sol Office","Офис Sol"), onOpenOfficeWps),
@@ -1461,7 +1431,9 @@ internal fun OrbitBottomComposer(
     // Native Android EditText (`EditableInputConnection`) inside AndroidView:
     // Eliminates Compose 1.7 `BasicTextField(TextFieldState)` / `StatelessInputConnection` composing deadlocks
     // on Doubao IME (豆包输入法), Sogou, WeType, Baidu, iFlytek, Samsung Honeyboard, Gboard, Trime & Fcitx5!
-    var draftText by remember { mutableStateOf("") }
+    val photoDraft=LocalPhotoDraft.current
+    val removeScreen=LocalScreenAttachment.current
+    var draftText by remember(photoDraft) { mutableStateOf(photoDraft?.text.orEmpty()) }
     var draftCursor by remember { mutableStateOf(0) }
     var editTextRef by remember { mutableStateOf<android.widget.EditText?>(null) }
     val hasText = draftText.isNotBlank()
@@ -1470,8 +1442,10 @@ internal fun OrbitBottomComposer(
 
     val currentOnSendText by rememberUpdatedState(onSendText)
     val currentHasAttachment by rememberUpdatedState(hasAttachment)
+    val blocked by rememberUpdatedState(attachedImageBusy || (removeScreen!=null && attachedImage!=null))
 
     fun dispatchSend() {
+        if(blocked || (photoDraft?.busy ?: 0)>0) return
         val liveRaw = editTextRef?.text?.toString() ?: draftText
         val clean = liveRaw.trim()
         if (clean.isNotEmpty() || currentHasAttachment) {
@@ -1485,6 +1459,12 @@ internal fun OrbitBottomComposer(
     }
 
     val currentDispatchSend by rememberUpdatedState(::dispatchSend)
+    LaunchedEffect(photoDraft?.restoreText,editTextRef,photoDraft) {
+        val restore=photoDraft?.restoreText ?: return@LaunchedEffect
+        val editor=editTextRef ?: return@LaunchedEffect
+        if(editor.text.isNullOrEmpty() && restore.isNotBlank()){editor.setText(restore);editor.setSelection(editor.text.length)}
+        photoDraft.restoreText=null
+    }
 
     val pendingPrefill by SolComposerPrefillBus.pending.collectAsState()
     LaunchedEffect(pendingPrefill, editTextRef) {
@@ -1525,6 +1505,41 @@ internal fun OrbitBottomComposer(
             .keepsKeyboard(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if(!hasAttachment && draftText.startsWith("/") && draftText.length<30 && draftText.none{it.isWhitespace()}) {
+            val options=listOf(
+                "/plan" to dockText("规划","Plan","План"),
+                "/resume" to dockText("继续会话","Resume","Продолжить"),
+                "/steps" to dockText("步骤","Steps","Шаги"),
+                "/review" to dockText("审阅变更","Review","Изменения"),
+                "/assist" to dockText("个人助理","Personal assistant","Помощник"),
+                "/brief" to dockText("今日简报","Daily brief","Сводка дня"),
+                "/circle" to dockText("即圈即搜","Circle search","Поиск по фото"),
+                "/screens" to dockText("虚拟屏","Screens","Экраны"),
+                "/skills" to dockText("技能","Skills","Навыки"),
+                "/plugins" to dockText("插件","Plugins","Плагины"),
+                "/projects" to dockText("项目","Projects","Проекты"),
+                "/results" to dockText("成果","Results","Результаты"),
+                "/status" to dockText("进度","Progress","Ход задачи"),
+                "/followups" to dockText("跟进","Follow-ups","Ожидание"),
+                "/memory" to dockText("记忆","Memory","Память"),
+                "/automate" to dockText("自动化","Automations","Автоматизация"),
+                "/duty" to dockText("值守","Inbox","Дежурство"),
+            ).filter{it.first.startsWith(draftText,true)}
+            if(options.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("sol-quick-commands"),
+                horizontalArrangement=Arrangement.spacedBy(7.dp)){
+                options.forEach{(command,label)->
+                    Surface(onClick={
+                        editTextRef?.let { SolImeFocusHelper.clearEditTextSafely(it) }
+                        draftText="";draftCursor=0;currentOnSendText(command)
+                    },shape=RoundedCornerShape(14.dp),color=palette.blueContainer) {
+                        Column(Modifier.padding(horizontal=14.dp,vertical=7.dp)){
+                            Text(label,fontSize=13.sp,color=palette.ink,fontWeight=FontWeight.Medium)
+                            Text(command,fontSize=11.sp,color=palette.blue)
+                        }
+                    }
+                }
+            }
+        }
         // Isolated leaf composable for `@` / `＠` quick-mention strip -> zero parent recomposition while typing!
         if (agents.isNotEmpty()) {
             ComposerMentionStrip(
@@ -1551,6 +1566,12 @@ internal fun OrbitBottomComposer(
             )
         }
 
+        if(removeScreen!=null && attachedImage!=null) {
+            androidx.compose.material3.TextButton(onClick=removeScreen) {
+                Text(dockText("移除待处理截屏后发送所选图片","Remove the pending screenshot to send photos","Удалите ожидающий снимок, чтобы отправить фото"))
+            }
+        }
+        if(!photoDraft?.warning.isNullOrBlank()) Text(photoDraft?.warning.orEmpty(),color=palette.amber,fontSize=13.sp)
         // Inline attachment preview strip (photos & imported documents right above the composer)
         if (attachedImgBitmap != null || attachedImageBusy || !attachedFileName.isNullOrBlank()) {
             Row(
@@ -1561,7 +1582,9 @@ internal fun OrbitBottomComposer(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (attachedImgBitmap != null) {
+                if (photoDraft!=null && photoDraft.images.isNotEmpty()) {
+                    ComposerPhotoStrip(photoDraft)
+                } else if (attachedImgBitmap != null) {
                     val imgPreviewDesc = solTr("已选图片预览", "Selected image preview")
                     val removeImgDesc = solTr("移除已选图片", "Remove selected image")
                     Box(modifier = Modifier.size(64.dp)) {
@@ -1588,7 +1611,8 @@ internal fun OrbitBottomComposer(
                             OrbitIcon(OrbitIconKind.CLOSE, Color(0xFFFFFFFF), 11.dp)
                         }
                     }
-                } else if (attachedImageBusy) {
+                }
+                if (attachedImageBusy) {
                     Surface(
                         shape = RoundedCornerShape(14.dp),
                         color = palette.surface,
@@ -1707,6 +1731,7 @@ internal fun OrbitBottomComposer(
                         .padding(horizontal = 2.dp, vertical = 4.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
+                    androidx.compose.runtime.key(photoDraft) {
                     AndroidView(
                         factory = { ctx ->
                             object : android.widget.EditText(ctx) {
@@ -1757,6 +1782,7 @@ internal fun OrbitBottomComposer(
                                     override fun afterTextChanged(s: android.text.Editable?) {
                                         // Pure read-only mirror (NEVER mutates Editable during IME composition!)
                                         val txt = s?.toString().orEmpty()
+                                        photoDraft?.text=txt
                                         if (draftText != txt) draftText = txt
                                         draftCursor = selectionEnd.coerceAtLeast(0)
                                     }
@@ -1803,6 +1829,7 @@ internal fun OrbitBottomComposer(
                                         )
                                     }
                                 }
+                                if(draftText.isNotEmpty()) { setText(draftText);setSelection(text.length) }
                                 editTextRef = this
                             }
                         },
@@ -1820,6 +1847,7 @@ internal fun OrbitBottomComposer(
                             .fillMaxWidth()
                             .testTag("orbit-composer-input"),
                     )
+                    }
                 }
 
                 val voiceLabel = dockText("实时语音", "Live voice", "Голосовой режим")

@@ -25,7 +25,19 @@ object SolSceneVerifier {
     private class Encoder(context:Context) {
         val names=context.assets.open("concepts.txt").bufferedReader().use { it.readLines() }
         val vectors=FloatArray(names.size*512)
-        val env=OrtEnvironment.getEnvironment()
+        val env=OrtEnvironment.getEnvironment().also { env -> env.setTelemetry(false) }
+        // Serialized by unit. Reuse scratch storage and compare the exact input to the encoder.
+        val input = Bitmap.createBitmap(SIZE,SIZE,Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(input)
+        val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+        val rgba = ByteBuffer.allocate(AREA*4).order(ByteOrder.nativeOrder())
+        val pixels = IntArray(AREA)
+        val normalized = FloatArray(AREA*3)
+        val vector = FloatArray(512)
+        val sha = java.security.MessageDigest.getInstance("SHA-256")
+        var lastDigest:ByteArray?=null
+        var lastMatch:Match?=null
+        var validThrough=0L
         val session:OrtSession
         init {
             val data=context.assets.open("concepts.f32").use {it.readBytes()}
@@ -34,6 +46,8 @@ object SolSceneVerifier {
             session=OrtSession.SessionOptions().use { options->
                 options.setIntraOpNumThreads(2)
                 options.setInterOpNumThreads(1)
+                options.addConfigEntry("session.intra_op.allow_spinning","0")
+                options.addConfigEntry("session.inter_op.allow_spinning","0")
                 options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
                 context.assets.open("tinyclip.onnx").use {env.createSession(it.readBytes(),options)}
             }
@@ -43,7 +57,7 @@ object SolSceneVerifier {
     data class Match(val concept:String,val similarity:Float,val margin:Float)
 
     /** No backlog when calls overlap. A result can only be consumed by the request for its own bitmap. */
-    suspend fun observe(context:Context,source:Bitmap):Match?=withContext(Dispatchers.Default) {
+    suspend fun observe(context:Context,source:Bitmap):Match?=withContext(ai.sol.next.os.SolWorkQueues.sceneAnalysis) {
         if(source.isRecycled || source.width<64 || source.height<64 || !unit.tryLock())return@withContext null
         try {
             val e=encoder ?: Encoder(context.applicationContext).also { encoder=it }
@@ -51,13 +65,19 @@ object SolSceneVerifier {
             val edge=minOf(source.width,source.height)
             val x=(source.width-edge)/2
             val y=(source.height-edge)/2
-            val scaled=Bitmap.createBitmap(SIZE,SIZE,Bitmap.Config.ARGB_8888)
-            val pixels=IntArray(AREA)
-            try {
-                Canvas(scaled).drawBitmap(source,Rect(x,y,x+edge,y+edge),Rect(0,0,SIZE,SIZE),Paint(Paint.FILTER_BITMAP_FLAG))
-                scaled.getPixels(pixels,0,SIZE,0,0,SIZE,SIZE)
-            } finally {scaled.recycle()}
-            val dest=FloatArray(AREA*3)
+            val pixels=e.pixels
+            e.input.eraseColor(android.graphics.Color.TRANSPARENT)
+            e.canvas.drawBitmap(source,Rect(x,y,x+edge,y+edge),Rect(0,0,SIZE,SIZE),e.paint)
+            e.input.getPixels(pixels,0,SIZE,0,0,SIZE,SIZE)
+            e.rgba.clear()
+            e.rgba.asIntBuffer().put(pixels)
+            val digest=e.sha.digest(e.rgba.array())
+            val now=android.os.SystemClock.elapsedRealtime()
+            if(now<=e.validThrough && digest.contentEquals(e.lastDigest) && e.lastMatch!=null) {
+                ensureActive()
+                return@withContext e.lastMatch
+            }
+            val dest=e.normalized
             for(i in pixels.indices) {
                 val v=pixels[i]
                 dest[i]=(((v ushr 16) and 255)/255f-mean[0])/scale[0]
@@ -65,7 +85,7 @@ object SolSceneVerifier {
                 dest[i+2*AREA]=((v and 255)/255f-mean[2])/scale[2]
             }
             ensureActive()
-            val z=FloatArray(512)
+            val z=e.vector
             OnnxTensor.createTensor(e.env,FloatBuffer.wrap(dest),longArrayOf(1,3,224,224)).use { t->
                 e.session.run(mapOf("pixels" to t)).use { result ->
                     (result[0] as OnnxTensor).floatBuffer.get(z)
@@ -77,11 +97,19 @@ object SolSceneVerifier {
                 for(i in z.indices)dot+=e.vectors[k*512+i]*z[i]
                 if(dot>first) { second=first;first=dot;best=k } else if(dot>second)second=dot
             }
-            if(best<0 || !first.isFinite())null else Match(e.names[best],first,first-second)
+            ensureActive()
+            if(best<0 || !first.isFinite())null else Match(e.names[best],first,first-second).also { result ->
+                e.lastDigest=digest;e.lastMatch=result;e.validThrough=now+2_000L
+            }
         } catch(c:CancellationException){throw c}
           catch(_:Exception){null}
           catch(_:LinkageError){null}
-          finally {unit.unlock()}
+          finally {
+              try {
+                  encoder?.let { it.input.eraseColor(android.graphics.Color.TRANSPARENT);it.pixels.fill(0)
+                      it.rgba.array().fill(0);it.normalized.fill(0f);it.vector.fill(0f) }
+              } finally { unit.unlock() }
+          }
     }
 
     fun agreed(match:Match?,labels:List<String>,ocrCount:Int):String {

@@ -20,6 +20,7 @@ import ai.sol.next.core.agent.LocalScreenAgent
 
 /** Local test apps and a WebView fixture. The two variants run the identical measurement path. */
 class KernelProbe : Instrumentation() {
+    private var displayProbe=false
     private var screens = false
     private var local=false
     private var navigation:String?=null
@@ -40,6 +41,7 @@ class KernelProbe : Instrumentation() {
         super.onCreate(arguments)
         local = arguments?.getString("local")=="true"
         navigation=arguments?.getString("navigation")
+        displayProbe=arguments?.getString("displayProbe")=="true"
         screens = arguments?.getString("screens") == "true"
         assistantProbe=arguments?.getString("assistant")=="true"
         assigned=arguments?.getString("assigned")=="true"
@@ -62,6 +64,10 @@ class KernelProbe : Instrumentation() {
         val test = runCatching { runBlocking {
             check(targetContext.packageName in setOf("ai.sol.next.coretest","ai.sol.next.corebase"))
             val app = targetContext.applicationContext as SolNextApp
+            if(displayProbe) {
+                result.putAll(DisplayProbe.run(this@KernelProbe,app))
+                return@runBlocking
+            }
             if(workflowProbe) {
                 startActivitySync(android.content.Intent(app,ai.sol.next.canvas.SolCanvasActivity::class.java)
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -87,6 +93,16 @@ class KernelProbe : Instrumentation() {
                         times+=(SystemClock.elapsedRealtimeNanos()-start)/1000L
                         check(match.similarity.isFinite() && verifier.agreed(match,emptyList(),0).isEmpty())
                     }
+                    val cached=checkNotNull(verifier.observe(app,bitmap))
+                    val repeats=List(20) {
+                        val t=SystemClock.elapsedRealtimeNanos()
+                        check(verifier.observe(app,bitmap)===cached)
+                        (SystemClock.elapsedRealtimeNanos()-t)/1000L
+                    }
+                    result.putLong("unchangedMedianUs",repeats.sorted()[10])
+                    bitmap.setPixel(220,220,Color.RED)
+                    check(checkNotNull(verifier.observe(app,bitmap))!==cached)
+                    result.putBoolean("changedInputMiss",true)
                     val ordered=times.drop(1).sorted()
                     result.putLong("sceneColdUs",times.first())
                     result.putLong("sceneMedianUs",ordered[ordered.size/2])
@@ -601,6 +617,26 @@ class KernelProbe : Instrumentation() {
                 result.putBoolean("shadow",shadow!=null && browser.clickRef(shadow.ref) && browser.evaluateJs("window.ok")=="7")
                 browser.evaluateJs("document.getElementById('b').textContent='Other'")
                 result.putBoolean("staleBlocked",!browser.clickRef(dom.items.first{it.label=="Run"}.ref))
+                browser.evaluateJs("""document.body.innerHTML='<button id="a">Inspect</button><button id="b">Inspect</button><button id="next">Confirm</button>';
+                    window.selections=0;document.querySelectorAll('button').forEach(b=>b.onclick=()=>window.selections++);true""")
+                val old=browser.captureFastDomContext(false)
+                val latest=browser.captureFastDomContext(false)
+                val target=latest.items.single{it.label=="Confirm"}.ref
+                check(browser.clickByText("Inspect",latest.revision).isEmpty())
+                check(browser.clickByText("",latest.revision).isEmpty())
+                check(browser.clickByText("first_result",latest.revision).isEmpty())
+                check(!browser.clickRef(target,old.revision))
+                browser.evaluateJs("""let m=document.createElement('div');m.id="mask";m.style.cssText="position:fixed;inset:0;z-index:9999;background:white";document.body.append(m);true""")
+                check(!browser.clickRef(target,latest.revision))
+                browser.evaluateJs("""document.getElementById("mask").remove();document.getElementById("next").scrollIntoView=function(){this.textContent="Wrong target"};true""")
+                check(!browser.clickRef(target,latest.revision))
+                check(browser.evaluateJs("window.selections")=="0")
+                result.putInt("rejectedBeforeActivation",6)
+                browser.evaluateJs("""document.getElementById("next").textContent="Confirm";delete document.getElementById("next").scrollIntoView;true""")
+                val finalPage=browser.captureFastDomContext(false)
+                check(browser.clickRef(finalPage.items.single{it.label=="Confirm"}.ref,finalPage.revision))
+                check(browser.evaluateJs("window.selections")=="1")
+                result.putInt("verifiedSingleActivation",1)
                 val waits=mutableListOf<Long>()
                 repeat(5) {
                     val t=SystemClock.elapsedRealtime()

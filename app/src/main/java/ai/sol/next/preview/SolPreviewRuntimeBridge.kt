@@ -518,7 +518,7 @@ class SolPreviewRuntimeBridge(
                 prevJob?.cancel()
 
                 lateinit var launchedJob: Job
-                launchedJob = app.appScope.launch(Dispatchers.IO, start = CoroutineStart.LAZY) {
+                launchedJob = app.appScope.launch(Dispatchers.IO + ai.sol.next.core.net.LiveUsage.scope(runId), start = CoroutineStart.LAZY) {
                     try {
                         val approved = try {
                             onApprovalRequest(approval)

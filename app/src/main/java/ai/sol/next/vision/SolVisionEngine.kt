@@ -139,6 +139,7 @@ object SolVisionEngine {
         suspend fun runPermitted()=visionConcurrencyLimiter.withPermit { withContext(VisionPermitHeld) { block() } }
         return if(limit==1) lowPowerGate.withPermit { runPermitted() } else runPermitted()
     }
+    private val sharedRecognition=ConcurrentRecognition<List<OcrBox>>()
     private val ocrCache = object : LinkedHashMap<String, List<OcrBox>>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<OcrBox>>?): Boolean = size > 16
     }
@@ -370,6 +371,7 @@ object SolVisionEngine {
         var scaledLease: BitmapLease? = null
         var enhancedLease: BitmapLease? = null
         var strokeLease: BitmapLease? = null
+        var recognition:ConcurrentRecognition<List<OcrBox>>.Work?=null
         try {
             val scaledCandidate = scaleDownIfNeeded(argb, maxSide = effectiveMaxSide)
             rawScaled = scaledCandidate
@@ -384,7 +386,9 @@ object SolVisionEngine {
                 ""
             }
             if (cacheKey.isNotEmpty()) {
-                synchronized(ocrCacheLock) { ocrCache[cacheKey] }?.let { cached ->
+                val ticket=sharedRecognition.acquire(cacheKey) { synchronized(ocrCacheLock) { ocrCache[cacheKey] } }
+                recognition=ticket.work
+                ticket.result?.let { cached ->
                     val elapsedMs = ((System.nanoTime() - t0Ns) / 1_000_000L).coerceAtLeast(1L)
                     return@withContext cached to elapsedMs
                 }
@@ -393,7 +397,10 @@ object SolVisionEngine {
             // Always hand ML Kit a privately owned software bitmap so caller-side `finally { source.recycle() }`
             // after `withTimeoutOrNull` cancellation can NEVER race against an in-flight native OCR job!
             val owned = if (scaledCandidate === source) {
-                try { scaledCandidate.copy(Bitmap.Config.ARGB_8888, false) ?: scaledCandidate } catch (_: OutOfMemoryError) { scaledCandidate }
+                // A native reader must never borrow a caller-recycled screenshot.
+                try { scaledCandidate.copy(Bitmap.Config.ARGB_8888, false) }
+                catch (_: OutOfMemoryError) { null }
+                    ?: return@withContext emptyList<OcrBox>() to 1L
             } else {
                 scaledCandidate
             }
@@ -513,8 +520,11 @@ object SolVisionEngine {
                 synchronized(ocrCacheLock) { ocrCache[cacheKey] = boxes }
             }
             val elapsedMs = ((System.nanoTime() - t0Ns) / 1_000_000L).coerceAtLeast(1L)
+            recognition?.publish(boxes)
+            recognition=null
             boxes to elapsedMs
         } finally {
+            recognition?.publish(null)
             strokeLease?.release()
             enhancedLease?.release()
             scaledLease?.release()
@@ -1360,6 +1370,13 @@ object SolVisionEngine {
         return (a xor b).countOneBits()
     }
 
+    internal suspend fun attachmentText(bitmap: Bitmap): String = withContext(Dispatchers.Default) {
+        if (bitmap.isRecycled) return@withContext ""
+        val copy = runCatching { bitmap.copy(Bitmap.Config.ARGB_8888,false) }.getOrNull() ?: return@withContext ""
+        val owned = BitmapLease(copy, owned=true)
+        try { runChineseOcrResult(owned)?.text.orEmpty() } finally { owned.release() }
+    }
+
     private suspend fun runChineseOcrResult(lease: BitmapLease): Text? = runRecognizerResult(lease, chineseRecognizer)
 
     private suspend fun runLatinOcrResult(lease: BitmapLease): Text? = runRecognizerResult(lease, latinRecognizer)
@@ -1725,7 +1742,14 @@ object SolVisionEngine {
                 val universalBundle = universalJob?.await()
 
                 // Selective On-Device Neural Cortex (`<= 240ms`) for non-lattice visual scenes (photos, feeds, video, 3D)
-                val cortexOneLiner = if (runUniversalSceneForTextModel && universalBundle?.report?.lattice == null) {
+                // A small, fully labelled control surface still gets OCR, frame
+                // matching and layout analysis. Avoid spinning up two unrelated
+                // image classifiers when a native action is already grounded.
+                val controlOnly = !gameCanvasMode && !isLandscape && !hasUnlabeledLargeCards &&
+                    nativeElements.size in 1..4 && labeledInteractiveNative > 0 && unlabeledInteractive == 0 &&
+                    nativeElements.none { it.className.endsWith("ImageView") || it.className.endsWith("SurfaceView") ||
+                        it.className.endsWith("TextureView") }
+                val cortexOneLiner = if (!controlOnly && runUniversalSceneForTextModel && universalBundle?.report?.lattice == null) {
                     runCatching {
                         val rep = SolOnDeviceVisionCortex.analyzeFullCortex(
                             source = argb,

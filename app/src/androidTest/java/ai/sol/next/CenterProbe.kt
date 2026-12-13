@@ -20,7 +20,6 @@ internal object CenterProbe {
         val amplitude=androidx.compose.runtime.remember { kotlinx.coroutines.flow.MutableStateFlow(0f) }
         ai.sol.next.canvas.orbit.SolOrbitMainScreen(
             isDark=night,
-            mode=ai.sol.next.canvas.orbit.SolOrbitMode.CHAT,
             activeModelName="Sol Next",
             activeProfileId="",
             customProfiles=emptyList(),
@@ -37,7 +36,6 @@ internal object CenterProbe {
             micAmplitudeFlow=amplitude,
             aiAmplitudeFlow=amplitude,
             micMuted=false,
-            onSelectMode={ _ -> error("Preview cannot execute actions") },
             onOpenDrawer={ error("Preview cannot execute actions") },
             onNewChat={ error("Preview cannot execute actions") },
             onOpenAccount={ error("Preview cannot execute actions") },
@@ -50,8 +48,7 @@ internal object CenterProbe {
             onOpenPlusMenu={ error("Preview cannot execute actions") },
             onTriggerOtaUpgrade={ error("Preview cannot execute actions") },
             onDismissOtaBanner={ error("Preview cannot execute actions") },
-            onSubmitChat={ _ -> error("Preview cannot execute actions") },
-            onSubmitTask={ _ -> error("Preview cannot execute actions") },
+            onSubmitMessage={ _ -> error("Preview cannot execute actions") },
             onStopCurrent={ error("Preview cannot execute actions") },
             onOpenVirtualPhoneOverlay={ error("Preview cannot execute actions") },
             onBringVirtualToMain={ error("Preview cannot execute actions") },

@@ -1,5 +1,55 @@
 # Changelog
 
+## v0.3.6 (Build 1035) — 2026-12-13
+
+[Android 发布页 / Android release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [SHA-256](SHA256SUMS.txt) · [User guide](docs/guides/v036-en.md) · [使用手册](docs/guides/v036.md) · [实测记录](docs/guides/v036-verification.md)
+
+### 中文
+
+**对话与任务**
+
+- 提问、交办手机任务、语音补充和查询进度共用一个入口。执行中可单独提问或追加独立工作。你修改约束后，旧选择会失效。发送、付款、删除及授权仍需单独核对。
+- 在 `/plan` 中生成待审阅的步骤，进入 `/steps` 查看依赖、调整顺序和核验结果。只有前置项已核验，后续步骤才能引用它的结果。可从规划历史建立分支，撤回尚未开始的请求。配对电脑的文件变更可在 `/review` 中按区块审阅。
+- 悬浮窗收起时显示进度和待答数。展开后可选屏、暂停、接管、交还或逐条回答。独立分支可以继续，最后区分已核验、未完成和待处理的项目。
+- 操作前检查目标文字、周边线索和页面状态。遇到同名按钮、失效页面和延迟回执时重新观察，减少重复点击和无依据返回。新增最多五指的分时曲线、缩放与旋转组合，以及指针和落点提示。派发动作后仍需核实目标应用的实际响应。
+
+**个人助理、图片与文件**
+
+- 点 **＋ → 个人助理** 或输入 `/assist` 打开 17 个工具。今日简报汇总待办和跟进。会议、转录、写作、浏览、问答、触控阅读及创作可分别使用。连续离线听写和导入录音需要听写包，离线翻译另需语言包。通话能力依赖机型和通话音轨。
+- 用 `/circle` 在本机定位候选区域，再由你确认范围。网页检索使用文字线索。视觉模型可接收已确认的矩形裁片，纯文本模型接收提取出的证据。明确选择仅本机时跳过外部检索和模型请求。
+- 一条消息可附 1–6 张静态图片，支持逐张预览、移除、裁切、遮盖和标注。成果中心增加只读文件夹授权、子目录检索和选择性导入。同机其他账号可能看到已导入的副本。
+- `/followups` 可记录等待对象、事项和期限。满 48 小时未登记答复或逾期时标出，候选答复由你核对后结案。消息值守可在本机用最多 200 条样本对照新旧规则，列出回复草稿、冲突和转人工结果。试跑不发送消息。
+
+**计量、兼容性与升级**
+
+- 按任务显示流式吞吐、Token、缓存读取和可核验的历史文字精简量。传输时显示每秒字节数，回执完整后可查看平均输出 Token/s。未上报的数字保留为空，缓存读取和少发文字分别计算。
+- 内置 Codex CLI 更新至 0.177.4，ONNX Runtime 更新至 1.32.0。调整本机识别的并发、取消与图像资源释放，减少不必要的重复处理。
+- [Sol Next Mirror](mirror-macos/README.md) 提供 Swift 源码和构建脚本。支持在 Apple 芯片 Mac 上操作已授权手机的主屏，观察或录制虚拟屏，并核对前后两帧。试用版未经 Apple 公证，本次不提供 Mac 成品下载。
+- 正式版用户可覆盖安装，升级前请保存草稿。Android 16 ARM64 模拟器已完成从正式版 0.3.5 到 1035 的直接升级检查，测试数据保留。具体机型、账号和模型服务仍需分别核对。
+
+### English
+
+**Conversation and task control**
+
+- Ask a question, request a phone action, add a voice correction or check progress from one conversation. An independent question can run alongside an active task. Changed constraints invalidate earlier choices. Sending, payment, deletion and permission decisions stay separate.
+- Use `/plan` to prepare a draft and `/steps` to review dependencies and results. A dependent step uses verified prerequisite results. Branch from an earlier plan, withdraw a queued request or inspect a paired computer’s file changes by hunk with `/review`.
+- The collapsed floating panel shows progress and pending questions. Expand it to select a screen, pause, take over, return control or reply to a specific prompt. Independent branches can continue and the final report preserves unfinished work.
+- Target checks now use labels, nearby context and current page state. Sol rechecks ambiguous controls and delayed responses before trying another action. Gesture support includes timed curves for up to five fingers, combined pinch and rotation, and pointer feedback. A visible pointer indicates dispatch. The destination app still has to confirm the result.
+
+**Personal assistant, photos and files**
+
+- Open **＋ → Personal assistant** or type `/assist` for 17 tools, including a daily brief, meeting notes, transcription, writing, web research, touch reading and creative tools. Offline dictation and recording imports need a speech pack. Translation uses separate language packs. Call support depends on the device and available audio path.
+- With `/circle`, review the selected rectangle before searching. Web search uses text clues. Vision models can receive the approved crop, while text-only models receive extracted evidence. An explicit offline request skips external search and model calls.
+- Attach 1–6 photos to a message. Review, remove, crop, cover or annotate individual images before sending. Results can search subfolders of an authorized read-only folder and import selected copies. Other Sol accounts on that device may see the imported copies.
+- Track outstanding replies with `/followups`, including overdue items and waits of at least 48 hours without a recorded reply. Review a candidate response before closing an item. Replay up to 200 samples locally to compare reply rules, drafts, conflicts and handoffs without sending messages.
+
+**Usage, compatibility and updates**
+
+- Each task tracks streaming bytes per second, tokens, cache reads and measurable reductions in history text. Average output tokens per second are available after complete usage reports arrive. Missing fields stay unknown. Cache reads and text reductions are reported separately.
+- Updated the bundled Codex CLI to 0.177.4 and ONNX Runtime to 1.32.0. Revised local recognition scheduling, cancellation and image lifetimes to reduce redundant processing.
+- [Sol Next Mirror](mirror-macos/README.md) ships as Swift source and build scripts for Apple silicon. Control the authorized phone’s main screen, observe or record virtual displays and compare two frames. The preview has not been notarized by Apple, so this release does not include a Mac binary.
+- Save drafts before updating the public app in place. A direct upgrade from public 0.3.5 to Build 1035 on an Android 16 ARM64 emulator retained test data. Hardware, third-party accounts and model services require separate checks.
+
 ## v0.3.5 (Build 1026) — 2026-12-13
 
 - 巴黎蓝调新界面，重做首页、登录引导、侧栏、设置、输入区和悬浮窗。从首页进入工作区，集中打开任务规划、执行与教学、虚拟屏、自动化、成果中心和电脑工作台。可以搜索工具、置顶会话和按项目整理对话。
@@ -140,7 +190,7 @@ Available results depend on the device, app, permissions and configured model. T
 - **跨应用办事更快、更稳、更少打扰**：说一句话就能自动跨多个软件查信息、填内容、保存结果，遇到广告或弹窗会自动处理，做完还会帮你检查有没有真正办妥。平时干活不再频繁弹窗要你点头，只有真正涉及付款、转账、结账时才会停下来让你滑动确认。
 - **新增闪应用工坊，一句话做自己的小工具**：想要专注计时器、记账本、背单词卡片或小游戏，用大白话说一遍就能立刻生成，离线就能用，还能固定到手机桌面。
 - **语音指挥、AI 电话、消息遥控和办公更顺手**：可以边看后台画面边开口改指令；支持 AI 帮接陌生来电或代打电话；新增微信、飞书、Telegram、WhatsApp 远程发消息指挥手机并回传结果；支持车机投屏导航、本机直接改 Word / Excel / PPT 和连接电脑传文件继续干活。
-- **支持 36 种语言与免费体验额度**：界面支持 36 种语言随时搜索切换；新增独立计费的 `¥5.00` 公益体验额度，装好就能直接体验，也可以随时换成你自己的模型账号。全球 16 岁以下困境儿童、教师与学生可联系 [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com) 申请公益算力资助。
+- **支持 36 种语言与免费体验额度**：界面支持 36 种语言随时搜索切换；新增独立计费的 `¥5.00` 公益体验额度，装好就能直接体验，也可以随时换成你自己的模型账号。全球 16 岁以下困境儿童、教师与学生可联系 [项目维护者](https://solnext.app/creator.html) 申请公益算力资助。
 - **新机适配与一键升级**：支持最新安卓手机，已安装 v0.2.0 的用户在 App 内「设置 → 检查更新」即可直接升级，聊天记录与设置完整保留。
 
 [ARM64 安装包（82.3 MB）](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [通用安装包（142.9 MB）](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)

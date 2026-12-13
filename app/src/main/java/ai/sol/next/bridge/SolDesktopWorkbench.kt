@@ -53,15 +53,29 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
     fun clean(s:String)=SolPrivacyRedactor.redactStrict(s)
     val scope=rememberCoroutineScope()
     var tab by remember {mutableIntStateOf(if(state.activeMachine==null)2 else 0)}
-    var draft by remember(initialDraft){mutableStateOf(initialDraft)}
+    val owner = account?.uid
+    val machineId = state.activeMachine?.machineId
+    var draft by remember(initialDraft, owner){mutableStateOf(initialDraft)}
+    var reviewTarget by remember(initialDraft, owner){mutableStateOf<DesktopReviewTarget?>(null)}
     var workspace by remember(state.activeMachineId){mutableStateOf(state.cwd.ifBlank {state.activeMachine?.defaultWorkspace.orEmpty()})}
     var pair by remember{mutableStateOf("")}
     var message by remember{mutableStateOf("")}
-    var pending by remember{mutableStateOf<DesktopDispatch?>(null)}
+    var pending by remember(owner,machineId){mutableStateOf<DesktopDispatch?>(null)}
     var disconnect by remember{mutableStateOf<PairedDesktopRecord?>(null)}
-    var git by remember(state.activeMachineId){mutableStateOf("")}
-    var gitWorkspace by remember{mutableStateOf("")}
-    var gitBusy by remember{mutableStateOf(false)}
+    var git by remember(owner,machineId){mutableStateOf("")}
+    var gitWorkspace by remember(owner,machineId){mutableStateOf("")}
+    var gitReceipt by remember(owner,machineId){mutableLongStateOf(-1L)}
+    var gitBusy by remember(owner,machineId){mutableStateOf(false)}
+    fun resolvedWorkspace(live:DesktopBridgeUiState) = workspace.trim().ifBlank {
+        live.cwd.ifBlank { live.activeMachine?.defaultWorkspace.orEmpty() }.trim()
+    }
+    fun liveTarget():DesktopReviewTarget {
+        val live = app.desktopBridge.state.value
+        return DesktopReviewTarget(app.auth.account.value?.uid, live.activeMachine?.machineId, resolvedWorkspace(live))
+    }
+    val targetChanged = l("电脑或目录已变化，请重新读取变更并核对草稿。",
+        "Computer or directory changed. Read changes again and check the draft.",
+        "Компьютер или каталог изменился. Обновите изменения и проверьте черновик.")
     var sideBySide by remember{mutableStateOf(false)}
     var onlyErrors by remember{mutableStateOf(false)}
     val colorScheme=if(isDark)darkColorScheme(primary=Color(0xffa9d9cb),surface=Color(0xff121820),
@@ -73,12 +87,15 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
     }
     fun queryGit(op:String) {
         val machine=state.activeMachine ?: return
-        val target=workspace.trim()
+        if (gitBusy || op !in setOf("git_status", "git_diff")) return
+        val target=resolvedWorkspace(state)
+        val requested=DesktopReviewTarget(owner,machine.machineId,target)
         val before=state.lines.lastOrNull()?.id ?: -1L
         gitBusy=true
         message=l("等待电脑返回 Git 数据…","Waiting for Git data from the computer…","Ожидаем данные Git с компьютера…")
         scope.launch {
             try {
+                if (requested != liveTarget()) { message = targetChanged; return@launch }
                 withContext(Dispatchers.IO) {app.desktopBridge.handleAgentToolCall(op,"","",target,"",null)}
                 val received=withTimeoutOrNull(12000) {
                     app.desktopBridge.state.first { next->
@@ -87,8 +104,14 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
                     }
                 }
                 if(received?.activeMachine?.machineId==machine.machineId) {
-                    val data=received.lines.lastOrNull {it.id>before && it.stream=="git"}?.text
-                    if(data!=null){git=clean(data);gitWorkspace=target;message=""}
+                    val data=received.lines.lastOrNull {it.id>before && it.stream=="git"}
+                    if(requested != liveTarget()) message=targetChanged
+                    else if(data!=null) {
+                        val redacted=withContext(Dispatchers.Default){clean(data.text)}
+                        if(requested == liveTarget()){
+                            git=redacted;gitWorkspace=target;gitReceipt=data.id;message=""
+                        } else message=targetChanged
+                    }
                     else message=l("尚未收到本次查询回执，旧结果保留","No reply for this query yet. Previous results are retained.","Ответ ещё не получен. Предыдущий результат сохранён.")
                 } else message=l("未取得当前电脑的新回执","No new reply from the selected computer","Нового ответа выбранного компьютера нет")
             } catch(_:Exception) {
@@ -221,7 +244,30 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
                                 else {
                                     Text(l("请求目录","Requested directory","Запрошенный каталог")+" · "+gitWorkspace.ifBlank {l("默认","Default","По умолчанию")},
                                         style=MaterialTheme.typography.labelSmall)
-                                    if(sideBySide)WorkbenchDiff(git,l("修改前","Before","До"),l("修改后","After","После")) else WorkbenchCode(git)
+                                    val scopeOfReply=DesktopReviewTarget(owner,machineId,gitWorkspace)
+                                    val destination=DesktopReviewTarget(owner,machineId,resolvedWorkspace(state))
+                                    val sameTarget=scopeOfReply.matches(destination) &&
+                                        (reviewTarget==null || reviewTarget==destination)
+                                    if(!sameTarget) Text(targetChanged, color=MaterialTheme.colorScheme.error)
+                                    val receipt=gitReceipt
+                                    key(receipt,scopeOfReply) {
+                                        DesktopGitReviewPanel(git,code,sideBySide,sameTarget && !gitBusy && !dispatching,
+                                            onDraft={brief->
+                                                if(gitBusy || receipt!=gitReceipt || !scopeOfReply.matches(liveTarget()) ||
+                                                    (reviewTarget!=null && reviewTarget!=scopeOfReply)) message=targetChanged
+                                                else {
+                                                    draft=DesktopGitReview.append(draft,clean(brief))
+                                                    reviewTarget=scopeOfReply
+                                                    pending=null
+                                                    tab=0
+                                                    message=l("摘要已加入草稿，尚未发送。请复查目录和内容。",
+                                                        "Summary added to draft. Check the directory and text before sending.",
+                                                        "Сводка добавлена в черновик. Проверьте каталог и текст перед отправкой.")
+                                                }
+                                            },
+                                            raw={ if(sideBySide)WorkbenchDiff(git,l("修改前","Before","До"),l("修改后","After","После")) else WorkbenchCode(git) }
+                                        )
+                                    }
                                     TextButton(onClick={copy(git)}){Text(l("复制回执","Copy reply","Копировать ответ"))}
                                 }
                             }
@@ -264,11 +310,12 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
                 if(tab==0) {
                     HorizontalDivider()
                     Column(Modifier.padding(horizontal=16.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
-                        OutlinedTextField(draft,{draft=it},modifier=Modifier.fillMaxWidth(),maxLines=5,
+                        OutlinedTextField(draft,{draft=it;if(it.isBlank())reviewTarget=null},modifier=Modifier.fillMaxWidth(),maxLines=5,
                             label={Text(if(state.selectedCli==DesktopCliKind.SHELL)l("终端命令","Terminal command","Команда терминала")
                                 else l("描述要完成的开发任务","Describe your development task","Опишите задачу разработки"))})
                         Button(onClick={
-                            if(initialDraft.isNotBlank() && state.selectedCli==DesktopCliKind.SHELL)
+                            if(reviewTarget!=null && reviewTarget!=liveTarget()) message=targetChanged
+                            else if((initialDraft.isNotBlank() || reviewTarget!=null) && state.selectedCli==DesktopCliKind.SHELL)
                                 message=l("交接资料不能作为终端命令发送，请选择代码助手。","Handoff material cannot be sent as a shell command. Select an assistant.",
                                     "Материалы передачи нельзя отправлять как команду оболочки. Выберите помощника.")
                             else state.activeMachine?.let {
@@ -285,7 +332,7 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
         }
         pending?.let {request->
             AlertDialog(onDismissRequest={pending=null},title={Text(l("确认执行范围","Confirm execution scope","Подтвердите область выполнения"))},
-                text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+                text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
                     Text(l("电脑","Computer","Компьютер")+" · "+request.machine)
                     Text(l("目录","Directory","Каталог")+" · "+request.workspace.ifBlank {l("电脑默认目录","Computer default","По умолчанию")},fontFamily=FontFamily.Monospace)
                     Text("CLI · "+request.cli.command)
@@ -299,12 +346,14 @@ internal fun SolDesktopWorkbench(app:SolNextApp,isDark:Boolean,onDismiss:()->Uni
                             try {
                                 val live=app.desktopBridge.state.value
                                 check(live.activeMachine?.machineId==request.machineId && live.online && !live.busy)
+                                check(app.auth.account.value?.uid==owner && live.selectedCli==request.cli)
+                                check(reviewTarget==null || (reviewTarget==liveTarget() && reviewTarget?.workspace==request.workspace))
                                 val id=withContext(Dispatchers.IO) { journal.create(request.machineId,request.machine,request.workspace,request.cli.id,request.text,
                                     if(initialDraft.isBlank()) "workbench" else "conversation handoff") }
                                 val accepted=withContext(Dispatchers.IO) { app.desktopBridge.sendTrackedPrompt(id,request.machineId,request.text,request.cli,request.workspace) }
                                 withContext(Dispatchers.IO) { journal.mark(id,if(accepted) "awaiting_receipt" else "delivery_unknown") }
                                 records=withContext(Dispatchers.IO) { journal.list() }
-                                draft=""
+                                if (draft.trim()==request.text) { draft=""; reviewTarget=null }
                                 message=l("交接单已保存，等待匹配电脑回执；断线不会自动重发。","Handoff recorded. Awaiting a matching reply; no automatic resend.","Передача записана. Ожидаем ответ; повторной отправки нет.")
                             } catch(e:kotlinx.coroutines.CancellationException) { throw e }
                             catch(_:Exception) { message=l("交接未核验，请查看记录并确认电脑状态。","Handoff unverified. Check the record and computer.","Передача не проверена. Проверьте запись и компьютер.") }

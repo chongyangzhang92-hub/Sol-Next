@@ -3,7 +3,7 @@
 **Effective Date:** December 4, 2026  
 **Last Updated:** December 4, 2026  
 **Application:** Sol Next (`ai.sol.next`)  
-**Version Covered:** v0.3.3 (Build 1014) and subsequent releases, including v0.3.5 (Build 1026)
+**Version Covered:** v0.3.3 (Build 1014) and subsequent releases, including v0.3.6 (Build 1035)
 **Developer / Data Controller:** 重阳 (Chongyang)  
 **Contact Email:** [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)  
 **Public Privacy Policy URL:** https://solnext.app/privacy.html
@@ -131,7 +131,7 @@ For privacy questions, security reports, GDPR/APPI/CCPA requests, or deletion as
 - **Repository:** https://github.com/chongyangzhang92-hub/Sol-Next
 
 
-### Optional tools in 0.3.5
+### Optional tools in 0.3.6
 
 If you enable inbox duty, Sol checks supported notification replies for the selected conversation. Rules, drafts and activity records are stored in the app. Generating a model draft sends the redacted message to the configured provider after confirmation. Template auto-replies are off by default and time limited.
 
@@ -143,3 +143,11 @@ Codex native sessions use a separate account workspace. Provider requests, sign-
 Receipt extraction and date comparison run on the device. If you grant calendar access, other calendar queries you initiate through Sol Next can also read event titles, times and locations. You can revoke this permission in Android Settings. Calendar details returned to a task may be included in requests to its configured model service. Selecting an ICS file for local matching does not require calendar permission.
 
 Imported files and saved reports may contain personal information, including OCR text and event names. These files are stored in the app's local file area. Review them before sharing. On a shared installation, changing accounts does not isolate this file area.
+
+## Android 0.3.6 additions
+
+Circle search starts locally. After confirmation, supported models may receive a selected crop and derived context. Web lookup may transmit extracted search terms. Do not include confidential material. Screen access and protected content are subject to Android restrictions. Clipboard processing requires user interaction in the foreground. Files imported from a granted directory become copies in the shared on-device Results area. Removing a folder grant does not remove imported copies.
+
+The usage panel keeps counters in memory per task. Provider totals and cache figures depend on published usage fields. Reductions compare supported text segments with local tokenization. Counters do not replace a provider invoice. Optional remote models may also be used for writing, image generation or translation. Offline language packs may require a separate download. Call audio and transcription depend on the device, permissions and user settings. Only record with the appropriate consent.
+
+Sol Next Mirror is a separate source distribution. It requires an authorized debugging connection. Screen observation, clipboard sharing and recording have privacy implications. Disconnect untrusted devices, close mirrors when done and protect local captures.

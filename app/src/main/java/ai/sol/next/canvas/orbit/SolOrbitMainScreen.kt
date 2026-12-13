@@ -140,8 +140,6 @@ import java.util.Locale
 @Composable
 fun SolOrbitMainScreen(
     isDark: Boolean,
-    mode: SolOrbitMode,
-    onSelectMode: (SolOrbitMode) -> Unit,
     activeModelName: String,
     activeProfileId: String,
     customProfiles: List<SolSettingsStore.CustomModelProfile>,
@@ -186,8 +184,7 @@ fun SolOrbitMainScreen(
     onOpenPlusMenu: () -> Unit,
     onTriggerOtaUpgrade: () -> Unit,
     onDismissOtaBanner: () -> Unit,
-    onSubmitChat: (String) -> Unit,
-    onSubmitTask: (String) -> Unit,
+    onSubmitMessage: (String) -> Unit,
     onStopCurrent: () -> Unit,
     onOpenVirtualPhoneOverlay: () -> Unit,
     onBringVirtualToMain: () -> Unit,
@@ -283,20 +280,18 @@ fun SolOrbitMainScreen(
             }
     }
 
-    val isTaskMode = mode == SolOrbitMode.TASK
-    val isPhoneTaskRunning = liveTurn?.active == true && liveTurn.conversational != true
-    val isChatRunning = chatTurn?.active == true
-    val activeRunning = isPhoneTaskRunning || isChatRunning
-
-    // Show the active streaming/executing turn for this thread (never duplicated in persistedTurns!)
-    val activeTurnForMode = liveTurn?.takeIf { it.active && !it.conversational && (activeThreadId.isBlank() || it.threadId == activeThreadId) }
-        ?: chatTurn?.takeIf { it.active && (activeThreadId.isBlank() || it.threadId == activeThreadId) }
-
+    val phoneTurn=liveTurn?.takeIf { it.active && !it.conversational && (activeThreadId.isBlank() || it.threadId==activeThreadId) }
+    val speakingTurn=chatTurn?.takeIf { it.active && (activeThreadId.isBlank() || it.threadId==activeThreadId) }
+    val isPhoneTaskRunning=phoneTurn!=null
+    val isChatRunning=speakingTurn!=null
+    val activeRunning=isPhoneTaskRunning || isChatRunning
+    val isTaskMode=isPhoneTaskRunning
+    val liveMessages=listOfNotNull(phoneTurn,speakingTurn).distinctBy { it.id }
+    val latestMessage=liveMessages.lastOrNull()
     // Unified turn model with stable `id` key across streaming (`inProgress = true`) -> persisted (`inProgress = false`)
     // so completion NEVER tears down or flashes the LazyColumn item!
-    val displayedTurns = remember(persistedTurns, activeTurnForMode, richGenUi) {
-        val activeId = activeTurnForMode?.id
-        val base = if (activeId.isNullOrBlank()) persistedTurns else persistedTurns.filter { it.id != activeId }
+    val displayedTurns = remember(persistedTurns, phoneTurn, speakingTurn, richGenUi) {
+        val base=if(liveMessages.isEmpty())persistedTurns else persistedTurns.filter { old->liveMessages.none{it.id==old.id} }
         val seenIds = HashSet<String>(base.size + 1)
         val result = ArrayList<DisplayedConversationTurn>(base.size + 1)
         base.forEachIndexed { idx, t ->
@@ -319,7 +314,7 @@ fun SolOrbitMainScreen(
                 mediaAttachments = t.mediaAttachments,
             )
         }
-        if (activeTurnForMode != null) {
+        for(activeTurnForMode in liveMessages) {
             val uniqueKey = if (seenIds.add(activeTurnForMode.id)) "turn_${activeTurnForMode.id}" else "turn_live_${activeTurnForMode.id}"
             result += DisplayedConversationTurn(
                 listKey = uniqueKey,
@@ -342,7 +337,7 @@ fun SolOrbitMainScreen(
     }
     // Persist live-turn start timestamps outside LazyColumn so LiveTaskElapsedBadge NEVER resets to 00:00 on scroll!
     val turnStartedAtMs = remember { mutableMapOf<String, Long>() }
-    val activeTurnIdNow = activeTurnForMode?.id
+    val activeTurnIdNow = latestMessage?.id
     if (!activeTurnIdNow.isNullOrBlank() && !turnStartedAtMs.containsKey(activeTurnIdNow)) {
         turnStartedAtMs[activeTurnIdNow] = SystemClock.elapsedRealtime()
     }
@@ -384,18 +379,18 @@ fun SolOrbitMainScreen(
     }
 
     // Reset manual scroll-up when switching thread or starting a brand-new active turn
-    LaunchedEffect(activeThreadId, activeTurnForMode?.id) {
-        if (activeTurnForMode != null) {
+    LaunchedEffect(activeThreadId, latestMessage?.id) {
+        if (latestMessage != null) {
             userScrolledUp = false
         }
         if (hasMessagesInMode) {
-            scrollToBottomSmoothly(animate = activeTurnForMode != null)
+            scrollToBottomSmoothly(animate = latestMessage != null)
         }
     }
 
     // Follow streaming steps & tokens ONLY when user hasn't manually scrolled up to read history!
-    val streamProgressBucket = activeTurnForMode?.streamedReply?.length?.div(40) ?: 0
-    LaunchedEffect(totalItems, activeTurnForMode?.logs?.size, streamProgressBucket) {
+    val streamProgressBucket = latestMessage?.streamedReply?.length?.div(40) ?: 0
+    LaunchedEffect(totalItems, latestMessage?.logs?.size, streamProgressBucket) {
         if (hasMessagesInMode && !userScrolledUp && !listState.isScrollInProgress) {
             scrollToBottomSmoothly(animate = false)
         }
@@ -407,7 +402,7 @@ fun SolOrbitMainScreen(
 
     val submitCurrentMode: (String) -> Unit = { input ->
         userScrolledUp = false
-        if (isTaskMode) onSubmitTask(input) else onSubmitChat(input)
+        onSubmitMessage(input)
     }
 
     // Animated atmospheric bottom glow:
@@ -741,10 +736,16 @@ fun SolOrbitMainScreen(
             }
 
             // 5. Floating `对话 | 任务` Pill Switcher + Task Mode Live Virtual Screen Status Pill
-            OrbitModeSwitcherPills(
+            val activeUsage = phoneTurn ?: speakingTurn
+            if(activeUsage!=null) {
+                Box(Modifier.fillMaxWidth().padding(horizontal=16.dp)) {
+                    OrbitTurnUsage(activeUsage.id,palette,pinned=true)
+                }
+            }
+            OrbitConversationTools(
                 palette = palette,
-                mode = mode,
-                onSelectMode = onSelectMode,
+                onWorkspace = onOpenWorkspace,
+                onProgress = onOpenMission,
                 virtualScreen = virtualScreen,
                 isTaskRunning = isPhoneTaskRunning,
                 onOpenVirtualScreen = onOpenVirtualPhoneOverlay,
@@ -777,17 +778,17 @@ fun SolOrbitMainScreen(
                 onRemoveAttachedImage = onRemoveAttachedImage,
                 onRemoveAttachedFile = onRemoveAttachedFile,
                 placeholder = when {
-                    isTaskMode && isPhoneTaskRunning -> globalCopy.composerHintSteer
+                    isPhoneTaskRunning -> if(activeLang.code=="ru")"Уточните задачу или задайте вопрос" else solTr("补充要求，或问我进度","Add details or ask about progress")
                     activeAgent != null -> "${activeAgent.name}"
-                    isTaskMode -> globalCopy.composerHintTask
-                    else -> globalCopy.composerHintChat
+                    activeLang.code=="ru" -> "Спросите или поручите задачу"
+                    else -> solTr("问我，或交给我做","Ask or give me a task")
                 },
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
             )
         }
 
         // Full-Stage Interactive 3D Roaming Pet Playground — isolated leaf scope for WindowInsets.ime!
-        if (starPetState != null && starPetState.floatingPetEnabled) {
+        if (!hasMessagesInMode && starPetState != null && starPetState.floatingPetEnabled) {
             OrbitRoamingPetStageHost(
                 petState = starPetState,
                 isDark = palette.isDark,
@@ -887,6 +888,7 @@ private fun OrbitRoamingPetStageHost(
     val imeVisibleNow by remember(density) {
         derivedStateOf { imeInsets.getBottom(density) > 0 }
     }
+    if(imeVisibleNow)return
     ai.sol.next.pet.Sol3DRoamingPetStage(
         petState = petState,
         isDark = isDark,
@@ -980,7 +982,8 @@ internal fun OrbitCenteredIdleStage(
             }
             else -> {
                 val icons = listOf(OrbitIconKind.SEARCH, OrbitIconKind.EDIT, OrbitIconKind.BRAIN, OrbitIconKind.CLOCK)
-                globalCopy.starterChat.mapIndexed { idx, (t, p) ->
+                (globalCopy.starterChat.zip(globalCopy.starterTask).flatMap { (chat,task) -> listOf(chat,task) }
+                    .ifEmpty { globalCopy.starterChat }).mapIndexed { idx, (t, p) ->
                     OrbitStarterPromptCard(t, p, icons[idx % icons.size])
                 }
             }
@@ -1273,6 +1276,9 @@ private fun OrbitConversationTurn(
     onShareMediaSystem: (SolConversationStore.PersistedMediaAttachment) -> Unit = {},
     onRunPrompt: (String) -> Unit,
 ) {
+    val (inputImages,outputs) = remember(mediaAttachments) {
+        mediaAttachments.partition { it.isConversationInputPhoto() }
+    }
     var thoughtExpanded by remember(turnId) { mutableStateOf(isRunning) }
     var userToggledThought by remember(turnId) { mutableStateOf(false) }
     LaunchedEffect(isRunning) {
@@ -1286,6 +1292,7 @@ private fun OrbitConversationTurn(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        if (inputImages.isNotEmpty()) UserPhotoRow(inputImages)
         if (userText.isNotBlank()) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -1379,6 +1386,7 @@ private fun OrbitConversationTurn(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if(!isRunning) OrbitTurnUsage(turnId, palette)
                 if (isTaskTurn || logs.isNotEmpty()) {
                     OrbitExecutionAccordion(
                         palette = palette,
@@ -1462,10 +1470,10 @@ private fun OrbitConversationTurn(
                     }
                 }
 
-                if (mediaAttachments.isNotEmpty()) {
+                if (outputs.isNotEmpty()) {
                     OrbitInlineMediaGallery(
                         palette = palette,
-                        mediaList = mediaAttachments,
+                        mediaList = outputs,
                         onPublishXiaohongshu = { onPublishMediaToPlatform(it, "xiaohongshu") },
                         onPublishDouyin = { onPublishMediaToPlatform(it, "douyin") },
                         onSaveToGallery = onSaveMediaToGallery,

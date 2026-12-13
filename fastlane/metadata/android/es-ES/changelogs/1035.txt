@@ -1,0 +1,2 @@
+Sol Next 0.3.6
+Preguntas y tareas en un único chat. Abre /assist para ver 17 herramientas o /circle para buscar una zona de la imagen. Consulta la velocidad de respuesta y el consumo de tokens que comunica el proveedor.

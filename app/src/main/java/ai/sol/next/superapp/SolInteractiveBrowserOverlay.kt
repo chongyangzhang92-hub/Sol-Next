@@ -835,44 +835,79 @@ class SolInteractiveBrowserController {
         return clean
     }
 
-    /** Full React/Radix/MUI-compatible click (pointerdown -> mousedown -> pointerup -> mouseup -> click + GPU ripple). */
-    suspend fun clickRef(refIndex: Int): Boolean {
+    private fun revisionGuard(revision:String?,failure:String="false"):String {
+        if(revision==null)return ""
+        if(revision.isEmpty() || !revision.all {it in '0'..'9'})return "return $failure;"
+        return "if(!window.__solView || window.__solView.rev!=='$revision' || window.__solView.url!==location.href)return $failure;"
+    }
+
+    /** Re-check the node after scrolling. Use the page's real hit test, including open shadow trees. */
+    private val hitTestScript = """
+        function hitTarget(node) {
+          if(!node || !node.isConnected || node.disabled || node.matches(':disabled,[aria-disabled=true],[inert]') ||
+             node.closest('[inert],[aria-hidden=true]'))return false;
+          var style=getComputedStyle(node);
+          if(style.visibility!=='visible' || style.pointerEvents==='none' || +style.opacity===0)return false;
+          var b=node.getBoundingClientRect();
+          var x=(Math.max(0,b.left)+Math.min(innerWidth,b.right))/2;
+          var y=(Math.max(0,b.top)+Math.min(innerHeight,b.bottom))/2;
+          if(!(b.width>0 && b.height>0 && x>=0 && y>=0 && x<innerWidth && y<innerHeight))return false;
+          var front=document.elementFromPoint(x,y);
+          for(var i=0;i<10 && front && front.shadowRoot && front.shadowRoot.elementFromPoint;i++){
+              var child=front.shadowRoot.elementFromPoint(x,y);if(!child || child===front)break;front=child;
+          }
+          if(!front || !node.contains(front))return false;
+          var inner=front.closest('button,a[href],[role=button],input,select,textarea');
+          return !inner || inner===node || !node.contains(inner);
+        }
+    """.trimIndent()
+
+    suspend fun clickRef(refIndex: Int, revision:String?=null): Boolean {
+        if (_humanTakeoverFlow.value || refIndex<=0)return false
         val loadGate = CompletableDeferred<Unit>()
         pendingPageLoad = loadGate
         val out = evaluateJs(
             """(function(){
-              var el = window.__solView && window.__solView.resolve($refIndex);
-              if(!el) return false;
+              ${revisionGuard(revision)}
+              $hitTestScript
+              var view=window.__solView,el=view && view.resolve($refIndex);
+              if(!el)return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
-              var r = el.getBoundingClientRect();
-              var cx = r.left + r.width / 2;
-              var cy = r.top + r.height / 2;
-              var pulse = document.createElement('div');
-              pulse.style.cssText = 'position:fixed;left:'+(cx-18)+'px;top:'+(cy-18)+'px;width:36px;height:36px;border-radius:999px;border:3px solid #FF4B33;background:rgba(255,75,51,.22);z-index:2147483647;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,0,0) scale(1);transition:transform .34s ease,opacity .34s ease;';
-              document.body.appendChild(pulse);
-              requestAnimationFrame(function(){ pulse.style.transform='translate3d(0,0,0) scale(1.65)'; pulse.style.opacity='0'; });
-              setTimeout(function(){ pulse.remove(); }, 380);
-              var opts = {bubbles:true,cancelable:true,view:window,clientX:cx,clientY:cy};
-              try{ el.dispatchEvent(new PointerEvent('pointerdown', opts)); }catch(e){}
-              try{ el.dispatchEvent(new MouseEvent('mousedown', opts)); }catch(e){}
-              try{ el.dispatchEvent(new PointerEvent('pointerup', opts)); }catch(e){}
-              try{ el.dispatchEvent(new MouseEvent('mouseup', opts)); }catch(e){}
+              if(view!==window.__solView || view.resolve($refIndex)!==el || !hitTarget(el))return false;
+              var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+              // Native controls receive exactly one activation. Custom controls may need pointer events.
+              if(!el.matches('button,a[href],input,select,textarea,label,summary')){
+                var opts={bubbles:true,cancelable:true,view:window,clientX:cx,clientY:cy};
+                for(const type of ['pointerdown','mousedown','pointerup','mouseup']){
+                    var e=type.startsWith('pointer')?new PointerEvent(type,opts):new MouseEvent(type,opts);
+                    if(!el.dispatchEvent(e) || view!==window.__solView || view.resolve($refIndex)!==el || !hitTarget(el))return false;
+                }
+              }
               el.click();
               return true;
             })();""",
         )
-        return out == "true"
+        if(out!="true" && pendingPageLoad===loadGate)pendingPageLoad=null
+        return out=="true"
     }
 
     /** React/Vue + contenteditable rich-editor safe typing with optional Enter/form submit. */
-    suspend fun typeRef(refIndex: Int, text: String, submit: Boolean = false): Boolean {
+    suspend fun typeRef(refIndex: Int, text: String, submit: Boolean = false, revision:String?=null): Boolean {
+        if(_humanTakeoverFlow.value)return false
         val safe = escapeJsString(text)
         val out = evaluateJs(
             """(function(){
+              ${revisionGuard(revision)}
               var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
+              $hitTestScript
+              ${revisionGuard(revision)}
+              if($refIndex>0 && (!window.__solView || window.__solView.resolve($refIndex)!==el || !hitTarget(el)))return false;
+              if(el.readOnly || (!el.isContentEditable && !el.matches('textarea,input:not([type=password]):not([type=hidden])')))return false;
               el.focus();
+              if(!window.__solView || window.__solView.resolve($refIndex)!==el || el.getRootNode().activeElement!==el || !hitTarget(el))return false;
+              ${revisionGuard(revision)}
               if(el.isContentEditable || el.getAttribute('contenteditable') === 'true'){
                 try {
                   document.execCommand('selectAll', false, null);
@@ -891,7 +926,9 @@ class SolInteractiveBrowserController {
               }
               if (!el.isContentEditable && el.value !== "$safe") return false;
               if(${if (submit) "true" else "false"}){
-                if (!el.isConnected) return false;
+                ${revisionGuard(revision)}
+                if (!el.isConnected || !window.__solView || window.__solView.resolve($refIndex)!==el ||
+                    el.getRootNode().activeElement!==el || !hitTarget(el) || (el.isContentEditable && el.innerText.trim()!=="$safe".trim()))return false;
                 if(el.form){
                   if(!el.form.checkValidity() || !el.form.requestSubmit) return false;
                   el.form.requestSubmit();
@@ -907,17 +944,21 @@ class SolInteractiveBrowserController {
     }
 
     /** Selects an `<option>` inside a `<select>` dropdown by value or visible label. */
-    suspend fun selectRef(refIndex: Int, valueOrLabel: String): Boolean {
+    suspend fun selectRef(refIndex: Int, valueOrLabel: String, revision:String?=null): Boolean {
+        if(_humanTakeoverFlow.value)return false
         val safe = escapeJsString(valueOrLabel.trim())
         val out = evaluateJs(
             """(function(){
+              ${revisionGuard(revision)}
               var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el || el.tagName !== 'SELECT') return false;
               var q = "$safe".toLowerCase();
               var opts = Array.from(el.options || []);
-              var hit = opts.find(function(o){ return (o.value||'').toLowerCase() === q || (o.text||'').trim().toLowerCase() === q; })
-                || opts.find(function(o){ return (o.text||'').toLowerCase().indexOf(q) >= 0; });
-              if(!hit) return false;
+              if(!q)return false;
+              var exact=opts.filter(o=>!o.disabled && ((o.value||'').toLowerCase()===q || (o.text||'').trim().toLowerCase()===q));
+              var matches=exact.length?exact:opts.filter(o=>!o.disabled && (o.text||'').toLowerCase().includes(q));
+              if(matches.length!==1)return false;
+              var hit=matches[0];
               el.value = hit.value;
               el.dispatchEvent(new Event('input', {bubbles:true}));
               el.dispatchEvent(new Event('change', {bubbles:true}));
@@ -928,11 +969,13 @@ class SolInteractiveBrowserController {
     }
 
     /** Dispatches Enter/Escape/Tab/ArrowDown/Backspace on the active or targeted element. */
-    suspend fun pressKey(keyName: String, refIndex: Int = 0): Boolean {
-        val key = keyName.trim().ifBlank { "Enter" }
+    suspend fun pressKey(keyName: String, refIndex: Int = 0, revision:String?=null): Boolean {
+        if(_humanTakeoverFlow.value)return false
+        val key = keyName.trim().ifBlank { return false }
         val safe = escapeJsString(key)
         val out = evaluateJs(
             """(function(){
+              ${revisionGuard(revision)}
               var el = ${if (refIndex > 0) "window.__solView && window.__solView.resolve($refIndex)" else "document.activeElement || document.body"};
               if(!el) return false;
               var k = "$safe";
@@ -946,12 +989,17 @@ class SolInteractiveBrowserController {
     }
 
     /** Triggers hover/mouseenter/mouseover for dropdown menus & tooltips. */
-    suspend fun hoverRef(refIndex: Int): Boolean {
+    suspend fun hoverRef(refIndex: Int, revision:String?=null): Boolean {
+        if(_humanTakeoverFlow.value)return false
         val out = evaluateJs(
             """(function(){
+              ${revisionGuard(revision)}
               var el = window.__solView && window.__solView.resolve($refIndex);
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
+              $hitTestScript
+              ${revisionGuard(revision)}
+              if($refIndex>0 && (!window.__solView || window.__solView.resolve($refIndex)!==el || !hitTarget(el)))return false;
               var opts = {bubbles:true,cancelable:true,view:window};
               el.dispatchEvent(new MouseEvent('mouseover', opts));
               el.dispatchEvent(new MouseEvent('mouseenter', opts));
@@ -962,14 +1010,19 @@ class SolInteractiveBrowserController {
         return out == "true"
     }
 
-    suspend fun submitRef(refIndex: Int): Boolean {
+    suspend fun submitRef(refIndex: Int, revision:String?=null): Boolean {
+        if(_humanTakeoverFlow.value)return false
         val loadGate = CompletableDeferred<Unit>()
         pendingPageLoad = loadGate
         val out = evaluateJs(
             """(function(){
+              ${revisionGuard(revision)}
               var el = ${if (refIndex > 0) "window.__solView && window.__solView.resolve($refIndex)" else "document.activeElement"};
               if(!el) return false;
               el.scrollIntoView({block:'center',behavior:'instant'});
+              $hitTestScript
+              ${revisionGuard(revision)}
+              if($refIndex>0 && (!window.__solView || window.__solView.resolve($refIndex)!==el || !hitTarget(el)))return false;
               if(el.tagName === 'BUTTON' || (el.tagName === 'INPUT' && (el.type === 'submit' || el.type === 'button'))){
                 el.click();
                 return true;
@@ -983,28 +1036,39 @@ class SolInteractiveBrowserController {
         return out == "true"
     }
 
-    suspend fun clickByText(query: String): String {
-        val safe = escapeJsString(query.trim())
-        val raw = evaluateJs(
-            """(function(){
-              var q = "$safe".toLowerCase();
-              var cands = Array.from(document.querySelectorAll('a[href],button,[role="button"],[role="tab"],[role="menuitem"],h2 a,h3 a'));
-              function vis(el){ var r=el.getBoundingClientRect(); return r.width>=16 && r.height>=12 && r.bottom>0 && r.top<window.innerHeight*1.6; }
-              var pick = null;
-              if(q === 'first_result'){
-                var res = Array.from(document.querySelectorAll('main h2 a, main h3 a, #b_results h2 a, .b_algo h2 a, #content_left h3 a, article a[href], h2 a[href], h3 a[href]')).filter(vis);
-                pick = res.find(function(a){ return (a.innerText||'').trim().length >= 4 && !/^javascript:/i.test(a.href||''); }) || cands.find(function(a){ return vis(a) && (a.innerText||'').trim().length >= 12 && (a.href||'').indexOf('http')===0; });
-              } else {
-                pick = cands.find(function(el){ return vis(el) && ((el.innerText||el.getAttribute('aria-label')||'').toLowerCase().indexOf(q) >= 0); });
-              }
-              if(!pick || !q || pick.disabled || pick.getAttribute('aria-disabled')==='true') return '';
-              pick.scrollIntoView({block:'center',behavior:'instant'});
-              var lbl = (pick.innerText || pick.getAttribute('aria-label') || pick.href || '').trim().replace(/\s+/g,' ').slice(0,64);
-              pick.click();
-              return lbl;
-            })();""",
-        )
-        return unquoteJsResult(raw)
+    suspend fun clickByText(query: String, revision:String?=null): String {
+        if(query.isBlank() || _humanTakeoverFlow.value)return ""
+        val safe=escapeJsString(query.trim())
+        return unquoteJsResult(evaluateJs("""(function(){
+            ${revisionGuard(revision,"''")}
+            $hitTestScript
+            const q="$safe".trim().replace(/\s+/g,' ').toLowerCase();
+            const label=e=>(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ');
+            const url=location.href,view=window.__solView;
+            function resolve(){
+              const first=q==='first_result';
+              const selector=first?'main h2 a,main h3 a,#b_results h2 a,.b_algo h2 a,#content_left h3 a,article h2 a,article h3 a,h2 a[href],h3 a[href]':
+                'a[href],button,[role="button"],[role="tab"],[role="menuitem"]';
+              const rows=Array.from(document.querySelectorAll(selector)).filter(e=>{
+                const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+                return !e.disabled && !e.closest('[inert],[aria-hidden=true],[aria-disabled=true]') &&
+                 r.width>=16 && r.height>=12 && r.bottom>0 && r.top<innerHeight*1.6 &&
+                 s.visibility==='visible' && s.pointerEvents!=='none' && +s.opacity!==0 && !/^javascript:/i.test(e.href||'');
+              });
+              if(first)return rows.find(e=>label(e).length>=4);
+              const exact=rows.filter(e=>label(e).toLowerCase()===q);
+              const matches=exact.length?exact:rows.filter(e=>label(e).toLowerCase().includes(q));
+              return matches.length===1?matches[0]:null;
+            }
+            const pick=resolve();if(!pick)return '';
+            const before=label(pick),dest=pick.href;
+            pick.scrollIntoView({block:'center',behavior:'instant'});
+            ${revisionGuard(revision,"''")}
+            if(location.href!==url || view!==window.__solView || !hitTarget(pick) || pick!==resolve() ||
+               label(pick)!==before || dest!==pick.href)return '';
+            pick.click();
+            return before.slice(0,64);
+        })();"""))
     }
 
     suspend fun extractReadableText(maxChars: Int = 3400): String {

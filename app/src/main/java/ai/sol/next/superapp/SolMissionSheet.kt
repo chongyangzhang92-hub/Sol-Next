@@ -45,6 +45,8 @@ fun SolMissionSheet(app:SolNextApp,initial:String,onDismiss:()->Unit,onSubmit:(S
         return
     }
     var tab by remember { mutableStateOf(initial) }
+    var diagnostics by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled=diagnostics) { diagnostics=false }
     val tabs=listOf("desk" to "任务","memory" to "助理","tools" to "工具","skills" to "技能","touch" to "触控")
     OrbitWorkSheet(onDismiss) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(.92f).padding(horizontal=18.dp).navigationBarsPadding().imePadding()
@@ -57,17 +59,22 @@ fun SolMissionSheet(app:SolNextApp,initial:String,onDismiss:()->Unit,onSubmit:(S
                     Text(ai.sol.next.i18n.SolLabels.show("成果与版本"))
                 }
             }
-            WorkTabs(tabs.map {solUi(it.second)},tabs.indexOfFirst {it.first==tab}.coerceAtLeast(0)) {tab=tabs[it].first}
-            key(tab) {
+            WorkTabs(tabs.map {solUi(it.second)},tabs.indexOfFirst {it.first==tab}.coerceAtLeast(0)) {diagnostics=false;tab=tabs[it].first}
+            key(tab, diagnostics) {
                 val scroll=rememberScrollState()
                 Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(scroll).padding(bottom=20.dp),
                     verticalArrangement=Arrangement.spacedBy(10.dp)) {
-                    when(tab) {
-                        "memory" -> MemoryPanel(app,onNavigate)
-                        "tools" -> ToolPanel(app,onNavigate,onDesktop)
-                        "skills" -> SkillPanel(app,onSubmit,scroll)
-                        "touch" -> TouchPanel(app) {onNavigate("screens")}
-                        else -> MissionsPanel(app,thread,onNavigate,onSubmit,onDesktop)
+                    if (diagnostics) {
+                        SolDeviceHealthPanel(app) { diagnostics=false }
+                    } else {
+                        if(tab=="tools" || tab=="touch") DeviceHealthEntry { diagnostics=true }
+                        when(tab) {
+                            "memory" -> MemoryPanel(app,onNavigate)
+                            "tools" -> ToolPanel(app,onNavigate,onDesktop)
+                            "skills" -> SkillPanel(app,onSubmit,scroll)
+                            "touch" -> TouchPanel(app) {onNavigate("screens")}
+                            else -> MissionsPanel(app,thread,onNavigate,onSubmit,onDesktop)
+                        }
                     }
                 }
             }
@@ -207,6 +214,7 @@ fun SolMissionSheet(app:SolNextApp,initial:String,onDismiss:()->Unit,onSubmit:(S
         }
     }
     WorkSection(ai.sol.next.i18n.SolLabels.show("个人记忆与提醒"))
+    ai.sol.next.personal.FollowUpEntry(app) { onNavigate("followups") }
     Actions {
         listOf("限期记忆" to "记住工作出行记忆7天：","提醒" to "30分钟后提醒我","待办" to "添加待办：").forEach { (label,prefix)->
             OutlinedButton({command=prefix}) { Text(solUi(label)) }

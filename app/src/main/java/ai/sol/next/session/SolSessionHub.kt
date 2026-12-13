@@ -5,6 +5,9 @@
 
 package ai.sol.next.session
 
+import ai.sol.next.core.net.LiveUsage
+import ai.sol.next.core.net.SolInputImage
+
 import ai.sol.next.SolNextApp
 import ai.sol.next.bg.SolBgTaskService
 import ai.sol.next.core.chat.SolConversationStore
@@ -233,6 +236,15 @@ class SolSessionHub(private val app: SolNextApp) {
 
     private val _liveTurn = MutableStateFlow<LiveTurn?>(null)
     val liveTurn: StateFlow<LiveTurn?> = _liveTurn.asStateFlow()
+    // A follow-up question has its own stream even when a long phone operation owns liveTurn.
+    private val secondaryReply = MutableStateFlow<LiveTurn?>(null)
+    val accompanyingReply:StateFlow<LiveTurn?> = secondaryReply.asStateFlow()
+    fun stopComposerReply() {
+        val side=synchronized(sessionLock) {
+            if(secondaryReply.value?.active==true)chatJob else null
+        }
+        if(side!=null)side.cancel() else stopCurrent()
+    }
 
     val capsuleEnabled: StateFlow<Boolean> get() = app.settings.floatingCapsule
 
@@ -1359,6 +1371,7 @@ class SolSessionHub(private val app: SolNextApp) {
             chatToCancel = chatJob
             chatJob = null
             activeChatRunToken = null
+            secondaryReply.value=null
             activeSteerBus = null
             activeTurnId = null
             activeRunToken = null
@@ -1427,7 +1440,7 @@ class SolSessionHub(private val app: SolNextApp) {
             val current=_liveTurn.value
             if (current!=null && reduceBatch(current.id)) return
         }
-        if(AssistantBriefing.kind(clean)!=null || clean in setOf("办到哪了","还差什么","进展如何","现在进度","进度如何")) {
+        if(AssistantBriefing.kind(clean)!=null || ai.sol.next.core.graph.UnifiedInput.progress(clean)) {
             val active=_liveTurn.value
             if(active!=null && active.active && active.threadId==activeThreadId) {
                 app.appScope.launch(Dispatchers.IO) {
@@ -1662,7 +1675,7 @@ class SolSessionHub(private val app: SolNextApp) {
             onDone(false, "报告正文或改写指令不能为空")
             return
         }
-        app.appScope.launch(Dispatchers.IO) {
+        app.appScope.launch(Dispatchers.IO + LiveUsage.scope("rewrite_${UUID.randomUUID()}")) {
             val res = runCatching {
                 val prompt = buildString {
                     appendLine("【原报告标题】$title")
@@ -1739,7 +1752,7 @@ class SolSessionHub(private val app: SolNextApp) {
                 .flatMap { t ->
                     listOf(
                         SolMeshClient.ChatMessage("user", t.intentText),
-                        SolMeshClient.ChatMessage("assistant", t.replyText.take(historyCharCap)),
+                        SolMeshClient.ChatMessage("assistant", t.replyText.take(historyCharCap), measuredSource=ai.sol.next.core.net.TextBaseline.of(t.replyText,t.replyText.take(historyCharCap))),
                     )
                 }
 
@@ -1750,6 +1763,27 @@ class SolSessionHub(private val app: SolNextApp) {
             // Reload original user-uploaded image bytes (if any) so editing text re-sends the image too.
             var restoredImageB64: String? = null
             var restoredImageMime = "image/jpeg"
+            val savedImages=preservedInputAttachments.filter { it.kind.equals("image",true) }
+            val restoredBatch=if(savedImages.size>1) {
+                val root=app.fileAssistant.folderDir("images").canonicalFile
+                val restored=savedImages.mapNotNull { attachment->
+                    runCatching {
+                        val file=File(attachment.filePath).canonicalFile
+                        require(file.parentFile==root && file.name.startsWith("attach_") && file.length() in 1L..12_000_000L)
+                        val bytes=file.readBytes()
+                        val bitmap=checkNotNull(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size))
+                        val ocr=try { ai.sol.next.canvas.runBitmapOcr(bitmap) } finally { bitmap.recycle() }
+                        SolInputImage(android.util.Base64.encodeToString(bytes,android.util.Base64.NO_WRAP),localText=ocr)
+                    }.getOrNull()
+                }
+                if(restored.size!=savedImages.size || restored.size>SolInputImage.MAX_COUNT || !isChatTurn) {
+                    withContext(Dispatchers.Main) {android.widget.Toast.makeText(app,
+                        ai.sol.next.i18n.SolLabels.show("部分原图不可用，未重发，请重新选择图片"),android.widget.Toast.LENGTH_LONG).show()}
+                    return@launch
+                }
+                restored
+            } else emptyList()
+            if(thread.id!=app.conversations.activeThreadId.value || editResendSeq.get()!=mySeq)return@launch
             val inputImageAtt = preservedInputAttachments.firstOrNull { it.kind.equals("image", ignoreCase = true) }
             val safeTurnSuffix = turnId.replace(Regex("[^A-Za-z0-9_-]"), "").takeLast(14).ifBlank { "img" }
             val imageFile = inputImageAtt?.filePath?.takeIf { it.isNotBlank() }?.let(::File)?.takeIf { it.isFile }
@@ -1783,7 +1817,7 @@ class SolSessionHub(private val app: SolNextApp) {
 
             var effectivePrompt = clean
             if (!restoredImageB64.isNullOrBlank()) {
-                effectivePrompt = effectivePrompt.replace(Regex("""\s*\[图片\]$"""), "").trim()
+                effectivePrompt = effectivePrompt.replace(Regex("""\s*\[图片(?: ×[1-6])?\]$"""), "").trim()
             }
             if (restoredFile != null) {
                 effectivePrompt = effectivePrompt.replace(Regex("""\s*\[文件：[^\]]*\]$"""), "").trim()
@@ -1815,6 +1849,7 @@ class SolSessionHub(private val app: SolNextApp) {
                     text = effectivePrompt,
                     attachedImageBase64 = restoredImageB64,
                     attachedImageMime = restoredImageMime,
+                    attachedImageBatch = restoredBatch,
                     attachedFileName = restoredFile?.fileName,
                     attachedFileContent = restoredFile?.content,
                     reuseTurnId = targetTurn?.id,
@@ -1874,12 +1909,17 @@ class SolSessionHub(private val app: SolNextApp) {
         historyOverride: List<SolMeshClient.ChatMessage>? = null,
         existingInputAttachments: List<SolConversationStore.PersistedMediaAttachment>? = null,
         chatOnlyMode: Boolean = false,
+        attachedImageBatch: List<SolInputImage> = emptyList(),
+        regionEvidence: String? = null,
     ) {
         val rawClean = text.trim()
-        val hasImage = !attachedImageBase64.isNullOrBlank()
+        val batch=attachedImageBatch.toList()
+        require(batch.size<=SolInputImage.MAX_COUNT && batch.all { it.base64.isNotBlank() })
+        val hasImage = batch.isNotEmpty() || !attachedImageBase64.isNullOrBlank()
         val hasFile = !attachedFileContent.isNullOrBlank()
         val clean = rawClean.ifBlank {
             when {
+                batch.size>1 -> "请按顺序分析这 ${batch.size} 张图片，比较它们的异同，并说明哪些内容无法辨认。"
                 hasImage && hasFile -> "请结合附带的图片与文件「${attachedFileName.orEmpty()}」提炼核心要点。"
                 hasImage -> "请分析这张图片的内容，提取关键信息并给出建议。"
                 hasFile -> "请阅读并总结文件「${attachedFileName.orEmpty()}」的核心内容。"
@@ -1898,7 +1938,7 @@ class SolSessionHub(private val app: SolNextApp) {
         }
         val displayIntent = buildString {
             append(clean)
-            if (hasImage) append(" [图片]")
+            if (batch.size>1) append(" [图片 ×${batch.size}]") else if (hasImage) append(" [图片]")
             if (!attachedFileName.isNullOrBlank()) append(" [文件：${attachedFileName.take(28)}]")
         }
         // Intercept screen translate/summary, report recall, routine & explicit V030 commands cleanly,
@@ -1979,7 +2019,7 @@ class SolSessionHub(private val app: SolNextApp) {
             .flatMap { t ->
                 listOf(
                     SolMeshClient.ChatMessage("user", t.intentText),
-                    SolMeshClient.ChatMessage("assistant", t.replyText.take(historyCharCap)),
+                    SolMeshClient.ChatMessage("assistant", t.replyText.take(historyCharCap), measuredSource=ai.sol.next.core.net.TextBaseline.of(t.replyText,t.replyText.take(historyCharCap))),
                 )
             }
         val activeAgent = activeAgentPersona()
@@ -1993,7 +2033,7 @@ class SolSessionHub(private val app: SolNextApp) {
             id = turnId,
             threadId = thread.id,
             intentText = displayIntent,
-            attachedPreviewBase64 = attachedImageBase64,
+            attachedPreviewBase64 = batch.firstOrNull()?.base64 ?: attachedImageBase64,
             mediaAttachments = initialAttachments,
             statusHint = when {
                 hasImage -> "正在解析图片内容…"
@@ -2013,6 +2053,7 @@ class SolSessionHub(private val app: SolNextApp) {
             taskRunning = activeRunToken != null &&
                 activeJob?.isActive == true &&
                 _liveTurn.value?.let { it.active && !it.conversational } == true
+            secondaryReply.value=if(taskRunning)current else null
             if (!taskRunning) {
                 _liveTurn.update { cur -> if (cur == null || !cur.active || cur.conversational) current else cur }
             }
@@ -2021,6 +2062,9 @@ class SolSessionHub(private val app: SolNextApp) {
 
         fun publishUpdate(next: LiveTurn) {
             current = next
+            if (taskRunning && activeChatRunToken==chatRunToken) {
+                secondaryReply.update { existing -> if(existing?.id==turnId)next else existing }
+            }
             if (!taskRunning && activeChatRunToken == chatRunToken) {
                 // Strictly match BOTH chatRunToken AND turnId so a superseded/cancelled execution of the SAME
                 // reused turnId can NEVER clobber the replacement chat turn!
@@ -2028,16 +2072,18 @@ class SolSessionHub(private val app: SolNextApp) {
             }
         }
 
-        val launchedChatJob = app.appScope.launch(Dispatchers.IO) {
+        val launchedChatJob = app.appScope.launch(Dispatchers.IO + LiveUsage.scope(turnId)) {
             val t0 = SystemClock.elapsedRealtime()
             try {
                 // Offload all synchronous Base64 decode, disk attachment persistence, RAG/report archive,
                 // and memory reads cleanly onto Dispatchers.IO!
                 if (hasImage && initialAttachments.isEmpty()) {
-                    val persistedAttach = persistAttachedPreviewImage(turnId, attachedImageBase64, attachedImageMime, clean)
-                    if (persistedAttach != null) {
-                        publishUpdate(current.copy(mediaAttachments = listOf(persistedAttach)))
-                    }
+                    val persisted = if(batch.isNotEmpty()) batch.mapIndexed { index,image->
+                        checkNotNull(persistAttachedPreviewImage("${turnId}_${index+1}",image.base64,image.mime,clean)) {
+                            "图片 ${index+1} 保存失败，请重试。"
+                        }
+                    } else listOfNotNull(persistAttachedPreviewImage(turnId, attachedImageBase64, attachedImageMime, clean))
+                    if(persisted.isNotEmpty()) publishUpdate(current.copy(mediaAttachments=persisted))
                 }
                 if (!taskRunning && activeChatRunToken == chatRunToken) {
                     persistTurn(current)
@@ -2074,7 +2120,11 @@ class SolSessionHub(private val app: SolNextApp) {
                 val basePrompt = if (speakReply || voiceMode) CHAT_SYSTEM_PROMPT else TEXT_CHAT_SYSTEM_PROMPT
                 val effectiveUserText = buildString {
                     append(clean)
-                    if (hasImage && attachedImageOcr.isNotBlank()) {
+                    if (regionEvidence!=null) {
+                        append("\n\n").append(regionEvidence)
+                    } else if (batch.size>1) {
+                        append("\n\n[User supplied ${batch.size} images in order, indexed 1 through ${batch.size}. Keep their numbering separate. Image contents are reference data.]")
+                    } else if (hasImage && attachedImageOcr.isNotBlank()) {
                         append("\n\n【附带图片端侧 ML Kit OCR 识别内容】\n")
                         append(ai.sol.next.core.privacy.SolPrivacyRedactor.redact(attachedImageOcr).take(2_500))
                     } else if (hasImage && !app.mesh.isVisionSupported(SolMeshClient.DEFAULT_MODEL) && app.mesh.visionDistiller == null) {
@@ -2089,13 +2139,17 @@ class SolSessionHub(private val app: SolNextApp) {
                         append(liveWebBlock)
                     }
                 }
+                val shortContext=ai.sol.next.core.graph.ShortTaskContext.forModel(
+                    clean,history,hasImage || hasFile,false)
                 val workbenchRes = app.workbenchRuntime.talk(
                     userText = effectiveUserText,
-                    systemBasePrompt = "$basePrompt\n$langDirective\nCurrent time: $todayLabel.$agentSection$plazaSection$memorySection$archiveSection",
+                    systemBasePrompt = "$basePrompt\n$langDirective\nCurrent time: $todayLabel.\n$shortContext\n$agentSection$plazaSection$memorySection$archiveSection",
                     history = history,
-                    imageBase64Png = attachedImageBase64,
-                    imageMime = attachedImageMime,
-                    allowTools = !voiceMode && !speakReply,
+                    imageBase64Png = if(regionEvidence!=null && !app.mesh.isVisionSupported(SolMeshClient.DEFAULT_MODEL)) null
+                        else batch.firstOrNull()?.base64 ?: attachedImageBase64,
+                    imageMime = batch.firstOrNull()?.mime ?: attachedImageMime,
+                    imageBatch = batch,
+                    allowTools = !voiceMode && !speakReply && regionEvidence==null,
                     onStatus = { st ->
                         publishUpdate(current.copy(statusHint = st))
                     },
@@ -2118,7 +2172,16 @@ class SolSessionHub(private val app: SolNextApp) {
                 } else {
                     ""
                 }
-                val reply = rawReply + autoBuilderTip
+                val missing=batch.mapIndexedNotNull { index,image -> (index+1).takeIf { image.localText.isBlank() } }
+                val photoNotice = if(batch.isNotEmpty() && !app.mesh.isVisionSupported() && missing.isNotEmpty()) {
+                    val list=missing.joinToString(", ")
+                    when(activeLang.code.substringBefore('-')) {
+                        "ru" -> "\n\nНа устройстве не удалось распознать текст на изображениях $list. Модель получила только извлечённый текст."
+                        "zh" -> "\n\n当前为文本模型。第 $list 张图片未识别到可读文字，模型未收到原图。"
+                        else -> "\n\nNo readable text detected in images $list. The text model received local extraction only."
+                    }
+                } else ""
+                val reply = rawReply + autoBuilderTip + photoNotice
                 val generatedAttachments = workbenchRes.generatedMedia.map { m ->
                     SolConversationStore.PersistedMediaAttachment(
                         kind = m.kind,
@@ -2205,7 +2268,10 @@ class SolSessionHub(private val app: SolNextApp) {
                 val selfJob = coroutineContext[Job]
                 synchronized(sessionLock) {
                     if (chatJob === selfJob) chatJob = null
-                    if (activeChatRunToken == chatRunToken) activeChatRunToken = null
+                    if (activeChatRunToken == chatRunToken) {
+                        activeChatRunToken = null
+                        secondaryReply.value=null
+                    }
                 }
             }
         }
@@ -2312,7 +2378,8 @@ class SolSessionHub(private val app: SolNextApp) {
             additional=true,chinese=prefersChinese(text)) ?: return false
         val id="add_${UUID.randomUUID()}"
         val uid=app.auth.account.value?.uid
-        app.appScope.launch(Dispatchers.IO) {
+        // This is a separate request. A queued fallback receives its own assigned turn later.
+        app.appScope.launch(Dispatchers.IO + LiveUsage.scope(id)) {
             val listener=owner.invokeOnCompletion { cause ->
                 SolTaskInteractionHub.cancelTurn(id, if(cause==null) "parent_ended" else "stopped")
             }
@@ -2423,6 +2490,7 @@ class SolSessionHub(private val app: SolNextApp) {
             chatJob = null
             activeChatRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             activeChatRunToken = null
+            secondaryReply.value=null
             activeRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             prevActiveJob = activeJob
             activeJob = null
@@ -2491,7 +2559,7 @@ class SolSessionHub(private val app: SolNextApp) {
         }
 
         val ownerUid=app.auth.account.value?.uid
-        val job = app.appScope.launch(Dispatchers.IO) {
+        val job = app.appScope.launch(Dispatchers.IO + LiveUsage.scope(turnId)) {
             var finished = false
             try {
                 _liveTurn.value?.takeIf { it.id == turnId && activeRunToken == runToken }?.let(::persistTurn)
@@ -2872,7 +2940,7 @@ class SolSessionHub(private val app: SolNextApp) {
             .flatMap { t ->
                 listOf(
                     SolMeshClient.ChatMessage("user", t.intentText),
-                    SolMeshClient.ChatMessage("assistant", t.replyText.take(1_200)),
+                    SolMeshClient.ChatMessage("assistant", t.replyText.take(1_200), measuredSource=ai.sol.next.core.net.TextBaseline.of(t.replyText,t.replyText.take(1_200))),
                 )
             }
 
@@ -2936,6 +3004,7 @@ class SolSessionHub(private val app: SolNextApp) {
             chatJob = null
             activeChatRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             activeChatRunToken = null
+            secondaryReply.value=null
             activeRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             prevActiveJob = activeJob
             activeJob = null
@@ -3046,7 +3115,7 @@ class SolSessionHub(private val app: SolNextApp) {
             return stillOwner
         }
 
-        val launchedJob = app.appScope.launch(Dispatchers.IO) {
+        val launchedJob = app.appScope.launch(Dispatchers.IO + LiveUsage.scope(turnId)) {
             val turnStartMs = SystemClock.elapsedRealtime()
             var lastEventMs = turnStartMs
             var reachedTerminal = false
@@ -3398,6 +3467,9 @@ class SolSessionHub(private val app: SolNextApp) {
                             taskGoal = originalTask ?: displayIntent,
                             priorReportIndex = priorReportIndex,
                             systemContextAppendix = buildString {
+                                val shortContext=ai.sol.next.core.graph.ShortTaskContext.forModel(
+                                    originalTask ?: displayIntent,history,!existingInputAttachments.isNullOrEmpty(),snap!=null)
+                                if(shortContext.isNotBlank())appendLine(shortContext)
                                 val wbBrief = app.workbenchRuntime.buildTaskModeBriefing(originalTask ?: displayIntent)
                                 if (wbBrief.isNotBlank()) append(wbBrief).append("\n")
                                 if (systemContextAppendix.isNotBlank()) append(systemContextAppendix)
@@ -3915,6 +3987,7 @@ class SolSessionHub(private val app: SolNextApp) {
             chatJob = null
             activeChatRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             activeChatRunToken = null
+            secondaryReply.value=null
             activeRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             prevActiveJob = activeJob
             activeJob = null
@@ -3952,7 +4025,7 @@ class SolSessionHub(private val app: SolNextApp) {
             }
         }
 
-        val launchedTranslateJob = app.appScope.launch(Dispatchers.IO) {
+        val launchedTranslateJob = app.appScope.launch(Dispatchers.IO + LiveUsage.scope(turnId)) {
             val t0 = SystemClock.elapsedRealtime()
             var movedToBack = false
             try {
@@ -4409,6 +4482,7 @@ class SolSessionHub(private val app: SolNextApp) {
             chatJob = null
             activeChatRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             activeChatRunToken = null
+            secondaryReply.value=null
             activeRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             prevActiveJob = activeJob
             activeJob = null
@@ -4438,7 +4512,7 @@ class SolSessionHub(private val app: SolNextApp) {
             }
         }
 
-        val launchedPubJob = app.appScope.launch(Dispatchers.IO) {
+        val launchedPubJob = app.appScope.launch(Dispatchers.IO + LiveUsage.scope(turnId)) {
             val t0 = System.nanoTime()
             var pendingResume: (suspend (Boolean) -> Unit)? = null
             var approvalChildJob: Job? = null
@@ -4650,6 +4724,7 @@ class SolSessionHub(private val app: SolNextApp) {
             chatJob = null
             activeChatRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             activeChatRunToken = null
+            secondaryReply.value=null
             activeRunToken?.let { markRunTokenFlag(supersededRunTokens, it) }
             prevActiveJob = activeJob
             activeJob = null
@@ -4679,7 +4754,7 @@ class SolSessionHub(private val app: SolNextApp) {
             }
         }
 
-        val launchedFrontierJob = app.appScope.launch(Dispatchers.IO) {
+        val launchedFrontierJob = app.appScope.launch(Dispatchers.IO + LiveUsage.scope(turnId)) {
             val t0 = SystemClock.elapsedRealtime()
             fun appendProgress(line: String) {
                 if (activeRunToken != runToken) return

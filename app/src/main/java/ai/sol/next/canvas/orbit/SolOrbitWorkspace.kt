@@ -73,6 +73,9 @@ private data class Destination(val id:String,val icon:OrbitIconKind,val name:Str
         ),
         listOf(
             Destination("events",OrbitIconKind.CLOCK,label("事件待办","Event tasks","Задачи по событиям")),
+            Destination("assist",OrbitIconKind.GRID_LIBRARY,label("个人助理","Personal assistant","Помощник"),
+                label("通话、翻译、写作、阅读与创作","Talk, translate, write and create","Звонки, перевод и тексты")),
+            Destination("assist/brief",OrbitIconKind.CLOCK,label("今日简报","Daily brief","Сводка дня")),
             Destination("memory",OrbitIconKind.BRAIN,solUi("个人记忆与提醒")),
             Destination("notice",OrbitIconKind.CLOCK,solUi("通知转待办")),
             Destination("trip",OrbitIconKind.EDIT,solUi("行程改期")),

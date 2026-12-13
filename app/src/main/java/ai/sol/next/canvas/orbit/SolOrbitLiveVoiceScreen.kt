@@ -119,8 +119,8 @@ private enum class LiveTranscriptKind {
  */
 @Composable
 fun SolOrbitLiveVoiceScreen(
-    mode: SolOrbitMode,
-    onSelectMode: (SolOrbitMode) -> Unit,
+    mode: SolOrbitMode = SolOrbitMode.CHAT,
+    onSelectMode: (SolOrbitMode) -> Unit = {},
     voiceState: SolLiveVoiceEngine.VoiceState,
     micAmplitudeFlow: StateFlow<Float>,
     aiAmplitudeFlow: StateFlow<Float>,
@@ -313,7 +313,7 @@ fun SolOrbitLiveVoiceScreen(
                     )
                 }
 
-                // Right: Subtle settings / mode / timbre switch button + dropdown menu
+                // Right: Voice settings and timbre button + dropdown menu
                 Box(modifier = Modifier.align(Alignment.CenterEnd)) {
                     Box(
                         modifier = Modifier
@@ -344,37 +344,6 @@ fun SolOrbitLiveVoiceScreen(
                             style = SolType.Micro.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                             color = Color(0xFF93C5FD),
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                        )
-
-                        // Mode switch (对话 / 任务)
-                        DropdownMenuItem(
-                            text = {
-                                OrbitVoiceMenuRow(
-                                    label = "对话模式",
-                                    selected = mode == SolOrbitMode.CHAT,
-                                )
-                            },
-                            onClick = {
-                                optionsMenuOpen = false
-                                onSelectMode(SolOrbitMode.CHAT)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = {
-                                OrbitVoiceMenuRow(
-                                    label = "任务协同模式",
-                                    selected = mode == SolOrbitMode.TASK,
-                                )
-                            },
-                            onClick = {
-                                optionsMenuOpen = false
-                                onSelectMode(SolOrbitMode.TASK)
-                            },
-                        )
-
-                        HorizontalDivider(
-                            color = Color(0x18FFFFFF),
-                            modifier = Modifier.padding(vertical = 4.dp),
                         )
 
                         // Speakerphone & Virtual Screen quick switches
@@ -513,7 +482,7 @@ fun SolOrbitLiveVoiceScreen(
                 if (isTaskRunning) {
                     Spacer(Modifier.height(8.dp))
                     val steeringChips = remember {
-                        listOf("换一个结果", "慢一点给我看", "汇报目前进展")
+                        listOf("换一个结果", "慢一点给我看", "进度如何")
                     }
                     Row(
                         modifier = Modifier

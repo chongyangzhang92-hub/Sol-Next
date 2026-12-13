@@ -1,87 +1,46 @@
-# Sol Next v0.3.5 (Build 1026) — Complete Product Profile
+# Sol Next for Android · v0.3.6 · Build 1035
 
-Sol Next (`ai.sol.next`) is an on-device autonomous mobile productivity agent and super companion for Android 10–16+ (`minSdk 29`). It sees the screen, operates real apps and mobile games across up to four isolated, hardware-accelerated 1080p background virtual phones, and verifies live results — while your main display, focus, and keyboard stay 100% free.
+An open-source Android assistant with a unified conversation for questions, files and device tasks. Virtual displays are optional. Users choose multi-screen mode. Maximum display count and performance depend on the device. Third-party tools, accounts, permissions, models and downloaded language packs have separate requirements.
 
-## Updated in v0.3.5
+- Website https://solnext.app/
+- Source https://github.com/chongyangzhang92-hub/Sol-Next
+- Release https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6
+- English guide https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036-en.md
+- 中文指南 https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036.md
+- Verification https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036-verification.md
+- Current update manifest https://dl.solnext.app/latest.json
+- Privacy https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/PRIVACY_POLICY.md
+- Component notices https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/NOTICE
+- License https://www.apache.org/licenses/LICENSE-2.0
 
-- Retains ordered steps, return trips, overnight stays and specified apps in multi-app tasks.
-- Lets independent steps continue while a task awaits a reply, with answers routed to the relevant task.
-- Improves interruption recovery, daily briefings, preference records, game input and multiple virtual screens.
+## Install
 
-## Features introduced before v0.3.5
+Android 10 or newer. The app package is ai.sol.next. Install over a prior official version to retain local data. Save drafts first. Do not install test or beta packages over the public app.
 
-1. **144Hz Ultra-Responsive Control & Direct Virtual-Screen Rendering**: Enjoy up to 144Hz touch responsiveness and crisp high-frame-rate live previews across isolated background virtual phones, smooth multi-screen switching, and ultra-low-power idle standby.
-2. **200-Step Long-Horizon Task Planning**: Plan and execute multi-app workflows up to 200 steps ahead. Sol breaks down dependencies, advances actions in smooth batches, and re-plans locally the moment a pop-up or unexpected screen change appears.
-3. **Continuous Local Self-Improvement**: Reviews completed runs offline on-device to distill reliable navigation patterns and avoid repeated missteps, so your everyday apps finish faster and steadier over time.
-4. **36-Language Payment-Only Guard**: Recognizes real payment, money transfer, and checkout checkpoints across 36 languages. Everyday errands finish uninterrupted, real funds always pause for manual slide-to-confirm, CAPTCHAs automatically hand control back to you, and in-game top-ups stay locked during gameplay.
-5. **Cross-Platform Encrypted Desktop Bridge (`sol-bridge`)**: Single-binary, zero-dependency companion executables for macOS Apple Silicon (`darwin-arm64`) and Linux (`linux-x86_64`) paired via `solbridge://v2` end-to-end encryption — steer code repositories, terminals, and local files directly from your phone.
-6. **Full 36-Language UI, RTL Mirroring & On-Device Compute Self-Check**: Complete localization across navigation, multi-screen wall, settings, light/dark themes, and Arabic RTL mirroring, plus an on-device compute inspector for live ARM64 vector and Vulkan GPU verification.
+- ARM64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk
+- Alternative download https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk
+- SHA-256 48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2
+- Universal ARM64 + x86_64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk
+- Alternative download https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk
+- SHA-256 6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91
 
-## How Sol Next Compares
+## Start
 
-### Cloud chatbots
-A text-only chatbot writes instructions while leaving you to open every app and tap every button. Sol Next reads the live screen, executes across real apps up to 200 steps, checks the finished result, and can also play mobile games in an isolated window.
+Use /assist for 17 tools, /brief to review reminders and schedules, /circle for local region selection, /steps for a plan and /results for files. Upload up to six pictures in a question. Check the selection before sending it to a model. Search can use text clues. A text-only model receives extracted information. Results may require confirmation and verification.
 
-### Single-screen macros and accessibility recorders
-Foreground coordinate scripts hijack your phone display and break whenever a pop-up, animation, web view, or updated layout appears. Sol Next runs up to four isolated 1080p background screens without touching your foreground screen or keyboard, adapting dynamically when UI elements shift.
+The conversation shows reported usage and cache reads, measured stream bytes and verified history reductions. Missing counters remain unknown. Cache hits may be billed. This is not an invoice or a universal speed guarantee.
 
-### Paid cloud phone farms
-Rented cloud phones charge monthly fees, add network latency to every touch, and host your messaging or shopping logins on remote hardware. Sol Next runs all virtual displays locally on your physical handset with zero monthly cloud-phone rent.
+## Development
 
-### Closed single-vendor assistants
-Vendor-locked assistants dictate your model, limits, and pricing. Sol Next lets you bring your own API key (encrypted locally in Android Keystore), point to a private local or LAN server, mix subscription and API routing, or work completely offline with 54+ zero-token tools.
+- Release guide https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/INSTALL_WITH_AGENT.md
+- Android tools and MCP https://github.com/chongyangzhang92-hub/Sol-Next/tree/main/skills/sol-next-android-agent
+- Mac companion https://github.com/chongyangzhang92-hub/Sol-Next/tree/main/mirror-macos
+- Media kit https://solnext.app/press.html
+- Recipe catalogue https://solnext.app/recipes/
+- Discussion https://github.com/chongyangzhang92-hub/Sol-Next/discussions
 
-## Universal Mobile Game Co-Pilot
+Android uses Kotlin, Rust components and a local command-line runtime. Source distribution includes component-fetch scripts. No model credentials or signing keys ship in the repository. A user's selected online provider handles requests that require cloud inference. Test rules on sample data before authorizing automated messages.
 
-- **Play any game surface**: Landscape, portrait, mid-game rotation, and brand-new releases — no per-game allow-list required (user-verified on mobile MMORPGs such as AskTao / 《问道》).
-- **Play together or hand off**: Enlarge the live picture-in-picture window to co-drive with up to five simultaneous fingers (hold the joystick with your left thumb while tapping skills with your right) at up to 144Hz, or hand control back to Sol with one tap.
-- **Automatic recharge lock**: Blocks in-game top-up and recharge flows while Sol is playing.
+## Verification scope
 
-## Everyday Companion Capabilities
-
-- **Live Voice + Virtual Screen**: Watch the same background screen as Sol, interrupt naturally by voice to steer the next step, or touch to take over and hand control back.
-- **AI Phone Calls**: Place and answer real calls, screen unknown callers, take over live, and keep concise summaries where your device and local laws permit.
-- **Local Office + Built-In Browser**: Create and edit DOCX, XLSX, and PPTX files locally, preview or export PDFs, and toggle desktop/mobile pages in one tap.
-- **Offline Maps + Automatic Car-Link Projection**: Navigate online or offline and project automatically to compatible car dashboards with car voice trigger support.
-- **Hi-Res Audio + Adaptive Video**: Play local lossless music with 10-band EQ, USB-C DAC support, spatial sound, and adaptive video picture enhancement (Adaptive, Cinema, Vivid, Eye-Comfort).
-- **Personal Memory + Local Knowledge Base**: Store preferences and searchable local documents strictly on your device.
-- **Flash Mini-App Studio + 3D Roaming Pet**: Describe a timer, tracker, flashcard deck, or mini-game to generate an offline app and pin it to Home; optionally keep an interactive 3D companion roaming on screen.
-- **Desktop Bridge + Messaging Connectors**: Pair macOS/Linux via `sol-bridge` (`solbridge://v2`) or issue tasks and receive summaries via WeChat, Feishu, Telegram, and WhatsApp.
-- **Open Plugins & Auto-Updating GKD Rules**: Install community plugins and keep subscribed GKD ad-skip rules refreshed automatically.
-
-## Privacy, Security & Account Control
-
-- **BYOK Hardware Encryption**: User API keys are stored exclusively in on-device Android Keystore encrypted storage and are never uploaded to Sol Next servers.
-- **Zero IP Logging & Zero Ads**: Zero advertising SDKs, zero behavioral analytics, and zero IP address logging — only anonymized 2-letter region counters for regional mirror availability.
-- **Opt-In Accessibility Service**: Strictly user-initiated cross-app UI assistance with zero silent background collection or credential harvesting.
-- **Account Deletion**: No account is required. If you choose to create an optional account, you can permanently delete it and all associated server data anytime in-app or via `DELETE /v1/auth/account`.
-- **Full Privacy Policy**: https://solnext.app/privacy.html
-
-## Release Downloads (v0.3.5 · Build 1026)
-
-- Package ID is `ai.sol.next`, version `0.3.5`, version code `1026`, minimum Android SDK `29`.
-- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
-- [ARM64 APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)
-- [Universal APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk)
-- [Obtainium configuration](https://solnext.app/obtainium/sol-next.json)
-- [macOS desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-darwin-arm64)
-- [Linux desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-linux-x86_64)
-- [Machine-readable facts](https://solnext.app/ai-facts.json)
-- [Privacy policy](https://solnext.app/privacy.html)
-
-Compare downloaded files with the checksums attached to the v0.3.5 release before installation.
-
-## Community & Public-Welfare Grants
-
-Dedicated compute grants are available worldwide exclusively for underprivileged children under 16, teachers, and students. Write in your own language to [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com).
-
-## Links & Licensing
-
-- Homepage: https://solnext.app/
-- Privacy Policy: https://solnext.app/privacy.html
-- GitHub Repository: https://github.com/chongyangzhang92-hub/Sol-Next
-- Release Page: https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5
-- Machine-Readable Facts: https://solnext.app/ai-facts.json
-- Atom Feed: https://solnext.app/feed.xml
-
-© 2026 重阳 (Chongyang). Sol Next is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses.
+Release and Debug ran the same 1,031 JVM tests. Isolated Android 13 and Android 16 ARM64 emulator scenarios checked installation, virtual displays, touch delivery, browser targets and user input. These are not real-device guarantees. The companion for Apple Silicon Macs is a separate source build, distinct from the command-line desktop bridge.

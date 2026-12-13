@@ -1,0 +1,2 @@
+Sol Next 0.3.6
+Questions et tâches partagent la même conversation. Ouvrez /assist pour accéder à 17 outils ou /circle pour rechercher une zone de l’image. Suivez le débit et les jetons déclarés par le fournisseur.

@@ -34,7 +34,10 @@ class SolStepSessionRunner private constructor(private val app:SolNextApp,val ru
                     }
                     val instruction=step.instruction+if(answer.isBlank())"" else "\n用户对本步骤的补充：$answer"
                     try {
+                        val history=PlanDependencies.evidence(runner.progress.value,step,System.currentTimeMillis())
+                            .map { (role,value)->ai.sol.next.core.net.SolMeshClient.ChatMessage(role,value) }
                         app.session.submitIntent(instruction,speakReply=false,cancelRunning=false,workflowOwner=currentCoroutineContext().job,
+                            historyOverride=history.takeIf{it.isNotEmpty()},
                             onTurnAssigned={ assigned -> id.set(assigned);turn.set(assigned) },
                             conversationalCallback={_,error -> if(id.get()==null && error!=null)rejected.complete(error) })
                         while(!outcome.isCompleted) {
@@ -49,7 +52,7 @@ class SolStepSessionRunner private constructor(private val app:SolNextApp,val ru
                             }
                         }
                         val result=outcome.await()
-                        if(result.verified && result.error==null && result.reply.isNotBlank()) StepOutcome.Completed(
+                        if(result.verified && !result.partial && result.error==null && result.reply.isNotBlank()) StepOutcome.Completed(
                             StepEvidence(result.turnId,"SolSessionHub.turnOutcomes",result.reply.take(6000),System.currentTimeMillis(),true))
                         else StepOutcome.Failed(result.reply.ifBlank { result.error ?: "结果尚未核验" })
                     } finally {

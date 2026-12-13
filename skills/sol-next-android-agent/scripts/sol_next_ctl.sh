@@ -5,8 +5,8 @@ set -eu
 
 PACKAGE_ID="ai.sol.next"
 MAIN_ACTIVITY="ai.sol.next/ai.sol.next.canvas.SolCanvasActivity"
-ARM64_SHA="2c662509bc6bc4a3ef7f6f5898933c018a8000356f14aad79b55582653dc945c"
-UNIV_SHA="e31e71e60cd2aedbf47be9aa463671c784babbb6bc4f8936d8317c2a21aacbb4"
+ARM64_SHA="48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2"
+UNIV_SHA="6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91"
 
 SERIAL=""
 if [ "${1:-}" = "--serial" ]; then

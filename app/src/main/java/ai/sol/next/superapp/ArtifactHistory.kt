@@ -91,13 +91,66 @@ class ArtifactHistory(private val managedRoot:File,private val historyRoot:File)
         issues=failures.toList()
         return valid.sortedByDescending { it.at }
     }
+    /** Legacy versions have no owner field. New account archives live outside the legacy listing. */
+    internal fun forAccount(uid:String?):ArtifactHistory {
+        val scope=if(uid.isNullOrBlank()) "guest" else "uid/$uid"
+        val key=MessageDigest.getInstance("SHA-256").digest(scope.toByteArray()).joinToString(""){"%02x".format(it)}
+        return ArtifactHistory(managedRoot,File(historyRoot,"accounts/$key"))
+    }
+    @Synchronized fun verify(id:String):Revision {
+        val r=read(path(id,"meta"))
+        val file=path(id,"bin")
+        check(r.id==id && r.size in 0..limit && file.isFile && file.length()==r.size &&
+            !Files.isSymbolicLink(file.toPath()) && hash(file)==r.sha256) { "版本内容校验失败，未恢复" }
+        return r
+    }
     @Synchronized fun bytes(id:String):Pair<Revision,ByteArray> {
-        val r=read(path(id,"meta"));val file=path(id,"bin")
-        check(file.length()==r.size && r.size<=limit && hash(file)==r.sha256) { "版本内容校验失败，未恢复" }
-        return r to file.readBytes()
+        val r=verify(id)
+        return r to path(id,"bin").readBytes()
     }
     @Synchronized fun accept(id:String):Revision {
-        val r=bytes(id).first.copy(accepted=true);write(r);return r
+        val r=verify(id).copy(accepted=true);write(r);return r
+    }
+    @Synchronized internal fun compare(first:String,second:String):ArtifactComparison {
+        require(first!=second)
+        val a=verify(first)
+        val b=verify(second)
+        return ArtifactComparison.build(a,b) { revision ->
+            // No binary or oversized file is materialized. Check the exact bytes used by the diff.
+            val data=ByteArray(revision.size.toInt())
+            DataInputStream(path(revision.id,"bin").inputStream()).use { it.readFully(data);check(it.read()==-1) }
+            check(MessageDigest.getInstance("SHA-256").digest(data).joinToString(""){"%02x".format(it)}==revision.sha256)
+            data
+        }
+    }
+    /** Publish a new, fully written copy only after validation. Never replace a current document. */
+    private fun publish(folder:String,prefix:String,ext:String,allowed:()->Boolean,write:(File)->Unit):File {
+        require(folder in setOf("docs","images","videos","downloads","sandbox"))
+        val dir=File(managedRoot,folder)
+        check(dir.canonicalFile.parentFile==managedRoot.canonicalFile && (dir.isDirectory || dir.mkdirs()))
+        val stage=File.createTempFile(".sol-", ".part",dir)
+        try {
+            write(stage)
+            val target=File(dir,prefix+"_"+UUID.randomUUID()+".$ext")
+            check(allowed())
+            Files.move(stage.toPath(),target.toPath())
+            return target
+        } finally { stage.delete() }
+    }
+    @Synchronized internal fun restoreCopy(id:String,allowed:()->Boolean):File {
+        check(allowed())
+        val r=verify(id)
+        val ext=r.name.substringAfterLast('.',"bin").lowercase().takeIf{it.matches(Regex("[a-z0-9]{1,10}"))} ?: "bin"
+        return publish(r.folder,"Restored_"+r.id.take(8),ext,allowed) { tmp->
+            path(id,"bin").inputStream().use { input-> tmp.outputStream().use { input.copyTo(it) } }
+            check(tmp.length()==r.size && hash(tmp)==r.sha256)
+        }
+    }
+    @Synchronized internal fun exportComparison(diff:ArtifactComparison,lang:String,allowed:()->Boolean):File {
+        check(allowed() && verify(diff.a.id)==diff.a && verify(diff.b.id)==diff.b)
+        return publish("docs","Comparison_"+diff.a.id.take(8)+"_"+diff.b.id.take(8),"txt",allowed) {
+            it.writeText(diff.redactedReport(lang))
+        }
     }
     @Synchronized fun remove(id:String):Boolean {
         // Address only this revision by its validated filename. Even unreadable metadata
@@ -123,12 +176,16 @@ object ExpenseCsvAudit {
             append("合计包含可解析金额及重复记录，需人工核对重复项。未核验票据真实性、税务规则或报销政策。")
         }
     }
-    fun parse(text:String):List<List<String>> {
+    fun parse(text:String,forComparison:Boolean=false):List<List<String>> {
         require(text.length<=2_000_000) { "CSV 超过 2 MB 文本限制" }
         val rows=mutableListOf<List<String>>();val row=mutableListOf<String>();val cell=StringBuilder()
         var quoted=false;var closed=false;var i=0
-        fun field(){row+=cell.toString();cell.setLength(0);closed=false}
-        fun finish(){field();if(row.any { it.isNotBlank() })rows+=row.toList();row.clear()}
+        var fields=0
+        fun field(){
+            if(forComparison)require(++fields<=50000 && row.size<256)
+            row+=cell.toString();cell.setLength(0);closed=false
+        }
+        fun finish(){field();if(forComparison || row.any { it.isNotBlank() })rows+=row.toList();row.clear()}
         val raw=text.removePrefix("\uFEFF")
         var inHeaderQuote=false
         val counts=mutableMapOf(',' to 0,';' to 0,'\t' to 0)

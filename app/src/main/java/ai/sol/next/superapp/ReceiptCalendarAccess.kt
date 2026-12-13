@@ -13,7 +13,7 @@ import java.time.*
 
 /** Only the review panel requests permission. Recheck it here in case it was revoked. */
 internal object ReceiptCalendarAccess {
-    suspend fun system(context:Context,rows:List<ReceiptReview.Row>,zone:ZoneId):ReceiptCalendar.Capture = withContext(Dispatchers.IO) {
+    suspend fun system(context:Context,rows:List<ReceiptReview.Row>,zone:ZoneId):ReceiptCalendar.Capture = withContext(ai.sol.next.os.SolWorkQueues.documentIo) {
         if(context.checkSelfPermission(Manifest.permission.READ_CALENDAR)!=PackageManager.PERMISSION_GRANTED)
             return@withContext ReceiptCalendar.Capture("Android CalendarContract",events=emptyList(),gaps=listOf("UNAUTHORIZED"))
         val dates=rows.filterNot {it.excluded}.mapNotNull {runCatching{LocalDate.parse(it.date.trim())}.getOrNull()}
@@ -38,7 +38,7 @@ internal object ReceiptCalendarAccess {
         } catch(_:Exception){gaps+="UNAUTHORIZED"}
         ReceiptCalendar.Capture("Android CalendarContract · $first → $until",events=events,gaps=gaps,from=first,until=until)
     }
-    suspend fun ics(context:Context,uri:Uri,zone:ZoneId):ReceiptCalendar.Capture=withContext(Dispatchers.IO) {
+    suspend fun ics(context:Context,uri:Uri,zone:ZoneId):ReceiptCalendar.Capture=withContext(ai.sol.next.os.SolWorkQueues.documentIo) {
         require(uri.scheme=="content")
         val name=context.contentResolver.query(uri,arrayOf(OpenableColumns.DISPLAY_NAME),null,null,null)?.use {if(it.moveToFirst())it.getString(0) else null}.orEmpty().take(160)
         val bytes=context.contentResolver.openInputStream(uri)?.use {input->

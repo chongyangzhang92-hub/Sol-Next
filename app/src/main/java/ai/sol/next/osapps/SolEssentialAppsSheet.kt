@@ -3370,6 +3370,16 @@ private fun EssentialFilesPanel(app: SolNextApp, palette: OrbitPalette) {
     var busyEntryId by remember { mutableStateOf<String?>(null) }
     var entries by remember { mutableStateOf<List<ManagedFileEntry>>(emptyList()) }
     var safPickedEntries by remember { mutableStateOf<List<ManagedFileEntry>>(emptyList()) }
+    var linkedFolders by remember { mutableStateOf(false) }
+    val folderLabel=when(ai.sol.next.i18n.LocalSolLanguage.current.code.substringBefore('-')) {
+        "en"->"Linked folders"
+        "ru"->"Доступ к папкам"
+        else->"授权文件夹"
+    }
+    if(linkedFolders)ai.sol.next.superapp.SolFolderSheet(app) { count->
+        linkedFolders=false
+        if(count>0){activeTab=FileCategoryTab.DOCS;refreshNonce++}
+    }
 
     val safFilePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -3428,6 +3438,9 @@ private fun EssentialFilesPanel(app: SolNextApp, palette: OrbitPalette) {
         },
     )
 
+    androidx.compose.material3.OutlinedButton(onClick={linkedFolders=true},modifier=Modifier.fillMaxWidth()) {
+        Text(folderLabel,color=palette.blue)
+    }
     val totalBytes = remember(displayedEntries) { displayedEntries.sumOf { it.sizeBytes.coerceAtLeast(0L) } }
     Row(
         modifier = Modifier.fillMaxWidth(),

@@ -78,7 +78,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun SolOrbitNavDrawer(
     isDark: Boolean,
-    mode: SolOrbitMode,
+    mode: SolOrbitMode = SolOrbitMode.CHAT,
     activeTab: SolTab,
     activeModelName: String,
     currentAccount: SolAccountAuthManager.SolUserAccount?,
@@ -92,7 +92,7 @@ fun SolOrbitNavDrawer(
     activeRoutineCount: Int,
     onCloseDrawer: () -> Unit,
     onOpenLogin: () -> Unit,
-    onSelectMode: (SolOrbitMode) -> Unit,
+    onSelectMode: (SolOrbitMode) -> Unit = {},
     onNewChat: () -> Unit,
     onOpenLibrary: () -> Unit,
     onSelectTab: (SolTab) -> Unit,
@@ -219,7 +219,7 @@ fun SolOrbitNavDrawer(
                 Box(Modifier.weight(1f)) {
                     if (searchQuery.isEmpty()) {
                         Text(
-                            text = solTr("搜索历史对话或任务内容…", "Search chats or tasks..."),
+                            text = solTr("搜索对话", "Search conversations"),
                             style = SolType.Body.copy(fontSize = 14.5.sp),
                             color = palette.ink2,
                             maxLines = 1,
@@ -331,7 +331,7 @@ fun SolOrbitNavDrawer(
                             palette = palette,
                             icon = OrbitIconKind.VIRTUAL_PHONE,
                             label = solTr("后台虚拟屏", "Virtual Display"),
-                            selected = mode == SolOrbitMode.TASK,
+                            selected = virtualScreenActive,
                             badge = if (virtualScreenActive) solTr("运行中", "Active") else null,
                             badgeGreen = virtualScreenActive,
                             onClick = onOpenVirtualScreen,
