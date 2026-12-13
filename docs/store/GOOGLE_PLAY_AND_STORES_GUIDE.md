@@ -143,10 +143,11 @@ CoolApk is a premier channel for Android power users in Mainland China.
 
 ## 6. IzzyOnDroid, F-Droid & Obtainium Checklist
 
-### 6.1 Obtainium (Live Immediately — Zero Gatekeeper)
-- Config JSON hosted at: `https://solnext.app/obtainium/sol-next.json`
-- 1-Click Deep Link: `obtainium://add/https://github.com/chongyangzhang92-hub/Sol-Next`
-- Matches `Sol-Next-v.*-arm64\.apk` directly from GitHub Releases (`trackOnly: false`) and verifies APK signature continuity against the rotated `solnova` certificate.
+### 6.1 Obtainium
+
+Choose one [device profile](https://solnext.app/#obtainium). Most phones use [ARM64](https://solnext.app/obtainium/sol-next.json). The [universal profile](https://solnext.app/obtainium/sol-next-universal.json) also supports x86_64. The two profiles track the same Android application ID. Reimport and confirm the matching profile if an existing configuration still compares only release names.
+
+Official Android tags use `vX.Y.Z-build.N`. Retain the monotonic Android build suffix on future releases. Verify that both profiles extract N from the latest tag, accept an installed numeric version code, and select exactly one APK. In the OTA manifest keep `version_code` equal to `versionCode`, and keep each asset’s bare `sha256` consistent with its `digest`. Installers must still validate package identity and Android signing continuity.
 
 ### 6.2 IzzyOnDroid Fast-Track Submission
 IzzyOnDroid automatically ingests `fastlane/metadata/android/` from your GitHub repository and distributes your official signed GitHub Release APKs!

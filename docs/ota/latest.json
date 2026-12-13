@@ -2,6 +2,7 @@
   "tag": "v0.3.7-build.1037",
   "versionName": "0.3.7",
   "versionCode": 1037,
+  "version_code": 1037,
   "publishedAt": "2026-12-13T08:21:24Z",
   "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037",
   "notes": "Sol Next 0.3.7 · Build 1037\n\n- 虚拟屏保留鼠标指针。点按、拖动与多指路径按最终派发坐标显示，减少触控校正后箭头与目标之间的偏差。\n- 只给可见的预览准备特效。长拖动与多指操作复用已有轨迹，快速连续操作时优先显示最新动作，不等待上一个动画结束。\n- 根据可见屏幕数、手指数、刷新率、帧间隔和系统温度调整拖尾与波纹。负载较高时可只显示指针，保留实际触控时序。\n- 新增 Token 命中率和请求命中率。前者按已回报的输入 Token 加权，后者反映有缓存复用的请求占比。部分回报显示覆盖数。\n- 分开展示未缓存输入加输出、本轮总量、缓存复用和压缩少发。未知分词器的参考值标明估算，缓存命中仍可能计费。\n- 改善 CLI 用量回执，编辑重发单独统计。相同读屏调用连续返回完全相同的长文本时，只发送一次全文，保留后续工具回执。\n- 可从正式版 0.3.7 Build 1036 和更早版本覆盖升级。版本名仍为 0.3.7。请先保存草稿并结束当前任务，无需卸载。\n\nSol Next 0.3.7 · Build 1037\n\n- Virtual screen pointers follow corrected coordinates. Trails and ripples adapt to load without changing input timing.\n- Compare token cache hits and requests with reuse. See the total, uncached input plus output and measured text savings separately. Estimates are labeled. Cache hits may be billed.\n- Improved CLI usage reporting, accounting for edits and repeated screen observations.\n- Install over the official app, including build 1036. Save drafts and finish tasks first.",
@@ -28,7 +29,8 @@
       "digest": "sha256:705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3",
       "browser_download_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1037/Sol-Next-v0.3.7-build.1037-arm64.apk",
       "content_type": "application/vnd.android.package-archive",
-      "state": "uploaded"
+      "state": "uploaded",
+      "sha256": "705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3"
     },
     {
       "name": "Sol-Next-v0.3.7-build.1037-universal.apk",
@@ -36,7 +38,8 @@
       "digest": "sha256:a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1",
       "browser_download_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1037/Sol-Next-v0.3.7-build.1037-universal.apk",
       "content_type": "application/vnd.android.package-archive",
-      "state": "uploaded"
+      "state": "uploaded",
+      "sha256": "a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1"
     }
   ]
 }

@@ -1355,6 +1355,10 @@ mod tests {
     fn android_ota_routes_agree_and_cannot_race_different_apks() {
         let m = parse_json(include_str!("../docs/ota/latest.json")).unwrap();
         let text = |key| m.get(key).and_then(JsonValue::as_str).unwrap();
+        // Earlier Android clients read version_code and a bare SHA-256 per asset.
+        // Keep both schemas in sync even when the display version stays the same.
+        assert!(matches!(m.get("versionCode"), Some(JsonValue::Int(n)) if *n > 0));
+        assert_eq!(m.get("version_code"), m.get("versionCode"));
         assert_eq!(text("tag_name"), RELEASE_TAG);
         assert_eq!(text("html_url"), text("releasePageUrl"));
         assert_eq!(text("body"), text("notes"));
@@ -1366,6 +1370,7 @@ mod tests {
             let asset = assets.iter().find(|v| v.get("name").and_then(JsonValue::as_str) == Some(a.filename))
                 .expect("missing ABI-specific APK");
             assert_eq!(asset.get("browser_download_url").and_then(JsonValue::as_str), Some(a.github_url));
+            assert_eq!(asset.get("sha256").and_then(JsonValue::as_str), Some(a.sha256));
             assert_eq!(asset.get("digest"), Some(&JsonValue::Str(format!("sha256:{}", a.sha256))));
             assert_eq!(asset.get("size"), m.get(&format!("{}SizeBytes", a.abi)));
             assert!(matches!(asset.get("size"), Some(JsonValue::Int(n)) if *n > 0));
@@ -1404,6 +1409,33 @@ mod tests {
                 format!("{}/releases/download/{RELEASE_TAG}/{filename}", env!("CARGO_PKG_REPOSITORY"))
             );
             assert!(sums.lines().any(|line| line == format!("{}  {filename}", field("sha256"))));
+        }
+    }
+
+    #[test]
+    fn obtainium_tracks_android_builds_for_both_downloads() {
+        let page = include_str!("../docs/index.html");
+        let configs = [
+            ("arm64", "sol-next.json", include_str!("../docs/obtainium/sol-next.json")),
+            ("universal", "sol-next-universal.json", include_str!("../docs/obtainium/sol-next-universal.json")),
+        ];
+        for (abi, filename, content) in configs {
+            assert!(page.contains(&format!("href=\"obtainium/{filename}\"")));
+            let config = parse_json(content).expect("Obtainium config");
+            let Some(JsonValue::Array(apps)) = config.get("apps") else { panic!("missing app list") };
+            assert_eq!(apps.len(), 1);
+            let app = &apps[0];
+            assert_eq!(app.get("id").and_then(JsonValue::as_str), Some(PACKAGE_ID));
+            assert_eq!(app.get("url").and_then(JsonValue::as_str),
+                Some("https://github.com/chongyangzhang92-hub/Sol-Next"));
+            let options = parse_json(app.get("additionalSettings").and_then(JsonValue::as_str).unwrap()).unwrap();
+            assert_eq!(options.get("useVersionCodeAsOSVersion"), Some(&JsonValue::Bool(true)));
+            assert_eq!(options.get("includePrereleases"), Some(&JsonValue::Bool(false)));
+            assert_eq!(options.get("trackOnly"), Some(&JsonValue::Bool(false)));
+            assert_eq!(options.get("matchGroupToUse").and_then(JsonValue::as_str), Some("1"));
+            let exact_abi = format!("-{abi}\\.apk$");
+            assert!(options.get("apkFilterRegEx").and_then(JsonValue::as_str).unwrap().ends_with(&exact_abi));
+            assert!(options.get("versionExtractionRegEx").and_then(JsonValue::as_str).unwrap().contains("-build"));
         }
     }
 
