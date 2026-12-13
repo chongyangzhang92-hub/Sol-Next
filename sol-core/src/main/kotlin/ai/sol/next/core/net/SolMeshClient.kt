@@ -1929,6 +1929,7 @@ class SolMeshClient(
         maxTokens: Int? = null,
         routeOverride: PrimaryRouteSnapshot? = null,
     ): StreamCompletion = withContext(Dispatchers.IO) {
+        val wireMessages = TextEconomy.compactObservations(messages)
         val candidates = circuitScorer.prioritize(buildChatCandidates(modelAlias, reasoningEffort, routeOverride)) {
             "${it.baseUrl}|${it.model}"
         }
@@ -1976,7 +1977,7 @@ class SolMeshClient(
             if (raceSet.size >= 2) {
                 val raced = runHedgedConcurrentRace(
                     raceSet = raceSet,
-                    messages = messages,
+                    messages = wireMessages,
                     toolsJson = toolsJson,
                     taskHint = taskHint,
                     toolChoice = toolChoice,
@@ -2006,7 +2007,7 @@ class SolMeshClient(
                 try {
                     val res = executeStreamCandidate(
                         cand = cand,
-                        messages = messages,
+                        messages = wireMessages,
                         toolsJson = toolsJson,
                         taskHint = taskHint,
                         toolChoice = toolChoice,
@@ -2058,7 +2059,7 @@ class SolMeshClient(
                         // and breaks immediately if a pass changes zero capability bits.
                         val caps = capsFor(cand.baseUrl, cand.model)
                         var curCand = cand
-                        var curMsgs = messages
+                        var curMsgs = wireMessages
                         var curToolChoice = toolChoice
                         var lastHealErr: Throwable = t
                         var anyPassHealed = false

@@ -3,9 +3,16 @@
   <title>Sol Next Releases — 重阳 (Chongyang)</title>
   <link href="https://solnext.app/feed.xml" rel="self"/>
   <link href="https://solnext.app/"/>
-  <updated>2026-12-13T07:35:57Z</updated>
+  <updated>2026-12-13T08:21:24Z</updated>
   <id>https://chongyangzhang92-hub.github.io/Sol-Next/</id>
   <author><name>重阳 (Chongyang)</name><email>chongyangzhang92@gmail.com</email></author>
+  <entry>
+    <title>Sol Next 0.3.7 for Android · Build 1037 · Virtual-screen pointer effects</title>
+    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037" />
+    <id>tag:solnext.app,2026-12-13:v0.3.7-build.1037</id>
+    <updated>2026-12-13T08:21:24Z</updated>
+    <summary>Pointer effects on virtual screens follow corrected touch positions and require less rendering work during rapid input. You can update an earlier official installation in place. 虚拟屏上的鼠标特效跟随校正后的触点，连续操作时渲染开销更低。旧版正式用户可直接覆盖升级。</summary>
+  </entry>
   <entry>
     <title>Sol Next 0.3.7 for Android · Task execution and adaptive touch</title>
     <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7" />

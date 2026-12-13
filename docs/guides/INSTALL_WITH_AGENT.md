@@ -21,8 +21,8 @@
    ```bash
    ./target/release/sol-cli install --verify-sha256 --grant-permissions --json
    ```
-   - `v0.3.7` ARM64 SHA-256 为 `f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51`，文件 `Sol-Next-v0.3.7-arm64.apk`，`210,415,258` bytes。
-   - `v0.3.7` Universal SHA-256 为 `1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3`，文件 `Sol-Next-v0.3.7-universal.apk`，`370,688,433` bytes。
+   - `v0.3.7` ARM64 SHA-256 为 `705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3`，文件 `Sol-Next-v0.3.7-build.1037-arm64.apk`，`210,431,642` bytes。
+   - `v0.3.7` Universal SHA-256 为 `a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1`，文件 `Sol-Next-v0.3.7-build.1037-universal.apk`，`370,700,721` bytes。
    - Android 13 及以上签名证书的 SHA-256 为 `0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4`。
    - Android 10 至 12L 签名证书的 SHA-256 为 `d7a6fed0ff42843a20329944f2b1741060048610546df6cf2ad8179cfe335478`。
    - 安装包名：`ai.sol.next`（公开版不含任何内置 API 密钥、零广告、零追踪）

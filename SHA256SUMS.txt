@@ -1,4 +1,4 @@
-f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51  Sol-Next-v0.3.7-arm64.apk
-1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3  Sol-Next-v0.3.7-universal.apk
+705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3  Sol-Next-v0.3.7-build.1037-arm64.apk
+a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1  Sol-Next-v0.3.7-build.1037-universal.apk
 059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3  sol-bridge-darwin-arm64
 00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824  sol-bridge-linux-x86_64

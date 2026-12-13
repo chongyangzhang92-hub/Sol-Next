@@ -19,17 +19,17 @@ Returns JSON with:
 - `virtual_displays`: active Sol virtual display metadata parsed from `dumpsys display`
 
 ### Verify Official v0.3.7 APK SHA-256 Digest (Offline)
-After the user downloads an official APK from `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7`, verify its integrity offline before installing:
+After the user downloads an official APK from `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037`, verify its integrity offline before installing:
 
 ```bash
-sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.7-arm64.apk
+sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.7-build.1037-arm64.apk
 ```
 
-Official **Sol Next v0.3.7 (Build 1036)** SHA-256 digests:
-- **ARM64 APK (`Sol-Next-v0.3.7-arm64.apk`, recommended, 200.7 MiB)**:
-  `f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51`
-- **Universal APK (`Sol-Next-v0.3.7-universal.apk`, 353.5 MiB)**:
-  `1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3`
+Official **Sol Next v0.3.7 (Build 1037)** SHA-256 digests:
+- **ARM64 APK (`Sol-Next-v0.3.7-build.1037-arm64.apk`, recommended, 200.7 MiB)**:
+  `705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3`
+- **Universal APK (`Sol-Next-v0.3.7-build.1037-universal.apk`, 353.5 MiB)**:
+  `a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1`
 
 ### Launch Sol Next UI
 ```bash
@@ -71,5 +71,5 @@ For users who also want direct MCP tool calls alongside this skill, the official
 
 - **Repository**: `https://github.com/chongyangzhang92-hub/Sol-Next`
 - **Website**: `https://solnext.app/`
-- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7`
+- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037`
 - Sol Next code uses Apache-2.0. Retain applicable copyright, license and NOTICE text. Third-party components retain their respective terms.

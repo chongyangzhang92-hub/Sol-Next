@@ -16,7 +16,13 @@ use std::process::Command;
 
 pub const PACKAGE_ID: &str = "ai.sol.next";
 pub const MAIN_ACTIVITY: &str = "ai.sol.next/ai.sol.next.canvas.SolCanvasActivity";
-pub const RELEASE_TAG: &str = concat!("v", env!("CARGO_PKG_VERSION"));
+// Android and MCP retain the product version across in-place build updates.
+macro_rules! release_tag {
+    () => {
+        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1037")
+    };
+}
+pub const RELEASE_TAG: &str = release_tag!();
 pub const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const PROTOCOL_VERSION: &str = "2024-11-05";
 
@@ -31,18 +37,23 @@ pub struct ArtifactSpec {
 }
 
 macro_rules! release_asset {
-    (path, $abi:literal) => {
-        concat!("v", env!("CARGO_PKG_VERSION"), "/Sol-Next-v", env!("CARGO_PKG_VERSION"), "-", $abi, ".apk")
+    (name, $abi:literal) => {
+        concat!("Sol-Next-", release_tag!(), "-", $abi, ".apk")
     };
     (github, $abi:literal) => {
-        concat!("https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/", release_asset!(path, $abi))
+        concat!(
+            "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/",
+            release_tag!(), "/", release_asset!(name, $abi)
+        )
     };
     ($abi:literal, $sha:literal) => {
         ArtifactSpec {
             abi: $abi,
-            filename: concat!("Sol-Next-v", env!("CARGO_PKG_VERSION"), "-", $abi, ".apk"),
+            filename: release_asset!(name, $abi),
             github_url: release_asset!(github, $abi),
-            china_url: concat!("https://dl.solnext.app/", release_asset!(path, $abi)),
+            china_url: concat!(
+                "https://dl.solnext.app/v", env!("CARGO_PKG_VERSION"), "/", release_asset!(name, $abi)
+            ),
             ghfast_url: concat!("https://ghfast.top/", release_asset!(github, $abi)),
             ghproxy_url: concat!("https://cdn.gh-proxy.org/", release_asset!(github, $abi)),
             sha256: $sha,
@@ -51,8 +62,8 @@ macro_rules! release_asset {
 }
 
 pub const ARTIFACTS: &[ArtifactSpec] = &[
-    release_asset!("arm64", "f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51"),
-    release_asset!("universal", "1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3"),
+    release_asset!("arm64", "705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3"),
+    release_asset!("universal", "a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1"),
 ];
 
 pub const RUNTIME_PERMISSIONS: &[&str] = &[
@@ -1302,6 +1313,12 @@ mod tests {
         let field = |key: &str| meta.get(key).and_then(JsonValue::as_str).expect("release field");
         assert_eq!(field("tag"), RELEASE_TAG);
         assert_eq!(field("versionName"), SERVER_VERSION);
+        let code = meta.get("versionCode").unwrap().to_compact_string();
+        assert_eq!(RELEASE_TAG, format!("v{SERVER_VERSION}-build.{code}"));
+        assert_eq!(
+            field("releasePageUrl"),
+            format!("{}/releases/tag/{RELEASE_TAG}", env!("CARGO_PKG_REPOSITORY"))
+        );
         let build = include_str!("../app/build.gradle.kts");
         assert!(build.contains(&format!("versionName = \"{SERVER_VERSION}\"")));
         assert!(build.contains(&format!("versionCode = {}", meta.get("versionCode").unwrap().to_compact_string())));
@@ -1309,6 +1326,15 @@ mod tests {
         let controller = include_str!("../skills/sol-next-android-agent/scripts/sol_next_ctl.sh");
         let guide = include_str!("../skills/sol-next-android-agent/references/commands-and-mcp.md");
         for a in ARTIFACTS {
+            assert_eq!(a.filename, format!("Sol-Next-{RELEASE_TAG}-{}.apk", a.abi));
+            assert_eq!(
+                a.github_url,
+                format!("{}/releases/download/{RELEASE_TAG}/{}", env!("CARGO_PKG_REPOSITORY"), a.filename)
+            );
+            assert_eq!(
+                a.china_url,
+                format!("https://dl.solnext.app/v{SERVER_VERSION}/{}", a.filename)
+            );
             assert_eq!(a.github_url, field(&format!("{}GithubUrl", a.abi)));
             assert_eq!(a.china_url, field(&format!("{}Url", a.abi)));
             assert_eq!(a.sha256, field(&format!("{}Sha256", a.abi)));
@@ -1343,6 +1369,41 @@ mod tests {
             assert_eq!(asset.get("digest"), Some(&JsonValue::Str(format!("sha256:{}", a.sha256))));
             assert_eq!(asset.get("size"), m.get(&format!("{}SizeBytes", a.abi)));
             assert!(matches!(asset.get("size"), Some(JsonValue::Int(n)) if *n > 0));
+        }
+    }
+
+    #[test]
+    fn website_and_bridge_metadata_match_the_release() {
+        let facts = include_str!("../docs/ai-facts.json");
+        assert_eq!(facts, include_str!("../docs/.well-known/ai-facts.json"));
+        let site = parse_json(facts).unwrap();
+        let ota = parse_json(include_str!("../docs/ota/latest.json")).unwrap();
+        let apks = site.get("apk").unwrap();
+        assert_eq!(site.get("releaseNotes"), ota.get("releasePageUrl"));
+        assert_eq!(site.get("versionCode"), ota.get("versionCode"));
+        assert_eq!(apks.get("versionCode"), ota.get("versionCode"));
+        assert_eq!(apks.get("versionName"), ota.get("versionName"));
+        for a in ARTIFACTS {
+            let item = apks.get(a.abi).unwrap();
+            for (field, expected) in [
+                ("file", a.filename), ("url", a.china_url),
+                ("githubUrl", a.github_url), ("sha256", a.sha256),
+            ] {
+                assert_eq!(item.get(field).and_then(JsonValue::as_str), Some(expected));
+            }
+            assert_eq!(item.get("bytes"), ota.get(&format!("{}SizeBytes", a.abi)));
+        }
+        let bridge = site.get("desktopBridge").unwrap().get("binaries").unwrap();
+        let sums = include_str!("../SHA256SUMS.txt");
+        for platform in ["darwin_arm64", "linux_x86_64"] {
+            let item = bridge.get(platform).unwrap();
+            let field = |key| item.get(key).and_then(JsonValue::as_str).unwrap();
+            let filename = field("file");
+            assert_eq!(
+                field("url"),
+                format!("{}/releases/download/{RELEASE_TAG}/{filename}", env!("CARGO_PKG_REPOSITORY"))
+            );
+            assert!(sums.lines().any(|line| line == format!("{}  {filename}", field("sha256"))));
         }
     }
 

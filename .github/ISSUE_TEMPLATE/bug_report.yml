@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Sol Next Version / Build
-      placeholder: e.g. v0.3.7 (Build 1036)
+      placeholder: e.g. v0.3.7 (Build 1037)
     validations:
       required: true
   - type: input

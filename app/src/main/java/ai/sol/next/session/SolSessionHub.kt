@@ -1863,6 +1863,7 @@ class SolSessionHub(private val app: SolNextApp) {
             }
 
             if (editResendSeq.get() != mySeq) return@launch
+            targetTurn?.let { LiveUsage.resetForEdit(it.id) }
 
             if (isChatTurn) {
                 converse(

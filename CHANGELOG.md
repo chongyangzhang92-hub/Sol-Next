@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.7 (Build 1037) — 2026-12-13
+
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037)
+
+- 虚拟屏保留鼠标指针。点按、拖动与多指路径按最终派发坐标显示，减少触控校正后箭头与目标之间的偏差。
+- 只给可见的预览准备特效。长拖动与多指操作复用已有轨迹，快速连续操作时优先显示最新动作，不等待上一个动画结束。
+- 根据可见屏幕数、手指数、刷新率、帧间隔和系统温度调整拖尾与波纹。负载较高时可只显示指针，保留实际触控时序。
+- 新增 Token 命中率和请求命中率。前者按已回报的输入 Token 加权，后者反映有缓存复用的请求占比。部分回报显示覆盖数。
+- 分开展示未缓存输入加输出、本轮总量、缓存复用和压缩少发。未知分词器的参考值标明估算，缓存命中仍可能计费。
+- 改善 CLI 用量回执，编辑重发单独统计。相同读屏调用连续返回完全相同的长文本时，只发送一次全文，保留后续工具回执。
+- 可从正式版 0.3.7 Build 1036 和更早版本覆盖升级。版本名仍为 0.3.7。请先保存草稿并结束当前任务，无需卸载。
+
+- Virtual screen pointers follow dispatched touch coordinates, including calibrated taps and multi-finger paths.
+- Visible previews reuse touch paths and skip outdated effects during rapid input.
+- Trails and ripples adapt to display load, frame timing and thermal status. Touch timing stays intact.
+- See token cache hit rate and the share of requests with cache hits, including coverage when only some requests report usage.
+- Uncached input plus output, full usage and context savings are separate. Estimates are labeled. Cached tokens may still incur charges.
+- Corrected CLI usage receipts and reset counts on edited replies. Identical consecutive long screen reads retain a single full copy and separate tool receipts.
+- Install over the previous official version, including build 1036. Save drafts and finish active tasks first.
+
 ## v0.3.7 (Build 1036) — 2026-12-13
 
 [Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)

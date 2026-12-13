@@ -34,7 +34,10 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.TextUtils
+import android.text.style.StyleSpan
 import android.util.Base64
 import android.util.TypedValue
 import android.view.DragEvent
@@ -1866,7 +1869,9 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             fontFeatureSettings="tnum"
             setPadding(dp(10),dp(7),dp(10),dp(7))
             setLineSpacing(dp(2).toFloat(),1f)
-            ellipsize=TextUtils.TruncateAt.END
+            // The body already scrolls independently of the stop button and composer.
+            // Let long localized totals and partial-sample labels wrap instead of clipping them.
+            setHorizontallyScrolling(false)
             background=roundedBg(t.surfaceSoft,t.surfaceBorder,12)
             layoutParams=LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT).apply {topMargin=dp(5);bottomMargin=dp(3)}
@@ -2923,17 +2928,21 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
     private fun showUsage(target:UsageTarget,stats:LiveStats?) {
         val view=cardUsage ?: return
         if(usageTarget!==target)return
-        if(!usageStillVisible(target) || stats==null || stats.requests<=0 && stats.savedTokens==null) {
+        if(!usageStillVisible(target) || stats==null ||
+            (stats.requests<=0 && stats.savedTokens==null && stats.savedCharacters==null && stats.referenceSavedTokens==null)) {
             view.visibility=View.GONE
             view.text=""
             view.contentDescription=null
             return
         }
         val words=TurnUsageText(target.language)
+        val headline=(if(usageExpanded)"⌃  " else "⌄  ")+words.primary(stats)
+        val cache=words.cacheSummary(stats)
         val label=buildString {
-            append(if(usageExpanded)"⌃  " else "⌄  ")
-            appendLine(words.primary(stats))
-            append(words.secondary(stats))
+            appendLine(headline)
+            appendLine(cache)
+            appendLine(words.secondary(stats))
+            append(words.footer(stats))
             if(usageExpanded) {
                 appendLine()
                 for((field,value) in words.details(stats))appendLine("$field  ·  $value")
@@ -2941,8 +2950,9 @@ class SolCapsuleOverlay(private val service: SolOsAccessibilityService) {
             }
         }
         if(view.text.toString()!=label) {
-            view.maxLines=if(usageExpanded)Int.MAX_VALUE else 2
-            view.text=label
+            view.text=SpannableString(label).apply {
+                setSpan(StyleSpan(Typeface.BOLD),0,headline.length+1+cache.length,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
             view.contentDescription=label+" · "+if(usageExpanded)words.collapse else words.expand
         }
         view.visibility=View.VISIBLE
