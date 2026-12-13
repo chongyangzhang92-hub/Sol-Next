@@ -1322,6 +1322,30 @@ mod tests {
         }
     }
 
+    // The legacy release mirror and the direct OTA endpoint serve this same file.
+    // Older Android clients parse the first response as a GitHub release. They may
+    // race any URL in the global list, including universal APKs on ARM64 devices.
+    #[test]
+    fn android_ota_routes_agree_and_cannot_race_different_apks() {
+        let m = parse_json(include_str!("../docs/ota/latest.json")).unwrap();
+        let text = |key| m.get(key).and_then(JsonValue::as_str).unwrap();
+        assert_eq!(text("tag_name"), RELEASE_TAG);
+        assert_eq!(text("html_url"), text("releasePageUrl"));
+        assert_eq!(text("body"), text("notes"));
+        assert_eq!(m.get("draft"), Some(&JsonValue::Bool(false)));
+        assert!(matches!(m.get("mirrors"), Some(JsonValue::Array(arr)) if arr.is_empty()));
+        let Some(JsonValue::Array(assets)) = m.get("assets") else { panic!("missing OTA assets") };
+        assert_eq!(assets.len(), ARTIFACTS.len());
+        for a in ARTIFACTS {
+            let asset = assets.iter().find(|v| v.get("name").and_then(JsonValue::as_str) == Some(a.filename))
+                .expect("missing ABI-specific APK");
+            assert_eq!(asset.get("browser_download_url").and_then(JsonValue::as_str), Some(a.github_url));
+            assert_eq!(asset.get("digest"), Some(&JsonValue::Str(format!("sha256:{}", a.sha256))));
+            assert_eq!(asset.get("size"), m.get(&format!("{}SizeBytes", a.abi)));
+            assert!(matches!(asset.get("size"), Some(JsonValue::Int(n)) if *n > 0));
+        }
+    }
+
     #[test]
     fn sha256_matches_nist_test_vectors() {
         assert_eq!(

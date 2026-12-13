@@ -13,10 +13,30 @@
   "universalGithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk",
   "universalSizeBytes": 370688433,
   "universalSha256": "1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3",
-  "mirrors": [
-    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk",
-    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-universal.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk"
+  "mirrors": [],
+  "tag_name": "v0.3.7",
+  "name": "Sol Next 0.3.7 · Adaptive touch, task memory and plugin tools | 输入自适应、连续任务与插件工作台",
+  "html_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7",
+  "published_at": "2026-12-13T07:40:25Z",
+  "draft": false,
+  "prerelease": false,
+  "body": "Sol Next 0.3.7 · Build 1036\n\n- 改进自然语言任务理解。对话、执行、补充要求和新增任务共用入口；“玩一把问道”等指令保留完整目标。\n- 修复“打开抖音，然后随机刷三条”误入侧栏的问题。竖向翻页后核对新视频；搜索等待真实结果，减少重复输入与提交。\n- 微信小游戏沿用当前入口和进度。游戏遇明确短倒计时，减少额外等待，操作前复核回合，过期决定不补点。\n- 改进长按、拖动、摇杆和多指时间线。支持的设备保留完整路径及指定时长，不静默截短。\n- 相同OCR不会一直算作进展。纯文本模型取得的新快照进入当前执行状态，卡住时检查现有控件与未完成目标。\n- 改进长文本粘贴、编辑与发送。长消息可展开全文，草稿按会话保存，原文不截断。\n- 已核验的应用入口可在本机学习，匹配相同版本与布局才复用，失败或换版后重新检查。\n- /recall 查已做过的任务，保留来源、时间和核验状态。支持跨会话、重启后召回；旧报告在原会话确认归属，账号隔离。\n- /hub 预览并导入 GitHub、插件清单、技能、MCP 与 OpenAPI。HTTP 工具支持 GET、POST、JSON-RPC。/handoff 可把文字交给其他手机应用，返回结果先预览再进入原会话草稿。\n- 外部AI可通过需令牌认证的MCP和OpenAPI入口调用Sol。新增离线Node插件SDK及开发示例。\n- 升级后按已有权限检查输入能力。手指、系统触点与虚拟屏独立校准，只应用实测对照有改善的校正。可看真实步骤、预期与实收轨迹、本步耗时及px偏差。\n- 改进用量回执显示。现有Mac镜像源码工作台继续可用，连接和构建方法见发布页，无新版公证Mac安装包。\n\n已有正式版请先保存草稿、结束任务，再直接覆盖安装。尚未完成所有真机、第三方App与游戏的全量验证，不承诺100%成功。\n\nImproves task routing, verified touch, recall, plugin imports and Android handoff. Calibration applies only measured improvements. See the release for English details and Mac setup.",
+  "assets": [
+    {
+      "name": "Sol-Next-v0.3.7-arm64.apk",
+      "size": 210415258,
+      "digest": "sha256:f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51",
+      "browser_download_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk",
+      "content_type": "application/vnd.android.package-archive",
+      "state": "uploaded"
+    },
+    {
+      "name": "Sol-Next-v0.3.7-universal.apk",
+      "size": 370688433,
+      "digest": "sha256:1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3",
+      "browser_download_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk",
+      "content_type": "application/vnd.android.package-archive",
+      "state": "uploaded"
+    }
   ]
 }
