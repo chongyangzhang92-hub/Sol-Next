@@ -1,6 +1,8 @@
 package ai.sol.next.core.agent
 
 import ai.sol.next.core.graph.OsDriverPort
+import ai.sol.next.core.graph.SolTaskRun
+import kotlinx.coroutines.currentCoroutineContext
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.withContext
@@ -25,7 +27,19 @@ internal suspend fun OsDriverPort.clickObserved(
     longPress:Boolean=false,longPressDurationMs:Long=750L
 ):GroundedActionResult {
     if(snapshot==null)return GroundedActionResult(false,"缺少当前画面，未发送点击",method="no_observation")
-    return withContext(ClickOriginProof.from(snapshot,id)){
-        groundedClick(id,text,xNorm,yNorm,longPress,longPressDurationMs)
+    val observed=id?.let(snapshot::elementById)
+    val anchor=if(longPress || observed==null)observed else ControlAnchor.resolve(snapshot,observed)
+    val chosen=anchor?.id ?: id
+    val guard=currentCoroutineContext()[SolTaskRun]?.pendingTap
+    if(guard?.pending(snapshot,chosen,text,xNorm,yNorm,System.nanoTime()/1_000_000L)==true) {
+        awaitForegroundChange(90L)
+        refreshObservedPage(snapshot)
+        return GroundedActionResult(false,"上一次点击仍待核验。请读取当前结果、检查遮挡或可见输入状态，未重复点击。",
+            method="pending_receipt_blocked")
     }
+    val result=withContext(ClickOriginProof.from(snapshot,chosen)){
+        groundedClick(chosen,text,xNorm,yNorm,longPress,longPressDurationMs)
+    }
+    guard?.received(snapshot,chosen,text,xNorm,yNorm,System.nanoTime()/1_000_000L,result)
+    return result
 }

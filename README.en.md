@@ -15,7 +15,7 @@
 
 Sol Next opens Android apps, reads the screen and brings the results back to your conversation. Halfway through, you can say “Only include official stores” or ask “Which shop is still pending?” If a shop asks you to sign in, take over that screen while the other search continues.
 
-**[ARM64 APK](https://dl.solnext.app/Sol-Next-latest-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/Sol-Next-latest-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk)** · **[Latest release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/latest)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[ARM64 APK](https://dl.solnext.app/Sol-Next-latest-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/Sol-Next-latest-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk)** · **[Latest release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/latest)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
@@ -28,7 +28,7 @@ Sol Next opens Android apps, reads the screen and brings the results back to you
 </picture>
 </a>
 
-<sub>Android 10–17 · [Watch the demo](#live-demos) · [Compare workflows](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt) · [Mac mirroring](#mac-mirror) · [User guide](docs/guides/v036-en.md)</sub>
+<sub>Android 10–17 · [Watch the demo](#live-demos) · [Compare workflows](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt) · [Mac mirroring](#mac-mirror) · [User guide](docs/guides/v037-en.md)</sub>
 
 ---
 
@@ -70,6 +70,23 @@ Select a preview to watch the original phone recording. These videos show earlie
 | [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: Sol searches Taobao and drafts a price negotiation">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](docs/media/v030/demo-v030-walkthrough.gif) |
 | Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. The clip runs 27.36s. v0.3.0 is faster again across 460+ workflows. **[Play the original video](https://solnext.app/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings inside a virtual screen without losing your own, the mini-app studio, and the 36-language picker. **[Open the walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
 
+
+### More real-phone recordings, preserved in full
+
+These recordings show earlier builds.
+
+[<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="AskTao picture-in-picture">](https://solnext.app/media/v030/demo-v030-asktao.mp4)
+[AskTao picture-in-picture](https://solnext.app/media/v030/demo-v030-asktao.mp4)
+
+[<img src="docs/media/v030/demo-v030-douyin-preview.gif" width="240" alt="Douyin search and playback">](https://solnext.app/media/v030/demo-v030-douyin.mp4)
+[Douyin search and playback](https://solnext.app/media/v030/demo-v030-douyin.mp4)
+
+[<img src="docs/media/v030/demo-v030-taobao-preview.gif" width="240" alt="Taobao graphics card comparison">](https://solnext.app/media/v030/demo-v030-taobao.mp4)
+[Taobao graphics card comparison](https://solnext.app/media/v030/demo-v030-taobao.mp4)
+
+[<img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="Work across screens">](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
+[Work across screens](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
+
 <a name="capabilities"></a>
 
 ## From one request to a result you can check
@@ -81,6 +98,10 @@ For the shopping request above, Sol shows which searches can run independently a
 - Open `/screens` to enlarge a preview, reconnect it, pause one task or take control of a display.
 - Check `/status` for verified results, unanswered questions and blocked steps. Keep successful work and retry eligible unfinished searches.
 - Use the floating panel to answer a question for one screen. Double-tap the companion to speak, or drop text or a picture into a draft for review.
+
+<!-- sol037-workflows -->
+Use `/hub` to find work tools, `/handoff` to review task handoffs and `/recall` to inspect reusable memory and its sources. Touch checks cover taps, holds, changing drag direction and multiple pointers. Calibration is enabled only after independent samples and real replays improve the result. Requested hold and movement durations are preserved, and an unhelpful fit leaves the original coordinates in use.
+<!-- /sol037-workflows -->
 
 ### Ask about the yellow tree on the right
 
@@ -112,7 +133,7 @@ Open **＋ → Personal assistant** or type `/assist` to choose a tool.
 | Reading and replying | Listen to a web summary, read a selected passage aloud or ask Sol to check clipboard text. Write a social post or draft a review from your own experience. |
 | Editing media | Move or erase a subject, apply a cartoon or oil-paint effect, turn a sketch into artwork, make a wallpaper or reduce background noise in a recording. |
 
-[Explore the 17 tools and their requirements](docs/guides/assistant-036.md) · [Workspace guide](docs/guides/v036-en.md)
+[Explore the 17 tools and their requirements](docs/guides/assistant-036.md) · [Workspace guide](docs/guides/v037-en.md)
 
 ### Keep track of replies
 
@@ -201,8 +222,8 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | 200.1 MiB | Most Android phones | [Direct](https://dl.solnext.app/Sol-Next-latest-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) |
-| **Universal** | 353.0 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/Sol-Next-latest-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) |
+| **ARM64** | 200.7 MiB | Most Android phones | [Direct](https://dl.solnext.app/Sol-Next-latest-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk) |
+| **Universal** | 353.5 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/Sol-Next-latest-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk) |
 
 Updating an official build? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
 

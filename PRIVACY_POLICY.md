@@ -1,9 +1,9 @@
 # Sol Next Privacy Policy
 
 **Effective Date:** December 4, 2026  
-**Last Updated:** December 4, 2026  
+**Last Updated:** December 13, 2026<br>
 **Application:** Sol Next (`ai.sol.next`)  
-**Version Covered:** v0.3.3 (Build 1014) and subsequent releases, including v0.3.6 (Build 1035)
+**Version Covered:** v0.3.3 (Build 1014) and subsequent releases, including v0.3.7 (Build 1036)
 **Developer / Data Controller:** 重阳 (Chongyang)  
 **Contact Email:** [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)  
 **Public Privacy Policy URL:** https://solnext.app/privacy.html
@@ -151,3 +151,11 @@ Circle search starts locally. After confirmation, supported models may receive a
 The usage panel keeps counters in memory per task. Provider totals and cache figures depend on published usage fields. Reductions compare supported text segments with local tokenization. Counters do not replace a provider invoice. Optional remote models may also be used for writing, image generation or translation. Offline language packs may require a separate download. Call audio and transcription depend on the device, permissions and user settings. Only record with the appropriate consent.
 
 Sol Next Mirror is a separate source distribution. It requires an authorized debugging connection. Screen observation, clipboard sharing and recording have privacy implications. Disconnect untrusted devices, close mirrors when done and protect local captures.
+
+## Android 0.3.7
+
+After permission setup, Sol can check injected gestures on its own touch pad and a temporary virtual display. It stores local calibration results by account, input type and display configuration. You can skip the check or reset a profile in Touch accuracy check. Finger calibration requires your own samples.
+
+Sol can reuse locally verified app entry points and retrieve past task reports for your account. Reports may contain information from your original task. Review the contents before sharing. When intent needs clarification, your configured model provider may receive the request and relevant task context to determine how to handle it.
+
+Opening an online plugin source contacts its host. Calling an installed network tool may send arguments to the endpoint you selected. Review permissions and destinations before installing a tool. When you confirm a handoff, the selected Android app receives the shared text and handles it under its own privacy policy.

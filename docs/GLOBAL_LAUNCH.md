@@ -43,13 +43,13 @@ With /circle, check a selection and choose an offline lookup or an online search
 
 在 /circle 里核对选区后，可以选择离线查询或联网搜索。搜索服务可能收到关键词，视觉模型可能收到你确认的裁片。普通笔记无需模型。
 
-## Sol Next 0.3.6 · Global press kit
+## Sol Next 0.3.7 · Global press kit
 
-**Android 10+ · Build 1035 · `ai.sol.next`**
+**Android 10+ · Build 1036 · `ai.sol.next`**
 
 Sol Next is a mobile productivity agent for everyone, right in your pocket. Give it a task in an Android app, watch the steps and take over when you need to.
 
-[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v036-en.md) · [中文指南](guides/v036.md)
+[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
 
 For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@gmail.com) with your outlet, subject and deadline.
 
@@ -57,8 +57,8 @@ For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [ARM64 · 200.1 MiB](https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) | 209854106 | `48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2` |
-| [Universal · 353.0 MiB](https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) | 370123185 | `6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91` |
+| [ARM64 · 200.7 MiB](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk) | 210415258 | `f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51` |
+| [Universal · 353.5 MiB](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk) | 370688433 | `1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3` |
 
 Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64. Verify the file against the [release checksums](../SHA256SUMS.txt). For an update, keep the public app installed and save drafts first.
 
@@ -66,13 +66,13 @@ Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64
 
 ## Short descriptions
 
-In the Taobao demo, Sol Next checks three listings for an RTX 5090 and explains why the prices differ. You can see the app in a small window while you read the result. Sol Next 0.3.6 adds 17 personal tools and lets you direct tasks from the same conversation.
+In the earlier Taobao demo, Sol Next compares three RTX 5090 listings. In Sol Next 0.3.7, use /recall to find a past comparison across chats, check when it ran and trace the prices back to their sources.
 
-在淘宝比价录像里，Sol Next 查看三件 5090 相关商品，说明价格背后的配置差异。你看结果时，还能对照小窗里的淘宝页面。0.3.6 版提供 17 项个人助手工具，任务执行中也可以在同一段对话里调整要求。
+在早期淘宝录像里，Sol Next 对比了三件 5090 相关商品。用 0.3.7 版时，输入 /recall 就能跨会话找回过去的比价报告，核对当时的价格、时间和来源。
 
-Sol Next 0.3.6, Build 1035, adds 17 personal assistant tools to its Android app. A reader can import a recording, correct the transcript, extract key sentences and save them in Notes. Recording transcription runs on the device after a separate speech pack is installed. Other features can use a configured model or search service. On supported phones, tasks can run across up to four virtual screens. Each shows its own progress, including unfinished work. A usage panel separates streaming throughput from token and cache counts reported by the model provider.
+Sol Next 0.3.7 for Android (Build 1036) keeps long instructions intact. When browsing videos, it counts a new clip only after checking that the content changed. Use /hub to preview plugins and permissions, /recall to find past task reports across chats and /handoff to share text you approve with another app. Sol checks finger input, system gestures and virtual screens separately. It applies corrections only when measurements show an improvement. The 17 personal assistant tools remain available through /assist. Sol Next Mirror for Mac remains available as source code with a build script.
 
-Sol Next 0.3.6（构建号 1035）在安卓端提供 17 项个人助手工具。用户可以导入录音、校对转写、提取关键原句，再送到笔记中保存。录音转写需要先下载本机语音包。其他功能可使用配置的模型或搜索服务。在兼容设备上，任务可分到最多四块虚拟屏，每块屏单独显示进度和未完成事项。用量面板将流式传输速度与模型服务商返回的令牌和缓存数据分开显示。
+Sol Next 安卓版 0.3.7（构建号 1036）保留长指令全文，刷视频时核对新内容后再计数。用 /hub 预览插件和权限，用 /recall 跨会话找回任务报告，用 /handoff 把确认过的文字交给选定的手机应用。手指触控、系统手势和虚拟屏分别校准，只应用实测有改善的校正。原有 17 项个人助手工具仍可通过 /assist 打开。Mac 端继续提供 Sol Next Mirror 源码和构建脚本。
 
 ## What reviewers can check
 
@@ -83,7 +83,7 @@ Sol Next 0.3.6（构建号 1035）在安卓端提供 17 项个人助手工具。
 | Audio | Import a recording with /meeting. The offline dictation pack is about 239 MB. Translation uses separate language packs. | Confirm names and dates before saving. Live calls require a compatible Android 12+ phone, permissions and an accessible call audio path. |
 | Virtual screens | On compatible devices, open /screens to follow up to four virtual screens. Pause one task or take control. | Available screens depend on permissions, device resources and app restrictions. An unfinished step stays visible for follow-up. |
 | Usage | The task meter shows streaming bytes per second. It can also show input, output and cache reads reported by the provider. | A dash indicates missing data. Text removed from previous messages is recorded separately. Check provider invoices for actual charges. |
-| Test scope | The project reports 1,031 distinct unit tests passed and selected workflow checks on Android 13 and 16 ARM64 emulators. | An Android 16 upgrade retained the test file. Repeat checks on your own phone for call audio, third-party sign-in and display support. |
+| Test scope | For Build 1035, the project reported 1,031 distinct unit tests passed and selected workflow checks on Android 13 and 16 ARM64 emulators. | An Android 16 upgrade retained the test file. Repeat checks on your own phone for call audio, third-party sign-in and display support. |
 
 The emulator results are project tests. The 1,031 total counts each unit test once across build variants. In one controlled Android 16 emulator test, a button took about 700 ms to change the screen. Across 20 trials Build 1035 produced one activation per trial. A different app can acknowledge a tap on a different schedule. [Test notes in Chinese](guides/v036-verification.md)
 
@@ -93,7 +93,7 @@ Some workflows require a model. Remote providers can receive relevant text and i
 
 [![Build 1035 on an Android emulator](media/v036/overview.png)](https://solnext.app/media/v036/overview.png)
 
-The five current images are Android emulator captures. The circle example uses a synthetic picture. The fourth task in the four-screen demonstration was intentionally left incomplete. Credit the product as **Sol Next**. Keep the capture type and test context in captions.
+The five images show Build 1035 on an Android emulator. The circle example uses a synthetic picture. The fourth task in the four-screen demonstration was intentionally left incomplete. Credit the product as **Sol Next**. Keep the capture type and test context in captions.
 
 | Asset | Caption |
 | --- | --- |
@@ -116,16 +116,16 @@ The copy below is available in English, Simplified Chinese, Japanese, Korean, Sp
 
 A mobile productivity agent for everyone, right in your pocket.
 
-Watch Sol Next compare three Taobao listings. A whole PC, a graphics card and a dock appear in the same search. The price only makes sense once you know which is which.
+Watch the earlier Taobao demo compare a PC, a graphics card and a dock. In Sol Next 0.3.7, use /recall to revisit a price check and see when it ran.
 https://solnext.app/
 
 **Screen tour**
 
-Watch Taobao and JD side by side in the earlier Android demo. Sol Next 0.3.6 lets you follow up to four virtual screens on supported devices, then pause or take over one that needs help. https://solnext.app/
+Watch Taobao and JD side by side in the earlier Android demo. Sol Next 0.3.7 lets you follow up to four virtual screens on supported devices, then pause or take over one that needs help. https://solnext.app/
 
 **Image selection**
 
-The Taobao clip shows why details matter. In Sol Next 0.3.6, try /circle to mark the detail you want to look up. Review the crop first and choose an offline lookup or an online search. https://solnext.app/
+The Taobao clip shows why details matter. In Sol Next 0.3.7, try /circle to mark the detail you want to look up. Review the crop first and choose an offline lookup or an online search. https://solnext.app/
 
 ### Hacker News
 
@@ -139,7 +139,7 @@ The first demo shows Sol Next comparing three Taobao listings for a graphics car
 
 In a second clip, the app cannot confirm that a negotiation message was sent. Sol stops and asks for a check. That uncertainty is worth showing because a blind retry could duplicate an action.
 
-Both clips are from earlier versions. Build 1035 also has per-task usage data and controls for up to four virtual screens on compatible devices. Which cases would you use to test when a phone agent should stop?
+Both clips are from earlier versions. Build 1036 also has per-task usage data and controls for up to four virtual screens on compatible devices. Which cases would you use to test when a phone agent should stop?
 
 Videos and source at https://solnext.app/
 
@@ -151,13 +151,13 @@ A mobile productivity agent you can watch and take over
 
 **Description**
 
-Watch Sol Next open Taobao and compare three listings while the shop stays in view. On compatible Android devices, you can follow up to four virtual screens, pause a task and take over. Version 0.3.6 also includes 17 personal tools. https://solnext.app/
+Watch Sol Next open Taobao and compare three listings while the shop stays in view. On compatible Android devices, you can follow up to four virtual screens, pause a task and take over. The 17 personal tools remain available in /assist. https://solnext.app/
 
 **A place to start**
 
 Start with the Taobao video at https://solnext.app/. Watch what happens when a search for one graphics card turns up a whole computer. Being able to see the app as well as the answer makes it easier to spot a mismatch.
 
-Then try your own example in Sol Next 0.3.6. Add two screenshots, check their order and ask a vision model which details differ. What would you want to verify before acting on the answer?
+Then try your own example in Sol Next 0.3.7. Add two screenshots, check their order and ask a vision model which details differ. What would you want to verify before acting on the answer?
 
 **Gallery captions**
 
@@ -175,7 +175,7 @@ https://solnext.app/
 
 The first Sol Next video shows Taobao in a floating window beside a price comparison. Another shows Taobao and JD on separate virtual screens. Both are earlier Android recordings.
 
-In 0.3.6 you can pause or take over a task on supported devices. If you try it, how did your phone handle rotation and switching between screens? Please include the Android version and phone model.
+In 0.3.7 you can pause or take over a task on supported devices. If you try it, how did your phone handle rotation and switching between screens? Please include the Android version and phone model.
 
 https://solnext.app/
 
@@ -183,13 +183,13 @@ https://solnext.app/
 
 The Taobao demo is a good example of an Android agent doing something useful with a messy search. The top three prices include a PC, a separate card and a dock. Sol Next keeps the shopping app visible while you review the differences.
 
-For a smaller first task in 0.3.6, use /assist to open Notes. You can save and reopen a note without setting up a model.
+For a smaller first task in 0.3.7, use /assist to open Notes. You can save and reopen a note without setting up a model.
 
 https://solnext.app/
 
 **r/LocalLLaMA**
 
-The Taobao clip shows what a phone agent does in an app. To check what a run consumed, open the meter in Sol Next 0.3.6. It shows streaming bytes per second separately from tokens and cache reads reported by the endpoint. Missing counts appear as a dash.
+The Taobao clip shows what a phone agent does in an app. To check what a run consumed, open the meter in Sol Next 0.3.7. It shows streaming bytes per second separately from tokens and cache reads reported by the endpoint. Missing counts appear as a dash.
 
 Which local endpoints have you found reliable for reporting cache usage during tool calls? The videos are at https://solnext.app/
 
@@ -205,7 +205,7 @@ Which local endpoints have you found reliable for reporting cache usage during t
 
 点开 Sol Next 的第一段录像，留意右下角的小窗。它一边在淘宝里查，你一边能看步骤，最后还可以对着商品页面核实差别。
 
-这是 0.3.0 的录像。新版 0.3.6 还可以把几张商品截图按顺序放在一轮提问里，或用 /circle 圈出要核对的细节。
+这是 0.3.0 的录像。在 0.3.7 里，输入 /recall 就能跨会话找回已保存的比价报告，核对价格、时间和来源。
 
 六段演示见 https://solnext.app/
 
@@ -225,12 +225,12 @@ Which local endpoints have you found reliable for reporting cache usage during t
 
 另一段录像里，Sol 找到商家尝试议价。它没能确认消息有没有发出，就停下来让人核对。这种时候，自己看一眼比再发一次稳妥。
 
-两段都是早期录像。现在的 0.3.6 提供 17 项个人助手工具，兼容设备上最多能查看四块虚拟屏。完整录像见 https://solnext.app/
+两段都是早期录像。0.3.7 保留了原有的 17 项个人助手工具，兼容设备上最多能查看四块虚拟屏。完整录像见 https://solnext.app/
 
 **视频简介**
 
 Sol Next｜搜一张显卡，为什么要先分清三种商品？
-先看淘宝比价，再看议价时助手何时停下来。录像分别来自 0.3.0 和 0.1.0。新版为安卓版 0.3.6，构建号 1035。https://solnext.app/
+先看淘宝比价，再看议价时助手何时停下来。录像分别来自 0.3.0 和 0.1.0。新版为安卓版 0.3.7，构建号 1036。https://solnext.app/
 
 ### 知乎
 
@@ -242,13 +242,13 @@ Sol Next 的淘宝录像里，搜索 5090 显卡后，销量靠前的三项里�
 
 另一段议价录像中，发送动作已经触发，界面却没有出现与之对应的新消息。Sol 停下来请用户核对。这个细节也值得看，因为重复操作可能把同一条消息发两遍。
 
-以上是早期录像。新版 0.3.6 可以在兼容设备上查看最多四块虚拟屏，接管一块屏去核对，其他相互独立的任务可以继续。录像见 https://solnext.app/
+以上是早期录像。新版 0.3.7 可以在兼容设备上查看最多四块虚拟屏，接管一块屏去核对，其他相互独立的任务可以继续。录像见 https://solnext.app/
 
 ### International editions
 
 **日本語**
 
-淘宝でグラフィックボードを探すと、PC本体の価格も混ざっていました。Sol Next の動画では、商品ページを小窓で見ながら、3件の違いを確認できます。Android 版 0.3.6 では作業の途中で自分に操作を切り替えることもできます。https://solnext.app/
+淘宝でグラフィックボードを探すと、PC本体の価格も混ざっていました。Sol Next の動画では、商品ページを小窓で見ながら、3件の違いを確認できます。Android 版 0.3.7 では作業の途中で自分に操作を切り替えることもできます。https://solnext.app/
 
 **日本語 · Zenn / Qiita**
 
@@ -312,7 +312,7 @@ Harga itu untuk kartu grafis saja atau satu PC lengkap? Dalam video Taobao, Sol 
 
 想从更简单的操作开始，可以在输入框打 /assist，试试 17 项个人助手工具。普通笔记无需配置模型。录音转写要先下载离线听写包，在线搜索和远程模型会用到网络。
 
-[安卓安装包与校验值](https://solnext.app/press.html?lang=zh#download) · [中文指南](guides/v036.md)
+[安卓安装包与校验值](https://solnext.app/press.html?lang=zh#download) · [中文指南](guides/v037.md)
 
 ## Credits
 

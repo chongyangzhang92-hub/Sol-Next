@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Seu assistente para Android</strong></p>
 
-<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">Baixar · Android 0.3.6</a>　·　<a href="https://solnext.app/demo.html">Arquivo de demonstrações anteriores</a></p>
+<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7">Baixar · Android 0.3.7</a>　·　<a href="https://solnext.app/demo.html">Arquivo de demonstrações anteriores</a></p>
 
 <table>
   <tr>
@@ -45,15 +45,15 @@
 
 ## Baixar
 
-[ARM64 · 200.1 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) · [ARM64 + x86_64 · 353.0 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 200.7 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk) · [ARM64 + x86_64 · 353.5 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Salve os rascunhos e instale a atualização sem desinstalar o aplicativo. Alguns recursos exigem permissões ou a configuração de um modelo de IA.</p>
 
-[![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+[![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · Build 1035 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · Build 1036 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[Notas da versão](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [Testes e limitações](../guides/v036-verification.md) · [Comunidade](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Notas da versão](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [Testes e limitações](../guides/v036-verification.md) · [Comunidade](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Arquivo de demonstrações anteriores</summary>

@@ -44,7 +44,7 @@ internal class TurnUsageText(language:String) {
         return listOf(
             tr("吞吐","Speed","Темп") to rateValue,
             tr("缓存命中","Cache","Кеш") to readRate+readCount,
-            tr("已用 Token","Tokens","Токены") to number(s.total),
+            tr("本轮处理","Processed","Обработано") to number(s.total),
             tr("少发 Token","Saved","Экономия") to number(s.savedTokens)+savedRate
         )
     }
@@ -53,13 +53,21 @@ internal class TurnUsageText(language:String) {
         val rate=speed(s)
         val throughput=if(rate!=null)decimal(rate,1)+" "+tokenRate else decimal(s.bytesPerSecond,1)+" B/s"
         val status=if(s.incomplete)"  ·  $partial" else ""
-        return "$throughput  ·  ${number(s.total)} $tokenUnit$status"
+        val label=tr("本轮","Turn","За ответ")
+        return "$throughput  ·  $label ${number(s.total)} $tokenUnit$status"
     }
     fun secondary(s:LiveStats):String {
         val ratio=if(s.cachePercent!=null)" (${percent(s.cachePercent,1)})" else ""
         val fraction=if(s.savedPercent!=null)" ("+percent(s.savedPercent,1)+")" else ""
         return "$saved ${number(s.savedTokens)}$fraction  ·  $cached ${number(s.cacheRead)}$ratio"
     }
+    internal fun uncachedInput(s:LiveStats):Long? {
+        val input=s.input ?: return null
+        val read=s.cacheRead ?: return null
+        if(s.incomplete || s.active>0 || s.requests==0 || s.requests!=s.reported || read !in 0L..input)return null
+        return input-read
+    }
+
     fun details(s:LiveStats):List<Pair<String,String>> {
         fun measured(value:Long?)=if(value==null)missing else number(value)
         val responses=tr("已回报 / 请求","Reported / requests","Отчётов / запросов")
@@ -68,7 +76,8 @@ internal class TurnUsageText(language:String) {
             tr("进行中","Active","В работе") to s.active.toString(),
             tr("输入（含缓存）","Input incl. cache","Ввод с кешем") to measured(s.input),
             tr("输出","Output","Вывод") to measured(s.output),
-            tr("Token 总计","Total tokens","Всего токенов") to measured(s.total),
+            tr("本轮处理总量","Turn total","Всего за ответ") to measured(s.total),
+            tr("未命中缓存的输入","Uncached input","Ввод без кеша") to measured(uncachedInput(s)),
             saved to measured(s.savedTokens),
             tr("少发送比例","Input saved","Доля экономии") to percent(s.savedPercent),
             cached to measured(s.cacheRead),
@@ -80,6 +89,9 @@ internal class TurnUsageText(language:String) {
         )
     }
     fun explanation(s:LiveStats):String=buildString {
+        appendLine(tr("本轮合计包含多次请求和复用的上下文。缓存命中已经包含在输入中，费用以服务商账单为准。",
+            "Turn totals include repeated context across requests. Cached tokens are part of the input. Check provider billing for actual charges.",
+            "Итог включает контекст всех запросов. Кеш уже входит во ввод. Стоимость указана в счёте поставщика."))
         if(s.incomplete)appendLine(tr("部分请求尚无用量，破折号表示未提供。","Some requests lack usage. A dash means unavailable.",
             "Часть данных ещё не получена. Прочерк означает отсутствие данных."))
         appendLine(tr("仅统计本轮及可归属的子请求。CLI 单次执行计一份回执。少发送是已核验的历史文本精简前后差额，仅统计已匹配分词器的片段，非账单减免。少发送比例以这些片段精简前的原始量为分母。缓存命中率为缓存读取量除以全部输入，命中仍可能计费。",

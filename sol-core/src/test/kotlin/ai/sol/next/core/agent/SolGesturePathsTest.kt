@@ -12,6 +12,51 @@ class SolGesturePathsTest {
     private fun tracks(items:String) = args("""{"kind":"multi_touch","tracks":[$items]}""")
     private val curve = """{"curve":true,"points":[{"x":30,"y":400,"at_ms":100},{"x":250,"y":100,"at_ms":250},{"x":250,"y":100,"at_ms":450},{"x":700,"y":720,"at_ms":750}]}"""
 
+    @Test fun fullResolutionPathsKeepEveryAnchorAndExplicitTiming() {
+        val input=buildJsonObject {
+            put("points",buildJsonArray {repeat(1000){i->add(buildJsonObject {put("x",i%999);put("y",(i*3)%999)})}})
+            put("hold_ms",1700);put("duration_ms",8000);put("settle_ms",2300)
+        }
+        val p=SolGesturePaths.path(input,1080,2400)!!
+        assertEquals(1000,p.points.size)
+        assertEquals(1700,p.holdMs);assertEquals(8000,p.durationMs);assertEquals(2300,p.settleMs)
+        assertEquals(999%999 to (999*3)%999,p.points.last())
+        val bad=JsonObject(input.toMutableMap().apply {put("points",JsonArray(input["points"]!!.jsonArray.toMutableList().apply {this[500]=buildJsonObject {put("x",200)}}))})
+        assertNull(SolGesturePaths.path(bad,1080,2400))
+        assertNull(SolGesturePaths.path(JsonObject(input.toMutableMap().apply {put("duration_ms",JsonPrimitive(12000))}),1080,2400))
+    }
+    @Test fun everyFingerCanCarry1024TimedAnchorsWithoutTruncation() {
+        val points=buildJsonArray {repeat(1024){i->add(buildJsonObject {put("x",i%999);put("y",500);put("at_ms",i*10)})}}
+        val input=buildJsonObject {put("kind","multi_touch");put("tracks",buildJsonArray {repeat(5){add(buildJsonObject {put("points",points);put("curve",true)})}})}
+        val tracks=SolGesturePaths.decode(input,1080,2400)!!
+        assertEquals(5,tracks.size)
+        tracks.forEach { t ->
+            assertEquals(1024,t.points.size)
+            assertEquals(10230,t.endMs)
+            assertEquals((1023%999).toFloat(),t.sampleAt(10230).first,.001f)
+        }
+        val tooMany=JsonObject(input.toMutableMap().apply {put("tracks",buildJsonArray {add(buildJsonObject {put("points",JsonArray(points+points.last()))})})})
+        assertNull(SolGesturePaths.decode(tooMany,1080,2400))
+    }
+    @Test fun joystickMaintainsContactAtTheRimUntilTheRequestedTime() {
+        val t=SolGesturePaths.joystick(200,800,320,800,9000)
+        assertEquals(9000,t.endMs)
+        assertEquals(3,t.points.size)
+        assertEquals(200f to 800f,t.sampleAt(0))
+        assertEquals(320f to 800f,t.sampleAt(110))
+        assertEquals(320f to 800f,t.sampleAt(8999))
+        assertEquals(0,t.startMs)
+    }
+    @Test fun explicitTimeIsValidatedAndNeverClamped() {
+        assertEquals(12000,SolGesturePaths.milliseconds(args("""{"duration_ms":12000}"""),"duration_ms",500))
+        for(text in listOf("""{"duration_ms":12001}""","""{"duration_ms":-1}""","""{"duration_ms":"invalid"}""")) {
+            assertTrue(runCatching {SolGesturePaths.milliseconds(args(text),"duration_ms",500)}.isFailure)
+        }
+        val p=buildJsonArray {repeat(1024){add(buildJsonObject {put("x",100);put("y",200)})}}
+        assertEquals(1024,SolGesturePaths.path(buildJsonObject {put("points",p);put("duration_ms",12000);put("settle_ms",0)},1080,2400)!!.points.size)
+        assertNull(SolGesturePaths.path(buildJsonObject {put("points",p);put("hold_ms",100)},1080,2400))
+    }
+
     @Test fun legacyTracksInterpolateAndClampOutsideTheInterval() {
         val old = MultiTouchTrack(30,60,530,660,100,500)
         assertEquals(2,old.timedPoints().size)
@@ -55,7 +100,7 @@ class SolGesturePathsTest {
     @Test fun malformedFingersCauseNoPartialGesture() {
         for (bad in listOf("""{"x":1}""","""{"x":5,"y":6,"end_ms":20}""",
             """{"x":-1,"y":200}""","""{"points":[{"x":100,"y":80},{"x":55,"y":40,"at_ms":80}]}""",
-            curve.replace("450","240"),curve.replace("750","5500"),"null","{}")) {
+            curve.replace("450","240"),curve.replace("750","12500"),"null","{}")) {
             assertNull(bad,SolGesturePaths.decode(tracks("$curve,$bad"),1080,2400))
         }
         assertNull(SolGesturePaths.decode(tracks(List(6){curve}.joinToString()),1080,2400))

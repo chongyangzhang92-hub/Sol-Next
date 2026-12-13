@@ -26,8 +26,8 @@ android {
         testInstrumentationRunner = "ai.sol.next.KernelProbe"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1035
-        versionName = "0.3.6"
+        versionCode = 1036
+        versionName = "0.3.7"
 
         val deepseekUrl = providers.gradleProperty("solDeepseekUrl")
             .orElse("https://api.deepseek.com/v1").get().trim()

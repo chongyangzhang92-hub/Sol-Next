@@ -8,23 +8,48 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** Bounded, read-only feed navigation. No simulated dwell or coordinate randomization. */
 object FeedBrowse {
     data class Request(val app:String,val count:Int,val defaultCount:Boolean=false)
-    private val apps="抖音极速版|快手极速版|抖音|快手|TikTok|tiktok"
-    private val number="[0-9一二两三四五六七八九十百]+"
-    private val plain=Regex("^(?:请帮我|帮我|请)?(?:快速|直接)?(?:刷|浏览|看看|看)($apps)(?:短视频|视频)?$",RegexOption.IGNORE_CASE)
-    private val counted=Regex("^(?:请帮我|帮我|请)?(?:快速|连续|直接)?(?:在|用)?($apps)(?:里|上)?(?:刷|浏览|看看|看)($number)(?:条|个)(?:短视频|视频)?$",RegexOption.IGNORE_CASE)
-    private val postfix=Regex("^(?:请帮我|帮我|请)?(?:快速|连续|直接)?(?:刷|浏览|看)($apps)($number)(?:条|个)(?:短视频|视频)?$",RegexOption.IGNORE_CASE)
-    private val prefixCount=Regex("^(?:请帮我|帮我|请)?(?:刷|浏览|看)($number)(?:条|个)($apps)(?:短视频|视频)?$",RegexOption.IGNORE_CASE)
-    private val next=Regex("^(?:请帮我|帮我|请)?(?:在|用)?($apps)?(?:里|上)?(?:切换到|切到|切换|看)?下一条(?:视频)?$",RegexOption.IGNORE_CASE)
+    private const val apps="抖音极速版|快手极速版|抖音|快手|TikTok"
+    private const val number="[0-9一二两三四五六七八九十百]+"
+    private const val verb="(?:刷(?:一下|一刷)?|浏览|看看|看)"
+    private const val countGroup="($number)(?:条|个)"
+    private const val video="(?:短视频|视频)?"
+    private const val modifier="(?:(?:随机|随便|随手|随意|连续|快速|直接|正常|往下|向下|往上|向上){1,3})?"
+    private val courtesy=Regex("""^(?:请你|请|你)?(?:帮我|给我|替我|帮忙)?(?:先)?""")
+    private val launch=Regex("""^(?:打开|开启|启动|进入|点开)($apps)(?:App|软件)?(?:[，,。；;、]+)?(?:然后|接着|之后|再|并且|并)?(.+)$""", RegexOption.IGNORE_CASE)
+    private val before=Regex("""^$modifier(?:在|用)?($apps)(?:里|上|中)?$modifier$verb(?:$countGroup)?$video$""", RegexOption.IGNORE_CASE)
+    private val after=Regex("""^$modifier$verb(?:$countGroup)?($apps)$video$""",RegexOption.IGNORE_CASE)
+    private val postfix=Regex("""^$modifier$verb($apps)$countGroup$video$""",RegexOption.IGNORE_CASE)
+    private val next=Regex("""^(?:在|用)?($apps)?(?:里|上)?(?:切换到|切到|切换|看)?下一条(?:视频)?$""",RegexOption.IGNORE_CASE)
+    private val inApp=Regex("""^$modifier$verb(?:$countGroup)?$video$""")
+    // Unknown apps must explicitly request a short-video feed and then prove the surface.
+    private val namedFeed=Regex("""^(?:进入|打开|启动|用|在)([\p{L}\d._-]{2,28}?)(?:里|中|上)?[，,。；;、]?(?:然后|接着|再|并)?$modifier$verb$countGroup(?:短视频|视频流)$""")
+    private val spaces=Regex("""\s+""")
     private val supported=setOf("com.ss.android.ugc.aweme","com.ss.android.ugc.aweme.lite",
         "com.smile.gifmaker","com.kuaishou.nebula","com.zhiliaoapp.musically","com.ss.android.ugc.trill")
     fun parse(text:String):Request? {
-        val s=text.trim().replace(Regex("\\s+"),"").trimEnd('。','！','!')
-        plain.matchEntire(s)?.let { return Request(it.groupValues[1],3,true) }
-        next.matchEntire(s)?.let { return Request(it.groupValues[1],1) }
-        for(r in listOf(counted,postfix)) r.matchEntire(s)?.let {
-            return count(it.groupValues[2])?.let { n->Request(it.groupValues[1],n) }
+        if(text.length !in 1..160) return null
+        val s=courtesy.replaceFirst(text.trim().replace(spaces,"").trimEnd('。','！','!','吧'),"")
+        namedFeed.matchEntire(s)?.let { m->
+            val name=m.groupValues[1]
+            if(name.none { it in "，,。；;" } && !name.contains("然后") && !name.contains("搜索"))
+                return count(m.groupValues[2])?.let { Request(name,it) }
         }
-        prefixCount.matchEntire(s)?.let { return count(it.groupValues[1])?.let { n->Request(it.groupValues[2],n) } }
+        val opened=launch.matchEntire(s)
+        val host=opened?.groupValues?.get(1).orEmpty()
+        val action=opened?.let { courtesy.replaceFirst(it.groupValues[2],"") } ?: s
+        // "随机" describes the recommendations. Never randomize the axis or swallow additional actions.
+        fun request(app:String,raw:String):Request? {
+            if(host.isNotBlank() && app.isNotBlank() && !host.equals(app,true))return null
+            val name=host.ifBlank { app }
+            if(raw.isEmpty())return Request(name,3,true)
+            return count(raw)?.let { Request(name,it) }
+        }
+        next.matchEntire(action)?.let { return request(it.groupValues[1],"1") }
+        for (pattern in listOf(before,postfix)) pattern.matchEntire(action)?.let {
+            return request(it.groupValues[1],it.groupValues[2])
+        }
+        after.matchEntire(action)?.let { return request(it.groupValues[2],it.groupValues[1]) }
+        if(host.isNotEmpty()) inApp.matchEntire(action)?.let { return request(host,it.groupValues[1]) }
         return null
     }
     private fun count(raw:String):Int? {
@@ -63,21 +88,46 @@ object FeedBrowse {
                 !chrome.matches(it) && !blocker.containsMatchIn(it) }
         return if(lower.isEmpty()) emptySet() else authors+lower.map { "c:$it" }
     }
-    private fun blocked(s:UiSnapshot)=s.elements.any { it.editable && it.focused || it.role.contains("dialog",true) ||
-        it.className.contains("dialog",true) || blocker.containsMatchIn(it.label) }
+    private val drawerItem=Regex("^(?:我的钱包|我的订单|我的收藏|观看历史|我的客服|我的小程序|创作者中心|设置与隐私|钱包|扫一扫|设置|订单|我的足迹|观看记录|历史记录|小程序|更多功能)$")
+    private val drawerPanel=Regex("""(?:side_?bar|drawer|side_?menu)(?:_?(?:panel|content|menu|list|container|root))?$""",RegexOption.IGNORE_CASE)
+    private fun blocked(s:UiSnapshot):Boolean {
+        if(s.imeVisible || s.focusedInput!=null)return true
+        val menu=mutableSetOf<String>()
+        for(e in s.elements) {
+            if(!e.bounds.isValid)continue
+            if(e.editable && e.focused || e.role.contains("dialog",true) || e.className.contains("dialog",true) ||
+                blocker.containsMatchIn(e.label))return true
+            if(e.bounds.width in 240..955 && e.bounds.height>=450 &&
+                drawerPanel.containsMatchIn(e.resourceId.substringAfterLast('/')))return true
+            val label=e.label.trim()
+            if(drawerItem.matches(label) && menu.add(label) && menu.size>=2)return true
+        }
+        return false
+    }
 
+    // Normalized content coordinates. A fixed x avoids Android edge gestures and horizontal pagers.
+    internal val nextVideo = ai.sol.next.core.graph.MultiTouchTrack(480,700,480,245,endMs=195L)
+
+    private val feedChrome=Regex("""赞|点赞|评论|转发|分享|收藏|like|comment|share|save""",RegexOption.IGNORE_CASE)
+    private fun surface(s:UiSnapshot):Boolean {
+        if(s.pkg in supported)return true
+        val cues=s.elements.asSequence().filter { it.enabled && it.bounds.centerX>=760 && it.bounds.centerY in 180..900 }
+            .mapNotNull { feedChrome.find(it.label)?.value }.distinct().take(2).count()
+        return cues==2 && s.elements.none { it.editable }
+    }
+    fun isVideoCard(s:UiSnapshot)=!blocked(s) && surface(s) && identity(s).isNotEmpty()
     suspend fun run(request:Request,driver:OsDriverPort,pkg:String,display:Int?,
                     gate:suspend ()->Boolean,onProgress:(String)->Unit):LocalScreenAgent.Outcome {
         var completed=0
         var pinned=display
         val defaultNote=if(request.defaultCount) "未指定数量，默认切换并核验 3 条。\n" else ""
         fun finish(ok:Boolean,message:String)=LocalScreenAgent.Outcome(ok,defaultNote+message,completed)
-        if(pkg !in supported || request.count !in 1..10000 || !driver.isConnected())
+        if(pkg.isBlank() || pkg !in supported && (request.app.isBlank() || pkg.startsWith("ai.sol.next") || SolSensitiveGuard.isFinancePackageOrName(pkg)) || request.count !in 1..10000 || !driver.isConnected())
             return finish(false,"当前应用不支持本地短视频浏览。")
         suspend fun capture(visual:Boolean):UiSnapshot? {
             currentCoroutineContext().ensureActive()
             if(!gate() || driver.currentForegroundPackage()!=pkg) return null
-            val s=driver.captureGroundedSnapshot(visual,false) ?: return null
+            val s=(if(visual)driver.captureGroundedSnapshot(true,false) else driver.captureControlPage()) ?: return null
             if(s.pkg!=pkg || pinned!=null && s.displayId!=pinned || driver.currentForegroundPackage()!=pkg || !gate()) return null
             pinned=s.displayId
             return s
@@ -87,32 +137,48 @@ object FeedBrowse {
             if(blocked(native)) return native
             return if(identity(native).isNotEmpty()) native else capture(true) ?: native
         }
-        var frame=observe() ?: return finish(false,"页面失焦或任务已暂停，未执行滑动。")
-        if(blocked(frame)) return finish(false,"当前出现弹窗或输入界面，需要先处理后继续浏览。")
-        var key=identity(frame)
-        if(key.isEmpty()) return finish(false,"未找到当前视频的作者与内容标识，尚不能可靠核验切换。")
-        val seen=mutableSetOf(key)
+        suspend fun waitForItem(previous:UiSnapshot?,seen:Set<Set<String>>):UiSnapshot? {
+            // Pagers may expose both the departing card and the new one for a frame.
+            val captions=previous?.let(::identity).orEmpty().filter { it.startsWith("c:") }
+            var pending:Set<String>?=null
+            var observedAt=0L
+            repeat(48) { attempt->
+                if(attempt>0) {
+                    driver.awaitForegroundChange(if(pending==null) 55L else 32L)
+                    // Accessibility events may be queued faster than frames. Never spend the
+                    // entire polling budget reading the same frame in a tight loop.
+                    val elapsedMs=(System.nanoTime()-observedAt)/1_000_000L
+                    if(elapsedMs<24L)kotlinx.coroutines.delay(24L-elapsedMs)
+                }
+                observedAt=System.nanoTime()
+                if(previous!=null && pending==null && attempt%3==0 && gate())
+                    driver.refreshObservedPage(previous)
+                val s=observe() ?: return null
+                if(blocked(s))return null
+                if(previous!=null && (s.widthPx!=previous.widthPx || s.heightPx!=previous.heightPx ||
+                    s.activity.isNotBlank() && previous.activity.isNotBlank() && s.activity!=previous.activity))return null
+                val key=identity(s)
+                if(!surface(s) || key.isEmpty() || key in seen || key.any { it in captions }) {
+                    pending=null
+                } else if(previous==null || key==pending) {
+                    return s
+                } else pending=key
+            }
+            return null
+        }
+        var frame=withTimeoutOrNull(3000L){waitForItem(null,emptySet())}
+            ?: return finish(false,"未确认推荐视频，可能仍在加载、侧栏、弹窗或输入界面。未滑动。")
+        val seen=mutableSetOf(identity(frame))
         repeat(request.count) {
             currentCoroutineContext().ensureActive()
             if(!gate() || driver.currentForegroundPackage()!=pkg) return finish(false,"任务已暂停或页面变化。")
-            val result=driver.groundedScroll("down",null,null,1)
-            if(!result.ok || result.scrollState=="AT_EDGE") return finish(false,"本次滚动未完成，已核验 $completed 条。")
-            val fresh=withTimeoutOrNull(2000L) {
-                var match:UiSnapshot?=null
-                while(match==null) {
-                    val candidate=observe() ?: break
-                    if(blocked(candidate)) break
-                    val identity=identity(candidate)
-                    val newCaption=identity.filter { it.startsWith("c:") }.toSet()
-                    val oldCaption=key.filter { it.startsWith("c:") }.toSet()
-                    if(identity.isNotEmpty() && identity !in seen && newCaption!=oldCaption) match=candidate
-                    else driver.awaitForegroundChange(40L)
-                }
-                match
-            } ?: return finish(false,"没有读到可核验的新视频内容，停止追加滑动。已核验 $completed 条。")
-            if(!gate()) return finish(false,"任务已切换，当前结果待核验。")
+            val result=driver.advanceFeed(frame,nextVideo)
+            if(!result.ok)return finish(false,"未确认上滑结果，已核验 $completed 条。")
+            val fresh=withTimeoutOrNull(2500L) { waitForItem(frame,seen) }
+                ?: return finish(false,"未确认下一条视频，已停止滑动。已核验 $completed 条。")
+            if(!gate())return finish(false,"任务已切换，当前结果待核验。")
             frame=fresh
-            key=identity(frame);seen+=key
+            seen+=identity(frame)
             completed++
             onProgress("已切换并核验 $completed/${request.count} 条")
         }

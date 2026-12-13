@@ -470,6 +470,12 @@ class SolMeshClient(
         val promptTokens: Long = 0L,
         val completionTokens: Long = 0L,
         val finishReason: String? = null,
+        /** Provider receipts for display. Null is unknown, and a reported zero remains zero. */
+        val providerInputTokens: Long? = null,
+        val providerOutputTokens: Long? = null,
+        val providerTotalTokens: Long? = null,
+        /** The legacy promptTokens/completionTokens fields contain an estimate in this result. */
+        val usageEstimated: Boolean = true,
     )
 
     data class RouterTelemetry(
@@ -2562,13 +2568,18 @@ class SolMeshClient(
     }
 
     /** One concrete transport attempt. No estimates or synthesized tool arguments reach this channel. */
-    private class WireUsage(private val modelId: String, private val messages: List<ChatMessage>) {
+    private class WireUsage(private val modelId: String, private val messages: List<ChatMessage>, private val protocol:UsageProtocol) {
         @Volatile private var active: LiveRequest? = null
-        fun event(obj: JsonObject) { active?.observe(obj) }
+        private var receipt=Receipt(protocol)
+        val input get()=receipt.input
+        val output get()=receipt.output
+        val total get()=receipt.total
+        fun event(obj: JsonObject) { receipt.update(obj);active?.observe(obj) }
         fun output(fragment: String) { if (fragment.isNotEmpty()) active?.output(fragment) }
         suspend fun <T> run(block: suspend () -> T): T {
             currentCoroutineContext().ensureActive()
-            val request = LiveUsage.begin(modelId, messages)
+            receipt=Receipt(protocol)
+            val request = LiveUsage.begin(modelId, messages, protocol)
             active = request
             var success = false
             try {
@@ -2807,7 +2818,7 @@ class SolMeshClient(
         var capturedFinishReason: String? = null
         var sseProtocolError: HttpFailure? = null
 
-        val meter = WireUsage(cand.model, messages)
+        val meter = WireUsage(cand.model, messages, UsageProtocol.OPENAI)
 
         fun markFirstPayload() {
             if (ttftMs < 0) ttftMs = ((System.nanoTime() - t0) / 1_000_000L).coerceAtLeast(1L)
@@ -3196,6 +3207,10 @@ class SolMeshClient(
                         promptTokens = if (reportedPromptTokens > 0L) reportedPromptTokens else estimatedPromptTokens,
                         completionTokens = if (reportedCompletionTokens > 0L) reportedCompletionTokens else ((finalText.length + tcArgs.values.sumOf { it.length }) / 3L).coerceAtLeast(1L),
                         finishReason = capturedFinishReason,
+                providerInputTokens = meter.input,
+                providerOutputTokens = meter.output,
+                providerTotalTokens = meter.total,
+                usageEstimated = reportedPromptTokens <= 0L || reportedCompletionTokens <= 0L,
                     )
                 }
             }
@@ -3331,6 +3346,10 @@ class SolMeshClient(
                 promptTokens = if (reportedPromptTokens > 0L) reportedPromptTokens else estimatedPromptTokens,
                 completionTokens = if (reportedCompletionTokens > 0L) reportedCompletionTokens else ((finalText.length + tcArgs.values.sumOf { it.length }) / 3L).coerceAtLeast(1L),
                 finishReason = capturedFinishReason,
+                providerInputTokens = meter.input,
+                providerOutputTokens = meter.output,
+                providerTotalTokens = meter.total,
+                usageEstimated = reportedPromptTokens <= 0L || reportedCompletionTokens <= 0L,
             )
         }
         }
@@ -3730,7 +3749,7 @@ class SolMeshClient(
         var capturedFinishReason: String? = null
         var anthropicSseError: HttpFailure? = null
 
-        val meter = WireUsage(cand.model, messages)
+        val meter = WireUsage(cand.model, messages, UsageProtocol.ANTHROPIC)
 
         fun markFirstPayload() {
             if (ttftMs < 0) ttftMs = ((System.nanoTime() - t0) / 1_000_000L).coerceAtLeast(1L)
@@ -3993,6 +4012,10 @@ class SolMeshClient(
                 promptTokens = if (reportedPromptTokens > 0L) reportedPromptTokens else estimatedPromptTokens,
                 completionTokens = if (reportedCompletionTokens > 0L) reportedCompletionTokens else ((textBuf.length + tcArgs.values.sumOf { it.length }) / 3L).coerceAtLeast(1L),
                 finishReason = capturedFinishReason,
+                providerInputTokens = meter.input,
+                providerOutputTokens = meter.output,
+                providerTotalTokens = meter.total,
+                usageEstimated = reportedPromptTokens <= 0L || reportedCompletionTokens <= 0L,
             )
         }
         }
@@ -4295,7 +4318,7 @@ class SolMeshClient(
         var capturedFinishReason: String? = null
         var geminiSseError: HttpFailure? = null
 
-        val meter = WireUsage(cand.model, messages)
+        val meter = WireUsage(cand.model, messages, UsageProtocol.GEMINI)
 
         fun markFirstPayload() {
             if (ttftMs < 0) ttftMs = ((System.nanoTime() - t0) / 1_000_000L).coerceAtLeast(1L)
@@ -4502,6 +4525,10 @@ class SolMeshClient(
                 promptTokens = if (reportedPromptTokens > 0L) reportedPromptTokens else estimatedPromptTokens,
                 completionTokens = if (reportedCompletionTokens > 0L) reportedCompletionTokens else ((textBuf.length + toolCallsOut.sumOf { it.argumentsJson.length }) / 3L).coerceAtLeast(1L),
                 finishReason = capturedFinishReason,
+                providerInputTokens = meter.input,
+                providerOutputTokens = meter.output,
+                providerTotalTokens = meter.total,
+                usageEstimated = reportedPromptTokens <= 0L || reportedCompletionTokens <= 0L,
             )
         }
         }
@@ -4675,7 +4702,7 @@ class SolMeshClient(
         var capturedFinishReason: String? = null
         var responsesSseError: HttpFailure? = null
 
-        val meter = WireUsage(cand.model, messages)
+        val meter = WireUsage(cand.model, messages, UsageProtocol.OPENAI)
         val responseDeltas = ResponseUsageDeltas(meter::output)
 
         fun markFirstPayload() {
@@ -4936,6 +4963,10 @@ class SolMeshClient(
                 promptTokens = if (reportedPromptTokens > 0L) reportedPromptTokens else estimatedPromptTokens,
                 completionTokens = if (reportedCompletionTokens > 0L) reportedCompletionTokens else ((textBuf.length + tcArgs.values.sumOf { it.length }) / 3L).coerceAtLeast(1L),
                 finishReason = capturedFinishReason,
+                providerInputTokens = meter.input,
+                providerOutputTokens = meter.output,
+                providerTotalTokens = meter.total,
+                usageEstimated = reportedPromptTokens <= 0L || reportedCompletionTokens <= 0L,
             )
         }
         }

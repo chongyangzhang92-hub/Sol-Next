@@ -8,15 +8,20 @@ internal class ScreenTiles private constructor(val width:Int,val height:Int,priv
     companion object {
         private const val EDGE=48
         private val scratch=ThreadLocal<IntArray>()
-        fun from(bitmap:Bitmap):ScreenTiles {
-            val w=bitmap.width
-            val h=bitmap.height
+        fun from(bitmap:Bitmap):ScreenTiles=build(bitmap.width,bitmap.height) {buffer,y,rows->
+            bitmap.getPixels(buffer,0,bitmap.width,0,y,bitmap.width,rows)
+        }
+        internal fun fromPixels(w:Int,h:Int,pixels:IntArray):ScreenTiles {
+            require(w>0 && h>0 && w.toLong()*h==pixels.size.toLong())
+            return build(w,h) {buffer,y,rows->System.arraycopy(pixels,y*w,buffer,0,w*rows)}
+        }
+        private inline fun build(w:Int,h:Int,readRows:(IntArray,Int,Int)->Unit):ScreenTiles {
             val buf=scratch.get()?.takeIf{it.size>=w*EDGE} ?: IntArray(w*EDGE).also { scratch.set(it) }
             val cells=LongArray(((w+EDGE-1)/EDGE)*((h+EDGE-1)/EDGE))
             var idx=0
             for(y in 0 until h step EDGE) {
                 val rows=min(h-y,EDGE)
-                bitmap.getPixels(buf,0,w,0,y,w,rows)
+                readRows(buf,y,rows)
                 for(x in 0 until w step EDGE) {
                     val cols=min(w-x,EDGE)
                     var hash=-3750763034362895579L
@@ -30,6 +35,16 @@ internal class ScreenTiles private constructor(val width:Int,val height:Int,priv
             }
             return ScreenTiles(w,h,cells)
         }
+    }
+    /** Stable frame key from every tile, including dimensions. No sampled pixels. */
+    fun signature():String {
+        var first=-3750763034362895579L
+        var second=0x6a09e667f3bcc909L
+        for(cell in cells) {
+            first=(first xor cell)*1099511628211L
+            second=java.lang.Long.rotateLeft(second xor cell,17)*-7046029254386353131L
+        }
+        return "$width:$height:"+java.lang.Long.toHexString(first)+":"+java.lang.Long.toHexString(second)
     }
     /** Empty = unchanged, null = refresh all. Otherwise crop in the 0..999 coordinate space. */
     fun dirty(previous:ScreenTiles?):IntArray? {

@@ -18,18 +18,18 @@ Returns JSON with:
 - `version_name` / `version_code`: installed Sol Next build
 - `virtual_displays`: active Sol virtual display metadata parsed from `dumpsys display`
 
-### Verify Official v0.3.6 APK SHA-256 Digest (Offline)
-After the user downloads an official APK from `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6`, verify its integrity offline before installing:
+### Verify Official v0.3.7 APK SHA-256 Digest (Offline)
+After the user downloads an official APK from `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7`, verify its integrity offline before installing:
 
 ```bash
-sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.6-arm64.apk
+sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.7-arm64.apk
 ```
 
-Official **Sol Next v0.3.6 (Build 1035)** SHA-256 digests:
-- **ARM64 APK (`Sol-Next-v0.3.6-arm64.apk`, recommended, 200.1 MiB)**:
-  `48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2`
-- **Universal APK (`Sol-Next-v0.3.6-universal.apk`, 353.0 MiB)**:
-  `6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91`
+Official **Sol Next v0.3.7 (Build 1036)** SHA-256 digests:
+- **ARM64 APK (`Sol-Next-v0.3.7-arm64.apk`, recommended, 200.7 MiB)**:
+  `f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51`
+- **Universal APK (`Sol-Next-v0.3.7-universal.apk`, 353.5 MiB)**:
+  `1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3`
 
 ### Launch Sol Next UI
 ```bash
@@ -71,5 +71,5 @@ For users who also want direct MCP tool calls alongside this skill, the official
 
 - **Repository**: `https://github.com/chongyangzhang92-hub/Sol-Next`
 - **Website**: `https://solnext.app/`
-- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6`
+- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7`
 - Sol Next code uses Apache-2.0. Retain applicable copyright, license and NOTICE text. Third-party components retain their respective terms.

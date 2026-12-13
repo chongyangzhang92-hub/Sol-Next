@@ -2,7 +2,7 @@
 
 <p align="center"><strong>質問も作業も、ひとつの会話で</strong></p>
 
-<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">ダウンロード · Android 0.3.6</a>　·　<a href="https://solnext.app/demo.html">過去のデモ</a></p>
+<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7">ダウンロード · Android 0.3.7</a>　·　<a href="https://solnext.app/demo.html">過去のデモ</a></p>
 
 <table>
   <tr>
@@ -45,15 +45,15 @@
 
 ## ダウンロード
 
-[ARM64 · 200.1 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) · [ARM64 + x86_64 · 353.0 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 200.7 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk) · [ARM64 + x86_64 · 353.5 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>下書きを保存し、公式版をアンインストールせずに上書きしてください。機能によっては権限やモデルの設定が必要です。</p>
 
-[![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+[![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · Build 1035 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · Build 1036 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[リリースノート](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [検証結果と制限](../guides/v036-verification.md) · [コミュニティ](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[リリースノート](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [検証結果と制限](../guides/v036-verification.md) · [コミュニティ](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>過去のデモ</summary>

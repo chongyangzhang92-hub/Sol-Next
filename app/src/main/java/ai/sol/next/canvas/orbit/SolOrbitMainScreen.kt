@@ -72,6 +72,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
@@ -1287,6 +1288,10 @@ private fun OrbitConversationTurn(
         }
     }
     var moreMenuOpen by remember { mutableStateOf(false) }
+    var fullUserText by remember(turnId,userText) { mutableStateOf(false) }
+    val longUserText=userText.length>LongTextPages.PREVIEW_LIMIT || userText.count {it=='\n'}>32
+    val visibleUserText=remember(userText) {LongTextPages.preview(userText)}
+    if(fullUserText)LongMessageReader(userText,onCopyRaw){fullUserText=false}
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -1307,10 +1312,15 @@ private fun OrbitConversationTurn(
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     Text(
-                        text = userText,
+                        text = visibleUserText,
                         style = SolType.Body.copy(fontSize = 15.5.sp, lineHeight = 22.sp),
                         color = palette.ink,
+                        maxLines = if(longUserText)12 else Int.MAX_VALUE,
+                        overflow = TextOverflow.Ellipsis,
                     )
+                }
+                if(longUserText) TextButton(onClick={fullUserText=true},modifier=Modifier.testTag("long-user-message-open")) {
+                    Text(solTr("阅读全文","Read full message")+" · "+userText.length)
                 }
                 if (!isRunning) {
                     Row(

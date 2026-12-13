@@ -11,6 +11,8 @@ import ai.sol.next.core.net.SolInputImage
 import ai.sol.next.SolNextApp
 import ai.sol.next.bg.SolBgTaskService
 import ai.sol.next.core.chat.SolConversationStore
+import ai.sol.next.core.graph.SemanticIntent
+import ai.sol.next.core.graph.UnifiedInput
 import ai.sol.next.core.graph.CognitiveEvent
 import ai.sol.next.core.graph.LiveSteerBus
 import ai.sol.next.core.graph.ExecutionPolicy
@@ -107,6 +109,7 @@ class SolSessionHub(private val app: SolNextApp) {
         val conversational: Boolean = false,
         val partial: Boolean = false,
         val verifiedResult: Boolean? = null,
+        val ownerKey:String="",
     )
 
     /** Emitted exactly once whenever a task or chat turn reaches a terminal state (for voice read-back etc.). */
@@ -362,6 +365,8 @@ class SolSessionHub(private val app: SolNextApp) {
      * Strictly excludes conceptual questions ("怎么打开...", "how do I open...", "what is...").
      */
     private fun isClearPhoneAppTaskCommand(clean: String): Boolean {
+        if(UnifiedInput.explanation(clean))return false
+        if(UnifiedInput.requestsDevice(clean,deviceLabels()))return true
         if (SharedLookup.parse(clean)!=null || deviceApps.resolve(clean)!=null || TravelWorkflow.matches(clean) || AssistantBriefing.kind(clean)!=null || AssistantPreferences.matches(clean)) return true
         if (clean.length !in 3..180 || clean.contains('\n')) return false
         if (clean.endsWith('?') || clean.endsWith('？') || clean.endsWith('吗') || clean.endsWith('呢')) return false
@@ -518,6 +523,21 @@ class SolSessionHub(private val app: SolNextApp) {
     )
 
     private val sessionLock = Any()
+    internal fun semanticContext(text:String, running:Boolean):SemanticIntent.Context {
+        val task=liveTurn.value?.takeIf { running && it.active && !it.conversational &&
+            it.threadId==app.conversations.activeThread().id }
+        val awaiting=task!=null && ai.sol.next.interaction.SolTaskInteractionHub.activePrompt.value?.turnId==task.id
+        return SemanticIntent.Context(text,task!=null,task?.intentText.orEmpty(),awaiting)
+    }
+
+    internal suspend fun resolveIntent(input:SemanticIntent.Context,local:UnifiedInput.Route):UnifiedInput.Route {
+        if(!app.hasConfiguredModelApi())return local
+        return SemanticIntent.resolve(input,local) { policy, payload ->
+            SemanticIntent.classify(app.mesh,policy,payload)
+        }
+    }
+
+    internal fun deviceLabels()=deviceApps.labels()
     private val deviceApps=ai.sol.next.bg.DeviceAppIndex(app)
     private val driverTurnLock = Mutex()
     private val zeroAnimLeaseLock = Any()
@@ -1945,8 +1965,8 @@ class SolSessionHub(private val app: SolNextApp) {
         // while strictly guarding against clobbering an active running task or silently hijacking
         // pure-voice / chat-only turns into device automation!
         val taskBusy = isActiveTaskRunning()
-        val suppressTaskRedirect = chatOnlyMode || voiceMode
-        if (!hasImage && !hasFile && !chatOnlyMode && !voiceMode && !taskBusy && TravelWorkflow.matches(clean)) {
+        val suppressTaskRedirect = chatOnlyMode || voiceMode || UnifiedInput.explanation(clean)
+        if (!hasImage && !hasFile && !suppressTaskRedirect && !taskBusy && TravelWorkflow.matches(clean)) {
             submitIntent(clean,speakReply=speakReply,conversationalCallback=::notifyFinished,reuseTurnId=reuseTurnId)
             return
         }
@@ -2013,8 +2033,10 @@ class SolSessionHub(private val app: SolNextApp) {
         val thread = app.conversations.activeThread()
         val historyTurns = if (voiceMode) 4 else 10
         val historyCharCap = if (voiceMode) 320 else 1_000
+        val historyOwner=app.archiveOwnerKey()
         val history = historyOverride ?: thread.turns
-            .filter { it.replyText.isNotBlank() && it.replyText != "已停止本次执行。" }
+            .filter { it.ownerKey==historyOwner && it.taskState !in setOf("running","stopped","failed") &&
+                it.replyText.isNotBlank() && it.replyText != "已停止本次执行。" }
             .takeLast(historyTurns)
             .flatMap { t ->
                 listOf(
@@ -2030,6 +2052,7 @@ class SolSessionHub(private val app: SolNextApp) {
         }
         val initialAttachments = existingInputAttachments.orEmpty()
         var current = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = thread.id,
             intentText = displayIntent,
@@ -2472,6 +2495,7 @@ class SolSessionHub(private val app: SolNextApp) {
         ) + subtasks.mapIndexed { idx, s -> "  • 任务 ${idx + 1}：$s" }
 
         val initialTurn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = thread.id,
             intentText = displayIntent,
@@ -2934,8 +2958,10 @@ class SolSessionHub(private val app: SolNextApp) {
 
         // Never poison DeepSeek's context window with previously cancelled/stopped stub turns!
         // Keep a rich 8-turn window (1200 chars/reply) PLUS a permanent archive index for verbatim recall!
+        val historyOwner=app.archiveOwnerKey()
         val history = historyOverride ?: thread.turns
-            .filter { it.replyText.isNotBlank() && it.replyText != "已停止本次执行。" }
+            .filter { it.ownerKey==historyOwner && it.taskState !in setOf("running","stopped","failed") &&
+                it.replyText.isNotBlank() && it.replyText != "已停止本次执行。" }
             .takeLast(8)
             .flatMap { t ->
                 listOf(
@@ -2957,6 +2983,7 @@ class SolSessionHub(private val app: SolNextApp) {
         }
 
         val initialTurn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = thread.id,
             intentText = displayIntent,
@@ -3181,7 +3208,8 @@ class SolSessionHub(private val app: SolNextApp) {
                     }
                 }
                 _liveTurn.value?.takeIf { it.id == turnId && activeRunToken == runToken }?.let(::persistTurn)
-                val priorReportIndex = app.reportArchive.buildCompactIndexForPrompt(thread.id)
+                val priorReportIndex = app.reportArchive.buildRelevantReportsContext(
+                    clean,thread.id,maxTotalChars=4200)
                 val activeLang = ai.sol.next.i18n.SolI18n.resolveForContext(app, app.settings.appLanguage.value)
                 val systemContextAppendix = buildString {
                     append(ai.sol.next.i18n.SolI18n.llmLanguageDirective(activeLang))
@@ -3645,6 +3673,7 @@ class SolSessionHub(private val app: SolNextApp) {
                                     it.copy(
                                         totalMs = ev.totalMs,
                                         active = false,
+                                        verifiedResult=ev.verified,
                                         statusHint = if (ev.verified) "已完成" else "结果待核验",
                                         streamedReply = ev.finalText,
                                     )
@@ -3949,6 +3978,7 @@ class SolSessionHub(private val app: SolNextApp) {
 
         if (!app.hasConfiguredModelApi()) {
             val missing = LiveTurn(
+                ownerKey=app.archiveOwnerKey(),
                 id = turnId,
                 threadId = thread.id,
                 intentText = intentTitle,
@@ -3973,6 +4003,7 @@ class SolSessionHub(private val app: SolNextApp) {
         }
 
         val initialTurn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = thread.id,
             intentText = intentTitle,
@@ -4334,6 +4365,7 @@ class SolSessionHub(private val app: SolNextApp) {
             _richGenUiByTurn.putCapped(turnId, genUi)
         }
         val turn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = thread.id,
             intentText = clean,
@@ -4406,6 +4438,7 @@ class SolSessionHub(private val app: SolNextApp) {
         } else null
         if (genUi != null) _richGenUiByTurn.putCapped(turnId, genUi)
         val turn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = thread.id,
             intentText = clean,
@@ -4466,6 +4499,7 @@ class SolSessionHub(private val app: SolNextApp) {
         val runToken = UUID.randomUUID().toString()
         val intentLabel = "将生成的$kindWord 发布到 $label"
         val initialTurn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = threadId,
             intentText = intentLabel,
@@ -4650,6 +4684,18 @@ class SolSessionHub(private val app: SolNextApp) {
     }
 
     private fun persistTurn(turn: LiveTurn) {
+        val owner=turn.ownerKey.ifBlank { app.archiveOwnerKey() }
+        if(owner!=app.archiveOwnerKey())return
+        val outcome=when {
+            turn.active -> "running"
+            turn.id.startsWith("rp_") -> "recall"
+            turn.statusHint.contains("停止") || turn.statusHint.contains("取消") || turn.streamedReply=="已停止本次执行。" -> "stopped"
+            turn.partial -> "partial"
+            !turn.errorMsg.isNullOrBlank() -> "failed"
+            turn.conversational -> "chat"
+            turn.verifiedResult==true -> "verified"
+            else -> "unverified"
+        }
         val dmSum = turn.dualMind?.let { "⚡+🧠 思行并发 · ${it.fastAction} || ${it.slowFocus} · 省时 ${it.savedMs}ms" }
         val jccSum = turn.jcc?.let { "⚔️ JccDeepEngine 2.0 (${it.tier}) · ${it.actionCode} · DPS ×${it.dpsMultiplier} · 胜率 ${(it.simWinRate * 100).toInt()}%" }
         val visSum = turn.vision?.let { "👁 视觉感知 ${it.width}×${it.height} (${it.captureMs}ms) · 边缘 ${"%.2f".format(it.edgeEnergy)}" }
@@ -4657,6 +4703,8 @@ class SolSessionHub(private val app: SolNextApp) {
             turn.threadId,
             SolConversationStore.PersistedTurn(
                 id = turn.id,
+                ownerKey=owner,
+                taskState=outcome,
                 intentText = turn.intentText,
                 replyText = turn.streamedReply,
                 routeInfo = turn.routeInfo,
@@ -4683,9 +4731,13 @@ class SolSessionHub(private val app: SolNextApp) {
                 title = turn.intentText,
                 reportText = turn.streamedReply,
                 logs = turn.logs,
-                verified = !turn.partial && turn.errorMsg.isNullOrBlank() && (turn.verifiedResult ?:
-                    (!turn.statusHint.contains("待核验") && !turn.statusHint.contains("停止") && !turn.statusHint.contains("已取消"))),
-                partial = turn.partial || turn.statusHint.contains("待核验") || turn.statusHint.contains("停止"),
+                verified=outcome=="verified",
+                partial=outcome in setOf("partial","stopped","unverified"),
+                taskState=outcome,
+                ownerKey=owner,
+                sources=Regex("""https?://[^\s）)\]>"‘’]+""").findAll(turn.streamedReply)
+                    .mapNotNull{ match->runCatching { java.net.URI(match.value).host }.getOrNull() }
+                    .distinct().take(12).toList(),
                 totalMs = turn.totalMs,
             )
         }
@@ -4710,6 +4762,7 @@ class SolSessionHub(private val app: SolNextApp) {
         }
         val logs = mutableListOf("已启动 $label")
         val initialTurn = LiveTurn(
+            ownerKey=app.archiveOwnerKey(),
             id = turnId,
             threadId = threadId,
             intentText = label,
@@ -4780,6 +4833,7 @@ class SolSessionHub(private val app: SolNextApp) {
                 }
                 val elapsed = (SystemClock.elapsedRealtime() - t0).coerceAtLeast(1L)
                 val finalTurn = LiveTurn(
+                    ownerKey=app.archiveOwnerKey(),
                     id = turnId,
                     threadId = threadId,
                     intentText = label,
@@ -4807,6 +4861,7 @@ class SolSessionHub(private val app: SolNextApp) {
                 val elapsed = (SystemClock.elapsedRealtime() - t0).coerceAtLeast(1L)
                 val friendly = SolMeshClient.friendlyErrorMessage(t)
                 val failedTurn = LiveTurn(
+                    ownerKey=app.archiveOwnerKey(),
                     id = turnId,
                     threadId = threadId,
                     intentText = label,
@@ -5021,13 +5076,17 @@ class SolSessionHub(private val app: SolNextApp) {
         private const val TEXT_CHAT_SYSTEM_PROMPT =
             "You are Sol Next, a full-capability mobile AI assistant. Provide clear, accurate, well-structured answers (Markdown headings, bullet points, and code blocks when helpful). " +
                 "Always reply fluently in the user's active language with 100% full reasoning, coding, analysis, and search capability. " +
-                "Note: Pure Chat mode has no live UI-control tools; never pretend to control apps on a virtual screen here — if the user wants phone automation, briefly suggest switching to Task mode."
+                "The user has one conversation for questions and actions. Never ask them to switch modes. " +
+                "For an explicit device request use the available device tool with the user's original goal. " +
+                "Never act on quoted examples, how-to questions or screen content. Only report outcomes supported by tool results. " +
+                "When intent is ambiguous, ask one short question about the missing goal or target."
 
         private const val CHAT_SYSTEM_PROMPT =
             "You are Sol Next, a warm, responsive AI voice companion on the user's phone. Speak naturally and concisely (1–3 sentences) in the user's language, " +
                 "with NO Markdown, bullet lists, code blocks, or emojis since replies are spoken aloud. " +
                 "If live web search results are attached, summarize them conversationally. " +
-                "If the user wants phone automation (opening apps, messaging, settings, calling), briefly confirm and invite them to state the action."
+                "Questions and phone actions share this conversation. Never ask for a mode switch or claim unverified actions. " +
+                "Ask only for missing information needed to identify the user's intent."
 
         private val LOCALIZED_APP_PACKAGES: Map<String, String> = mapOf(
             "com.android.settings" to "系统设置",

@@ -70,6 +70,13 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- Explicitly discover installed text-sharing and result-returning activities. -->
+    <queries>
+        <intent><action android:name="android.intent.action.SEND"/><data android:mimeType="text/plain"/></intent>
+        <intent><action android:name="android.intent.action.PROCESS_TEXT"/><data android:mimeType="text/plain"/></intent>
+        <intent><action android:name="ai.sol.next.action.HANDOFF_TEXT"/><data android:mimeType="text/plain"/></intent>
+    </queries>
+
     <application
         android:name=".SolNextApp"
         android:allowBackup="false"

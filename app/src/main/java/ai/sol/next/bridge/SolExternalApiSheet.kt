@@ -156,7 +156,7 @@ fun SolExternalApiSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(ai.sol.next.i18n.SolLabels.show("开启外部接口服务"), fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold, color = palette.ink)
-                            Text(ai.sol.next.i18n.SolLabels.show("支持 HTTP REST、OpenAI 通用协议、广播与 URL 深链"), fontSize = 12.sp, color = palette.ink3)
+                            Text(ai.sol.next.i18n.SolLabels.show("支持 MCP、OpenAPI、HTTP REST、OpenAI 通用协议和 URL 深链"), fontSize = 12.sp, color = palette.ink3)
                         }
                         Switch(
                             checked = state.enabled,
@@ -238,6 +238,23 @@ fun SolExternalApiSheet(
                             onCopy = { copyText("电脑局域网地址", state.lanUrls.first()) },
                         )
                     }
+                    ApiCopyRow(
+                        label = "MCP 工具地址",
+                        value = state.localUrl+"/mcp",
+                        paletteInk = palette.ink,
+                        paletteSub = palette.ink3,
+                        paletteBlue = palette.blue,
+                        onCopy = { copyText("MCP 地址",state.localUrl+"/mcp") },
+                    )
+                    ApiCopyRow(
+                        label = "OpenAPI 描述",
+                        value = state.localUrl+"/openapi.json",
+                        paletteInk = palette.ink,
+                        paletteSub = palette.ink3,
+                        paletteBlue = palette.blue,
+                        onCopy = { copyText("OpenAPI 地址",state.localUrl+"/openapi.json") },
+                    )
+                    Text("其他 AI 可通过 MCP 发现并提交任务、查询执行结果。MCP 与能力描述始终需要令牌，手机上的权限与确认流程继续生效。",fontSize=12.sp,color=palette.ink3)
                     ApiCopyRow(
                         label = "简易令牌",
                         value = state.apiToken,
@@ -326,6 +343,8 @@ fun SolExternalApiSheet(
                             "curl" to "cURL / Shell",
                             "go_gsh" to "Go / gsh",
                             "openai" to "OpenAI 通用",
+                            "mcp" to "MCP 连接",
+                            "openapi" to "OpenAPI",
                             "android" to "Intent / 车机",
                         ).forEach { (id, label) ->
                             FilterChip(

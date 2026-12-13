@@ -57,6 +57,9 @@ class SolConversationStore(private val storeFile: File) {
         val errorMsg: String? = null,
         val createdAtMs: Long = System.currentTimeMillis(),
         val mediaAttachments: List<PersistedMediaAttachment> = emptyList(),
+        /** Blank means pre-migration. Missing evidence is not a verified outcome. */
+        val taskState:String="",
+        val ownerKey:String="",
     )
 
     @Serializable
@@ -162,7 +165,9 @@ class SolConversationStore(private val storeFile: File) {
                     val idx = th.turns.indexOfFirst { it.id == turn.id }
                     val nextTurns = if (idx >= 0) {
                         // Relative dates in the request belong to its first recorded day, even after midnight.
-                        th.turns.toMutableList().apply { this[idx] = turn.copy(createdAtMs=th.turns[idx].createdAtMs) }
+                        val before=th.turns[idx]
+                        if(before.ownerKey.isNotEmpty() && before.ownerKey!=turn.ownerKey)return
+                        th.turns.toMutableList().apply { this[idx] = turn.copy(createdAtMs=before.createdAtMs) }
                     } else {
                         (th.turns + turn).takeLast(MAX_TURNS_PER_THREAD)
                     }

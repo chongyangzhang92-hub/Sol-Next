@@ -2453,6 +2453,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                 writeTerminal("incomplete", "指定应用或独立虚拟屏不可用")
                 return
             }
+            var launchedSearch:String?=null
             val openOnly = trip == null && lookup==null && binding?.upstream.isNullOrBlank() && isOpenAppOnlyGoal(goal, targetPkg)
             val missingAppSimpleOpen = targetPkg.isBlank() && isUnresolvedSimpleOpenGoal(goal)
             val isGameSlot = SolGameRuntimeClassifier.isLikelyGameGoal(goal) ||
@@ -2508,7 +2509,18 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                 if (owner?.resumed != true) owner?.step("open_app")
                 val launchStartMs = android.os.SystemClock.uptimeMillis()
                 val preLaunchHash = vd.computeCurrentPixelHash()
-                var launched = vd.topPackage().equals(targetPkg,true) || vd.startApp(targetPkg)
+                val inTarget=vd.topPackage().equals(targetPkg,true)
+                if(!inTarget && binding==null && trip==null && lookup==null && owner?.resumed!=true) {
+                    val plan=ai.sol.next.core.agent.LocalScreenAgent.parse(goal)
+                    val query=plan?.directQuery
+                    if(plan!=null && query!=null) {
+                        val intent=SolSearchLaunch.intent(app,plan.steps.first().target,targetPkg,query)
+                        if(intent!=null && isCurrentOwner() && !slot.humanTakeover &&
+                            launchGen==slot.takeoverGeneration.get() && owner?.bus?.hasPending()!=true &&
+                            SolSearchLaunch.launch(vd,intent)) launchedSearch=query
+                    }
+                }
+                var launched = inTarget || launchedSearch!=null || vd.startApp(targetPkg)
                 if(!launched) {
                     // An error acknowledgement can race a successful Android launch.
                     val observed=vd.topPackage()
@@ -2684,6 +2696,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                     slot = slot,
                     vd = vd,
                     goal = scopedGoal,
+                    launchedSearch = launchedSearch,
                     targetPkg = effectivePkg,
                     bump = ::bump,
                     awaitNotHumanTakeover = ::awaitNotHumanTakeover,
@@ -2842,6 +2855,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
         )
 
     private suspend fun executeVirtualDisplayTaskSteps(
+        launchedSearch: String?,
         slot: LiveSlot,
         vd: SolVirtualDisplay,
         goal: String,
@@ -2990,9 +3004,11 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
             val driver=isolatedDriver(slot,::currentSlotVd,awaitNotHumanTakeover,awaitConfirmationWithLeaseReleased)
             try {
                 bump("正在核对应用内搜索框…",null)
-                val initial=driver.captureGroundedSnapshot(false,false)
+                val initial=driver.captureControlPage()
                 if(initial!=null && initial.displayId==vd.displayId && initial.pkg==targetPkg) {
                     val result=ai.sol.next.core.agent.VerifiedSearch.run(initial,searchKeyword,driver,gate={owns()},
+                        directRequested=launchedSearch==searchKeyword,
+                        learning=app.deviceExecution.learnedContext(targetPkg),
                         enter={owns() && vd.topPackage()==targetPkg && owns() && vd.injectKey(KeyEvent.KEYCODE_ENTER)})
                     if(!owns())return StepLoopOutcome("incomplete","任务已变更，搜索结果待核对。")
                     if(result.started && result.evidence==null)
@@ -4050,6 +4066,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                 dpi = optDpi,
                 displayManager = dm,
                 maxImages = POOL_IMAGE_READER_MAX_IMAGES,
+                calibration=app.touchCalibration,
             ).also { created ->
                 SolOsAccessibilityService.registerVirtualDisplayGeometry(created.displayId, created.width, created.height)
                 created.onDisplayRecoveryNeeded = {
@@ -4202,6 +4219,14 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
     }
 
     private fun inferTargetAppPackage(goal: String): String {
+        // The explicit host takes precedence over an app mentioned in the query or game title.
+        val explicit=ai.sol.next.core.agent.HostedGameEntry.parse(goal)?.host
+            ?: ai.sol.next.core.agent.FeedBrowse.parse(goal)?.app?.takeIf { it.isNotBlank() }
+            ?: ai.sol.next.core.agent.LocalScreenAgent.parse(goal)?.let { plan->
+                plan.steps.first().target.takeIf { plan.directQuery!=null }
+            }
+        if(explicit!=null)
+            return SolOsAccessibilityService.resolveInstalledPackage(app,explicit,allowPartial=false)?.first.orEmpty()
         Regex("""\b[a-zA-Z][\w]*(?:\.[\w]+){1,}\b""").findAll(goal).forEach {
             if (app.packageManager.getLaunchIntentForPackage(it.value) != null) return it.value
         }

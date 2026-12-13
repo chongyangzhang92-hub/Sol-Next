@@ -40,6 +40,12 @@ internal class DeviceAppIndex(private val app:SolNextApp) {
             } finally { busy.set(false) }
         }
     }
+    /** A non-blocking snapshot shared by speech and the composer. No package scans on the UI thread. */
+    fun labels():Set<String> {
+        if(refreshed==0L || SystemClock.elapsedRealtime()-refreshed>60_000L)refresh()
+        return names.keys
+    }
+
     fun resolve(text:String):ai.sol.next.core.graph.AssignmentPlan? {
         if(!UniversalAssignments.candidate(text)) return null
         if(refreshed==0L || SystemClock.elapsedRealtime()-refreshed>60_000L) refresh()

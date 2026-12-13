@@ -5,6 +5,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.contentOrNull
 import java.util.UUID
 import kotlin.coroutines.EmptyCoroutineContext
 
@@ -17,16 +18,37 @@ internal class SolCliUsage(
 ) {
     private var terminal: Boolean? = null
     private var closed = false
+    private var threadId = ""
+    private var turnId = ""
+    private data class ItemKey(val thread:String,val turn:String,val agent:String,val item:String)
+    private val completedItems=HashSet<ItemKey>()
 
     @Synchronized fun event(obj: JsonObject) {
         if (closed || terminal != null) return
         when ((obj["type"] as? JsonPrimitive)?.content) {
+            "thread.started" -> {
+                threadId=(obj["thread_id"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+                return
+            }
+            "turn.started" -> {
+                turnId=(obj["turn_id"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+                return
+            }
             "turn.completed" -> terminal = true
             "turn.failed" -> terminal = false
             "item.completed" -> {
                 val item = obj["item"] as? JsonObject ?: return
                 if ((item["type"] as? JsonPrimitive)?.content == "agent_message") {
-                    (item["text"] as? JsonPrimitive)?.content?.takeIf { it.isNotBlank() }?.let(output)
+                    val text=(item["text"] as? JsonPrimitive)?.contentOrNull?.takeIf {it.isNotBlank()} ?: return
+                    val id=(item["id"] as? JsonPrimitive)?.contentOrNull?.takeIf {it.isNotBlank()}
+                    if(id!=null) {
+                        fun field(name:String,fallback:String="")=(obj[name] as? JsonPrimitive)?.contentOrNull
+                            ?: (item[name] as? JsonPrimitive)?.contentOrNull ?: fallback
+                        val key=ItemKey(field("thread_id",threadId),field("turn_id",turnId),field("agent_id"),id)
+                        if(!completedItems.add(key))return
+                    }
+                    // Identical text without an item identity may be two genuine messages.
+                    output(text)
                 }
                 return
             }

@@ -51,8 +51,8 @@ macro_rules! release_asset {
 }
 
 pub const ARTIFACTS: &[ArtifactSpec] = &[
-    release_asset!("arm64", "48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2"),
-    release_asset!("universal", "6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91"),
+    release_asset!("arm64", "f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51"),
+    release_asset!("universal", "1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3"),
 ];
 
 pub const RUNTIME_PERMISSIONS: &[&str] = &[

@@ -1434,8 +1434,8 @@ internal fun OrbitBottomComposer(
     val photoDraft=LocalPhotoDraft.current
     val removeScreen=LocalScreenAttachment.current
     var draftText by remember(photoDraft) { mutableStateOf(photoDraft?.text.orEmpty()) }
-    var draftCursor by remember { mutableStateOf(0) }
-    var editTextRef by remember { mutableStateOf<android.widget.EditText?>(null) }
+    var draftCursor by remember(photoDraft) { mutableStateOf(0) }
+    var editTextRef by remember(photoDraft) { mutableStateOf<android.widget.EditText?>(null) }
     val hasText = draftText.isNotBlank()
     val hasAttachment = attachedImage != null || !attachedFileName.isNullOrBlank()
     val canSend = hasText || hasAttachment
@@ -1507,6 +1507,9 @@ internal fun OrbitBottomComposer(
     ) {
         if(!hasAttachment && draftText.startsWith("/") && draftText.length<30 && draftText.none{it.isWhitespace()}) {
             val options=listOf(
+                "/recall" to dockText("任务档案","Task archive","Архив задач"),
+                "/hub" to dockText("插件工作台","Plugin workspace","Плагины"),
+                "/handoff" to dockText("应用互联","App handoff","Передача"),
                 "/plan" to dockText("规划","Plan","План"),
                 "/resume" to dockText("继续会话","Resume","Продолжить"),
                 "/steps" to dockText("步骤","Steps","Шаги"),
@@ -1734,7 +1737,7 @@ internal fun OrbitBottomComposer(
                     androidx.compose.runtime.key(photoDraft) {
                     AndroidView(
                         factory = { ctx ->
-                            object : android.widget.EditText(ctx) {
+                            object : LongComposerEditText(ctx) {
                                 override fun onCreateInputConnection(
                                     outAttrs: android.view.inputmethod.EditorInfo,
                                 ): android.view.inputmethod.InputConnection? {
@@ -1781,10 +1784,11 @@ internal fun OrbitBottomComposer(
                                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
                                     override fun afterTextChanged(s: android.text.Editable?) {
                                         // Pure read-only mirror (NEVER mutates Editable during IME composition!)
-                                        val txt = s?.toString().orEmpty()
-                                        photoDraft?.text=txt
-                                        if (draftText != txt) draftText = txt
-                                        draftCursor = selectionEnd.coerceAtLeast(0)
+                                        mirrorDraft { txt,cursor ->
+                                            photoDraft?.text=txt
+                                            if (draftText != txt) draftText = txt
+                                            draftCursor = cursor
+                                        }
                                     }
                                 })
                                 setOnEditorActionListener { _, actionId, _ ->

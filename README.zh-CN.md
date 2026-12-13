@@ -15,7 +15,7 @@
 
 Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再把结果带回同一段对话。查到一半，你可以说“只看自营”，也可以直接问“哪家还没查完”。如果一个平台要求登录，你接手那一屏，另一边可以继续查。
 
-**[ARM64 安装包](https://dl.solnext.app/Sol-Next-latest-arm64.apk)**（推荐）· **[通用安装包](https://dl.solnext.app/Sol-Next-latest-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk)** · **[正式版下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/latest)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
+**[ARM64 安装包](https://dl.solnext.app/Sol-Next-latest-arm64.apk)**（推荐）· **[通用安装包](https://dl.solnext.app/Sol-Next-latest-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk)** · **[正式版下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/latest)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
@@ -28,7 +28,7 @@ Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再�
 </picture>
 </a>
 
-<sub>支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](SHA256SUMS.txt) · [Mac 镜像](#mac-mirror) · [使用指南](docs/guides/v036.md)</sub>
+<sub>支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](SHA256SUMS.txt) · [Mac 镜像](#mac-mirror) · [使用指南](docs/guides/v037.md)</sub>
 
 ---
 
@@ -71,6 +71,20 @@ Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再�
 | [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="真机实录：Sol 在淘宝筛选商家并拟好讲价消息">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 实录：多屏矩阵、游戏画中画、闪应用工坊">](docs/media/v030/demo-v030-walkthrough.gif) |
 | 未加速的 v0.1.0 原始录像：Sol 打开淘宝，找到 5090 商家，拟好一段讲价消息——26.2 秒，其中包含两次人工确认，原片全长 27.36 秒。v0.3.0 在 460+ 条应用流程上又快了一大截。**[播放原始视频](https://solnext.app/media/demo/sol-next-demo.mp4)** | Android 17 一镜到底：四块虚拟屏同时待命，横屏与竖屏 60 FPS 游戏放大画中画，在虚拟屏里直接操作系统设置而不丢自己的焦点，闪应用工坊，以及 36 语言选择器。**[打开完整实录](docs/media/v030/demo-v030-walkthrough.gif)** |
 
+
+### 更多真机录像，保留原片
+
+以下是往期版本实录。
+
+[<img src="docs/media/v030/demo-v030-douyin-preview.gif" width="240" alt="抖音检索与播放">](https://solnext.app/media/v030/demo-v030-douyin.mp4)
+[抖音检索与播放](https://solnext.app/media/v030/demo-v030-douyin.mp4)
+
+[<img src="docs/media/v030/demo-v030-taobao-preview.gif" width="240" alt="淘宝显卡比价">](https://solnext.app/media/v030/demo-v030-taobao.mp4)
+[淘宝显卡比价](https://solnext.app/media/v030/demo-v030-taobao.mp4)
+
+[<img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="多屏协作">](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
+[多屏协作](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
+
 <a name="capabilities"></a>
 
 ## 从一句话到拿到结果
@@ -82,6 +96,10 @@ Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再�
 - `/screens` 打开多屏工作台。放大一屏看细节，单独暂停、接管、交还，或重新连接这块屏的预览。
 - `/status` 查看已经核实的结果、待答问题和卡住的步骤。某项没查到时，保留其他结果，可以只补做符合条件的未完成查询。
 - 在悬浮窗里按屏补充要求，双击悬浮球用语音插话，拖入文字或图片先放进草稿。需要亲自登录时，你可以接手，完成后再交还。
+
+<!-- sol037-workflows -->
+通过 `/hub` 查看工作入口，`/handoff` 管理任务交接，`/recall` 核对可复用的记忆和来源。触控准备完成后，可以分别检查点击、保持、变向拖动与多指轨迹。校正需要独立样本和真实重放验证，保持原定的按住、移动时长；没有改善时沿用原坐标。
+<!-- /sol037-workflows -->
 
 ### 圈出照片里那棵树，接着问
 
@@ -113,7 +131,7 @@ Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再�
 | 阅读和回复 | 用浏览助手听网页摘要，点选屏幕文字朗读，把剪贴板里的文字去重、脱敏或翻译。按亲身体验起草社交贴文或商品评价。 |
 | 整理照片和录音 | 在照片上框选要移动或擦除的内容，试试卡通和油画效果。把草图做成插画，创作壁纸，或给音视频降噪并导出。 |
 
-[17 项工具的用法与设备要求](docs/guides/assistant-036.md) · [今日简报和工作区指南](docs/guides/v036.md)
+[17 项工具的用法与设备要求](docs/guides/assistant-036.md) · [今日简报和工作区指南](docs/guides/v037.md)
 
 ### 需要等回复的事，也有人记着
 
@@ -202,8 +220,8 @@ Mac 工作台提供源码和构建脚本，尚无经 Apple 公证的安装包。
 
 | 版本 | 包大小 | 适用设备 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64** | 200.1 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/Sol-Next-latest-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) |
-| **通用包** | 353.0 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/Sol-Next-latest-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) |
+| **ARM64** | 200.7 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/Sol-Next-latest-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk) |
+| **通用包** | 353.5 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/Sol-Next-latest-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk) |
 
 已安装正式版？打开 **设置 → 检查更新**，可以原地升级，无需先卸载。部分设备需要按安卓系统提示确认安装。
 

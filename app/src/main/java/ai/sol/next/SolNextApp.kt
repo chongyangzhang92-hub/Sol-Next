@@ -1356,8 +1356,21 @@ class SolNextApp : Application() {
         SolConversationStore(File(File(filesDir, "chat"), "conversations_v2.json"))
     }
 
+    val touchCalibration by lazy { ai.sol.next.os.TouchCalibration(this) }
+
+    private val archiveIdentity = java.util.concurrent.atomic.AtomicReference<Pair<String,String>?>(null)
+    fun archiveOwnerKey():String {
+        val uid=auth.account.value?.uid?.takeIf{it.isNotBlank()}?.let{"user:"+it} ?: "local-guest"
+        archiveIdentity.get()?.let{ if(it.first==uid)return it.second }
+        val key=java.security.MessageDigest.getInstance("SHA-256").digest(uid.toByteArray())
+            .take(12).joinToString(""){"%02x".format(it)}
+        archiveIdentity.set(uid to key)
+        return key
+    }
+
     val reportArchive: ai.sol.next.core.chat.SolTaskReportStore by lazy {
-        ai.sol.next.core.chat.SolTaskReportStore(File(File(filesDir, "chat"), "task_reports_v1.json")).also { store ->
+        ai.sol.next.core.chat.SolTaskReportStore(File(File(filesDir, "chat"), "task_reports_v1.json"),
+            ownerKeyProvider=::archiveOwnerKey).also { store ->
             appScope.launch(Dispatchers.IO) {
                 runCatching { store.backfillFromConversations(conversations.threads.value) }
             }
@@ -1425,6 +1438,8 @@ class SolNextApp : Application() {
         }
         appScope.launch(Dispatchers.IO) {
             auth.account.map { it?.uid }.distinctUntilChanged().collect {
+                reportArchive.refreshOwner()
+                reportArchive.backfillFromConversations(conversations.threads.value)
                 ai.sol.next.personal.AssistantMemory.refresh(this@SolNextApp)
             }
         }

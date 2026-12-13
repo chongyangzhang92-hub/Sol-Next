@@ -3,9 +3,16 @@
   <title>Sol Next Releases — 重阳 (Chongyang)</title>
   <link href="https://solnext.app/feed.xml" rel="self"/>
   <link href="https://solnext.app/"/>
-  <updated>2026-12-13T04:52:45Z</updated>
+  <updated>2026-12-13T07:35:57Z</updated>
   <id>https://chongyangzhang92-hub.github.io/Sol-Next/</id>
   <author><name>重阳 (Chongyang)</name><email>chongyangzhang92@gmail.com</email></author>
+  <entry>
+    <title>Sol Next 0.3.7 for Android · Task execution and adaptive touch</title>
+    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7" />
+    <id>tag:solnext.app,2026-12-13:v0.3.7</id>
+    <updated>2026-12-13T07:35:57Z</updated>
+    <summary>Build 1036. Unified task handling, long-input stability, provider-reported usage, plugin sources and independently checked touch calibration. 原有六段真机录像继续保留，触控校正保留按住与移动时长。</summary>
+  </entry>
   <entry>
     <title>Sol Next 0.3.6 for Android · One conversation, 17 tools and circle search</title>
     <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6" />

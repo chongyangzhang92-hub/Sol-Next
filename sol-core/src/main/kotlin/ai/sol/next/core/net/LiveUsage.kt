@@ -31,9 +31,11 @@ object LiveUsage {
     val snapshots:StateFlow<Map<String,LiveStats>> = book.flow
     fun scope(turnId:String):CoroutineContext.Element=UsageOwner(turnId)
     suspend fun capture():CoroutineContext=currentCoroutineContext()[UsageOwner] ?: EmptyCoroutineContext
-    suspend fun begin(modelId:String="",messages:List<SolMeshClient.ChatMessage> = emptyList()):LiveRequest? {
+    suspend fun begin(modelId:String="",messages:List<SolMeshClient.ChatMessage> = emptyList()):LiveRequest? =
+        begin(modelId,messages,UsageProtocol.AUTO)
+    internal suspend fun begin(modelId:String,messages:List<SolMeshClient.ChatMessage>,protocol:UsageProtocol):LiveRequest? {
         val id=currentCoroutineContext()[UsageOwner]?.id?.takeIf {it.isNotBlank()} ?: return null
-        val request=book.begin(id)
+        val request=book.begin(id,protocol)
         tick()
         TextEconomy.check(modelId,messages)?.let { measurement ->
             pump.launch { measurement()?.let { (old,new) -> request.measured(old,new) } }
@@ -58,15 +60,17 @@ private fun JsonObject.count(key:String)=(get(key) as? JsonPrimitive)?.longOrNul
 private fun add(left:Long?,right:Long?):Long? =
     if(left!=null && right!=null && left<=Long.MAX_VALUE-right) left+right else null
 
+internal enum class UsageProtocol { AUTO, OPENAI, ANTHROPIC, GEMINI }
+
 /** One cumulative receipt for one physical request. A repeated SSE usage snapshot replaces itself. */
-internal class Receipt {
+internal class Receipt(private val protocol:UsageProtocol=UsageProtocol.AUTO) {
     var prompt:Long?=null
     var generated:Long?=null
     var all:Long?=null
     var read:Long?=null
     var written:Long?=null
-    var anthropic=false
-    var gemini=false
+    var anthropic=protocol==UsageProtocol.ANTHROPIC
+    var gemini=protocol==UsageProtocol.GEMINI
     var thoughts:Long?=null
     var tools:Long?=null
     var finished=false
@@ -74,6 +78,8 @@ internal class Receipt {
     var save:Long?=null
     var original:Long?=null
     private var emittedTotal=false
+    private var explicitPrompt=false
+    private var inclusivePrompt=protocol==UsageProtocol.OPENAI
 
     fun update(event:JsonObject) {
         val kind=(event["type"] as? JsonPrimitive)?.contentOrNull
@@ -89,10 +95,14 @@ internal class Receipt {
             u.count("totalTokenCount")?.let{all=it;emittedTotal=true}
             u.count("cachedContentTokenCount")?.let{read=it}
         } else {
-            if(kind in setOf("message_start","message_delta","message") || "cache_read_input_tokens" in u ||
-                "cache_creation_input_tokens" in u) anthropic=true
+            // Cache extensions also occur in OpenAI-compatible gateways. Their prompt count
+            // already includes cache reads; only a native Messages envelope changes that meaning.
+            if(protocol==UsageProtocol.AUTO && kind in setOf("message_start","message_delta","message") &&
+                "prompt_tokens" !in u && "completion_tokens" !in u) anthropic=true
+            if("prompt_tokens" in u || "completion_tokens" in u || "input_tokens_details" in u ||
+                kind?.startsWith("response.")==true)inclusivePrompt=true
             val details=u.obj("prompt_tokens_details") ?: u.obj("input_tokens_details")
-            (u.count("prompt_tokens") ?: u.count("input_tokens"))?.let {prompt=it}
+            (u.count("prompt_tokens") ?: u.count("input_tokens"))?.let {prompt=it;explicitPrompt=true}
             (u.count("completion_tokens") ?: u.count("output_tokens"))?.let {generated=it}
             (u.count("cache_read_input_tokens") ?: u.count("prompt_cache_hit_tokens") ?:
                 u.count("cached_input_tokens") ?: details?.count("cached_tokens"))?.let {read=it}
@@ -100,11 +110,11 @@ internal class Receipt {
             u.count("total_tokens")?.let {all=it;emittedTotal=true}
             val hit=u.count("prompt_cache_hit_tokens")
             val miss=u.count("prompt_cache_miss_tokens")
-            if(prompt==null && hit!=null && miss!=null) prompt=add(hit,miss)
+            if(!explicitPrompt && hit!=null && miss!=null) prompt=add(hit,miss)
         }
     }
     val input:Long? get()=when {
-        anthropic->add(add(prompt,read?:0L),written?:0L)
+        anthropic && !inclusivePrompt->add(add(prompt,read?:0L),written?:0L)
         gemini->add(prompt,tools?:0L)
         else->prompt
     }
@@ -113,8 +123,8 @@ internal class Receipt {
     val reported:Boolean get()=prompt!=null || generated!=null || all!=null
 }
 
-class LiveRequest internal constructor(private val book:UsageBook,private val turn:UsageTurn) {
-    internal val receipt=Receipt()
+class LiveRequest internal constructor(private val book:UsageBook,private val turn:UsageTurn,protocol:UsageProtocol=UsageProtocol.AUTO) {
+    internal val receipt=Receipt(protocol)
     fun observe(json:JsonObject) = book.change(turn) {
         if(!receipt.finished) receipt.update(json)
     }
@@ -224,9 +234,10 @@ internal class UsageBook(private val clock:()->Long) {
     private val turns=LinkedHashMap<String,UsageTurn>(32,0.75f,true)
     private val visible=MutableStateFlow<Map<String,LiveStats>>(emptyMap())
     val flow=visible.asStateFlow()
-    @Synchronized fun begin(id:String):LiveRequest {
+    @Synchronized fun begin(id:String):LiveRequest=begin(id,UsageProtocol.AUTO)
+    @Synchronized fun begin(id:String,protocol:UsageProtocol):LiveRequest {
         val t=turns.getOrPut(id){UsageTurn(id)}
-        val request=LiveRequest(this,t)
+        val request=LiveRequest(this,t,protocol)
         t.start(request.receipt,clock())
         while(turns.size>96){
             val old=turns.entries.firstOrNull{!it.value.active} ?: break

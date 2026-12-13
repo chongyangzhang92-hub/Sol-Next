@@ -64,4 +64,87 @@ class SolTouchTimelineTest {
         assertEquals(listOf(Kind.DOWN,Kind.UP,Kind.DOWN,Kind.UP),events.map{it.kind})
         assertEquals(listOf(0L,15L,15L,18L),events.map{it.at})
     }
+    @Test fun twelveSecondHoldAndDragRetainTheirWholeDuration() {
+        var now=0L
+        val events=mutableListOf<Event>()
+        val plan=Plan(0,listOf(Path(listOf(Point(40f,60f,0),Point(40f,60f,3000),
+            Point(210f,350f,9000),Point(210f,350f,12000)))))
+        assertEquals(plan,SolTouchTimeline.decode(SolTouchTimeline.encode(plan)!!))
+        assertTrue(SolTouchTimeline.play(plan,{now},{now+=it},{true}){events+=it;true})
+        assertEquals(12000L,now)
+        assertEquals(listOf(Kind.DOWN),events.filter{it.at<3000}.map{it.kind})
+        assertEquals(Point(210f,350f,9000),events.first{it.at==9000L}.fingers.single().point)
+        assertEquals(Kind.UP,events.last().kind)
+        assertEquals(12000L,events.last().at)
+    }
+    @Test fun delayedPointerDownNeverShortensItsHold() {
+        var now=0L
+        val records=mutableListOf<Pair<Long,Event>>()
+        val plan=Plan(0,listOf(path(0,200),Path(listOf(Point(20f,20f,20),Point(20f,20f,120)))))
+        assertTrue(SolTouchTimeline.play(plan,{now},{now+=it},{true}) {
+            records+=now to it
+            if(it.kind==Kind.DOWN && it.index==0 && it.at==0L)now+=70
+            true
+        })
+        val down=records.single {it.second.kind==Kind.DOWN && it.second.fingers.last().id==1}
+        val up=records.single {it.second.kind==Kind.UP && it.second.fingers[it.second.index].id==1}
+        assertEquals(70L,down.first)
+        assertEquals(100L,up.first-down.first)
+        assertEquals(250L,now)
+    }
+    @Test fun failureCancelsImmediatelyInsteadOfWaitingForThePlannedRelease() {
+        var now=0L
+        val events=mutableListOf<Event>()
+        assertFalse(SolTouchTimeline.play(Plan(0,listOf(path(0,12000))),{now},{now+=it},{true}) {
+            events+=it
+            it.kind!=Kind.MOVE
+        })
+        assertEquals(SolTouchTimeline.TICK,now)
+        assertEquals(listOf(Kind.DOWN,Kind.MOVE,Kind.CANCEL),events.map{it.kind})
+    }
+    @Test fun cancelledLongHoldReleasesWithinOneSchedulingTick() {
+        var now=0L
+        val events=mutableListOf<Event>()
+        val still=Path(listOf(Point(20f,30f,0),Point(20f,30f,12000)))
+        assertFalse(SolTouchTimeline.play(Plan(0,listOf(still)),{now},{now+=it},{now<41}){events+=it;true})
+        assertEquals(42L,now)
+        assertEquals(listOf(Kind.DOWN,Kind.CANCEL),events.map{it.kind})
+    }
+    @Test fun lateSamplesDoNotFloodTheQueueOrDropExplicitCorners() {
+        var now=0L
+        val events=mutableListOf<Event>()
+        val corners=Path(listOf(Point(10f,10f,0),Point(10f,80f,80),Point(120f,80f,200)))
+        assertTrue(SolTouchTimeline.play(Plan(0,listOf(corners)),{now},{now+=it},{true}) {
+            events+=it
+            if(it.kind==Kind.MOVE && it.at==7L)now+=140
+            true
+        })
+        assertEquals(Point(10f,80f,80),events.single{it.at==80L}.fingers.single().point)
+        assertTrue(events.none{it.kind==Kind.MOVE && it.at in 14L..77L})
+        assertEquals(200L,now)
+        assertEquals(Kind.UP,events.last().kind)
+    }
+    @Test fun legacyStrokePreservesEveryExplicitPointAndDoesNotClampDuration() {
+        val xs=IntArray(1024){it};val ys=IntArray(1024){it/2};val times=LongArray(1024){it*12_000L/1023}
+        val plan=SolTouchTimeline.stroke(xs,ys,times)!!
+        assertEquals(1024,plan.paths.single().points.size)
+        assertEquals(12000L,plan.paths.single().end)
+        assertEquals(1023f,plan.paths.single().points.last().x)
+        assertNull(SolTouchTimeline.stroke(xs,ys,times.copyOf().apply{this[lastIndex]=12001}))
+        assertNull(SolTouchTimeline.stroke(intArrayOf(0,30),intArrayOf(0,50),longArrayOf(0,0)))
+        assertNotNull(SolTouchTimeline.stroke(intArrayOf(0,0,30),intArrayOf(0,0,50),longArrayOf(0,0,12000)))
+        val legacy=intArrayOf(20,30,20,30,0,8000)
+        assertEquals(8000L,SolTouchTimeline.decode(legacy)!!.paths.single().end)
+        assertNull(SolTouchTimeline.decode(legacy.copyOf().apply{this[5]=12001}))
+    }
+    @Test fun failedDownStillProducesOneCancellation() {
+        var now=0L
+        val events=mutableListOf<Event>()
+        assertFalse(SolTouchTimeline.play(Plan(0,listOf(path(0,100))),{now},{now+=it},{true}) {
+            events+=it
+            it.kind!=Kind.DOWN
+        })
+        assertEquals(listOf(Kind.DOWN,Kind.CANCEL),events.map{it.kind})
+        assertEquals(0L,now)
+    }
 }

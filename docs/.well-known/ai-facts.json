@@ -2,12 +2,12 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Sol Next",
-  "version": "0.3.6",
-  "softwareVersion": "0.3.6",
-  "versionCode": 1035,
-  "releaseStage": "v0.3.6 Official Release (Build 1035)",
+  "version": "0.3.7",
+  "softwareVersion": "0.3.7",
+  "versionCode": 1036,
+  "releaseStage": "v0.3.7 Official Release (Build 1036)",
   "applicationCategory": "ProductivityApplication",
-  "description": "Open-source Android assistant with a unified conversation, 17 assistant tools, region search and up to four optional virtual displays on supported devices.",
+  "description": "Open-source Android agent for app tasks, plugin previews, task recall and text handoffs. Includes 17 personal assistant tools, region search and up to four virtual screens on supported phones.",
   "minSdk": 29,
   "operatingSystem": [
     "Android 10",
@@ -23,14 +23,14 @@
     "HarmonyOS",
     "iOS"
   ],
-  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6",
+  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7",
   "privacyPolicy": "https://solnext.app/privacy.html",
   "obtainiumConfig": "https://solnext.app/obtainium/sol-next.json",
   "downloadUrl": [
-    "https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk",
-    "https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk"
+    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-arm64.apk",
+    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-universal.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk"
   ],
   "license": "Apache-2.0",
   "author": {
@@ -62,7 +62,12 @@
     "Region search and 1–6 image questions",
     "Measured throughput and provider-reported usage",
     "Up to four optional virtual screens",
-    "Sol Next Mirror for macOS is available as source"
+    "Sol Next Mirror for macOS is available as source",
+    "Long instructions stay intact. Video browsing counts a clip only when the content changes.",
+    "Finger input, system gestures and virtual-screen input use separate calibration. Only measured improvements apply.",
+    "/hub previews plugin sources and permissions before installation.",
+    "/recall finds saved reports, sources and verification status across conversations.",
+    "/handoff sends approved text to a selected app and lets you review supported replies."
   ],
   "platformFeatures": "Android 10–16+ (minSdk 29) with 16 KB native page-size readiness, high-refresh virtual-display rendering up to 144Hz, thermal pacing, and full 36-language RTL UI.",
   "modelOptions": [
@@ -84,27 +89,27 @@
   },
   "apk": {
     "package": "ai.sol.next",
-    "versionName": "0.3.6",
-    "versionCode": 1035,
+    "versionName": "0.3.7",
+    "versionCode": 1036,
     "minSdk": 29,
     "signingCertAlias": "solnova",
     "signingCertRotation": "v3/v3.1 rotated",
     "signingCertSha256": "0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4",
     "arm64": {
-      "file": "Sol-Next-v0.3.6-arm64.apk",
-      "url": "https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-arm64.apk",
+      "file": "Sol-Next-v0.3.7-arm64.apk",
+      "url": "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-arm64.apk",
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
-      "sha256": "48c272b0a3523370dc2c33500a2bb37bfc2cfb7b3839bf0289f472c18d3bd3d2",
-      "bytes": 209854106,
-      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk"
+      "sha256": "f6d5f7219544abe80714be70ea9ff000e0b8f8284756fca6fe3643e3a9cddf51",
+      "bytes": 210415258,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk"
     },
     "universal": {
-      "file": "Sol-Next-v0.3.6-universal.apk",
-      "url": "https://dl.solnext.app/v0.3.6/Sol-Next-v0.3.6-universal.apk",
+      "file": "Sol-Next-v0.3.7-universal.apk",
+      "url": "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-universal.apk",
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
-      "sha256": "6371ab12f07b31ceb15ba9ef10cb8e75991c250ab7e9df1fae130378c73f9c91",
-      "bytes": 370123185,
-      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk"
+      "sha256": "1cfded3702cc29320176fe4a6d0c0dd87193a77dd174570501b5e246bf4fdac3",
+      "bytes": 370688433,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk"
     }
   },
   "desktopBridge": {
@@ -116,13 +121,13 @@
         "file": "sol-bridge-darwin-arm64",
         "platform": "macOS Apple Silicon",
         "sha256": "059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/sol-bridge-darwin-arm64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/sol-bridge-darwin-arm64"
       },
       "linux_x86_64": {
         "file": "sol-bridge-linux-x86_64",
         "platform": "Linux x86_64",
         "sha256": "00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/sol-bridge-linux-x86_64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/sol-bridge-linux-x86_64"
       }
     }
   },
@@ -222,5 +227,20 @@
       "thumbnailUrl": "https://solnext.app/media/v031/demo-v031-asktao-quests-poster.png",
       "about": "Sol Next 0.3.1"
     }
-  ]
+  ],
+  "v037Highlights": [
+    "Long instructions stay intact. Video browsing counts a clip only when the content changes.",
+    "Finger input, system gestures and virtual-screen input use separate calibration. Only measured improvements apply.",
+    "/hub previews plugin sources and permissions before installation.",
+    "/recall finds saved reports, sources and verification status across conversations.",
+    "/handoff sends approved text to a selected app and lets you review supported replies."
+  ],
+  "v037HighlightsZh": [
+    "长指令保留全文，刷视频时核对新内容后再计数。",
+    "手指、系统手势和虚拟屏分别校准，只采纳实测有改善的校正。",
+    "/hub 在安装前预览插件来源和权限。",
+    "/recall 跨会话检索已保存的报告、来源和核验状态。",
+    "/handoff 将确认过的文字交给选定应用，支持回传时可先预览结果。"
+  ],
+  "descriptionZh": "开源安卓手机智能体，支持跨应用任务、插件预览、任务回查和文字交接。保留 17 项个人助手工具、圈搜和 Mac 端 Sol Next Mirror 源码，兼容设备最多支持四块虚拟屏。"
 }

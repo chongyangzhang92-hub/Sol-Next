@@ -24,9 +24,16 @@ import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -80,6 +87,7 @@ object SolVisionEngine {
      */
     private class BitmapLease(val bitmap: Bitmap, private val owned: Boolean) {
         private val refs = AtomicInteger(if (owned) 1 else 0)
+        val retired=CompletableDeferred<Unit>().apply {if(!owned)complete(Unit)}
 
         fun retain(): Boolean {
             if (!owned) return !bitmap.isRecycled
@@ -92,8 +100,9 @@ object SolVisionEngine {
 
         fun release() {
             if (!owned) return
-            if (refs.decrementAndGet() == 0 && !bitmap.isRecycled) {
-                bitmap.recycle()
+            if (refs.decrementAndGet() == 0) {
+                if(!bitmap.isRecycled)bitmap.recycle()
+                retired.complete(Unit)
             }
         }
     }
@@ -139,7 +148,19 @@ object SolVisionEngine {
         suspend fun runPermitted()=visionConcurrencyLimiter.withPermit { withContext(VisionPermitHeld) { block() } }
         return if(limit==1) lowPowerGate.withPermit { runPermitted() } else runPermitted()
     }
-    private val sharedRecognition=ConcurrentRecognition<List<OcrBox>>()
+    private data class RecognitionResult(val boxes:List<OcrBox>,val complete:Boolean)
+    private class OcrHealth:AbstractCoroutineContextElement(Key) {
+        companion object Key:CoroutineContext.Key<OcrHealth>
+        val complete=java.util.concurrent.atomic.AtomicBoolean(true)
+    }
+    private val sharedRecognition=ConcurrentRecognition<RecognitionResult>()
+    private val recognitionReleaseScope=CoroutineScope(SupervisorJob()+Dispatchers.Default)
+    private val recognitionCallbacks=java.util.concurrent.Executor { task->task.run() }
+    private val nativeRecognitionLimiter=Semaphore(4)
+    private val ocrGeneration=java.util.concurrent.atomic.AtomicLong()
+    private class OcrFrame(val ticket:FrameRecognition.Ticket):AbstractCoroutineContextElement(Key) {
+        companion object Key:CoroutineContext.Key<OcrFrame>
+    }
     private val ocrCache = object : LinkedHashMap<String, List<OcrBox>>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<OcrBox>>?): Boolean = size > 16
     }
@@ -153,7 +174,7 @@ object SolVisionEngine {
         val tiles: ScreenTiles,
         val language: String,
     )
-    private val lastOcrByDisplay = java.util.concurrent.ConcurrentHashMap<Int, DisplayOcrCacheEntry>()
+    private val displayRecognition=FrameRecognition<DisplayOcrCacheEntry>(usable={it.boxes.isNotEmpty()})
     private val ocrHashStripBuf = ThreadLocal<IntArray>()
 
     private const val MAX_JPEG_PAYLOAD_BYTES = 140 * 1024
@@ -190,15 +211,17 @@ object SolVisionEngine {
 
     /** Clears transient in-memory OCR results safely under OS memory pressure (`onTrimMemory`). */
     fun clearOcrCache() {
+        ocrGeneration.incrementAndGet()
         synchronized(ocrCacheLock) {
             ocrCache.clear()
         }
-        lastOcrByDisplay.clear()
+        displayRecognition.clear()
     }
 
     /** Clears incremental OCR cache for a specific VirtualDisplay on teardown so recycled displayIds never see stale boxes. */
     fun clearDisplayOcrCache(displayId: Int) {
-        lastOcrByDisplay.remove(displayId)
+        displayRecognition.clear(displayId)
+        synchronized(ocrCacheLock) {ocrCache.keys.removeAll {it.startsWith("display:$displayId/")}}
     }
 
     suspend fun analyzeBitmap(
@@ -357,8 +380,7 @@ object SolVisionEngine {
         highRecall: Boolean = false,
         gameCanvasMode: Boolean = false,
         enableCjkExtraScripts: Boolean = false,
-    ): Pair<List<OcrBox>, Long> = withVisionPermit {
-        withContext(ai.sol.next.os.SolAdpfEngine.visionOcrDispatcher) {
+    ): Pair<List<OcrBox>, Long> = withContext(ai.sol.next.os.SolAdpfEngine.visionOcrDispatcher) {
         ai.sol.next.os.SolAdpfEngine.pulseCpuLoadUp()
         val t0Ns = System.nanoTime()
         if (source.isRecycled || source.width <= 0 || source.height <= 0) {
@@ -371,29 +393,16 @@ object SolVisionEngine {
         var scaledLease: BitmapLease? = null
         var enhancedLease: BitmapLease? = null
         var strokeLease: BitmapLease? = null
-        var recognition:ConcurrentRecognition<List<OcrBox>>.Work?=null
+        var recognition:ConcurrentRecognition<RecognitionResult>.Work?=null
+        val health=coroutineContext[OcrHealth]
+        val complete=java.util.concurrent.atomic.AtomicBoolean(true)
+        fun checked(result:Text?):Text? {
+            if(result==null){complete.set(false);health?.complete?.set(false)}
+            return result
+        }
         try {
             val scaledCandidate = scaleDownIfNeeded(argb, maxSide = effectiveMaxSide)
             rawScaled = scaledCandidate
-            val localeLang = java.util.Locale.getDefault().language.lowercase(java.util.Locale.ROOT)
-            val appLang = activeAppLanguageCode.trim().lowercase(java.util.Locale.ROOT)
-            val runJapaneseOcr = (highRecall && enableCjkExtraScripts) || localeLang == "ja" || appLang.startsWith("ja")
-            val runKoreanOcr = (highRecall && enableCjkExtraScripts) || localeLang == "ko" || appLang.startsWith("ko")
-            val contentHash = computeExactPixelContentHash(scaledCandidate)
-            val cacheKey = if (contentHash.isNotEmpty()) {
-                "$contentHash:${scaledCandidate.width}x${scaledCandidate.height}:${if (highRecall) 1 else 0}:${if (gameCanvasMode) 1 else 0}:${if (runJapaneseOcr) 1 else 0}:${if (runKoreanOcr) 1 else 0}"
-            } else {
-                ""
-            }
-            if (cacheKey.isNotEmpty()) {
-                val ticket=sharedRecognition.acquire(cacheKey) { synchronized(ocrCacheLock) { ocrCache[cacheKey] } }
-                recognition=ticket.work
-                ticket.result?.let { cached ->
-                    val elapsedMs = ((System.nanoTime() - t0Ns) / 1_000_000L).coerceAtLeast(1L)
-                    return@withContext cached to elapsedMs
-                }
-            }
-
             // Always hand ML Kit a privately owned software bitmap so caller-side `finally { source.recycle() }`
             // after `withTimeoutOrNull` cancellation can NEVER race against an in-flight native OCR job!
             val owned = if (scaledCandidate === source) {
@@ -408,6 +417,36 @@ object SolVisionEngine {
             // Own any software bitmap distinct from caller's `source` (including non-ARGB_8888/HARDWARE copies where owned === argb!).
             val activeScaledLease = BitmapLease(owned, owned = owned !== source)
             scaledLease = activeScaledLease
+            val localeLang = java.util.Locale.getDefault().language.lowercase(java.util.Locale.ROOT)
+            val appLang = activeAppLanguageCode.trim().lowercase(java.util.Locale.ROOT)
+            val runJapaneseOcr = (highRecall && enableCjkExtraScripts) || localeLang == "ja" || appLang.startsWith("ja")
+            val runKoreanOcr = (highRecall && enableCjkExtraScripts) || localeLang == "ko" || appLang.startsWith("ko")
+            val frameContext=coroutineContext[OcrFrame]
+            val generation=ocrGeneration.get()
+            fun cacheCurrent()=generation==ocrGeneration.get() && (frameContext==null || displayRecognition.current(frameContext.ticket))
+            val scope=frameContext?.ticket?.key ?: "bitmap:"+System.identityHashCode(source)+":"+source.generationId
+            val contentHash = computeExactPixelContentHash(owned)
+            val cacheKey = if (contentHash.isNotEmpty()) {
+                "$scope/$generation/$contentHash:${scaledCandidate.width}x${scaledCandidate.height}:${if (highRecall) 1 else 0}:${if (gameCanvasMode) 1 else 0}:${if (runJapaneseOcr) 1 else 0}:${if (runKoreanOcr) 1 else 0}"
+            } else {
+                ""
+            }
+            if (cacheKey.isNotEmpty()) {
+                val ticket=sharedRecognition.acquire(cacheKey) { if(cacheCurrent())synchronized(ocrCacheLock) { ocrCache[cacheKey]?.let{RecognitionResult(it,true)} } else null }
+                if(ticket.pending) {
+                    health?.complete?.set(false)
+                    return@withContext emptyList<OcrBox>() to ((System.nanoTime()-t0Ns)/1_000_000L).coerceAtLeast(1L)
+                }
+                recognition=ticket.work
+                ticket.result?.let { cached ->
+                    val elapsedMs = ((System.nanoTime() - t0Ns) / 1_000_000L).coerceAtLeast(1L)
+                    if(!cached.complete)health?.complete?.set(false)
+                    return@withContext cached.boxes to elapsedMs
+                }
+            }
+
+            withVisionPermit processing@{
+                coroutineContext.ensureActive()
             val nativeMetrics = runCatching { SolNativeKernel.analyzeBitmapZeroCopy(owned) }.getOrNull()
 
             val (luma, _, _) = if (nativeMetrics != null) {
@@ -438,24 +477,24 @@ object SolVisionEngine {
                 // Bright-stroke pass runs ONLY on game canvases or dark high-recall HUDs (never on
                 // ordinary light/mixed-polarity screens!), and JP/KR passes run ONLY when device
                 // locale is ja/ko or explicitly requested via `enableCjkExtraScripts` (~60% faster!).
-                val primaryTask = async { runChineseOcrResult(primaryLease) }
-                val latinTask = async { runLatinOcrResult(primaryLease) }
+                val primaryTask = async { checked(runChineseOcrResult(primaryLease)) }
+                val latinTask = async { checked(runLatinOcrResult(primaryLease)) }
                 val rawPassTask = if (isDark && (gameCanvasMode || highRecall)) {
-                    async { runChineseOcrResult(activeScaledLease) }
+                    async { checked(runChineseOcrResult(activeScaledLease)) }
                 } else null
                 val strokeTask = if (gameCanvasMode || (isDark && highRecall)) {
                     val strokeBmp = runCatching { enhanceBrightStrokesForOcr(owned) }.getOrNull()
                     if (strokeBmp != null) {
                         val lease = BitmapLease(strokeBmp, owned = true).also { strokeLease = it }
-                        async { runChineseOcrResult(lease) }
+                        async { checked(runChineseOcrResult(lease)) }
                     } else null
                 } else null
                 // Keep the ordinary ML Kit path free of ONNX startup and queueing.
                 val paddleTask = if ((highRecall || gameCanvasMode) && SolPaddleOcrEngine.isReady()) {
                     async { SolPaddleOcrEngine.recognizeIfReady(owned) }
                 } else null
-                val jpTask = if (runJapaneseOcr) async { runJapaneseOcrResult(primaryLease) } else null
-                val krTask = if (runKoreanOcr) async { runKoreanOcrResult(primaryLease) } else null
+                val jpTask = if (runJapaneseOcr) async { checked(runJapaneseOcrResult(primaryLease)) } else null
+                val krTask = if (runKoreanOcr) async { checked(runKoreanOcrResult(primaryLease)) } else null
 
                 val w = owned.width
                 val h = owned.height
@@ -499,7 +538,7 @@ object SolVisionEngine {
             // (e.g. bright white modal on dark background, or white text on vivid colored game/e-commerce button).
             if (!highRecall && boxes.size < 4) {
                 if (enhancedLease != null) {
-                    val rawRes = runChineseOcrResult(activeScaledLease)
+                    val rawRes = checked(runChineseOcrResult(activeScaledLease))
                     if (rawRes != null) {
                         boxes = fuseOcrBoxes(boxes, extractNormalizedBoxes(rawRes, owned.width, owned.height))
                     }
@@ -508,7 +547,7 @@ object SolVisionEngine {
                     val strokeBmp = runCatching { enhanceBrightStrokesForOcr(owned) }.getOrNull()
                     if (strokeBmp != null) {
                         val lease = BitmapLease(strokeBmp, owned = true).also { strokeLease = it }
-                        val stRes = runChineseOcrResult(lease)
+                        val stRes = checked(runChineseOcrResult(lease))
                         if (stRes != null) {
                             boxes = fuseOcrBoxes(boxes, extractNormalizedBoxes(stRes, owned.width, owned.height))
                         }
@@ -516,23 +555,30 @@ object SolVisionEngine {
                 }
             }
 
-            if (cacheKey.isNotEmpty() && boxes.isNotEmpty()) {
+            if (cacheKey.isNotEmpty() && boxes.isNotEmpty() && complete.get() && cacheCurrent()) {
                 synchronized(ocrCacheLock) { ocrCache[cacheKey] = boxes }
             }
             val elapsedMs = ((System.nanoTime() - t0Ns) / 1_000_000L).coerceAtLeast(1L)
-            recognition?.publish(boxes)
+            recognition?.publish(RecognitionResult(boxes,complete.get()))
             recognition=null
             boxes to elapsedMs
+            }
         } finally {
-            recognition?.publish(null)
+            val abandoned=recognition
             strokeLease?.release()
             enhancedLease?.release()
             scaledLease?.release()
+            if(abandoned!=null) {
+                val pending=listOfNotNull(strokeLease,enhancedLease,scaledLease).filter{!it.retired.isCompleted}
+                if(pending.isEmpty())abandoned.publish(null)
+                else recognitionReleaseScope.launch {
+                    try {pending.forEach{it.retired.await()}} finally {abandoned.publish(null)}
+                }
+            }
             val rs = rawScaled
             val os = ownedScaled
             if (rs != null && rs !== os && rs !== argb && rs !== source && !rs.isRecycled) rs.recycle()
             if (argb !== source && argb !== os && !argb.isRecycled) argb.recycle()
-        }
         }
     }
 
@@ -546,13 +592,9 @@ object SolVisionEngine {
         if (bitmap.isRecycled || bitmap.width < 16 || bitmap.height < 16) return emptyList()
         val copy = runCatching { bitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull() ?: return emptyList()
         val lease = BitmapLease(copy, owned = true)
-        return withContext(Dispatchers.Default) {
-            try {
-                val res = runChineseOcrResult(lease) ?: return@withContext emptyList()
-                extractNormalizedBoxes(res, copy.width, copy.height)
-            } finally {
-                lease.release()
-            }
+        return withRecognitionResource(Dispatchers.Default,lease::release) {
+            val res=runChineseOcrResult(lease) ?: return@withRecognitionResource emptyList()
+            extractNormalizedBoxes(res,copy.width,copy.height)
         }
     }
 
@@ -626,22 +668,22 @@ object SolVisionEngine {
         val bPx = (((safeBottom / 999f) * spanH).roundToInt() + 1).coerceIn(tPx + 2, h)
         val cropW = (rPx - lPx).coerceAtLeast(2)
         val cropH = (bPx - tPx).coerceAtLeast(2)
-        val rawCrop = try {
-            runCatching { Bitmap.createBitmap(argb, lPx, tPx, cropW, cropH) }.getOrNull()
-        } finally {
-            if (argb !== source && !argb.isRecycled) argb.recycle()
-        } ?: return emptyList()
-        val ownedCrop = if (rawCrop === source || rawCrop.config != Bitmap.Config.ARGB_8888) {
-            try {
-                runCatching { rawCrop.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-            } finally {
-                if (rawCrop !== source && !rawCrop.isRecycled) rawCrop.recycle()
-            } ?: return emptyList()
-        } else {
-            rawCrop
+        val rawCrop=runCatching {Bitmap.createBitmap(argb,lPx,tPx,cropW,cropH)}.getOrNull()
+        if(rawCrop==null) {
+            if(argb!==source && !argb.isRecycled)argb.recycle()
+            return emptyList()
         }
-        return withContext(ai.sol.next.os.SolAdpfEngine.coreTurboDispatcher) {
-            try {
+        var cropOwner:Bitmap?=null
+        try {
+            cropOwner=if(rawCrop===source || rawCrop.config!=Bitmap.Config.ARGB_8888)
+                runCatching {rawCrop.copy(Bitmap.Config.ARGB_8888,false)}.getOrNull() else rawCrop
+        } finally {
+            if(rawCrop!==cropOwner && rawCrop!==source && rawCrop!==argb && !rawCrop.isRecycled)rawCrop.recycle()
+            if(argb!==source && argb!==cropOwner && !argb.isRecycled)argb.recycle()
+        }
+        val ownedCrop=cropOwner ?: return emptyList()
+        return withRecognitionResource(ai.sol.next.os.SolAdpfEngine.coreTurboDispatcher,
+            release={if(!ownedCrop.isRecycled)ownedCrop.recycle()}) {
                 val (localBoxes, _) = analyzeOcrBoxes(ownedCrop, maxSide = max(cropW, cropH).coerceIn(640, 1920), highRecall = true)
                 val cropSpanW = (cropW - 1).coerceAtLeast(1).toFloat()
                 val cropSpanH = (cropH - 1).coerceAtLeast(1).toFloat()
@@ -655,9 +697,6 @@ object SolVisionEngine {
                         centerYFrac = (((gt + gb) * 0.5f) / spanH).coerceIn(0f, 1f),
                     )
                 }
-            } finally {
-                if (!ownedCrop.isRecycled) ownedCrop.recycle()
-            }
         }
     }
 
@@ -1388,27 +1427,25 @@ object SolVisionEngine {
     private suspend fun runRecognizerResult(
         lease: BitmapLease,
         recognizer: com.google.mlkit.vision.text.TextRecognizer,
-    ): Text? {
-        if (!lease.retain()) return null
-        return suspendCancellableCoroutine { cont ->
+    ): Text? = withTimeoutOrNull(2500L) {
+        nativeRecognitionLimiter.acquire()
+        if (!lease.retain()) {nativeRecognitionLimiter.release();return@withTimeoutOrNull null}
+        suspendCancellableCoroutine { cont ->
             val released = AtomicInteger(0)
             fun releaseOnce() {
-                if (released.compareAndSet(0, 1)) lease.release()
+                if (released.compareAndSet(0, 1)) {lease.release();nativeRecognitionLimiter.release()}
             }
+            if(!cont.isActive) {releaseOnce();return@suspendCancellableCoroutine}
             runCatching {
                 val image = InputImage.fromBitmap(lease.bitmap, 0)
-                recognizer.process(image)
-                    .addOnSuccessListener { result ->
-                        if (cont.isActive) cont.resume(result)
-                    }
-                    .addOnFailureListener {
-                        if (cont.isActive) cont.resume(null)
-                    }
-                    .addOnCompleteListener {
-                        // Guaranteed to run AFTER ML Kit native threads finish reading pixels,
-                        // even if the calling coroutine was cancelled via `withTimeoutOrNull`!
+                recognizer.process(image).addOnCompleteListener(recognitionCallbacks) { task->
+                    try {
+                        if(cont.isActive)cont.resume(if(task.isSuccessful)task.result else null)
+                    } finally {
+                        // Release when the native reader is done, even after caller cancellation.
                         releaseOnce()
                     }
+                }
             }.onFailure {
                 releaseOnce()
                 if (cont.isActive) cont.resume(null)
@@ -1506,8 +1543,7 @@ object SolVisionEngine {
         passwordRectsNorm: List<Rect> = emptyList(),
         encodeImage: Boolean = true,
         displayId: Int = 0,
-    ): GroundedVisualFrame = withVisionPermit {
-        withContext(ai.sol.next.os.SolAdpfEngine.visionOcrDispatcher) {
+    ): GroundedVisualFrame = withContext(ai.sol.next.os.SolAdpfEngine.visionOcrDispatcher) {
         ai.sol.next.os.SolAdpfEngine.pulseCpuLoadUp()
         val t0 = SystemClock.elapsedRealtime()
         if (source.isRecycled || source.width <= 0 || source.height <= 0) {
@@ -1623,67 +1659,44 @@ object SolVisionEngine {
                 val ocrJob: kotlinx.coroutines.Deferred<List<OcrBox>>? = if (runOcr) {
                     async(Dispatchers.Default) {
                         runCatching {
-                            val nowMs = SystemClock.elapsedRealtime()
-                            val cached = lastOcrByDisplay[displayId]
-                            val cacheValid = cached != null &&
-                                cached.boxes.isNotEmpty() &&
-                                cached.width == argb.width &&
-                                cached.height == argb.height &&
-                                cached.gameCanvasMode == gameCanvasMode &&
-                                cached.highRecall == highRecallFlag &&
-                                (nowMs - cached.timestampMs) <= 15_000L
-                            val language = activeAppLanguageCode + "/" + Locale.getDefault().language
-                            val tiles = ScreenTiles.from(argb)
-                            val db = if (cacheValid && cached?.language==language) tiles.dirty(cached.tiles) else null
-                            when {
-                                db!=null && db.isEmpty() -> cached!!.boxes
-                                db!=null -> {
-                                    val pad = 16
-                                    val l = (db[0] - pad).coerceIn(0, 960)
-                                    val t = (db[1] - pad).coerceIn(0, 960)
-                                    val r = (db[2] + pad).coerceIn(l + 32, 999)
-                                    val b = (db[3] + pad).coerceIn(t + 32, 999)
-                                    val roiBoxes = analyzeOcrInRegion(argb, l, t, r, b)
-                                    val kept = cached!!.boxes.filterNot { box ->
-                                        val centerInside = box.xNorm in l..r && box.yNorm in t..b
-                                        val intersects = box.rightNorm >= l && box.leftNorm <= r &&
-                                            box.bottomNorm >= t && box.topNorm <= b
-                                        centerInside || intersects
+                            val nowMs=SystemClock.elapsedRealtime()
+                            val language=activeAppLanguageCode+"/"+Locale.getDefault().language
+                            val tiles=ScreenTiles.from(argb)
+                            val frameKey=tiles.signature()+":$gameCanvasMode:$highRecallFlag:$language"
+                            val ticket=displayRecognition.begin(displayId,frameKey)
+                            val health=OcrHealth()
+                            withContext(OcrFrame(ticket)+health) {
+                                displayRecognition.cached(ticket)?.let{return@withContext it.boxes}
+                                val cached=displayRecognition.previous(ticket)
+                                val cacheValid=cached!=null && cached.boxes.isNotEmpty() &&
+                                    cached.width==argb.width && cached.height==argb.height &&
+                                    cached.gameCanvasMode==gameCanvasMode && cached.highRecall==highRecallFlag && cached.language==language
+                                val dirty=if(cacheValid)tiles.dirty(cached!!.tiles) else null
+                                suspend fun full()=analyzeOcrBoxes(argb,maxSide=if(gameCanvasMode)1280 else 960,
+                                    highRecall=highRecallFlag,gameCanvasMode=gameCanvasMode).first
+                                val fresh=when {
+                                    dirty!=null && dirty.isEmpty()->cached!!.boxes
+                                    dirty!=null->{
+                                        val l=(dirty[0]-16).coerceIn(0,960);val t=(dirty[1]-16).coerceIn(0,960)
+                                        val r=(dirty[2]+16).coerceIn(l+32,999);val b=(dirty[3]+16).coerceIn(t+32,999)
+                                        val roi=analyzeOcrInRegion(argb,l,t,r,b)
+                                        if(roi.isEmpty())full() else {
+                                            val kept=cached!!.boxes.filterNot{box->box.rightNorm>=l && box.leftNorm<=r && box.bottomNorm>=t && box.topNorm<=b}
+                                            fuseOcrBoxes(roi,kept)
+                                        }
                                     }
-                                    // Fresh ROI detections lead so any border overlap resolves to the latest text via IoU NMS
-                                    val spliced = fuseOcrBoxes(roiBoxes, kept)
-                                    if (spliced.isNotEmpty()) {
-                                        lastOcrByDisplay[displayId] = cached.copy(
-                                            boxes = spliced,
-                                            timestampMs = nowMs,
-                                            tiles = tiles, language=language,
-                                        )
-                                    }
-                                    spliced
+                                    else->full()
                                 }
-                                // Tier 3: Full-frame adaptive multi-pass OCR
-                                else -> {
-                                    val fresh = analyzeOcrBoxes(
-                                        argb,
-                                        maxSide = if (gameCanvasMode) 1280 else 960,
-                                        highRecall = highRecallFlag,
-                                        gameCanvasMode = gameCanvasMode,
-                                    ).first
-                                    if (fresh.isNotEmpty()) {
-                                        lastOcrByDisplay[displayId] = DisplayOcrCacheEntry(
-                                            boxes = fresh,
-                                            width = argb.width,
-                                            height = argb.height,
-                                            gameCanvasMode = gameCanvasMode,
-                                            highRecall = highRecallFlag,
-                                            timestampMs = nowMs,
-                                            tiles = tiles, language=language,
-                                        )
-                                    }
-                                    fresh
-                                }
+                                coroutineContext.ensureActive()
+                                displayRecognition.publish(ticket,fresh.takeIf{it.isNotEmpty() && health.complete.get()}?.let {
+                                    DisplayOcrCacheEntry(it,argb.width,argb.height,gameCanvasMode,highRecallFlag,nowMs,tiles,language)
+                                })
+                                fresh
                             }
-                        }.getOrDefault(emptyList())
+                        }.getOrElse {failure->
+                            if(failure is CancellationException)throw failure
+                            emptyList()
+                        }
                     }
                 } else null
                 val qrJob: kotlinx.coroutines.Deferred<List<String>>? = if (includeQrScan) {
@@ -1691,7 +1704,7 @@ object SolVisionEngine {
                         runCatching { scanBarcode(argb) }.getOrDefault(emptyList())
                     }
                 } else null
-                val nativeVisualJob = async(Dispatchers.Default) {
+                val nativeVisualJob = async(Dispatchers.Default) { withVisionPermit {
                     val drawCopy = if (!encodeImage) {
                         null
                     } else if (rawScaled.isMutable && rawScaled !== argb) {
@@ -1719,7 +1732,7 @@ object SolVisionEngine {
                         null
                     }
                     NativeVisualBundle(dHash, aff, grid, drawCopy)
-                }
+                } }
 
                 val ocrResult = ocrJob?.await().orEmpty()
                 // Sol Omni-Vision Graph v2: ONLY for pure text models (`!encodeImage`) on visual/canvas screens!
@@ -2205,7 +2218,6 @@ object SolVisionEngine {
             if (rawScaled !== argb && !rawScaled.isRecycled) rawScaled.recycle()
             if (argb !== rawArgb && !argb.isRecycled) argb.recycle()
             if (rawArgb !== source && !rawArgb.isRecycled) rawArgb.recycle()
-        }
         }
     }
 

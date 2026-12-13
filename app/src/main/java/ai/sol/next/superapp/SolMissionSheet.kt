@@ -13,8 +13,6 @@ import ai.sol.next.core.graph.SolDeskTools
 import ai.sol.next.core.graph.ResumePlan
 import ai.sol.next.personal.AssistantMemory
 import android.widget.Toast
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,9 +20,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -486,29 +481,7 @@ private fun solUiLabel(text:String)=ai.sol.next.i18n.SolLabels.show(text)
 
 @Composable private fun TouchPanel(app:SolNextApp,onScreens:()->Unit) {
     val frame by app.vscreenPool.snapshot.collectAsState()
-    val points=remember { listOf(.18f to .25f,.8f to .26f,.48f to .6f,.16f to .83f,.84f to .77f) }
-    var samples by remember { mutableStateOf<List<SolDeskTools.Sample>>(emptyList()) }
-    var radius by remember { mutableFloatStateOf(1f) }
-    val primary=MaterialTheme.colorScheme.primary
-    WorkSection(ai.sol.next.i18n.SolLabels.show("触控体检"))
-    Text(ai.sol.next.i18n.SolLabels.show("点按亮起的圆心，测量本页触点与目标的像素偏差。结果只反映这次手动测试。"))
-    Canvas(Modifier.fillMaxWidth().height(225.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface).onSizeChanged {
-        samples=emptyList();radius=minOf(it.width,it.height)*.09f
-    }.pointerInput(radius) {
-        detectTapGestures { p ->
-            val (x,y)=points.getOrNull(samples.size) ?: return@detectTapGestures
-            samples=samples+SolDeskTools.Sample(p.x,p.y,size.width*x,size.height*y)
-        }
-    }) {
-        points.forEachIndexed { i,(x,y)->
-            val center=Offset(size.width*x,size.height*y)
-            drawCircle(primary.copy(alpha=if(i==samples.size) .28f else .08f),radius,center)
-            drawCircle(primary.copy(alpha=if(i==samples.size) 1f else .24f),radius*.22f,center)
-        }
-        samples.forEach { drawCircle(if(it.distance()<=radius) primary else androidx.compose.ui.graphics.Color.Red,6f,Offset(it.x,it.y)) }
-    }
-    if(samples.isNotEmpty()) Text(SolDeskTools.calibration(samples,radius))
-    OutlinedButton({samples=emptyList()}) {Text(ai.sol.next.i18n.SolLabels.show("重新测量"))}
+    ai.sol.next.os.PersonalTouchPanel(app)
     WorkSection(ai.sol.next.i18n.SolLabels.show("虚拟屏画面"))
     frame.slots.filter {app.vscreenPool.controlKey(it.id)!=null}.forEach {
         Text(solUi("${it.title} · ${it.frameWidth} × ${it.frameHeight} · 帧序号 ${it.frameVersion}"))

@@ -86,4 +86,81 @@ class SolCliUsageTest {
             assertNull(LiveUsage.begin())
         } finally { pool.cancel() }
     }
+
+    @Test fun replayedCompletedItemContributesBytesOnlyOnce() {
+        val output=mutableListOf<String>()
+        val cli=SolCliUsage({},{output+=it},{})
+        cli.event(event("""{"type":"thread.started","thread_id":"parent"}"""))
+        cli.event(event("""{"type":"turn.started","turn_id":"round"}"""))
+        val item=event("""{"type":"item.completed","item":{"id":"item_7","type":"agent_message","text":"你好"}}""")
+        repeat(3){cli.event(item)}
+        cli.event(event("""{"type":"item.completed","thread_id":"parent","turn_id":"round","item":{"id":"item_7","type":"agent_message","text":"你好"}}"""))
+        assertEquals(listOf("你好"),output)
+    }
+
+    @Test fun distinctItemsWithIdenticalTextRemainDistinct() {
+        val output=mutableListOf<String>()
+        val cli=SolCliUsage({},{output+=it},{})
+        for(id in listOf("first","second"))cli.event(event("""{"type":"item.completed","item":{"id":"$id","type":"agent_message","text":"完成"}}"""))
+        assertEquals(listOf("完成","完成"),output)
+    }
+
+    @Test fun missingItemIdentityDoesNotGuessDeduplicationFromText() {
+        val output=mutableListOf<String>()
+        val cli=SolCliUsage({},{output+=it},{})
+        repeat(2){cli.event(event("""{"type":"item.completed","item":{"type":"agent_message","text":"继续"}}"""))}
+        assertEquals(listOf("继续","继续"),output)
+    }
+
+    @Test fun workerItemIdsAreScopedToTheirThreadAndAgent() {
+        val output=mutableListOf<String>()
+        val cli=SolCliUsage({},{output+=it},{})
+        for(thread in listOf("worker_a","worker_b"))repeat(2) {
+            cli.event(event("""{"type":"item.completed","thread_id":"$thread","item":{"id":"item_0","type":"agent_message","text":"$thread"}}"""))
+        }
+        for(agent in listOf("a","b"))repeat(2) {
+            cli.event(event("""{"type":"item.completed","thread_id":"shared","agent_id":"$agent","item":{"id":"item_0","type":"agent_message","text":"$agent"}}"""))
+        }
+        assertEquals(listOf("worker_a","worker_b","a","b"),output)
+    }
+
+    @Test fun inputDetailsAndExplicitCachePartsSurviveAdapter() {
+        for(raw in listOf(
+            """{"usage":{"input_tokens":14,"output_tokens":7,"input_tokens_details":{"cached_tokens":10}}}""",
+            """{"usage":{"prompt_cache_hit_tokens":10,"prompt_cache_miss_tokens":4,"completion_tokens":7}}"""
+        )) {
+            val sse=SolEmbeddedAgentRuntime.translatedSse("ok",emptyList(),event(raw))
+            val completed=event(sse.lineSequence().last {it.startsWith("data: ")}.removePrefix("data: "))
+            val usage=completed["response"]!!.jsonObject["usage"]!!.jsonObject
+            assertEquals(14,usage["input_tokens"]!!.jsonPrimitive.int)
+            assertEquals(7,usage["output_tokens"]!!.jsonPrimitive.int)
+            assertEquals(10,usage["input_tokens_details"]!!.jsonObject["cached_tokens"]!!.jsonPrimitive.int)
+        }
+    }
+
+    @Test fun overflowingCacheComponentsCannotWrapIntoAReportedPositiveCount() {
+        val raw=event("""{"usage":{"input_tokens":2000000000,"cache_read_input_tokens":2000000000,"cache_creation_input_tokens":2000000000,"output_tokens":7}}""")
+        val sse=SolEmbeddedAgentRuntime.translatedSse("ok",emptyList(),raw)
+        val completed=event(sse.lineSequence().last {it.startsWith("data: ")}.removePrefix("data: "))
+        val usage=completed["response"]!!.jsonObject["usage"]!!.jsonObject
+        assertEquals(0,usage["input_tokens"]!!.jsonPrimitive.int)
+        assertEquals(0,usage["output_tokens"]!!.jsonPrimitive.int)
+    }
+
+    @Test fun capturedOwnerSurvivesBlockingToolBoundary() = runBlocking {
+        val id=UUID.randomUUID().toString()
+        val captured=withContext(LiveUsage.scope(id)){LiveUsage.capture()}
+        withContext(Dispatchers.IO) {
+            runBlocking(Dispatchers.IO+captured) {
+                val request=checkNotNull(LiveUsage.begin())
+                request.observe(event("""{"usage":{"input_tokens":13,"output_tokens":2}}"""))
+                request.finish(true)
+            }
+        }
+        val stats=checkNotNull(LiveUsage.snapshots.value[id])
+        assertEquals(1,stats.requests)
+        assertEquals(15L,stats.total)
+        assertEquals(0,stats.active)
+        assertNull(LiveUsage.begin())
+    }
 }

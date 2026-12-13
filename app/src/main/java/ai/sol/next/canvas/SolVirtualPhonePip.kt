@@ -107,6 +107,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
@@ -1854,6 +1855,7 @@ private fun PipLiveFrameViewport(
 ) {
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
+    val personalTouch = ai.sol.next.os.rememberPersonalTouchCoordinates(LocalContext.current.applicationContext as? SolNextApp)
     if (mustClearFrame) return
 
     var touchFeedback by remember { mutableStateOf<TouchFeedback?>(null) }
@@ -1931,11 +1933,12 @@ private fun PipLiveFrameViewport(
                 .size(fitW, fitH)
                 .clip(innerShape)
                 .testTag("sol-pip-frame")
+                .onGloballyPositioned { personalTouch.layout = it }
                 .then(
                     when {
                         useNativeMultiTouch -> {
                             // 0ms 5-finger 120Hz real-time game & app touch streaming (NO outer pinch hijack!)
-                            Modifier.pointerInput(expanded, isTouchInteractive, hasShellVd, preview) {
+                            Modifier.pointerInput(expanded, isTouchInteractive, hasShellVd, preview, personalTouch.key) {
                                 runUniversalLiveMultiTouch(
                                     coroutineScope = scope,
                                     imageWidth = { preview.inputWidth },
@@ -1945,15 +1948,17 @@ private fun PipLiveFrameViewport(
                                         multiTouchFrameAction(ids, xs, ys, states, count)
                                     },
                                     onReleaseAll = { releaseLiveTouchAction() },
+                                    correctDown = personalTouch::correctDown,
                                 )
                             }
                         }
                         expanded -> {
                             // Fallback for read-only mirror / non-Shell virtual display mode
-                            Modifier.pointerInput(expanded, isTouchInteractive, hasShellVd, preview) {
+                            Modifier.pointerInput(expanded, isTouchInteractive, hasShellVd, preview, personalTouch.key) {
                                 awaitEachGesture {
                                     val down = awaitFirstDown(requireUnconsumed = false)
-                                    val startPos = down.position
+                                    val startPos = personalTouch.correctDown(down.position)
+                                    val personalShift = startPos - down.position
                                     val downTime = SystemClock.uptimeMillis()
                                     var endPos = startPos
                                     var firstMovedAt = -1L
@@ -1973,7 +1978,7 @@ private fun PipLiveFrameViewport(
                                                 multiTouch = true
                                             }
                                             val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
-                                            endPos = ch.position
+                                            endPos = ch.position + personalShift
                                             val nowMs = SystemClock.uptimeMillis()
                                             val distNow = hypot((endPos.x - startPos.x).toDouble(), (endPos.y - startPos.y).toDouble())
                                             if (firstMovedAt < 0L && distNow >= moveSlopPx) {
@@ -2628,10 +2633,12 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
     feedbackState: SolMultiTouchFeedbackState,
     onCommitMultiTouch: (IntArray, FloatArray, FloatArray, IntArray, Int) -> Unit,
     onReleaseAll: () -> Unit,
+    correctDown: (Offset) -> Offset = { it },
 ) {
     awaitEachGesture {
         awaitFirstDown(requireUnconsumed = false)
         val trackedSlots = LinkedHashMap<Long, Int>(SOL_MAX_LIVE_POINTERS)
+        val personalOffsets = ai.sol.next.os.PersonalFingerOffsets()
         val activeNormX = HashMap<Long, Float>(SOL_MAX_LIVE_POINTERS)
         val activeNormY = HashMap<Long, Float>(SOL_MAX_LIVE_POINTERS)
         val releaseIds = IntArray(SOL_MAX_LIVE_POINTERS)
@@ -2694,12 +2701,13 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
             for (ch in changes) {
                 val key = ch.id.value
                 seenKeys.add(key)
+                val position = personalOffsets.point(key, ch.position)
                 if (ch.pressed) {
                     val existingSlot = trackedSlots[key]
                     if (existingSlot != null) {
                         val norm = SolPipSizing.mapViewportTouchToFraction(
-                            x = ch.position.x,
-                            y = ch.position.y,
+                            x = position.x,
+                            y = position.y,
                             contentW = contentW,
                             contentH = contentH,
                             containerW = containerW,
@@ -2710,7 +2718,7 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
                             activeNormX[key] = norm.first
                             activeNormY[key] = norm.second
                         }
-                        feedbackState.onFingerMove(existingSlot, ch.position)
+                        feedbackState.onFingerMove(existingSlot, position)
                         ch.consume()
                     } else if (!ch.previousPressed) {
                         // Reject a down on a letterbox for the entire contact, even after it slides inside.
@@ -2726,12 +2734,17 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
                                 requireInside = true,
                             )
                             if (norm != null) {
+                                val corrected = personalOffsets.down(key, ch.position, correctDown)
+                                val fixedNorm = SolPipSizing.mapViewportTouchToFraction(
+                                    corrected.x, corrected.y, contentW, contentH, containerW, containerH,
+                                    requireInside = false,
+                                ) ?: norm
                                 trackedSlots[key] = newSlot
-                                activeNormX[key] = norm.first
-                                activeNormY[key] = norm.second
+                                activeNormX[key] = fixedNorm.first
+                                activeNormY[key] = fixedNorm.second
                                 newlyDownKeys.add(key)
                                 topologyChanged = true
-                                feedbackState.onFingerDown(newSlot, ch.position)
+                                feedbackState.onFingerDown(newSlot, corrected)
                                 ch.consume()
                             }
                         }
@@ -2740,8 +2753,8 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
                     val removedSlot = trackedSlots.remove(key)
                     if (removedSlot != null) {
                         val norm = SolPipSizing.mapViewportTouchToFraction(
-                            x = ch.position.x,
-                            y = ch.position.y,
+                            x = position.x,
+                            y = position.y,
                             contentW = contentW,
                             contentH = contentH,
                             containerW = containerW,
@@ -2764,7 +2777,8 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
                             releaseCount++
                         }
                         topologyChanged = true
-                        feedbackState.onFingerUp(removedSlot, ch.position)
+                        feedbackState.onFingerUp(removedSlot, position)
+                        personalOffsets.remove(key)
                         ch.consume()
                     }
                 }
@@ -2779,6 +2793,7 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
                     val nx = activeNormX.remove(entry.key) ?: 0.5f
                     val ny = activeNormY.remove(entry.key) ?: 0.5f
                     iter.remove()
+                    personalOffsets.remove(entry.key)
                     if (releaseCount < SOL_MAX_LIVE_POINTERS) {
                         releaseIds[releaseCount] = slot
                         releaseXs[releaseCount] = nx
@@ -2821,6 +2836,7 @@ internal suspend fun PointerInputScope.runUniversalLiveMultiTouch(
             }
         } finally {
             keepaliveJob.cancel()
+            personalOffsets.clear()
             if (trackedSlots.isNotEmpty()) {
                 trackedSlots.clear()
                 activeNormX.clear()

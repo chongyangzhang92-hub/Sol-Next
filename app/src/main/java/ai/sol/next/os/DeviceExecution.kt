@@ -4,6 +4,7 @@ import ai.sol.next.SolNextApp
 import ai.sol.next.core.agent.LocalActionRanker
 import ai.sol.next.core.agent.LocalScreenAgent
 import ai.sol.next.core.agent.FeedBrowse
+import ai.sol.next.core.agent.AppEntryMemory
 import ai.sol.next.core.graph.OsDriverPort
 import ai.sol.next.personal.SolLocalCipher
 import android.os.Build
@@ -20,8 +21,10 @@ internal class DeviceExecution(private val app:SolNextApp) {
     private class Profile(app:SolNextApp,id:String) {
         val vault=SolLocalCipher("sol_local_actions_v1")
         val file=File(app.noBackupFilesDir,"local-actions-$id.bin")
+        val entryFile=File(app.noBackupFilesDir,"local-entries-$id.bin")
         val dirty=Channel<Unit>(Channel.CONFLATED)
         val ranker=LocalActionRanker { dirty.trySend(Unit) }
+        val entries=AppEntryMemory {dirty.trySend(Unit)}
         val active=app.appScope.launch(Dispatchers.IO) {
             // Serialization and flash writes never run inside the touch/vision dispatchers.
             for (event in dirty) {
@@ -29,6 +32,7 @@ internal class DeviceExecution(private val app:SolNextApp) {
                 while(dirty.tryReceive().isSuccess) Unit
                 runCatching {
                     SolLocalCipher.writeBytesAtomically(file,vault.encrypt(Json.encodeToString(ranker.export()).encodeToByteArray()))
+                    SolLocalCipher.writeBytesAtomically(entryFile,vault.encrypt(Json.encodeToString(entries.export()).encodeToByteArray()))
                 }
             }
         }
@@ -36,6 +40,9 @@ internal class DeviceExecution(private val app:SolNextApp) {
             if(file.isFile) runCatching {
                 ranker.restore(Json.decodeFromString(vault.decrypt(file.readBytes()).decodeToString()))
             }.onFailure { dirty.close() }
+            if(entryFile.isFile)runCatching {
+                entries.restore(Json.decodeFromString(vault.decrypt(entryFile.readBytes()).decodeToString()))
+            }
             ranker
         }
     }
@@ -61,11 +68,23 @@ internal class DeviceExecution(private val app:SolNextApp) {
             resolved ?: opened ?: return null
         } else opened
         val ready=learner.await()
+        val learned=learnedContext(pkg ?: driver.currentForegroundPackage())
         return withContext(SolAdpfEngine.coreTurboDispatcher) {
             SolAdpfEngine.pulseCpuLoadUp()
             LocalScreenAgent.run(plan,driver,ready,app.settings.currentSensitivePolicy(),pkg,pinned,opened!=null,
-                gate={app.auth.account.value?.uid.orEmpty()==user && gate()},step=progress)
+                gate={app.auth.account.value?.uid.orEmpty()==user && gate()},learning=learned,step=progress)
         }
+    }
+    suspend fun learnedContext(pkg:String):AppEntryMemory.Context? {
+        val user=app.auth.account.value?.uid.orEmpty()
+        val current=profile(user)
+        current.ready.await()
+        val version=withContext(Dispatchers.IO) {runCatching {
+            @Suppress("DEPRECATION") val info=app.packageManager.getPackageInfo(pkg,0)
+            "${info.longVersionCode}:${info.lastUpdateTime}"
+        }.getOrNull()} ?: return null
+        if(app.auth.account.value?.uid.orEmpty()!=user)return null
+        return current.entries.context(pkg,version)
     }
     suspend fun browse(request:FeedBrowse.Request,driver:OsDriverPort,opened:String?=null,pinned:Int?=null,
                        gate:suspend()->Boolean,progress:(String)->Unit):LocalScreenAgent.Outcome? {

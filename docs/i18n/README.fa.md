@@ -2,7 +2,7 @@
 
 <p align="center" dir="rtl"><strong>دستیار اندرویدی شما</strong></p>
 
-<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">دانلود · Android 0.3.6</a>　·　<a href="https://solnext.app/demo.html">آرشیو ویدیوهای معرفی نسخه‌های پیشین</a></p>
+<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7">دانلود · Android 0.3.7</a>　·　<a href="https://solnext.app/demo.html">آرشیو ویدیوهای معرفی نسخه‌های پیشین</a></p>
 
 <table>
   <tr>
@@ -45,15 +45,15 @@
 
 ## دانلود
 
-[ARM64 · 200.1 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) · [ARM64 + x86_64 · 353.0 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 200.7 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-arm64.apk) · [ARM64 + x86_64 · 353.5 MiB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7/Sol-Next-v0.3.7-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">ابتدا پیش‌نویس‌هایتان را ذخیره کنید و سپس به‌روزرسانی را بدون حذف نسخهٔ فعلی روی آن نصب کنید. برخی قابلیت‌ها به مجوز یا پیکربندی مدل هوش مصنوعی نیاز دارند.</p>
 
-[![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+[![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · Build 1035 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · Build 1036 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[تغییرات این نسخه](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [نتایج آزمون‌ها و محدودیت‌ها](../guides/v036-verification.md) · [انجمن کاربران](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[تغییرات این نسخه](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [نتایج آزمون‌ها و محدودیت‌ها](../guides/v036-verification.md) · [انجمن کاربران](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>آرشیو ویدیوهای معرفی نسخه‌های پیشین</summary>

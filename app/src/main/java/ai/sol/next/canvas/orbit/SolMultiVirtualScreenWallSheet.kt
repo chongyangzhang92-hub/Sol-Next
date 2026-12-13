@@ -94,6 +94,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -2383,6 +2384,7 @@ private fun LiveSlotTouchCanvas(
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
+    val personalTouch = ai.sol.next.os.rememberPersonalTouchCoordinates(app)
     val inputTicket = control.ticket
     val multiTouchFeedback = remember(inputTicket) { SolMultiTouchFeedbackState() }
     val contentW = slot.frameWidth.coerceAtLeast(1)
@@ -2412,10 +2414,10 @@ private fun LiveSlotTouchCanvas(
         // First fit the entire upright buffer. The input viewport can be letterboxed inside it
         // on rotated displays, so map touches a second time using the actual input dimensions.
         Box(
-            modifier = frameBounds.then(
+            modifier = frameBounds.onGloballyPositioned { personalTouch.layout = it }.then(
                     when {
                         isInteractiveShellVd -> {
-                            Modifier.pointerInput(inputTicket) {
+                            Modifier.pointerInput(inputTicket, personalTouch.key) {
                                 runUniversalLiveMultiTouch(
                                     coroutineScope = scope,
                                     imageWidth = { slot.inputWidth },
@@ -2436,6 +2438,7 @@ private fun LiveSlotTouchCanvas(
                                         }
                                     },
                                     onReleaseAll = { releaseTouches() },
+                                    correctDown = personalTouch::correctDown,
                                 )
                             }
                         }

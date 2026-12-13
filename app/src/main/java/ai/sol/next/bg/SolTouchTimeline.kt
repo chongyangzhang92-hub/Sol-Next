@@ -4,6 +4,8 @@ package ai.sol.next.bg
 internal object SolTouchTimeline {
     const val MAGIC = -0x534f4c36
     const val TICK = 7L
+    const val MAX_DURATION_MS = 12_000L
+    const val MAX_POINTS = 1024
     data class Point(val x: Float, val y: Float, val time: Long)
     data class Path(val points: List<Point>) {
         val start get() = points.first().time
@@ -25,8 +27,8 @@ internal object SolTouchTimeline {
     enum class Kind { DOWN, MOVE, UP, CANCEL }
     data class Event(val kind: Kind, val index: Int, val fingers: List<Finger>, val at: Long)
 
-    private fun valid(path: Path): Boolean = path.points.size in 2..512 &&
-        path.points.all { it.time in 0L..5000L && it.x in 0f..65535f && it.y in 0f..65535f } &&
+    private fun valid(path: Path): Boolean = path.points.size in 2..MAX_POINTS &&
+        path.points.all { it.time in 0L..MAX_DURATION_MS && it.x in 0f..65535f && it.y in 0f..65535f } &&
         path.points.zipWithNext().all { (a,b) -> a.time < b.time }
 
     fun encode(plan: Plan): IntArray? {
@@ -52,8 +54,10 @@ internal object SolTouchTimeline {
         if (wire[0] != MAGIC) {
             if (wire.size % 6 != 0 || wire.size / 6 !in 1..5) return null
             val paths = (wire.indices step 6).map { b ->
-                val start = wire[b+4].coerceIn(0,4500).toLong()
-                val end = wire[b+5].toLong().coerceIn(start+1,5000L)
+                val start = wire[b+4].toLong()
+                val rawEnd = wire[b+5].toLong()
+                if (start < 0 || rawEnd < start || start >= MAX_DURATION_MS || rawEnd > MAX_DURATION_MS) return null
+                val end = maxOf(start+1,rawEnd)
                 Path(listOf(Point(wire[b].toFloat(),wire[b+1].toFloat(),start),
                     Point(wire[b+2].toFloat(),wire[b+3].toFloat(),end)))
             }
@@ -65,7 +69,7 @@ internal object SolTouchTimeline {
         repeat(wire[2]) {
             if (pos >= wire.size) return null
             val count = wire[pos++]
-            if (count !in 2..512 || pos + count * 3 > wire.size) return null
+            if (count !in 2..MAX_POINTS || pos + count * 3 > wire.size) return null
             val path = Path(List(count) {
                 Point(Float.fromBits(wire[pos++]), Float.fromBits(wire[pos++]), wire[pos++].toLong())
             })
@@ -73,6 +77,24 @@ internal object SolTouchTimeline {
             paths += path
         }
         return if (pos == wire.size) Plan(wire[1], paths) else null
+    }
+
+    /** Retain a legacy single stroke's exact hold, movement and release deadlines. */
+    fun stroke(xs: IntArray, ys: IntArray, times: LongArray): Plan? {
+        val n=times.size
+        if(n !in 2..MAX_POINTS || xs.size!=n || ys.size!=n || times.first()!=0L)return null
+        val points=ArrayList<Point>(n)
+        for(i in times.indices) {
+            val point=Point(xs[i].toFloat(),ys[i].toFloat(),times[i])
+            val previous=points.lastOrNull()
+            if(previous!=null && previous.time==point.time) {
+                if(previous.x!=point.x || previous.y!=point.y)return null
+                continue
+            }
+            points+=point
+        }
+        val path=Path(points)
+        return Plan(-1,listOf(path)).takeIf {valid(path)}
     }
 
     /** Absolute deadlines avoid drift. Skip only stale interpolated samples, never an explicit point. */
@@ -87,7 +109,7 @@ internal object SolTouchTimeline {
             }
         }
         val active = ArrayList<Int>(5)
-        val origin = now()
+        var origin = now()
         var last = 0L
         fun emit(kind: Kind, index: Int, time: Long) =
             dispatch(Event(kind,index,active.map { id -> Finger(id,paths[id].at(time)) },time))
@@ -112,6 +134,10 @@ internal object SolTouchTimeline {
                 for (id in paths.indices) {
                     if (paths[id].start != time) continue
                     if (!owns()) return false
+                    // A preceding Binder call may have delayed this DOWN. Keep the full
+                    // requested hold/drag after its actual arrival instead of releasing early.
+                    val late=now()-(origin+time)
+                    if(late>0)origin+=late
                     active += id
                     if (!emit(Kind.DOWN, active.lastIndex, time)) return false
                     transitioned = true

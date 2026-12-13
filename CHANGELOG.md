@@ -1,5 +1,82 @@
 # Changelog
 
+## v0.3.7 (Build 1036) — 2026-12-13
+
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+
+### 中文
+
+- **一句话交代手机任务。** 对话、语音和任务入口区分知识提问、执行指令、途中纠偏和另起任务。说“玩一把问道”会保留对局目标。
+- **刷视频按内容翻页。** 修复“打开抖音，然后随机刷三条”等说法绕过正确执行路径的问题。手势从内容区竖向发出，核对新视频后计数，减少误拉侧栏。
+- **搜索少绕路。** 可以利用目标应用已有的搜索入口，等待真正的结果页。输入与提交分别核对，加载较慢时不会反复输入、重复提交。
+- **微信小游戏从当前页面接着做。** 优先使用已显示的最近使用入口或小程序搜索。保留游戏名称和次数，不把“打开微信”当成“玩完一局”。
+- **几秒钟的操作窗口优先处理。** 识别明确倒计时，减少额外等待。决定回传后复核回合和目标，过期动作不补点，下一步重新看画面。
+- **复杂触控保留完整轨迹。** 改进长按、拖动、摇杆和多指操作。支持的路径最多保留每指 1024 个锚点、12 秒时间线，按设备能力验证，保持指定的按住与停留时间。
+- **重复读屏不再冒充进展。** 相同 OCR 内容不会反复刷新进度。纯文本模型取得的新快照及时进入执行状态，同页无新证据时检查现成控件和剩余目标。
+- **长指令可以完整保留。** 改进粘贴、编辑和发送。长消息先显示预览，点“阅读全文”按块查看和复制，切换会话时草稿各自保留。
+- **用成功经验熟悉应用。** 已核验的入口在本机加密保存。只有应用版本、布局和目标匹配且达到置信条件才复用，失败或换版后重新核对。
+- **做过的任务可跨会话找回。** 输入 `/recall` 查看报告，也可问“昨天查的显卡多少钱”。保留时间、来源和核验状态，旧版未归属报告需在原会话确认认领，账号之间隔离。
+- **插件工作台 `/hub`。** 预览 GitHub、清单、技能、MCP 和 OpenAPI 来源，核对权限后安装。可导入的 HTTP 工具支持 GET、POST、JSON-RPC，未适配项目列出所需条件。
+- **与其他手机应用协作。** `/handoff` 把确认过的文字交给选定应用。可回传的结果先预览，再带回原对话草稿，普通分享会明确说明需要手动带回。
+- **其他 AI 也能调用 Sol。** 外部接口增加 MCP 与 OpenAPI 能力描述，复用令牌认证和现有执行确认。开发者有离线插件 SDK、示例与 CI 模板。
+- **升级后按权限做输入自适应。** 手指、系统触点和虚拟屏独立校准。虚拟屏在空白测试屏检查点按、路径和多指，只应用对照中确有改善的校正，其余保留原配置。
+- **校准过程看得见。** 显示预期与实收触点、真实步骤、本步耗时和像素偏差。没有回执时保持空白，不推算精度。
+- **用量和 Mac 协作。** 改进用量回执与未报告状态的显示，保留实际 Token、缓存和节省量口径。继续支持现有 Mac 镜像源码工作台，附连接方法。
+
+Android 10 及以上。已有正式版请保存草稿、结束当前任务，再原地覆盖安装，无需卸载。多数手机选 ARM64，实际包体积与校验值以附件为准。独立 Beta 应用保留自己的数据。
+
+验证包含单元测试、离线协议与模拟器检查。尚未完成所有真机、ROM、第三方 App、游戏、长期温升和多年持续任务的全量验证，不承诺所有操作 100% 成功。校准只应用实测对照中有改善的配置。
+
+### 在 Mac 上用手机
+
+现有 Sol Next Mirror 源码工作台继续可用。本次发布是 Android 0.3.7，没有承诺新的 Mac 安装包。
+
+1. 准备 Apple 芯片 Mac、macOS 14 或以上与 Swift 6。[下载现有 Mac 工作台源码](https://github.com/chongyangzhang92-hub/Sol-Next/archive/refs/tags/v0.3.6.zip)，在项目根目录运行以下命令。
+
+   ```sh
+   cd mirror-macos
+   ./script/build_and_run.sh --verify
+   ```
+
+2. 手机启用 USB 调试，接线后核对并允许这台 Mac。无线调试先配对，再使用无线调试主页的连接端口连接。
+3. 选择手机，点「打开镜像」，用键鼠操作主屏。选择「并排观察」查看已运行的虚拟屏，也可以录制或核对前后两帧。独立观察窗口只读，接管任务需从手机或主屏镜像进入「多屏工作台」。
+
+Mac 按源码和本地构建脚本提供，暂无新发布的 Apple 公证安装包。附件若包含 `sol-bridge`，它用于手机连接电脑命令行，与镜像工作台分别配置。
+
+[Mac 完整使用方法](mirror-macos/README.md)
+
+### English
+
+- **Give phone instructions naturally.** Conversation, voice and task routing distinguish questions, device commands, corrections and additional work. A request to play a round keeps the game objective throughout execution.
+- **Browse the next video deliberately.** Natural requests such as opening a short-video app and browsing three recommendations use a vertical gesture inside the content area. A newly observed video is checked before counting it, reducing accidental sidebar gestures.
+- **Search with fewer detours.** Use the selected app's available search entry, wait for a real result page, and verify typing and submission separately. A slow page does not justify repeatedly submitting the same query.
+- **Continue a mini-game from the current screen.** Reuse a visible recent mini-program or search within the mini-program category. Preserve the requested game and number of rounds. Opening the host app does not complete the game objective.
+- **Prioritize short decision windows.** Explicit countdowns reduce extra review and waiting. Before a returned decision is executed, check the current phase and target. Expired decisions are discarded and the current screen is observed again.
+- **Preserve complex gestures.** Holds, drags, joystick contact and multi-touch retain their intended timing and complete paths within the supported limits. The supported timeline allows up to 1024 anchors per finger and 12 seconds, subject to the device's actual input capabilities.
+- **Count new evidence as progress.** Repeating the same OCR does not continually reset the progress counter. Fresh snapshots also update the execution state for text-only models. When a page yields no new evidence, inspect the available controls and unfinished goals.
+- **Keep long instructions intact.** Improve pasting, editing and sending long text. Long messages use a compact preview and a lazily loaded full-text reader. Drafts remain associated with their own conversations.
+- **Learn from verified entrances.** Successful app entrances are stored locally in the account's encrypted profile. Reuse requires a matching app version, layout, target and confidence level. Failures and version changes invalidate associations.
+- **Recall work across conversations.** Open `/recall` or ask about a previous result. Stored reports preserve dates, sources and verification state across restarts. Older reports without an owner can be claimed from their original conversation after local confirmation. Accounts remain isolated.
+- **Use the plugin workspace.** `/hub` previews GitHub sources, manifests, skills, MCP and OpenAPI documents. Review permissions before installing. Adapted HTTP tools support GET, POST and JSON-RPC. Unsupported dependencies remain visible in the preview.
+- **Work with other phone apps.** `/handoff` passes reviewed text to the selected application. Supported returned results are previewed before entering the original conversation draft. Ordinary sharing explains when the result needs to be brought back manually.
+- **Let another AI call Sol.** The external API adds MCP tools and an OpenAPI description using the existing token and execution checks. Developers also receive an offline, dependency-free Node plugin SDK with examples and a CI template.
+- **Check input adaptation after an upgrade.** Available permissions determine which checks can run. Personal finger input, system-injected input and virtual displays use separate calibration. Virtual-display checks use a disposable empty display. Only corrections that improve measured comparison results are applied.
+- **See calibration as it happens.** The panel displays expected and received samples, actual step progress, measured time for the current step, and pixel error. Missing receipts remain blank. It does not estimate an accuracy percentage.
+- **Inspect usage and keep Mac collaboration.** Usage receipts and unknown values are handled more accurately, preserving the distinctions between tokens, cache reuse and measured reductions. The existing Mac mirror source workbench remains available with setup instructions below.
+
+### Use the existing Mac mirror
+
+The existing Sol Next Mirror source workbench remains available. Android 0.3.7 does not imply a new Mac installer.
+
+1. Prepare an Apple silicon Mac with macOS 14+ and Swift 6. Download the existing mirror source, open the project root in Terminal and run `cd mirror-macos`, followed by `./script/build_and_run.sh --verify`.
+2. Enable USB debugging, connect a data cable and authorize the Mac. For wireless debugging, pair first and then connect with the port on the main wireless debugging page.
+3. Choose the phone and click **打开镜像** (Open mirror). Control the main display, watch or record virtual screens, and compare two frames. Independent virtual-screen viewers are read-only. Use **多屏工作台** on the phone or its mirrored main display to take over a task.
+
+The mirror is supplied as source and a local build script. This release does not promise a newly Apple-notarized package. The separate `sol-bridge` tools connect a phone to a computer's command-line workspace.
+
+[Full Mac guide](mirror-macos/README.en.md)
+
+
 ## v0.3.6 (Build 1035) — 2026-12-13
 
 [Android 发布页 / Android release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [SHA-256](SHA256SUMS.txt) · [User guide](docs/guides/v036-en.md) · [使用手册](docs/guides/v036.md) · [实测记录](docs/guides/v036-verification.md)

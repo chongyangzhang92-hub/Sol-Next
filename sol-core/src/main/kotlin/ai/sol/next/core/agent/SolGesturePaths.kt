@@ -8,6 +8,34 @@ import kotlin.math.*
 
 /** Decodes an entire batch before dispatch. An invalid finger invalidates the whole gesture. */
 internal object SolGesturePaths {
+    const val MAX_MS=12000L
+    const val MAX_POINTS=1024
+    data class Path(val points:List<Pair<Int,Int>>,val holdMs:Long,val durationMs:Long,val settleMs:Long)
+    fun milliseconds(args:JsonObject,key:String,default:Long,minimum:Long=0L):Long {
+        val value=if(key !in args)default else (args[key] as? JsonPrimitive)?.longOrNull
+            ?: error("Invalid $key")
+        require(value in minimum..MAX_MS) {"$key must be in $minimum..$MAX_MS"}
+        return value
+    }
+    fun path(args:JsonObject,width:Int,height:Int):Path?=runCatching {
+        val input=args.getValue("points").jsonArray
+        require(input.size in 2..MAX_POINTS)
+        val points=input.map { item ->
+            val o=item.jsonObject
+            requireNotNull(o.coord("x",width)) to requireNotNull(o.coord("y",height))
+        }
+        val hold=milliseconds(args,"hold_ms",0)
+        val duration=milliseconds(args,"duration_ms",(points.size*16L).coerceIn(160,1200),40)
+        val settle=milliseconds(args,"settle_ms",if(points.size+(if(hold>0)1 else 0)<MAX_POINTS)100 else 0)
+        require(hold+duration+settle<=MAX_MS)
+        require(points.size+(if(hold>0)1 else 0)+(if(settle>0)1 else 0)<=MAX_POINTS)
+        Path(points,hold,duration,settle)
+    }.getOrNull()
+    fun joystick(cx:Int,cy:Int,tx:Int,ty:Int,duration:Long):MultiTouchTrack {
+        require(listOf(cx,cy,tx,ty).all {it in 0..999} && duration in 40..MAX_MS)
+        val ramp=minOf(110L,duration/3)
+        return complete(listOf(MultiTouchPoint(cx,cy,0),MultiTouchPoint(tx,ty,ramp),MultiTouchPoint(tx,ty,duration)))
+    }
     suspend fun dispatch(args: JsonObject, width: Int, height: Int, driver: OsDriverPort): String? {
         val tracks = decode(args, width, height) ?: return null
         return driver.multiTouch(tracks)
@@ -16,7 +44,7 @@ internal object SolGesturePaths {
     val pointSchema = buildJsonObject {
         put("type","array")
         put("minItems",2)
-        put("maxItems",32)
+        put("maxItems",MAX_POINTS)
         put("description","含按下和抬起的完整航点。at_ms 为整组手势开始后的绝对毫秒，全部递增或全部留空。连续坐标相同表示按住。")
         put("items",buildJsonObject {
             put("type","object")
@@ -24,7 +52,7 @@ internal object SolGesturePaths {
                 for (axis in listOf("x", "y", "at_ms")) put(axis,buildJsonObject {
                     put("type","integer")
                     put("minimum",0)
-                    put("maximum",if (axis == "at_ms") 4500 else 999)
+                    put("maximum",if (axis == "at_ms") MAX_MS else 999)
                 })
             })
             put("required",buildJsonArray { add("x");add("y") })
@@ -37,7 +65,7 @@ internal object SolGesturePaths {
     }
     private fun JsonObject.time(name: String): Long? {
         if (name !in this) return null
-        return (this[name] as? JsonPrimitive)?.longOrNull?.takeIf { it in 0..4500 }
+        return (this[name] as? JsonPrimitive)?.longOrNull?.takeIf { it in 0..MAX_MS }
             ?: error("Invalid $name")
     }
     private fun JsonObject.coord(name: String, dimension: Int): Int? {
@@ -77,15 +105,15 @@ internal object SolGesturePaths {
         if (points == null) {
             val down = start ?: 0L
             val up = end ?: down + 350L
-            require(x != null && y != null && down <= 4000 && up in down + 40..4500L)
+            require(x != null && y != null && up in down + 40..MAX_MS)
             return MultiTouchTrack(x, y, ex ?: x, ey ?: y, down, up)
         }
-        require(points.size in 2..32)
+        require(points.size in 2..MAX_POINTS)
         val times = points.map { it.jsonObject.time("at_ms") }
         require(times.all { it == null } || times.none { it == null })
         val down = start ?: times.first() ?: 0L
-        val up = end ?: times.last() ?: down + 350L
-        require(down <= 4000 && up in down + 40..4500L)
+        val up = end ?: times.last() ?: down + maxOf(350L,points.size-1L)
+        require(up in down + 40..MAX_MS)
         val parsed = points.mapIndexed { i, item ->
             val p = item.jsonObject
             MultiTouchPoint(requireNotNull(p.coord("x", w)), requireNotNull(p.coord("y", h)),
@@ -115,7 +143,8 @@ internal object SolGesturePaths {
             val a = p[i]
             val b = p[i + 1]
             val duration = b.atMs - a.atMs
-            val n = minOf((duration / 16).coerceAtLeast(1).toInt(), 96 / p.lastIndex)
+            val extra=MAX_POINTS-size-(p.size-i-1)
+            val n=minOf((duration/16).coerceAtLeast(1).toInt(),extra.coerceAtLeast(0)+1)
             fun axis(t: Double, read: (MultiTouchPoint) -> Int): Int {
                 fun slope(k: Int): Double = (read(p[k+1]) - read(p[k])).toDouble() / (p[k+1].atMs - p[k].atMs)
                 val m = slope(i)
@@ -142,7 +171,7 @@ internal object SolGesturePaths {
         val angle = requireNotNull(o.number("angle_deg"))
         val scale = o.number("scale") ?: 1.0
         val duration = o.time("duration_ms") ?: 500L
-        require(angle in -360.0..360.0 && scale in 0.25..4.0 && duration in 100L..4500L)
+        require(angle in -360.0..360.0 && scale in 0.25..4.0 && duration in 100L..MAX_MS)
         require(angle != 0.0 || scale != 1.0)
         val short = min(width, height).toDouble()
         val rx = short / width
@@ -150,7 +179,7 @@ internal object SolGesturePaths {
         val maxRadius = min(min(cx,999-cx)/rx, min(cy,999-cy)/ry) / max(1.0,scale)
         val radius = o.number("radius") ?: min(120.0, maxRadius)
         require(radius in 16.0..450.0 && radius <= maxRadius)
-        val steps = max(ceil(abs(angle)/6).toInt(),(duration/16).toInt()).coerceIn(6,96)
+        val steps = max(ceil(abs(angle)/6).toInt(),(duration/16).toInt()).coerceIn(6,MAX_POINTS-1)
         return listOf(-1,1).map { side ->
             complete((0..steps).map { i ->
                 val at = duration * i / steps

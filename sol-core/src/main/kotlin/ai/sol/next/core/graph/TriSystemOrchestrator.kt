@@ -169,6 +169,8 @@ interface OsDriverPort {
     suspend fun tap(xNorm: Int, yNorm: Int): String
     suspend fun swipe(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long = 220L): String
     suspend fun openApp(query: String): String
+    /** True only when a package-bound search has been dispatched, not proof of its result. */
+    suspend fun launchSearch(appName:String, packageName:String, query:String):Boolean = false
     /** Top-30 App Deep-Link instant teleport (`am start -a VIEW -d <uri>`), falling back to [openApp]. */
     suspend fun openDeepLink(target: String, query: String = ""): String = openApp(target)
     suspend fun globalAction(action: String): String // back | home | recents
@@ -182,6 +184,17 @@ interface OsDriverPort {
     fun readInputMatching(expected: String): SolActionContractVerifier.FocusedNodeReadback? = null
     suspend fun pinch(cxNorm: Int = 500, cyNorm: Int = 500, scale: Float = 1.8f, durationMs: Long = 320L): String =
         "当前驱动不支持双指缩放"
+    /** Fast observation for controllers that already know how to validate native handles.
+     * Callers may explicitly request vision when these elements do not establish the target. */
+    suspend fun captureControlPage():ai.sol.next.core.agent.UiSnapshot? =
+        captureGroundedSnapshot(false,false)
+
+    /** Expire observation data on the target surface only. No click or gesture. */
+    suspend fun refreshObservedPage(frame:ai.sol.next.core.agent.UiSnapshot) = Unit
+    /** Advance one vertical pager card on the observed surface. Never use axis-ambiguous node actions. */
+    suspend fun advanceFeed(frame: ai.sol.next.core.agent.UiSnapshot, track: MultiTouchTrack):
+        ai.sol.next.core.agent.GroundedActionResult =
+        ai.sol.next.core.agent.GroundedActionResult(false,"当前驱动未提供定向翻页")
     suspend fun multiTouch(tracks: List<MultiTouchTrack>): String =
         "当前驱动不支持多指并发触控"
 

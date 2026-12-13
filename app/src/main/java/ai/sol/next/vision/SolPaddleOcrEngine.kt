@@ -13,6 +13,10 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Rect
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -126,26 +130,36 @@ object SolPaddleOcrEngine {
         }
     }
 
+    /** Waiting for another native inference does not pin a worker or survive cancellation. */
+    private suspend fun <T> withInferencePermit(block:()->T):T {
+        while(!inferenceLock.tryLock()) {coroutineContext.ensureActive();delay(8L)}
+        try {coroutineContext.ensureActive();return block()} finally {inferenceLock.unlock()}
+    }
+
     suspend fun recognizeIfReady(
         source: Bitmap,
         context: Context? = appContextRef,
     ): List<OcrBox> = withContext(Dispatchers.Default) {
         val ctx = context ?: return@withContext emptyList()
         if (source.isRecycled || source.width < 16 || source.height < 16) return@withContext emptyList()
-        inferenceLock.withLock {
-            if (source.isRecycled || source.width < 16 || source.height < 16) return@withLock emptyList()
-            if (!ensureSessionsLoaded(ctx)) return@withLock emptyList()
-            val det = detSession ?: return@withLock emptyList()
-            val rec = recSession ?: return@withLock emptyList()
+        val task=coroutineContext
+        task.ensureActive()
+        withInferencePermit {
+            task.ensureActive()
+            if (source.isRecycled || source.width < 16 || source.height < 16) return@withInferencePermit emptyList()
+            if (!ensureSessionsLoaded(ctx)) return@withInferencePermit emptyList()
+            val det = detSession ?: return@withInferencePermit emptyList()
+            val rec = recSession ?: return@withInferencePermit emptyList()
             val dict = dictionary
-            if (dict.size < 4) return@withLock emptyList()
+            if (dict.size < 4) return@withInferencePermit emptyList()
 
             try {
                 val env = OrtEnvironment.getEnvironment().also { env -> env.setTelemetry(false) }
                 val boxesPx = detectTextRects(env, det, source)
-                if (boxesPx.isEmpty()) return@withLock emptyList()
+                if (boxesPx.isEmpty()) return@withInferencePermit emptyList()
                 val out = ArrayList<OcrBox>(boxesPx.size)
                 for (rect in boxesPx.take(MAX_DET_BOXES)) {
+                    task.ensureActive()
                     if (source.isRecycled) break
                     val cropW = (rect.right - rect.left).coerceAtLeast(1)
                     val cropH = (rect.bottom - rect.top).coerceAtLeast(1)
@@ -177,6 +191,8 @@ object SolPaddleOcrEngine {
                     }
                 }
                 out
+            } catch (cancel: CancellationException) {
+                throw cancel
             } catch (_: OutOfMemoryError) {
                 emptyList()
             } catch (_: Throwable) {

@@ -18,6 +18,7 @@ import ai.sol.next.calls.VolcRealtimeProtocol
 import ai.sol.next.calls.VolcRealtimeSession
 import ai.sol.next.core.graph.SolInstantIntentLauncher
 import ai.sol.next.core.graph.SolSystemReadIntent
+import ai.sol.next.core.graph.SemanticIntent
 import ai.sol.next.core.graph.UnifiedInput
 import ai.sol.next.core.net.SolMeshClient
 import android.Manifest
@@ -1700,10 +1701,43 @@ class SolLiveVoiceEngine(private val app: SolNextApp) {
         }
     }
 
+    private val semanticGeneration=java.util.concurrent.atomic.AtomicLong()
+    private fun resolveUtterance(text:String,token:Int,route:UtteranceRoute,deliver:(UtteranceRoute)->Unit) {
+        val generation=semanticGeneration.incrementAndGet()
+        val live=currentTask()
+        val local=when(route) {
+            UtteranceRoute.CHAT -> UnifiedInput.Route.CHAT
+            UtteranceRoute.STEER_TASK -> UnifiedInput.Route.STEER
+            else -> return deliver(route)
+        }
+        val input=app.session.semanticContext(text,live?.active==true)
+        if(!SemanticIntent.needsModel(input,local) || !app.hasConfiguredModelApi())return deliver(route)
+        val account=app.auth.account.value?.uid
+        val thread=app.conversations.activeThread().id
+        scope.launch {
+            val result=app.session.resolveIntent(input,local)
+            mainHandler.post {
+                if(generation!=semanticGeneration.get() || token!=runToken.get() ||
+                    account!=app.auth.account.value?.uid || thread!=app.conversations.activeThread().id ||
+                    live?.id!=currentTask()?.id || input.running!=(currentTask()?.active==true))return@post
+                deliver(when(result) {
+                    UnifiedInput.Route.TASK -> UtteranceRoute.DEVICE_TASK
+                    UnifiedInput.Route.STEER -> UtteranceRoute.STEER_TASK
+                    UnifiedInput.Route.ADD -> UtteranceRoute.ADD_TASK
+                    UnifiedInput.Route.CHAT -> UtteranceRoute.CHAT
+                })
+            }
+        }
+    }
+
     private fun routeRealtimeUtterance(utterance: String) {
         val clean = utterance.trim()
         val taskRunning = currentTask()?.active == true
-        val route = classifyUtterance(clean, taskRunning, onTaskScreen = hasActiveAppTaskContext())
+        val route = classifyUtterance(clean, taskRunning, onTaskScreen = hasActiveAppTaskContext(), installed=app.session.deviceLabels())
+        resolveUtterance(clean,runToken.get(),route) { resolved -> deliverRealtimeUtterance(clean,resolved) }
+    }
+    private fun deliverRealtimeUtterance(clean:String,route:UtteranceRoute) {
+        val taskRunning=currentTask()?.active==true
         when (route) {
             UtteranceRoute.PROGRESS -> reportProgress()
             UtteranceRoute.ADD_TASK -> addVoiceRequest(clean)
@@ -2374,7 +2408,12 @@ class SolLiveVoiceEngine(private val app: SolNextApp) {
         if (token != runToken.get()) return
         val liveTurn = currentTask()
         val taskRunning = liveTurn?.active == true
-        val route = classifyUtterance(spoken, taskRunning, onTaskScreen = hasActiveAppTaskContext())
+        val route = classifyUtterance(spoken, taskRunning, onTaskScreen = hasActiveAppTaskContext(), installed=app.session.deviceLabels())
+        resolveUtterance(spoken,token,route) { resolved -> deliverUtterance(spoken,token,resolved) }
+    }
+    private fun deliverUtterance(spoken:String,token:Int,route:UtteranceRoute) {
+        val liveTurn=currentTask()
+        val taskRunning=liveTurn?.active==true
 
         // 0. Ultra-fast <30ms Built-In On-Device Instant Voice Brain + Starling Pet + Zero-Token Utils (0 cloud API calls!)
         if (!taskRunning && route != UtteranceRoute.PROGRESS && route != UtteranceRoute.IGNORE && !EXPLAIN_ONLY.containsMatchIn(spoken)) {
@@ -3510,14 +3549,15 @@ class SolLiveVoiceEngine(private val app: SolNextApp) {
             utterance: String,
             taskRunning: Boolean,
             onTaskScreen: Boolean = false,
+            installed:Set<String> = emptySet(),
         ): UtteranceRoute {
             val clean = utterance.trim()
             if (clean.isEmpty()) return UtteranceRoute.IGNORE
             if (taskRunning && STOP_VOICE_REGEX.containsMatchIn(clean)) return UtteranceRoute.STOP_TASK
             if (clean.length < 2) return UtteranceRoute.IGNORE
             if (UnifiedInput.progress(clean)) return UtteranceRoute.PROGRESS
-            if (EXPLAIN_ONLY.containsMatchIn(clean)) return UtteranceRoute.CHAT
-            return when (UnifiedInput.route(clean, taskRunning)) {
+            if (EXPLAIN_ONLY.containsMatchIn(clean) || UnifiedInput.explanation(clean)) return UtteranceRoute.CHAT
+            return when (UnifiedInput.route(clean, taskRunning, installed)) {
                 UnifiedInput.Route.ADD -> if (taskRunning) UtteranceRoute.ADD_TASK else UtteranceRoute.DEVICE_TASK
                 UnifiedInput.Route.STEER -> if (taskRunning) UtteranceRoute.STEER_TASK else UtteranceRoute.DEVICE_TASK
                 UnifiedInput.Route.TASK -> if (taskRunning) UtteranceRoute.STEER_TASK else UtteranceRoute.DEVICE_TASK

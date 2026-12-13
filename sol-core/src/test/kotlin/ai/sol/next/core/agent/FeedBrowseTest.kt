@@ -1,6 +1,7 @@
 package ai.sol.next.core.agent
 
 import ai.sol.next.core.graph.OsDriverPort
+import ai.sol.next.core.graph.MultiTouchTrack
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -25,7 +26,16 @@ class FeedBrowseTest {
             if(includeAnnotatedImage)visualReads++
             return frames[(reads++).coerceAtMost(frames.lastIndex)]
         }
-        override suspend fun groundedScroll(direction:String,id:Int?,findText:String?,maxPages:Int):GroundedActionResult {
+        override suspend fun groundedScroll(direction:String,id:Int?,findText:String?,maxPages:Int):GroundedActionResult =
+            error("A horizontal pager can claim an unqualified node scroll")
+        override suspend fun advanceFeed(frame:UiSnapshot,track:MultiTouchTrack):GroundedActionResult {
+            assertEquals(pkg,frame.pkg)
+            assertEquals(7,frame.displayId)
+            assertEquals(track.x1,track.x2)
+            assertTrue(track.x1 in 380..550)
+            assertTrue(track.y1 in 600..750 && track.y2 in 200..350)
+            assertTrue(track.endMs in 150L..260L)
+            assertTrue(track.points.isEmpty())
             scrolls++
             return GroundedActionResult(true,"ack")
         }
@@ -42,7 +52,7 @@ class FeedBrowseTest {
     }
 
     @Test fun realCaptionChangeCompletesWithoutVisualFallbackOrExtraActions()=runTest {
-        val p=Port(listOf(frame(),frame("第二段不同内容",2),frame("第三段视频内容",3)))
+        val p=Port(listOf(frame(),frame("第二段不同内容",2),frame("第二段不同内容",3),frame("第三段视频内容",4)))
         val progress=mutableListOf<String>()
         val result=FeedBrowse.run(FeedBrowse.Request("抖音",2),p,pkg,7,{true},progress::add)
         assertTrue(result.verified)
@@ -83,5 +93,45 @@ class FeedBrowseTest {
             UiElement(1,"text","@作者",resourceId="author",bounds=UiBounds(20,630,420,680)),
             UiElement(2,"text","视频字幕正在发生变化",resourceId="subtitle_caption",bounds=UiBounds(20,690,780,800))))
         assertTrue(FeedBrowse.identity(base).isEmpty())
+    }
+
+    @Test fun conversationalOpenThenBrowseKeepsTheHostAndCount() {
+        for(input in listOf("你给我打开抖音，然后随机刷三条抖音","请帮我打开抖音，然后随便刷3条视频吧！",
+            "先打开抖音再刷三条","打开抖音刷三条抖音视频","你帮我在抖音里随机刷三条短视频","抖音刷三条"))
+            assertEquals(input,FeedBrowse.Request("抖音",3),FeedBrowse.parse(input))
+        assertEquals(FeedBrowse.Request("快手",5),FeedBrowse.parse("启动快手，接着随机看五个视频"))
+        assertEquals(FeedBrowse.Request("TikTok",2),FeedBrowse.parse("用 TikTok 刷两条"))
+        for(input in listOf("打开抖音，然后刷三条快手","刷抖音给第一条点赞","打开抖音刷3条然后转发",
+            "不要打开抖音刷三条","教我怎么打开抖音刷视频","打开抖音，往左划三条","刷抖音0条","打开抖音搜索三条新闻"))
+            assertNull(input,FeedBrowse.parse(input))
+    }
+    @Test fun userRequestGetsThreeConfirmedVerticalSwipesThroughDelayedAndMixedFrames()=runTest {
+        val one=frame()
+        val two=frame("第二个视频的标题",2)
+        val three=frame("第三个视频的标题",3)
+        val four=frame("第四个视频的标题",4)
+        val mixed=one.copy(elements=one.elements+two.elements)
+        val p=Port(listOf(one.copy(elements=emptyList()),one,one,mixed,two,two,two,three,three,four,four))
+        val request=FeedBrowse.parse("你给我打开抖音，然后随机刷三条抖音")!!
+        val progress=mutableListOf<String>()
+        val result=FeedBrowse.run(request,p,pkg,7,{true},progress::add)
+        assertTrue(result.reply,result.verified)
+        assertEquals(3,result.completed)
+        assertEquals(3,p.scrolls)
+        assertEquals(3,progress.size)
+    }
+    @Test fun drawerAndStaleTransitionNeverLeadToAnotherSwipe()=runTest {
+        val menu=frame().copy(elements=frame().elements+UiElement(6,"list","",resourceId="menu_drawer",bounds=UiBounds(0,0,750,1000)))
+        val noAction=Port(listOf(menu))
+        val req=FeedBrowse.Request("抖音",3)
+        assertFalse(FeedBrowse.run(req,noAction,pkg,7,{true},{}).verified)
+        assertEquals(0,noAction.scrolls)
+        for(f in listOf(menu,frame(),frame().copy(widthPx=2400,heightPx=1080),frame().copy(imeVisible=true))) {
+            val p=Port(listOf(frame(),frame("一闪而过的内容",2),f))
+            val outcome=FeedBrowse.run(req,p,pkg,7,{true},{})
+            assertFalse(outcome.verified)
+            assertEquals(0,outcome.completed)
+            assertEquals(1,p.scrolls)
+        }
     }
 }

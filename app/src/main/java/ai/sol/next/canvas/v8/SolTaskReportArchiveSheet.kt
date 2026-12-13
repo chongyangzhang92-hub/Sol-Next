@@ -99,6 +99,8 @@ fun SolTaskReportArchiveSheet(
     onEditReport: (SolTaskReportStore.TaskReportRecord) -> Unit = {},
     onExportSingleReport: (SolTaskReportStore.TaskReportRecord) -> Unit = {},
     onBatchExportReports: (List<SolTaskReportStore.TaskReportRecord>, String) -> Unit = { _, _ -> },
+    legacyCount:Int=0,
+    onClaimLegacy:()->Unit={},
     onRequestDeleteReport: (SolTaskReportStore.TaskReportRecord) -> Unit = {},
     isDark: Boolean = isSystemInDarkTheme(),
 ) {
@@ -189,6 +191,10 @@ fun SolTaskReportArchiveSheet(
                 ) {
                     Text(ai.sol.next.i18n.SolLabels.show("收起"), style = SolType.Micro.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Medium), color = palette.ink2)
                 }
+            }
+
+            if(legacyCount>0)androidx.compose.material3.TextButton(onClick=onClaimLegacy) {
+                Text(ai.sol.next.i18n.solTr("关联本会话的 $legacyCount 份旧报告","Link $legacyCount earlier reports in this chat"))
             }
 
             ReportArchiveTextField(

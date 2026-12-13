@@ -9,6 +9,7 @@ import ai.sol.next.SolNextApp
 import ai.sol.next.core.hyper.SolBuilderModelSelector
 import ai.sol.next.core.hyper.SolWorkbenchCliEngine
 import ai.sol.next.core.net.SolMeshClient
+import ai.sol.next.core.net.LiveUsage
 import ai.sol.next.core.net.SolSharedHttp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -52,6 +53,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * **Sol Next Embedded Full-Permission Native Execution Engine (`SolEmbeddedAgentRuntime`)**
@@ -75,6 +78,7 @@ class SolEmbeddedAgentRuntime(
         val mediaCollector: CopyOnWriteArrayList<SolWorkbenchCliEngine.GeneratedMediaAttachment>,
         val onStatus: (String) -> Unit,
         val onLog: (String) -> Unit,
+        val usageContext: CoroutineContext,
     )
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
@@ -172,6 +176,7 @@ class SolEmbeddedAgentRuntime(
 
         val turnCtx = ActiveTurnContext(
             selected = selectedBuilder,
+            usageContext = LiveUsage.capture(),
             mediaCollector = mediaCollector,
             onStatus = onStatus,
             onLog = { line ->
@@ -369,7 +374,7 @@ class SolEmbeddedAgentRuntime(
     private fun executeMcpTool(name: String, args: JsonObject): Pair<Boolean, String> {
         val turn = activeTurn.get()
         return try {
-            runBlocking(Dispatchers.IO) {
+            runBlocking(Dispatchers.IO + (turn?.usageContext ?: EmptyCoroutineContext)) {
                 when (name) {
                     "sol_generate_image" -> {
                         val prompt = args["prompt"]?.jsonPrimitive?.contentOrNull.orEmpty().trim()
@@ -1354,14 +1359,20 @@ class SolEmbeddedAgentRuntime(
             val read = count("cache_read_input_tokens")
             val hit = count("cachedContentTokenCount") ?: read ?: count("prompt_cache_hit_tokens")
                 ?: count("cached_tokens", usage?.get("prompt_tokens_details") as? JsonObject)
+                ?: count("cached_tokens", usage?.get("input_tokens_details") as? JsonObject)
                 ?: count("cached_input_tokens")
-            val input = if (gemini != null) {
-                count("promptTokenCount")?.plus(count("toolUsePromptTokenCount") ?: 0)
-            } else count("prompt_tokens") ?: count("input_tokens")?.let {
-                it + (read ?: 0) + (count("cache_creation_input_tokens") ?: 0)
+            fun sum(vararg values:Int?):Int? {
+                if(values.any {it==null})return null
+                val value=values.sumOf {it!!.toLong()}
+                return value.takeIf {it<=Int.MAX_VALUE}?.toInt()
             }
+            val input = if (gemini != null) {
+                sum(count("promptTokenCount"),count("toolUsePromptTokenCount") ?: 0)
+            } else count("prompt_tokens") ?: count("input_tokens")?.let {
+                sum(it,read ?: 0,count("cache_creation_input_tokens") ?: 0)
+            } ?: sum(count("prompt_cache_hit_tokens"),count("prompt_cache_miss_tokens"))
             val output = if (gemini != null) {
-                count("candidatesTokenCount")?.plus(count("thoughtsTokenCount") ?: 0)
+                sum(count("candidatesTokenCount"),count("thoughtsTokenCount") ?: 0)
             } else count("completion_tokens") ?: count("output_tokens")
             if (input == null || output == null || input < 0 || output < 0 || input > Int.MAX_VALUE - output)
                 return buildResponsesSse(text, calls, 0, 0)
