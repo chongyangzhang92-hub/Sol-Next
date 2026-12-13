@@ -45,11 +45,11 @@ With /circle, check a selection and choose an offline lookup or an online search
 
 ## Sol Next 0.3.7 · Global press kit
 
-**Android 10+ · Build 1037 · `ai.sol.next`**
+**Android 10+ · Build 1038 · `ai.sol.next`**
 
 Sol Next is a mobile productivity agent for everyone, right in your pocket. Give it a task in an Android app, watch the steps and take over when you need to.
 
-[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
+[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1038) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
 
 For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@gmail.com) with your outlet, subject and deadline.
 
@@ -57,8 +57,8 @@ For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [ARM64 · 200.7 MiB](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1037-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1037/Sol-Next-v0.3.7-build.1037-arm64.apk) | 210431642 | `705da257fb3df68fce36030c031b879bcdd19d81174bcb6ffd9f3d94790b85a3` |
-| [Universal · 353.5 MiB](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1037-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1037/Sol-Next-v0.3.7-build.1037-universal.apk) | 370700721 | `a3e4cf15ceaf8a5fb8ad5fbc34634f443a11896d3041f99e1d20b43dab998ce1` |
+| [ARM64 · 200.8 MiB](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1038-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/Sol-Next-v0.3.7-build.1038-arm64.apk) | 210558618 | `69321b38d476e757079a5bbb5cc3643664902ae83f444e249c144979831e4703` |
+| [Universal · 353.6 MiB](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1038-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/Sol-Next-v0.3.7-build.1038-universal.apk) | 370827697 | `1a4832e1e8bbb3c6fe08c60b6430539623834a6aa98bdbcd9aa9d65e63d7aae3` |
 
 Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64. Verify the file against the [release checksums](../SHA256SUMS.txt). For an update, keep the public app installed and save drafts first.
 
@@ -70,9 +70,9 @@ In the earlier Taobao demo, Sol Next compares three RTX 5090 listings. In Sol Ne
 
 在早期淘宝录像里，Sol Next 对比了三件 5090 相关商品。用 0.3.7 版时，输入 /recall 就能跨会话找回过去的比价报告，核对当时的价格、时间和来源。
 
-Sol Next 0.3.7 for Android (Build 1037) keeps long instructions intact. When browsing videos, it counts a new clip only after checking that the content changed. Use /hub to preview plugins and permissions, /recall to find past task reports across chats and /handoff to share text you approve with another app. Sol checks finger input, system gestures and virtual screens separately. It applies corrections only when measurements show an improvement. The 17 personal assistant tools remain available through /assist. Sol Next Mirror for Mac remains available as source code with a build script.
+Sol Next 0.3.7 for Android (Build 1038) keeps long instructions intact. When browsing videos, it counts a new clip only after checking that the content changed. Use /hub to preview plugins and permissions, /recall to find past task reports across chats and /handoff to share text you approve with another app. Sol checks finger input, system gestures and virtual screens separately. It applies corrections only when measurements show an improvement. The 17 personal assistant tools remain available through /assist. Sol Next Mirror for Mac remains available as source code with a build script.
 
-Sol Next 安卓版 0.3.7（构建号 1037）保留长指令全文，刷视频时核对新内容后再计数。用 /hub 预览插件和权限，用 /recall 跨会话找回任务报告，用 /handoff 把确认过的文字交给选定的手机应用。手指触控、系统手势和虚拟屏分别校准，只应用实测有改善的校正。原有 17 项个人助手工具仍可通过 /assist 打开。Mac 端继续提供 Sol Next Mirror 源码和构建脚本。
+Sol Next 安卓版 0.3.7（构建号 1038）保留长指令全文，刷视频时核对新内容后再计数。用 /hub 预览插件和权限，用 /recall 跨会话找回任务报告，用 /handoff 把确认过的文字交给选定的手机应用。手指触控、系统手势和虚拟屏分别校准，只应用实测有改善的校正。原有 17 项个人助手工具仍可通过 /assist 打开。Mac 端继续提供 Sol Next Mirror 源码和构建脚本。
 
 ## What reviewers can check
 
@@ -139,7 +139,7 @@ The first demo shows Sol Next comparing three Taobao listings for a graphics car
 
 In a second clip, the app cannot confirm that a negotiation message was sent. Sol stops and asks for a check. That uncertainty is worth showing because a blind retry could duplicate an action.
 
-Both clips are from earlier versions. Build 1037 also has per-task usage data and controls for up to four virtual screens on compatible devices. Which cases would you use to test when a phone agent should stop?
+Both clips are from earlier versions. Build 1038 also has per-task usage data and controls for up to four virtual screens on compatible devices. Which cases would you use to test when a phone agent should stop?
 
 Videos and source at https://solnext.app/
 
@@ -230,7 +230,7 @@ Which local endpoints have you found reliable for reporting cache usage during t
 **视频简介**
 
 Sol Next｜搜一张显卡，为什么要先分清三种商品？
-先看淘宝比价，再看议价时助手何时停下来。录像分别来自 0.3.0 和 0.1.0。新版为安卓版 0.3.7，构建号 1037。https://solnext.app/
+先看淘宝比价，再看议价时助手何时停下来。录像分别来自 0.3.0 和 0.1.0。新版为安卓版 0.3.7，构建号 1038。https://solnext.app/
 
 ### 知乎
 

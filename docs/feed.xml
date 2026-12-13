@@ -3,9 +3,16 @@
   <title>Sol Next Releases — 重阳 (Chongyang)</title>
   <link href="https://solnext.app/feed.xml" rel="self"/>
   <link href="https://solnext.app/"/>
-  <updated>2026-12-13T08:21:24Z</updated>
+  <updated>2026-12-13T12:23:42Z</updated>
   <id>https://chongyangzhang92-hub.github.io/Sol-Next/</id>
   <author><name>重阳 (Chongyang)</name><email>chongyangzhang92@gmail.com</email></author>
+  <entry>
+    <title>Sol Next 0.3.7 for Android · Build 1038 · Chat and Task modes</title>
+    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1038" />
+    <id>tag:solnext.app,2026-12-13:v0.3.7-build.1038</id>
+    <updated>2026-12-13T12:23:42Z</updated>
+    <summary>Choose Chat for advice or Task to use apps. Run a single request without changing your default. Resume unfinished trip checks across apps. 想先听建议就选「对话」，要操作 App 就选「任务」。也可以只执行这一次，保留原来的选择。</summary>
+  </entry>
   <entry>
     <title>Sol Next 0.3.7 for Android · Build 1037 · Virtual-screen pointer effects</title>
     <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037" />

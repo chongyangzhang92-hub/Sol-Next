@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3.7 (Build 1038) — 2026-12-13
+
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1038) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+
+### 中文
+
+- **对话和任务分开。** 在对话模式里，遇到需要操作手机的请求，可以只执行这一次、只看回答或取消并保留草稿。一次选择不会改变默认模式。选择对话不会打断正在执行的任务。
+- **语音按本次请求确认。** 可以选「本次执行任务」「本次只对话」或取消。下一条语音仍用原来的模式。
+- **行程保留每段往返和每晚住宿。** 改进对口语、标点和重复到访的识别。出发日、住宿晚数或指定 App 有歧义时先提示补充。只用 App 规划时，逐项核对票面日期、完整站名、换乘时间、酒店、路线城市和用餐时段。
+- **多屏中途可切回单屏。** 当前步骤核对后，剩余查询可转到一块虚拟屏。某个 App 无法继续时，其他独立查询仍可执行。上次操作结果不明确时保留待核验状态。
+- **在原会话发送“继续未完成的行程”。** 条件和前置结果未变时，可沿用近 5 分钟内仍有效的核验结果。换乘时间不足时重查后程班次和相关接驳。行程查询不会下单或付款。
+- **补充俄语触控校准提示。** 个人 20 点校准、系统触点检查和虚拟屏手势检查增加俄语说明与按钮。
+
+### English
+
+- **Choose Chat or Task per request.** When Chat detects a phone action, run it once in Task mode, get a reply or cancel and keep the draft. The choice leaves your default mode unchanged. Chatting keeps an active task running.
+- **Confirm a spoken action once.** Choose to run the current voice request, get a chat reply or cancel. The next request keeps your selected mode.
+- **Keep return legs and overnight stays.** Improved handling of spoken phrasing, punctuation and repeat visits. Ambiguous dates, nights or app choices prompt a clarification. App-only plans check travel dates, full station names, connection times, hotels, local routes and meal times.
+- **Switch to one screen during a trip check.** Remaining work can move to a single virtual screen after the current steps finish. Independent checks can continue when an app is unavailable. Uncertain actions remain pending review.
+- **Send “resume itinerary” in the original chat.** Valid results from the last five minutes can be reused when requirements and earlier results still match. If a connection is too tight, Sol checks another onward service and the affected routes. Trip planning does not book or pay.
+- **Russian touch calibration labels.** Added instructions and controls for 20-point personal calibration, system input and virtual-screen gestures.
+
 ## 0.3.7 (Build 1037) — 2026-12-13
 
 [Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037)
