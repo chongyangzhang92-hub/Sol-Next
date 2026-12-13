@@ -6,49 +6,65 @@
 
 ### 中文
 
-**对话与任务**
+- **提问和执行任务共用一个对话框。** 例如先说“去淘宝和京东查 5090”，再补一句“只看全新单卡，整机单列”。执行时也能查进度、用语音改条件或追加独立工作。输入 `/` 可以直接找常用工具。
+- **个人助理集中到一个入口。** 点「＋ → 个人助理」或输入 `/assist`，可以使用 17 项工具。`/brief` 今日简报优先列出待核对、需跟进和正在执行的事项。授权后还能看到今天剩余和明天的日程，点卡片就能去处理。
+- **手机画面可以放到 Mac 上。** Sol Next Mirror 支持键鼠操作 Android 主屏、多台手机分别开窗、虚拟屏并排观察和录制。先标记一帧，操作后再点「与现在核对」，可以看清前后变化并导出对照图。虚拟屏观察窗口只供查看和录制，要接手某一屏，请从手机或主屏镜像进入「多屏工作台」。
+- **即圈即搜。** 点加号选「即圈即搜」，在图片预览点「圈搜」，或长按悬浮窗的「截屏」。在「搜索指令」里输入“右边那棵黄叶树”，点「重新定位」。可以点候选、画圈或拖框，检查矩形边角也在范围内，再点「搜索选区」。检索用文字线索，纯文本模型能读取选区证据，视觉模型可接收确认后的裁片。输入“仅本机”可跳过联网和模型请求。
+- **一条消息可以带 1–6 张图片。** 逐张预览、裁切、实色遮盖和画箭头，确认后重新识别文字。可把不同店铺的截图放在一起核对型号、优惠和保修。你选的图片随提问显示，与模型生成的图片分开。
+- **通话、语音和旅行翻译。** 在兼容的 Android 12 及以上手机上，配置电话权限和无线调试助手后，可接听来电、转写对方的话并查看译文。外出时可以输入文字、说话、拍菜单或选取路牌照片，再朗读译文。通话转写取决于系统能否提供对方音轨，本机听写和离线翻译需分别准备相应模型包。
+- **会议、转录和笔记可以接着做。** 现场听写、导入已有音视频，或选择演示截图翻译。核对原文后点「提取摘要」，在本机摘出原句。点「送到笔记」带入原文、摘要和已有译文，整理后点「保存笔记」。复制要点到写作助手即可起草会后邮件或建议回复。
+- **浏览、追问与触控阅读。** 浏览助手可以摘录、翻译和朗读网页。`/ask` 列出搜索来源，后续问题可以沿用同一组资料。触控助手支持屏幕取词与分段点读。在前台点「读取剪贴板」后，可在本机去重、脱敏，或让模型帮你摘要、拟回复和翻译。
+- **相片、创作和声音处理。** 框选主体后可以移动或擦除，给人物、宠物照片试用卡通或油画效果。创意工作室支持草图转绘和文字生图，也能创作壁纸。音频消除器可先试听降噪结果，再保存 WAV，或给兼容视频保留画面并导出 MP4。社交编辑器能把图文、视频线索或实际使用体验整理成待审阅的草稿。
+- **等回复的事可以持续跟进。** 在 `/followups` 记下联系人、事项和期限。超过 48 小时没登记答复或过期时会标出。收到回复后可以手动登记，或从值守记录选择候选，核对后再结案。`/duty` 能用最多 200 条本机样本对照新旧规则，提前发现回复变化、冲突和需转人工的情况。试跑不会发送消息。
+- **多屏分工与悬浮窗控制。** 优化四屏预览、单屏放大、切换和收起后的恢复。建议并行时先展示分工，30 秒未选择默认单屏。`/screens` 查看多屏，`/status` 查询进度。悬浮窗可以看进度和待答数量，按屏补充要求、暂停、接管和交还。有一项需要登录或暂时没有结果时，其他独立项可继续，最后逐项核对，不必把整批重做。
+- **复杂任务按依赖推进。** 用 `/plan` 拆解目标，`/steps` 审阅和调整步骤，已核验的前置结果才交给后续步骤。可从历史计划分支继续，也能撤回还未开始的请求。相同的普通问题可沿用本轮已选答案，修改要求后旧选择失效。登录、授权、外发、删除和付款保留确认。
+- **点击、拖动与网页操作。** 操作前核对应用、屏幕、控件文字和周边线索。网页滚动后重新检查遮挡与实际落点。点击已受理但页面还没更新时先等回执，减少重复点击和无依据返回。支持分时五指曲线、缩放、旋转和指针落点提示。
+- **文件导入与成果核对。** 在 `/results` 授权只读目录，按名称、路径或类型检索子文件夹，勾选后才复制。可以预览文档和表格、对比版本、恢复副本，核对票据与日历候选，导出 CSV 和来源报告。同一设备上的其他 Sol 账号也能看到导入的副本，移除目录授权不会删除副本。
+- **用量直接显示在对话里。** 运行中看每秒收到的字节数，回执完整后可看平均输出 Token/s。点开可核对输入、输出、总量、缓存命中量和比例，以及按同一分词表核算的历史文本节省量和比例。缓存命中仍可能计费，与节省量分开计算。服务未上报的数据不当作零。
+- **引擎和稳定性。** 内置 Codex CLI 更新到 0.177.4，ONNX Runtime 更新到 1.32.0。优化本机视觉识别的任务调度与取消，减少重复处理。手动接管宠物目标后，旧的后台结果不能覆盖刚勾选的步骤。配对电脑后可用 `/review` 分段审阅文件变更。
 
-- 提问、交办手机任务、语音补充和查询进度共用一个入口。执行中可单独提问或追加独立工作。你修改约束后，旧选择会失效。发送、付款、删除及授权仍需单独核对。
-- 在 `/plan` 中生成待审阅的步骤，进入 `/steps` 查看依赖、调整顺序和核验结果。只有前置项已核验，后续步骤才能引用它的结果。可从规划历史建立分支，撤回尚未开始的请求。配对电脑的文件变更可在 `/review` 中按区块审阅。
-- 悬浮窗收起时显示进度和待答数。展开后可选屏、暂停、接管、交还或逐条回答。独立分支可以继续，最后区分已核验、未完成和待处理的项目。
-- 操作前检查目标文字、周边线索和页面状态。遇到同名按钮、失效页面和延迟回执时重新观察，减少重复点击和无依据返回。新增最多五指的分时曲线、缩放与旋转组合，以及指针和落点提示。派发动作后仍需核实目标应用的实际响应。
+### 在 Mac 上用手机
 
-**个人助理、图片与文件**
+1. 准备 Apple 芯片 Mac、macOS 14 或更新版本与 Swift 6。把仓库源码下载并解压，在终端进入 `mirror-macos`，运行 `./script/build_and_run.sh --verify`。第一次构建会下载并校验镜像引擎。
+2. 用 USB 数据线连接，打开手机上的 USB 调试，核对并授权这台 Mac。无线连接需要在同一可信网络下先输配对地址、端口和配对码，再用无线调试主页显示的连接端口连接。
+3. 左栏选手机，点「打开镜像」，用键鼠操作手机主屏。选「并排观察」查看已运行的虚拟屏，也可以单独录制。观察窗口只读。要接管某一屏，请在手机或主屏镜像里进入「多屏工作台」。
 
-- 点 **＋ → 个人助理** 或输入 `/assist` 打开 17 个工具。今日简报汇总待办和跟进。会议、转录、写作、浏览、问答、触控阅读及创作可分别使用。连续离线听写和导入录音需要听写包，离线翻译另需语言包。通话能力依赖机型和通话音轨。
-- 用 `/circle` 在本机定位候选区域，再由你确认范围。网页检索使用文字线索。视觉模型可接收已确认的矩形裁片，纯文本模型接收提取出的证据。明确选择仅本机时跳过外部检索和模型请求。
-- 一条消息可附 1–6 张静态图片，支持逐张预览、移除、裁切、遮盖和标注。成果中心增加只读文件夹授权、子目录检索和选择性导入。同机其他账号可能看到已导入的副本。
-- `/followups` 可记录等待对象、事项和期限。满 48 小时未登记答复或逾期时标出，候选答复由你核对后结案。消息值守可在本机用最多 200 条样本对照新旧规则，列出回复草稿、冲突和转人工结果。试跑不发送消息。
+[Mac 镜像详细步骤与排错](mirror-macos/README.md) · [构建脚本](mirror-macos/script/build_and_run.sh)
 
-**计量、兼容性与升级**
+Mac 镜像只提供源码和本机构建脚本，暂无 Apple 公证安装包。`sol-bridge` 是另一款可选命令行工具，用于从手机连接电脑。
 
-- 按任务显示流式吞吐、Token、缓存读取和可核验的历史文字精简量。传输时显示每秒字节数，回执完整后可查看平均输出 Token/s。未上报的数字保留为空，缓存读取和少发文字分别计算。
-- 内置 Codex CLI 更新至 0.177.4，ONNX Runtime 更新至 1.32.0。调整本机识别的并发、取消与图像资源释放，减少不必要的重复处理。
-- [Sol Next Mirror](mirror-macos/README.md) 提供 Swift 源码和构建脚本。支持在 Apple 芯片 Mac 上操作已授权手机的主屏，观察或录制虚拟屏，并核对前后两帧。试用版未经 Apple 公证，本次不提供 Mac 成品下载。
-- 正式版用户可覆盖安装，升级前请保存草稿。Android 16 ARM64 模拟器已完成从正式版 0.3.5 到 1035 的直接升级检查，测试数据保留。具体机型、账号和模型服务仍需分别核对。
+已有正式版请先保存草稿、结束正在进行的工作，再原地覆盖安装，无需卸载。多数手机选 ARM64，通用包也包含 x86_64。Beta 测试版单独保留自己的数据。部分工具需要权限、语言包、服务账号或兼容的模型。
 
 ### English
 
-**Conversation and task control**
+- **Ask, act and change direction in one conversation.** Start a price check across two apps, ask how far it has got, then narrow the search to new cards with a warranty. Add instructions by voice or text. Type `/` for shortcuts.
+- **Find 17 tools under ＋ → Personal assistant or `/assist`.** Open `/brief` to review reminders, pending replies and work in progress. With calendar access, include the rest of today and tomorrow. Tap a card to act on it.
+- **Use your Android phone from a Mac.** Sol Next Mirror lets you control the main screen with a mouse and keyboard, view multiple phones in separate windows, watch or record virtual displays and compare before-and-after frames.
+- **Select what to look up.** Use `/circle`, open a photo preview or long-press 截屏 on the floating panel. Type a description, tap 重新定位, check the suggested rectangle or draw your own, then tap 搜索选区. Search uses text clues. Text models can use local observations and vision models can receive the approved crop. Ask for local-only processing to skip external lookup and model requests.
+- **Compare one to six images in a single turn.** Preview, crop, cover private details and add arrows. Sol extracts text again after you apply an edit. Your attachments stay with the question, separate from generated images.
+- **Follow calls and translate on the go.** On compatible Android 12+ phones, set up phone permissions and the wireless debugging assistant to answer calls and follow a transcript and translation. Type, speak, photograph a menu or choose an image, then listen to the translation. Call audio access varies by device. Local transcription and offline translation use separate downloads.
+- **Turn a meeting into notes.** Dictate live, import audio or video, or translate a slide from a screenshot. Review the text, extract the main points and send them to Notes for editing, formatting and saving. Save the note and copy the relevant passage into the writing assistant to draft a follow-up message.
+- **Read, listen and follow sources.** Summarise or translate a web page, hear it read aloud and use `/ask` for follow-up questions against the same sources. Read selected screen passages or request editing suggestions for clipboard text while the app is in front.
+- **Edit media on the phone.** Move or erase a subject, try cartoon and oil-paint effects, draw a sketch or create a wallpaper. Use a configured provider for image generation. Preview noise reduction before exporting WAV or a compatible MP4 with its video track. Draft a social post or review from media and your own experience.
+- **Track replies and test inbox rules.** `/followups` highlights overdue items and items without a recorded reply after 48 hours. Review a reply before closing the item. In `/duty`, compare two sets of rules on up to 200 local samples to find changed replies, conflicts and handoffs. Testing sends nothing.
+- **Manage work across screens.** Review the proposed split before starting. Sol defaults to one screen after 30 seconds. Use `/screens` to switch between up to four previews on compatible devices and `/status` to check progress. Use the floating panel to answer questions, pause a task or take over one screen. Independent steps can continue while another needs attention. Review partial results and retry eligible unfinished checks.
+- **Review dependencies before acting.** Use `/plan` and `/steps` to revise the sequence and pass verified results to the steps that depend on them. Branch from an earlier plan or withdraw queued work. Sol can reuse an ordinary choice in the same task until you change the instructions. Sensitive actions still require review.
+- **Check the target and the outcome.** Sol checks the app, display and surrounding labels, tests for overlays after scrolling a web page and waits for a receipt when an action is pending. Timed paths support up to five fingers, zoom, rotation and pointer feedback.
+- **Review files and receipts.** Grant read access to a folder in `/results`, search subfolders and import only selected files. Compare versions, restore copies, reconcile receipt dates with calendar entries and export a CSV with sources. Imported copies are shared locally across Sol accounts and survive removal of the folder grant.
+- **See usage during a task.** Inspect streaming bytes per second, average output tokens per second after complete receipts, reported input and output, cache reuse, and measured reductions in history text. Cache hits may be billed. Missing values remain unknown.
+- **Under the hood.** Codex CLI 0.177.4 and ONNX Runtime 1.32.0 are bundled. Local vision work is scheduled and cancelled more carefully. A late background reply cannot undo a checklist step you completed manually. Review file changes from a paired computer with `/review`.
 
-- Ask a question, request a phone action, add a voice correction or check progress from one conversation. An independent question can run alongside an active task. Changed constraints invalidate earlier choices. Sending, payment, deletion and permission decisions stay separate.
-- Use `/plan` to prepare a draft and `/steps` to review dependencies and results. A dependent step uses verified prerequisite results. Branch from an earlier plan, withdraw a queued request or inspect a paired computer’s file changes by hunk with `/review`.
-- The collapsed floating panel shows progress and pending questions. Expand it to select a screen, pause, take over, return control or reply to a specific prompt. Independent branches can continue and the final report preserves unfinished work.
-- Target checks now use labels, nearby context and current page state. Sol rechecks ambiguous controls and delayed responses before trying another action. Gesture support includes timed curves for up to five fingers, combined pinch and rotation, and pointer feedback. A visible pointer indicates dispatch. The destination app still has to confirm the result.
+### Connect from a Mac
 
-**Personal assistant, photos and files**
+1. Use an Apple silicon Mac with macOS 14 or later and Swift 6. Download the source, open `mirror-macos` in Terminal and run `./script/build_and_run.sh --verify`. The first build downloads and verifies the mirror engine.
+2. Enable USB debugging on Android, connect a data cable and authorize this Mac. For wireless debugging on a trusted network, use the pairing address and six-digit code first, then the connection port on the main wireless debugging page.
+3. Choose your phone and click **打开镜像** (Open mirror). Control the main display with the keyboard and mouse. Choose **并排观察** to watch virtual displays side by side. To take over a task, use the multi-screen workspace on the phone or its mirrored main display.
 
-- Open **＋ → Personal assistant** or type `/assist` for 17 tools, including a daily brief, meeting notes, transcription, writing, web research, touch reading and creative tools. Offline dictation and recording imports need a speech pack. Translation uses separate language packs. Call support depends on the device and available audio path.
-- With `/circle`, review the selected rectangle before searching. Web search uses text clues. Vision models can receive the approved crop, while text-only models receive extracted evidence. An explicit offline request skips external search and model calls.
-- Attach 1–6 photos to a message. Review, remove, crop, cover or annotate individual images before sending. Results can search subfolders of an authorized read-only folder and import selected copies. Other Sol accounts on that device may see the imported copies.
-- Track outstanding replies with `/followups`, including overdue items and waits of at least 48 hours without a recorded reply. Review a candidate response before closing an item. Replay up to 200 samples locally to compare reply rules, drafts, conflicts and handoffs without sending messages.
+[Mac setup and troubleshooting](mirror-macos/README.en.md) · [Build script](mirror-macos/script/build_and_run.sh)
 
-**Usage, compatibility and updates**
+The Mac mirror is distributed as source with a local build script. There is no Apple-notarized installer. The separate `sol-bridge` command-line tools connect in the other direction, from your phone to a computer.
 
-- Each task tracks streaming bytes per second, tokens, cache reads and measurable reductions in history text. Average output tokens per second are available after complete usage reports arrive. Missing fields stay unknown. Cache reads and text reductions are reported separately.
-- Updated the bundled Codex CLI to 0.177.4 and ONNX Runtime to 1.32.0. Revised local recognition scheduling, cancellation and image lifetimes to reduce redundant processing.
-- [Sol Next Mirror](mirror-macos/README.md) ships as Swift source and build scripts for Apple silicon. Control the authorized phone’s main screen, observe or record virtual displays and compare two frames. The preview has not been notarized by Apple, so this release does not include a Mac binary.
-- Save drafts before updating the public app in place. A direct upgrade from public 0.3.5 to Build 1035 on an Android 16 ARM64 emulator retained test data. Hardware, third-party accounts and model services require separate checks.
+Save drafts and finish active tasks, then install over your previous public build. Choose ARM64 for most phones or Universal for ARM64 and x86_64. The Beta app stores data separately. Some tools need permissions, downloaded language packs, an account or a compatible provider.
 
 ## v0.3.5 (Build 1026) — 2026-12-13
 
