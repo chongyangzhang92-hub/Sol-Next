@@ -141,6 +141,8 @@ import java.util.Locale
 @Composable
 fun SolOrbitMainScreen(
     isDark: Boolean,
+    mode: SolOrbitMode,
+    onModeChange: (SolOrbitMode) -> Unit,
     activeModelName: String,
     activeProfileId: String,
     customProfiles: List<SolSettingsStore.CustomModelProfile>,
@@ -286,7 +288,8 @@ fun SolOrbitMainScreen(
     val isPhoneTaskRunning=phoneTurn!=null
     val isChatRunning=speakingTurn!=null
     val activeRunning=isPhoneTaskRunning || isChatRunning
-    val isTaskMode=isPhoneTaskRunning
+    // The selected mode controls the next message. Both live turns keep their own controls.
+    val isTaskMode = mode == SolOrbitMode.TASK
     val liveMessages=listOfNotNull(phoneTurn,speakingTurn).distinctBy { it.id }
     val latestMessage=liveMessages.lastOrNull()
     // Unified turn model with stable `id` key across streaming (`inProgress = true`) -> persisted (`inProgress = false`)
@@ -353,7 +356,7 @@ fun SolOrbitMainScreen(
 
     // Avoid duplicate pet clash: show inline SolPetOperatingPhoneBanner ONLY when floating roaming pet stage is disabled!
     val showPetOperatingBanner = isPhoneTaskRunning && starPetState != null && !starPetState.floatingPetEnabled
-    val inlineVScreenVisible = isTaskMode && virtualScreen.active && showInlineVirtualCard && hasMessagesInMode
+    val inlineVScreenVisible = (isTaskMode || isPhoneTaskRunning) && virtualScreen.active && showInlineVirtualCard && hasMessagesInMode
     val totalItems = displayedTurns.size +
         (if (showPetOperatingBanner) 1 else 0) +
         (if (inlineVScreenVisible) 1 else 0)
@@ -736,7 +739,7 @@ fun SolOrbitMainScreen(
                 )
             }
 
-            // 5. Floating `对话 | 任务` Pill Switcher + Task Mode Live Virtual Screen Status Pill
+            // Keep usage and running task controls visible across input mode changes.
             val activeUsage = phoneTurn ?: speakingTurn
             if(activeUsage!=null) {
                 Box(Modifier.fillMaxWidth().padding(horizontal=16.dp)) {
@@ -745,6 +748,8 @@ fun SolOrbitMainScreen(
             }
             OrbitConversationTools(
                 palette = palette,
+                mode = mode,
+                onModeChange = onModeChange,
                 onWorkspace = onOpenWorkspace,
                 onProgress = onOpenMission,
                 virtualScreen = virtualScreen,
@@ -779,10 +784,10 @@ fun SolOrbitMainScreen(
                 onRemoveAttachedImage = onRemoveAttachedImage,
                 onRemoveAttachedFile = onRemoveAttachedFile,
                 placeholder = when {
-                    isPhoneTaskRunning -> if(activeLang.code=="ru")"Уточните задачу или задайте вопрос" else solTr("补充要求，或问我进度","Add details or ask about progress")
-                    activeAgent != null -> "${activeAgent.name}"
-                    activeLang.code=="ru" -> "Спросите или поручите задачу"
-                    else -> solTr("问我，或交给我做","Ask or give me a task")
+                    isTaskMode && isPhoneTaskRunning -> globalCopy.composerHintSteer
+                    isTaskMode -> globalCopy.composerHintTask
+                    activeAgent != null -> activeAgent.name
+                    else -> globalCopy.composerHintChat
                 },
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
             )
@@ -983,8 +988,7 @@ internal fun OrbitCenteredIdleStage(
             }
             else -> {
                 val icons = listOf(OrbitIconKind.SEARCH, OrbitIconKind.EDIT, OrbitIconKind.BRAIN, OrbitIconKind.CLOCK)
-                (globalCopy.starterChat.zip(globalCopy.starterTask).flatMap { (chat,task) -> listOf(chat,task) }
-                    .ifEmpty { globalCopy.starterChat }).mapIndexed { idx, (t, p) ->
+                globalCopy.starterChat.mapIndexed { idx, (t, p) ->
                     OrbitStarterPromptCard(t, p, icons[idx % icons.size])
                 }
             }
