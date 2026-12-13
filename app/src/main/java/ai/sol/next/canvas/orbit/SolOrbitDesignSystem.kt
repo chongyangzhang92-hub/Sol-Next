@@ -48,8 +48,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -110,7 +108,11 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** The user's choice for the next message, independent of any task already in progress. */
+/**
+ * Explicit Dual Mode for Sol Next's Material 3 Spatial Mobile UI:
+ * - [CHAT] (`对话`): Pure conversational chat, Q&A, deep research, writing, and specialist agents.
+ * - [TASK] (`任务`): Full conversation UI + Background Virtual Display pulled up automatically for phone automation.
+ */
 enum class SolOrbitMode {
     CHAT,
     TASK,
@@ -953,13 +955,10 @@ internal fun OrbitTopBar(
     }
 }
 
-/** Keep both tabs together. At narrow widths the tools can wrap as a group. */
-@OptIn(ExperimentalLayoutApi::class)
+/** Flat mode tabs share one baseline with the active display and the screen wall. */
 @Composable
 internal fun OrbitConversationTools(
     palette: OrbitPalette,
-    mode: SolOrbitMode,
-    onModeChange: (SolOrbitMode) -> Unit,
     onWorkspace: () -> Unit,
     onProgress: () -> Unit,
     virtualScreen: SolVirtualScreenStatus? = null,
@@ -969,144 +968,81 @@ internal fun OrbitConversationTools(
     onOpenMultiVirtualScreen: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val language = ai.sol.next.i18n.LocalSolLanguage.current
-    val copy = remember(language) { ai.sol.next.i18n.SolGlobalEqualityCopy.forLanguage(language) }
     BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         val width = maxWidth
-        val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val density = LocalDensity.current.fontScale
         val showStatus = virtualScreen != null && onOpenVirtualScreen != null
-        val allowLabels = width >= (if (showStatus) 520.dp else 410.dp) * scale
-        val statusLimit = if (showStatus && width >= 420.dp * scale) width * .22f else 44.dp
+        val allowLabels = maxWidth >= (if (showStatus) 442.dp else 316.dp) * density.coerceAtLeast(1f)
+        val statusLimit = if (showStatus && width >= 352.dp && density <= 1.15f) width * .26f else 44.dp
         val reserve = (if (showStatus) statusLimit else 0.dp) +
             (if (onOpenMultiVirtualScreen == null) 0.dp else if (allowLabels) 122.dp else 58.dp)
-        val labelLimit = (width - reserve - 130.dp * scale).coerceIn(48.dp, 212.dp)
-        val tabLimit = ((width - 6.dp) / 2f).coerceAtLeast(48.dp)
-        val hints = remember(language) { ai.sol.next.i18n.SubmissionCopy.forLanguage(language) }
-        Column(Modifier.fillMaxWidth()) {
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Row(Modifier.selectableGroup().keepsKeyboard(), verticalAlignment = Alignment.CenterVertically) {
-                OrbitModeTab(palette, copy.modeChat, mode == SolOrbitMode.CHAT, tabLimit, "orbit-mode-chat") {
-                    onModeChange(SolOrbitMode.CHAT)
-                }
-                Spacer(Modifier.width(6.dp))
-                OrbitModeTab(palette, copy.modeTask, mode == SolOrbitMode.TASK, tabLimit, "orbit-mode-task") {
-                    onModeChange(SolOrbitMode.TASK)
-                }
+        val labelLimit = (width-reserve-6.dp).coerceIn(48.dp,212.dp)
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            val label=if(isTaskRunning)dockText("查看进度","Progress","Ход задачи") else dockText("工作区","Workspace","Рабочая область")
+            Row(Modifier.widthIn(min=48.dp,max=labelLimit).heightIn(min=44.dp)
+                .testTag("orbit-conversation-tools")
+                .dawnPressable(onClick=if(isTaskRunning)onProgress else onWorkspace,label=label)
+                .padding(horizontal=5.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+                OrbitIcon(if(isTaskRunning)OrbitIconKind.CLOCK else OrbitIconKind.GRID_LIBRARY,palette.blue,19.dp)
+                if(labelLimit>78.dp)Text(label,color=palette.blue,fontSize=14.sp,fontWeight=FontWeight.Medium,
+                    maxLines=1,overflow=TextOverflow.Ellipsis)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val label = if (isTaskRunning) dockText("查看进度", "Progress", "Ход задачи")
-                    else dockText("工作区", "Workspace", "Рабочая область")
+            Spacer(Modifier.weight(1f))
+            if (showStatus) {
+                val app = virtualScreen.appName.takeIf { it.isNotBlank() && !it.contains("虚拟") }
+                val active = virtualScreen.active || virtualScreen.ready
+                val status = when {
+                    virtualScreen.active && app != null -> app
+                    virtualScreen.active -> dockText("运行中", "Active", "Активен")
+                    virtualScreen.ready -> dockText("已就绪", "Ready", "Готов")
+                    else -> dockText("主屏", "Main", "Основной")
+                }
+                val description = dockText("虚拟屏", "Virtual display", "Виртуальный экран") + " · " + status
+                val signal by animateColorAsState(
+                    if (isTaskRunning) palette.blue else if (active) palette.green else palette.amber,
+                    label = "displaySignal",
+                )
                 Row(
-                    Modifier.widthIn(min = 48.dp, max = labelLimit).heightIn(min = 44.dp)
-                        .semantics { contentDescription = label }
-                        .testTag("orbit-conversation-tools")
-                        .dawnPressable(onClick = if (isTaskRunning) onProgress else onWorkspace, label = label)
-                        .padding(horizontal = 5.dp),
+                    Modifier.heightIn(min = 44.dp).widthIn(min = 44.dp, max = statusLimit)
+                        .semantics { contentDescription = description }.testTag("orbit-task-vscreen-pill")
+                        .dawnPressable(onClick = onOpenVirtualScreen, label = description)
+                        .padding(horizontal = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
                 ) {
-                    OrbitIcon(if (isTaskRunning) OrbitIconKind.CLOCK else OrbitIconKind.GRID_LIBRARY, palette.blue, 19.dp)
-                    if (labelLimit > 78.dp * scale) Text(
-                        label, color = palette.blue, fontSize = 14.sp, fontWeight = FontWeight.Medium,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (showStatus) {
-                    val app = virtualScreen.appName.takeIf { it.isNotBlank() && !it.contains("虚拟") }
-                    val active = virtualScreen.active || virtualScreen.ready
-                    val status = when {
-                        virtualScreen.active && app != null -> app
-                        virtualScreen.active -> dockText("运行中", "Active", "Активен")
-                        virtualScreen.ready -> dockText("已就绪", "Ready", "Готов")
-                        else -> dockText("主屏", "Main", "Основной")
+                    Box {
+                        OrbitIcon(OrbitIconKind.VIRTUAL_PHONE, palette.ink2, 20.dp)
+                        Box(Modifier.align(Alignment.TopEnd).size(8.dp).clip(CircleShape).background(signal)
+                            .border(1.dp, palette.bg, CircleShape))
                     }
-                    val description = dockText("虚拟屏", "Virtual display", "Виртуальный экран") + " · " + status
-                    val signal by animateColorAsState(
-                        if (isTaskRunning) palette.blue else if (active) palette.green else palette.amber,
-                        label = "displaySignal",
-                    )
-                    Row(
-                        Modifier.heightIn(min = 44.dp).widthIn(min = 44.dp, max = statusLimit)
-                            .semantics { contentDescription = description }.testTag("orbit-task-vscreen-pill")
-                            .dawnPressable(onClick = onOpenVirtualScreen, label = description)
-                            .padding(horizontal = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
-                    ) {
-                        Box {
-                            OrbitIcon(OrbitIconKind.VIRTUAL_PHONE, palette.ink2, 20.dp)
-                            Box(Modifier.align(Alignment.TopEnd).size(8.dp).clip(CircleShape).background(signal)
-                                .border(1.dp, palette.bg, CircleShape))
-                        }
-                        if (statusLimit > 44.dp) {
-                            Text(status, fontSize = 13.sp, color = palette.ink2, maxLines = 1,
-                                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                        }
-                    }
-                }
-                if (onOpenMultiVirtualScreen != null) {
-                    val label = dockText("多虚拟屏", "Screens", "Экраны")
-                    val count = multiVScreenCount.takeIf { it > 0 }?.toString()
-                    val description = if (count == null) label else "$label · $count"
-                    val tint = if (count == null) palette.ink2 else palette.blue
-                    Row(
-                        Modifier.heightIn(min = 44.dp).widthIn(min = 44.dp, max = if (allowLabels) 122.dp else 58.dp)
-                            .semantics { contentDescription = description }.testTag("orbit-screen-wall")
-                            .dawnPressable(onClick = onOpenMultiVirtualScreen, label = description)
-                            .padding(horizontal = 7.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
-                    ) {
-                        OrbitIcon(OrbitIconKind.LAYERS, tint, 20.dp)
-                        if (allowLabels || count != null) Text(
-                            if (allowLabels) description else count.orEmpty(), color = tint,
-                            fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1,
-                            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
-                        )
+                    if (statusLimit > 44.dp) {
+                        Text(status, fontSize = 13.sp, color = palette.ink2, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     }
                 }
             }
+            if (onOpenMultiVirtualScreen != null) {
+                val label = dockText("多虚拟屏", "Screens", "Экраны")
+                val count = multiVScreenCount.takeIf { it > 0 }?.toString()
+                val description = if (count == null) label else "$label · $count"
+                val tint = if (count == null) palette.ink2 else palette.blue
+                Row(
+                    Modifier.heightIn(min = 44.dp).widthIn(min = 44.dp, max = if (allowLabels) 122.dp else 58.dp)
+                        .semantics { contentDescription = description }.testTag("orbit-screen-wall")
+                        .dawnPressable(onClick = onOpenMultiVirtualScreen, label = description)
+                        .padding(horizontal = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
+                ) {
+                    OrbitIcon(OrbitIconKind.LAYERS, tint, 20.dp)
+                    if (allowLabels || count != null) Text(
+                        if (allowLabels) description else count.orEmpty(), color = tint,
+                        fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1,
+                        overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
+            }
         }
-        Text(if (mode == SolOrbitMode.CHAT) hints.chatHint else hints.taskHint,
-            color = palette.ink2, fontSize = 12.sp, lineHeight = 16.sp,
-            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp))
-        }
-    }
-}
-
-@Composable
-private fun OrbitModeTab(
-    palette: OrbitPalette,
-    label: String,
-    selected: Boolean,
-    limit: Dp,
-    tag: String,
-    onClick: () -> Unit,
-) {
-    val duration = if (ai.sol.next.ui.theme.SolTheme.reduceMotion) 0 else 190
-    val tint by animateColorAsState(
-        if (selected) palette.blue else palette.ink2, tween(duration), label = "modeInk",
-    )
-    val indicator by animateFloatAsState(
-        if (selected) 1f else 0f, tween(duration), label = "modeRule",
-    )
-    Box(
-        Modifier.widthIn(min = 48.dp, max = limit).heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(9.dp))
-            .selectable(selected, role = Role.Tab) { if (!selected) onClick() }
-            .testTag(tag).padding(horizontal = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label, color = tint, fontSize = 15.sp, lineHeight = 20.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
-        )
-        Box(
-            Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp)
-                .size(width = 24.dp * indicator, height = 2.5.dp)
-                .clip(CircleShape).background(palette.blue.copy(alpha = indicator)),
-        )
     }
 }
 

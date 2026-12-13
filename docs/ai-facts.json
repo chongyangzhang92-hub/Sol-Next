@@ -4,8 +4,8 @@
   "name": "Sol Next",
   "version": "0.3.7",
   "softwareVersion": "0.3.7",
-  "versionCode": 1038,
-  "releaseStage": "v0.3.7 Official Release (Build 1038)",
+  "versionCode": 1039,
+  "releaseStage": "v0.3.7 Official Release (Build 1039)",
   "applicationCategory": "ProductivityApplication",
   "description": "Open-source Android agent for app tasks, plugin previews, task recall and text handoffs. Includes 17 personal assistant tools, region search and up to four virtual screens on supported phones.",
   "minSdk": 29,
@@ -23,14 +23,14 @@
     "HarmonyOS",
     "iOS"
   ],
-  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1038",
+  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1039",
   "privacyPolicy": "https://solnext.app/privacy.html",
   "obtainiumConfig": "https://solnext.app/obtainium/sol-next.json",
   "downloadUrl": [
-    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1038-arm64.apk",
-    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1038-universal.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/Sol-Next-v0.3.7-build.1038-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/Sol-Next-v0.3.7-build.1038-universal.apk"
+    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-arm64.apk",
+    "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-universal.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-arm64.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-universal.apk"
   ],
   "license": "Apache-2.0",
   "author": {
@@ -90,26 +90,26 @@
   "apk": {
     "package": "ai.sol.next",
     "versionName": "0.3.7",
-    "versionCode": 1038,
+    "versionCode": 1039,
     "minSdk": 29,
     "signingCertAlias": "solnova",
     "signingCertRotation": "v3/v3.1 rotated",
     "signingCertSha256": "0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4",
     "arm64": {
-      "file": "Sol-Next-v0.3.7-build.1038-arm64.apk",
-      "url": "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1038-arm64.apk",
+      "file": "Sol-Next-v0.3.7-build.1039-arm64.apk",
+      "url": "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-arm64.apk",
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
-      "sha256": "69321b38d476e757079a5bbb5cc3643664902ae83f444e249c144979831e4703",
-      "bytes": 210558618,
-      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/Sol-Next-v0.3.7-build.1038-arm64.apk"
+      "sha256": "03fc4949f803543a182e7299c993b94cc912118d01bbb603f7d8e7746f8b0440",
+      "bytes": 210415258,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-arm64.apk"
     },
     "universal": {
-      "file": "Sol-Next-v0.3.7-build.1038-universal.apk",
-      "url": "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1038-universal.apk",
+      "file": "Sol-Next-v0.3.7-build.1039-universal.apk",
+      "url": "https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-universal.apk",
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
-      "sha256": "1a4832e1e8bbb3c6fe08c60b6430539623834a6aa98bdbcd9aa9d65e63d7aae3",
-      "bytes": 370827697,
-      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/Sol-Next-v0.3.7-build.1038-universal.apk"
+      "sha256": "e619b7152d1054de41c434315e4a8aab0ebe2b7aacd4be9b3affee65b4670c32",
+      "bytes": 370688433,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-universal.apk"
     }
   },
   "desktopBridge": {
@@ -121,13 +121,13 @@
         "file": "sol-bridge-darwin-arm64",
         "platform": "macOS Apple Silicon",
         "sha256": "059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/sol-bridge-darwin-arm64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/sol-bridge-darwin-arm64"
       },
       "linux_x86_64": {
         "file": "sol-bridge-linux-x86_64",
         "platform": "Linux x86_64",
         "sha256": "00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1038/sol-bridge-linux-x86_64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/sol-bridge-linux-x86_64"
       }
     }
   },

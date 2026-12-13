@@ -1,46 +1,18 @@
 # Changelog
 
-## 0.3.7 (Build 1038) — 2026-12-13
+## v0.3.7 (Build 1039) — 2026-12-13
 
-[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1038) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1039) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
 
 ### 中文
-
-- **对话和任务分开。** 在对话模式里，遇到需要操作手机的请求，可以只执行这一次、只看回答或取消并保留草稿。一次选择不会改变默认模式。选择对话不会打断正在执行的任务。
-- **语音按本次请求确认。** 可以选「本次执行任务」「本次只对话」或取消。下一条语音仍用原来的模式。
-- **行程保留每段往返和每晚住宿。** 改进对口语、标点和重复到访的识别。出发日、住宿晚数或指定 App 有歧义时先提示补充。只用 App 规划时，逐项核对票面日期、完整站名、换乘时间、酒店、路线城市和用餐时段。
-- **多屏中途可切回单屏。** 当前步骤核对后，剩余查询可转到一块虚拟屏。某个 App 无法继续时，其他独立查询仍可执行。上次操作结果不明确时保留待核验状态。
-- **在原会话发送“继续未完成的行程”。** 条件和前置结果未变时，可沿用近 5 分钟内仍有效的核验结果。换乘时间不足时重查后程班次和相关接驳。行程查询不会下单或付款。
-- **补充俄语触控校准提示。** 个人 20 点校准、系统触点检查和虚拟屏手势检查增加俄语说明与按钮。
+- 基于 Build 1036 稳定正式版代码重新签发为构建号 **1039**，保持版本名 `0.3.7`，便于所有已有官方正式版直接通过 OTA 原地覆盖升级，无需卸载。
+- 保留 Build 1036 全部能力：自然语言任务路由、竖向刷视频与搜索核验、微信小游戏续跑、短倒计时决策窗口、复杂多指触控轨迹、`/recall` 跨会话记忆、`/hub` 插件工作台、`/handoff` 跨应用协作、独立输入自适应校准与用量回执显示。
+- 配套同步 Obtainium 多来源配置与向后兼容的 OTA 清单格式。
 
 ### English
-
-- **Choose Chat or Task per request.** When Chat detects a phone action, run it once in Task mode, get a reply or cancel and keep the draft. The choice leaves your default mode unchanged. Chatting keeps an active task running.
-- **Confirm a spoken action once.** Choose to run the current voice request, get a chat reply or cancel. The next request keeps your selected mode.
-- **Keep return legs and overnight stays.** Improved handling of spoken phrasing, punctuation and repeat visits. Ambiguous dates, nights or app choices prompt a clarification. App-only plans check travel dates, full station names, connection times, hotels, local routes and meal times.
-- **Switch to one screen during a trip check.** Remaining work can move to a single virtual screen after the current steps finish. Independent checks can continue when an app is unavailable. Uncertain actions remain pending review.
-- **Send “resume itinerary” in the original chat.** Valid results from the last five minutes can be reused when requirements and earlier results still match. If a connection is too tight, Sol checks another onward service and the affected routes. Trip planning does not book or pay.
-- **Russian touch calibration labels.** Added instructions and controls for 20-point personal calibration, system input and virtual-screen gestures.
-
-## 0.3.7 (Build 1037) — 2026-12-13
-
-[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1037)
-
-- 虚拟屏保留鼠标指针。点按、拖动与多指路径按最终派发坐标显示，减少触控校正后箭头与目标之间的偏差。
-- 只给可见的预览准备特效。长拖动与多指操作复用已有轨迹，快速连续操作时优先显示最新动作，不等待上一个动画结束。
-- 根据可见屏幕数、手指数、刷新率、帧间隔和系统温度调整拖尾与波纹。负载较高时可只显示指针，保留实际触控时序。
-- 新增 Token 命中率和请求命中率。前者按已回报的输入 Token 加权，后者反映有缓存复用的请求占比。部分回报显示覆盖数。
-- 分开展示未缓存输入加输出、本轮总量、缓存复用和压缩少发。未知分词器的参考值标明估算，缓存命中仍可能计费。
-- 改善 CLI 用量回执，编辑重发单独统计。相同读屏调用连续返回完全相同的长文本时，只发送一次全文，保留后续工具回执。
-- 可从正式版 0.3.7 Build 1036 和更早版本覆盖升级。版本名仍为 0.3.7。请先保存草稿并结束当前任务，无需卸载。
-
-- Virtual screen pointers follow dispatched touch coordinates, including calibrated taps and multi-finger paths.
-- Visible previews reuse touch paths and skip outdated effects during rapid input.
-- Trails and ripples adapt to display load, frame timing and thermal status. Touch timing stays intact.
-- See token cache hit rate and the share of requests with cache hits, including coverage when only some requests report usage.
-- Uncached input plus output, full usage and context savings are separate. Estimates are labeled. Cached tokens may still incur charges.
-- Corrected CLI usage receipts and reset counts on edited replies. Identical consecutive long screen reads retain a single full copy and separate tool receipts.
-- Install over the previous official version, including build 1036. Save drafts and finish active tasks first.
+- Republishes the verified Build 1036 release baseline as build **1039** under version `0.3.7` so all earlier official installations can update in place via OTA without uninstalling.
+- Retains the full Build 1036 feature set: natural phone task routing, verified video browsing and search, mini-game continuation, short countdown windows, complex multi-touch timelines, `/recall` task memory, `/hub` plugin imports, `/handoff` app collaboration, independent input calibration, and usage receipts.
+- Includes updated Obtainium profiles and backward-compatible OTA manifest fields.
 
 ## v0.3.7 (Build 1036) — 2026-12-13
 

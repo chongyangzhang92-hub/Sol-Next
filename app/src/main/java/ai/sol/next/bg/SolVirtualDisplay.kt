@@ -7,6 +7,7 @@ package ai.sol.next.bg
 
 import ai.sol.next.os.VirtualInputProfile
 import ai.sol.next.canvas.SolPointerEvents
+import ai.sol.next.core.graph.MultiTouchPoint
 import ai.sol.next.core.graph.MultiTouchTrack
 import ai.sol.next.core.graph.ScreenSnapshot
 import ai.sol.next.kernel.SolNativeKernel
@@ -360,6 +361,7 @@ class SolVirtualDisplay(
     private val lastObservedGpuFrameCount = AtomicLong(0L)
     private val pendingQueuedFrames = AtomicInteger(0)
     private val multiTouchSeq = AtomicLong(0L)
+    private val pointerVisualSequence = AtomicLong(0L)
 
     @Volatile
     private var hostingActiveGame: Boolean = false
@@ -2361,69 +2363,112 @@ class SolVirtualDisplay(
         }
     }
 
-    private fun clearPointerVisual() = SolPointerEvents.clear(displayId)
-
-    /**
-     * Binder calls can block through UP. Offer only a lazy reference to the final input
-     * geometry at dispatch, so a visible preview can follow a long gesture as it happens.
-     * With no viewer, there is no timestamp, preview lambda or trajectory to allocate.
-     */
-    private inline fun dispatchPointer(
-        width: Int, height: Int,
-        crossinline preview: () -> List<SolTouchTimeline.Path>,
-        inject: () -> Boolean,
-    ): Boolean {
-        val feed = SolPointerEvents.forDisplay(displayId)
-        val request = if (feed == null || destroyed || removedBySystem.get() || isSecureProtected) null
-        else runCatching {
-            SolPointerEvents.Request(SystemClock.uptimeMillis(), width, height) { preview() }
-                .also(feed::submit)
-        }.getOrNull()
-        val accepted = runCatching(inject).onFailure(::handleShellError).getOrDefault(false)
-        if (!accepted && request != null) runCatching { feed?.reject(request) }
-        return accepted
+    private fun clearPointerVisual() {
+        pointerVisualSequence.incrementAndGet()
+        runCatching { SolPointerEvents.clear(displayId) }
     }
 
-    private fun dispatchTap(px: Int, py: Int, width: Int, height: Int): Boolean {
-        val vp = liveInputViewport()
-        if (width != vp.inputWidth || height != vp.inputHeight) return false
-        val corrected = inputMap(vp, VirtualInputProfile.Kind.TAP)?.pixels(px, py)
-        val x = corrected?.first ?: px
-        val y = corrected?.second ?: py
-        // Taps finish in a few frames. Let DOWN/UP complete before waking the
-        // preview so its first draw cannot contend with the actual tap for vsync.
-        val feed = SolPointerEvents.forDisplay(displayId)
-        val ticket = feed?.reserveTap() ?: 0L
-        val start = if (feed != null) SystemClock.uptimeMillis() else 0L
-        val accepted = runCatching { shell.injectTap(displayId, x, y) }
-            .onFailure(::handleShellError).getOrDefault(false)
-        if (accepted && feed != null && !destroyed && !removedBySystem.get() && !isSecureProtected) {
-            runCatching { feed.publishTap(ticket, SolPointerEvents.Request(start, width, height) {
-                SolPointerEvents.tap(x, y)
-            }) }
+    /** Publish a visual hint at the actual dispatch boundary. Rendering never controls the input result. */
+    private inline fun dispatchPointer(visual: () -> Unit, inject: () -> Boolean): Boolean {
+        val sequence = pointerVisualSequence.incrementAndGet()
+        runCatching {
+            if (SolPointerEvents.visible && !destroyed && !removedBySystem.get() && !isSecureProtected) visual()
         }
-        return accepted
-    }
-
-    /** Callers allocate one private set of stroke arrays and never mutate it after dispatch. */
-    private fun dispatchStroke(
-        xs: IntArray, ys: IntArray, times: LongArray, width: Int, height: Int,
-    ): Boolean {
-        val vp = liveInputViewport()
-        if (width != vp.inputWidth || height != vp.inputHeight) return false
-        val map = inputMap(vp, VirtualInputProfile.Kind.PATH)
-        if (map != null) {
-            for (i in xs.indices) {
-                val p = map.pixels(xs[i], ys[i])
-                xs[i] = p.first
-                ys[i] = p.second
+        var accepted = false
+        try {
+            accepted = runCatching(inject).onFailure(::handleShellError).getOrDefault(false)
+            return accepted
+        } finally {
+            // A late failure from an earlier dispatch must not erase a newer gesture.
+            if (!accepted && pointerVisualSequence.compareAndSet(sequence, sequence + 1L)) {
+                runCatching { SolPointerEvents.clear(displayId) }
             }
         }
-        return dispatchPointer(width, height, {
-            SolTouchTimeline.stroke(xs, ys, times)?.paths.orEmpty()
+    }
+
+    /** Inverse of normToPx, using the logical input region, not the preview or host window. */
+    private fun pointerNorm(pixel: Float, extent: Int): Int =
+        (pixel.toDouble() * 999.0 / (extent - 1).coerceAtLeast(1)).roundToInt().coerceIn(0, 999)
+
+    private fun dispatchTap(px: Int, py: Int, width: Int, height: Int): Boolean =
+        dispatchPointer({
+            // Match SolBgShellService's 14 ms MOVE + 14 ms UP. The visual tail is independent.
+            SolPointerEvents.tap(displayId, pointerNorm(px.toFloat(), width), pointerNorm(py.toFloat(), height), 28L)
         }) {
-            shell.injectStroke(displayId, xs, ys, times)
+            val vp=liveInputViewport()
+            if(width!=vp.inputWidth || height!=vp.inputHeight)false else {
+                val corrected=inputMap(vp,VirtualInputProfile.Kind.TAP)?.pixels(px,py)
+                shell.injectTap(displayId,corrected?.first ?: px,corrected?.second ?: py)
+            }
         }
+
+    /** Preserve the exact submitted curve, including the anchor and settle phases of a drag. */
+    private fun dispatchStroke(
+        xs: IntArray, ys: IntArray, times: LongArray, width: Int, height: Int, hold: Boolean = false,
+    ): Boolean = dispatchPointer({
+        if (xs.isNotEmpty() && xs.size == ys.size && xs.size == times.size) {
+            val x = pointerNorm(xs.first().toFloat(), width)
+            val y = pointerNorm(ys.first().toFloat(), height)
+            when {
+                hold || xs.size == 1 -> SolPointerEvents.tap(displayId, x, y, times.last())
+                xs.size == 2 -> SolPointerEvents.swipe(displayId, x, y,
+                    pointerNorm(xs.last().toFloat(), width), pointerNorm(ys.last().toFloat(), height), times.last())
+                else -> {
+                    val points = ArrayList<MultiTouchPoint>(times.size)
+                    for (i in times.indices) {
+                        val point = MultiTouchPoint(pointerNorm(xs[i].toFloat(), width),
+                            pointerNorm(ys[i].toFloat(), height), times[i])
+                        when {
+                            points.isEmpty() || point.atMs > points.last().atMs -> points += point
+                            point.atMs == points.last().atMs && point.atMs > 0L -> points[points.lastIndex] = point
+                        }
+                    }
+                    val last = points.last()
+                    SolPointerEvents.show(displayId, listOf(MultiTouchTrack(x, y, last.x, last.y,
+                        points.first().atMs, last.atMs, points)))
+                }
+            }
+        }
+    }) {
+        val vp=liveInputViewport()
+        val map=inputMap(vp,VirtualInputProfile.Kind.PATH)
+        when {
+            width!=vp.inputWidth || height!=vp.inputHeight -> false
+            map==null -> shell.injectStroke(displayId,xs,ys,times)
+            else -> {
+                val coords=xs.indices.map {map.pixels(xs[it],ys[it])}
+                shell.injectStroke(displayId,IntArray(xs.size){coords[it].first},IntArray(ys.size){coords[it].second},times)
+            }
+        }
+    }
+
+    /** Mirrors the existing shell pinch's diagonal axis, span limits and minimum-jerk timestamps. */
+    private fun showPinch(
+        cx: Int, cy: Int, startHalf: Int, endHalf: Int, duration: Long, width: Int, height: Int,
+    ) {
+        val steps = (duration / 16L).toInt().coerceIn(8, 36)
+        val from = startHalf.coerceIn(24, 900).toFloat()
+        val to = endHalf.coerceIn(24, 900).toFloat()
+        val paths = List(2) { index ->
+            val sign = if (index == 0) -1f else 1f
+            fun at(span: Float, ms: Long) = MultiTouchPoint(
+                pointerNorm((cx + sign * .72f * span).coerceAtLeast(2f), width),
+                pointerNorm((cy + sign * .69f * span).coerceAtLeast(2f), height), ms)
+            val points = buildList {
+                if (index == 0) add(at(from, 0L))
+                add(at(from, 12L))
+                for (i in 1..steps) {
+                    val u = i.toFloat() / steps
+                    val smooth = u * u * u * (10f + u * (-15f + 6f * u))
+                    add(at(from + (to - from) * smooth, 12L + (duration * u).toLong()))
+                }
+                add(at(to, duration + if (index == 0) 46L else 36L))
+            }
+            val first = points.first()
+            val last = points.last()
+            MultiTouchTrack(first.x, first.y, last.x, last.y, first.atMs, last.atMs, points)
+        }
+        SolPointerEvents.show(displayId, paths)
     }
 
     /** Multi-touch 2-finger pinch/zoom centered at normalized `(cxNorm, cyNorm)` with `scale` (>1 zoom-in, <1 zoom-out). */
@@ -2445,9 +2490,7 @@ class SolVirtualDisplay(
             s0 to s1
         }
         val duration = durationMs.coerceIn(140L, 2_500L)
-        return dispatchPointer(vp.inputWidth, vp.inputHeight, {
-            SolPointerEvents.pinch(cx, cy, startHalf, endHalf, duration)
-        }) {
+        return dispatchPointer({ showPinch(cx, cy, startHalf, endHalf, duration, vp.inputWidth, vp.inputHeight) }) {
             shell.injectPinch(displayId, cx, cy, startHalf, endHalf, duration)
         }
     }
@@ -2510,10 +2553,7 @@ class SolVirtualDisplay(
         }
         if (destroyed || removedBySystem.get() || isSecureProtected || liveInputViewport() != vp) return false
         notifyActivityInteraction()
-        return dispatchPointer(vp.inputWidth, vp.inputHeight, {
-            // An older helper consumes integer endpoints instead of the timed float plan.
-            if (packet === encoded) paths else SolTouchTimeline.decode(packet)?.paths.orEmpty()
-        }) {
+        return dispatchPointer({ SolPointerEvents.show(displayId, tracks) }) {
             shell.injectMultiTouch(displayId, packet, paths.maxOf { it.end }) &&
                 !destroyed && !removedBySystem.get() && liveInputViewport() == vp
         }
@@ -2872,8 +2912,11 @@ class SolVirtualDisplay(
             })
             val plan=SolTouchTimeline.Plan(vp.rotation,listOf(path))
             val packet=SolTouchTimeline.encode(plan) ?: return false
+            val markers=path.points.map {pt-> MultiTouchPoint(pointerNorm(pt.x,vp.inputWidth),pointerNorm(pt.y,vp.inputHeight),pt.time) }
+            val track=MultiTouchTrack(markers.first().x,markers.first().y,markers.last().x,markers.last().y,
+                0L,anchors.times.last(),markers)
             if(vp!=liveInputViewport())return false
-            return dispatchPointer(vp.inputWidth, vp.inputHeight, { plan.paths }) {
+            return dispatchPointer({ SolPointerEvents.show(displayId,listOf(track)) }) {
                 shell.injectMultiTouch(displayId,packet,anchors.times.last()) && !destroyed && vp==liveInputViewport()
             }
         }
