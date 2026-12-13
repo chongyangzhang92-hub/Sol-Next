@@ -1440,6 +1440,33 @@ mod tests {
     }
 
     #[test]
+    fn direct_profiles_follow_the_versioned_official_downloads() {
+        let page = include_str!("../docs/index.html");
+        let configs = [
+            ("arm64", include_str!("../docs/obtainium/sol-next-direct-arm64.json")),
+            ("universal", include_str!("../docs/obtainium/sol-next-direct-universal.json")),
+        ];
+        assert_eq!(page.matches("href=\"obtainium://app/").count(), 4);
+        for (abi, data) in configs {
+            let conf = parse_json(data).unwrap();
+            let Some(JsonValue::Array(apps)) = conf.get("apps") else { panic!("missing profile") };
+            assert_eq!(apps.len(), 1);
+            let app = &apps[0];
+            assert_eq!(app.get("id").and_then(JsonValue::as_str), Some(PACKAGE_ID));
+            assert_eq!(app.get("url").and_then(JsonValue::as_str), Some("https://solnext.app/"));
+            assert_eq!(app.get("overrideSource").and_then(JsonValue::as_str), Some("HTML"));
+            let opt = parse_json(app.get("additionalSettings").and_then(JsonValue::as_str).unwrap()).unwrap();
+            assert_eq!(opt.get("useVersionCodeAsOSVersion"), Some(&JsonValue::Bool(true)));
+            let pattern = opt.get("customLinkFilterRegex").and_then(JsonValue::as_str).unwrap();
+            assert!(pattern.starts_with(r"^https://dl\.solnext\.app/"));
+            assert!(pattern.ends_with(&format!("-{abi}\\.apk$")));
+            assert!(page.contains(&format!("obtainium/sol-next-direct-{abi}.json")));
+            let artifact = ARTIFACTS.iter().find(|x| x.abi == abi).unwrap();
+            assert!(page.contains(&format!("href=\"{}\"", artifact.china_url)));
+        }
+    }
+
+    #[test]
     fn sha256_matches_nist_test_vectors() {
         assert_eq!(
             sha256_bytes(b""),

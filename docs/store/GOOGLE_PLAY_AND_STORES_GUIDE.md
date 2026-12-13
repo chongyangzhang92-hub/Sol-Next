@@ -145,7 +145,9 @@ CoolApk is a premier channel for Android power users in Mainland China.
 
 ### 6.1 Obtainium
 
-Choose one [device profile](https://solnext.app/#obtainium). Most phones use [ARM64](https://solnext.app/obtainium/sol-next.json). The [universal profile](https://solnext.app/obtainium/sol-next-universal.json) also supports x86_64. The two profiles track the same Android application ID. Reimport and confirm the matching profile if an existing configuration still compares only release names.
+The official website provides [ARM64](https://solnext.app/obtainium/sol-next-direct-arm64.json) and [universal](https://solnext.app/obtainium/sol-next-direct-universal.json) Obtainium profiles that follow versioned download links on solnext.app. These profiles do not depend on the GitHub API. Preserve the first-party versioned links and build number in each filename when updating the website.
+
+For GitHub tracking, use the following profiles. Choose one [device profile](https://solnext.app/#obtainium). Most phones use [ARM64](https://solnext.app/obtainium/sol-next.json). The [universal profile](https://solnext.app/obtainium/sol-next-universal.json) also supports x86_64. The two profiles track the same Android application ID. Reimport and confirm the matching profile if an existing configuration still compares only release names.
 
 Official Android tags use `vX.Y.Z-build.N`. Retain the monotonic Android build suffix on future releases. Verify that both profiles extract N from the latest tag, accept an installed numeric version code, and select exactly one APK. In the OTA manifest keep `version_code` equal to `versionCode`, and keep each asset’s bare `sha256` consistent with its `digest`. Installers must still validate package identity and Android signing continuity.
 

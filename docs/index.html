@@ -340,6 +340,10 @@ html[data-theme="dark"] .vp-foot.done{color:#6fd3a3}
 .dl-card small{display:block;font-weight:500;font-size:.71rem;opacity:.72;letter-spacing:.01em;margin-top:2px;line-height:1.35}
 .dl-card .sub-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .dl-sub{font-size:.72rem;font-weight:620;color:var(--accent);text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.ota-picks{display:grid;grid-template-columns:max-content max-content max-content;gap:8px 10px;align-items:center;font-size:.72rem;line-height:1.5}
+.ota-picks>span{font-weight:620;color:var(--ink)}
+.ota-picks a{justify-self:start}
+.ota-configs summary{font-size:.75rem;color:var(--accent);font-weight:620;cursor:pointer;padding:5px 0}
 .dl-sub:hover{border-bottom-style:solid}
 .bridge-box{margin-top:14px;padding:15px 17px;border-radius:17px;border:1px solid var(--line);background:var(--card)}
 .bridge-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -962,15 +966,28 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
             </div>
             <div class="dl-card">
               <div class="top-row">
-                <div class="l" id="obtainium" style="scroll-margin-top:6rem"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><span data-i18n="dlObtTitle">Obtainium</span><small data-i18n="dlObtSub">Choose one GitHub update channel for this device</small></span></div>
+                <div class="l" id="obtainium" style="scroll-margin-top:6rem"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><span data-i18n="dlObtTitle">Obtainium</span><small data-i18n="dlObtSub">Choose one source and one APK. Use solnext.app if GitHub is slow.</small></span></div>
                 <span class="r">OTA</span>
               </div>
-              <div class="sub-links">
-                <a class="dl-sub" href="obtainium://app/%7B%22id%22%3A%22ai.sol.next%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchongyangzhang92-hub%2FSol-Next%22%2C%22author%22%3A%22chongyangzhang92-hub%22%2C%22name%22%3A%22Sol%20Next%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5E(%3F%3Av%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B-build%5C%5C%5C%5C.)%3F(%5B1-9%5D%5B0-9%5D*)%24%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%221%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ESol-Next-v%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B(%3F%3A-build%5C%5C%5C%5C.%5B0-9%5D%2B)%3F-arm64%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Sol%20Next%5C%22%2C%5C%22shizukuPretendOrGenerate%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Android%20assistant%20with%20multi-app%20tasks%2C%20interruption%20recovery%2C%20daily%20briefings%20and%20up%20to%20four%20virtual%20screens.%5C%22%2C%5C%22supportFixedAPKURL%5C%22%3Afalse%2C%5C%22categories%5C%22%3A%5B%5C%22Productivity%5C%22%2C%5C%22AI%5C%22%5D%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22categories%22%3A%5B%22Productivity%22%2C%22AI%22%5D%7D">Obtainium · ARM64</a>
-                <a class="dl-sub" href="obtainium://app/%7B%22id%22%3A%22ai.sol.next%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchongyangzhang92-hub%2FSol-Next%22%2C%22author%22%3A%22chongyangzhang92-hub%22%2C%22name%22%3A%22Sol%20Next%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5E(%3F%3Av%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B-build%5C%5C%5C%5C.)%3F(%5B1-9%5D%5B0-9%5D*)%24%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%221%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ESol-Next-v%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B(%3F%3A-build%5C%5C%5C%5C.%5B0-9%5D%2B)%3F-universal%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Sol%20Next%5C%22%2C%5C%22shizukuPretendOrGenerate%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Android%20assistant%20with%20multi-app%20tasks%2C%20interruption%20recovery%2C%20daily%20briefings%20and%20up%20to%20four%20virtual%20screens.%5C%22%2C%5C%22supportFixedAPKURL%5C%22%3Afalse%2C%5C%22categories%5C%22%3A%5B%5C%22Productivity%5C%22%2C%5C%22AI%5C%22%5D%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22categories%22%3A%5B%22Productivity%22%2C%22AI%22%5D%7D">Obtainium · Universal</a>
-                <a class="dl-sub" download href="obtainium/sol-next.json">ARM64 JSON</a>
-                <a class="dl-sub" download href="obtainium/sol-next-universal.json">Universal JSON</a>
+              <div class="ota-picks">
+                <span>solnext.app</span>
+                <a class="dl-sub" href="obtainium://app/%7B%22id%22%3A%22ai.sol.next%22%2C%22url%22%3A%22https%3A%2F%2Fsolnext.app%2F%22%2C%22author%22%3A%22chongyangzhang92-hub%22%2C%22name%22%3A%22Sol%20Next%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22customLinkFilterRegex%5C%22%3A%5C%22%5Ehttps%3A%2F%2Fdl%5C%5C%5C%5C.solnext%5C%5C%5C%5C.app%2Fv(%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B)%2FSol-Next-v%5C%5C%5C%5C1-build%5C%5C%5C%5C.%5B1-9%5D%5B0-9%5D*-arm64%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22filterByLinkText%5C%22%3Afalse%2C%5C%22matchLinksOutsideATags%5C%22%3Afalse%2C%5C%22skipSort%5C%22%3Afalse%2C%5C%22reverseSort%5C%22%3Afalse%2C%5C%22sortByLastLinkSegment%5C%22%3Atrue%2C%5C%22versionExtractWholePage%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22(%3F%3A%5E%7C-build%5C%5C%5C%5C.)(%5B1-9%5D%5B0-9%5D*)(%3F%3A-arm64%5C%5C%5C%5C.apk)%3F%24%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%221%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22(%3F%3A%5E%7C%5B-%2F%5D)Sol-Next-v%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B-build%5C%5C%5C%5C.%5B1-9%5D%5B0-9%5D*-arm64%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22Sol%20Next%5C%22%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22HTML%22%7D">ARM64</a>
+                <a class="dl-sub" href="obtainium://app/%7B%22id%22%3A%22ai.sol.next%22%2C%22url%22%3A%22https%3A%2F%2Fsolnext.app%2F%22%2C%22author%22%3A%22chongyangzhang92-hub%22%2C%22name%22%3A%22Sol%20Next%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22customLinkFilterRegex%5C%22%3A%5C%22%5Ehttps%3A%2F%2Fdl%5C%5C%5C%5C.solnext%5C%5C%5C%5C.app%2Fv(%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B)%2FSol-Next-v%5C%5C%5C%5C1-build%5C%5C%5C%5C.%5B1-9%5D%5B0-9%5D*-universal%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22filterByLinkText%5C%22%3Afalse%2C%5C%22matchLinksOutsideATags%5C%22%3Afalse%2C%5C%22skipSort%5C%22%3Afalse%2C%5C%22reverseSort%5C%22%3Afalse%2C%5C%22sortByLastLinkSegment%5C%22%3Atrue%2C%5C%22versionExtractWholePage%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22(%3F%3A%5E%7C-build%5C%5C%5C%5C.)(%5B1-9%5D%5B0-9%5D*)(%3F%3A-universal%5C%5C%5C%5C.apk)%3F%24%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%221%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22(%3F%3A%5E%7C%5B-%2F%5D)Sol-Next-v%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B-build%5C%5C%5C%5C.%5B1-9%5D%5B0-9%5D*-universal%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22Sol%20Next%5C%22%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22HTML%22%7D">Universal</a>
+                <span>GitHub</span>
+                <a class="dl-sub" href="obtainium://app/%7B%22id%22%3A%22ai.sol.next%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchongyangzhang92-hub%2FSol-Next%22%2C%22author%22%3A%22chongyangzhang92-hub%22%2C%22name%22%3A%22Sol%20Next%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5E(%3F%3Av%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B-build%5C%5C%5C%5C.)%3F(%5B1-9%5D%5B0-9%5D*)%24%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%221%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ESol-Next-v%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B(%3F%3A-build%5C%5C%5C%5C.%5B0-9%5D%2B)%3F-arm64%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Sol%20Next%5C%22%2C%5C%22shizukuPretendOrGenerate%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Android%20assistant%20with%20multi-app%20tasks%2C%20interruption%20recovery%2C%20daily%20briefings%20and%20up%20to%20four%20virtual%20screens.%5C%22%2C%5C%22supportFixedAPKURL%5C%22%3Afalse%2C%5C%22categories%5C%22%3A%5B%5C%22Productivity%5C%22%2C%5C%22AI%5C%22%5D%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22categories%22%3A%5B%22Productivity%22%2C%22AI%22%5D%7D">ARM64</a>
+                <a class="dl-sub" href="obtainium://app/%7B%22id%22%3A%22ai.sol.next%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchongyangzhang92-hub%2FSol-Next%22%2C%22author%22%3A%22chongyangzhang92-hub%22%2C%22name%22%3A%22Sol%20Next%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5E(%3F%3Av%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B-build%5C%5C%5C%5C.)%3F(%5B1-9%5D%5B0-9%5D*)%24%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%221%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ESol-Next-v%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B%5C%5C%5C%5C.%5B0-9%5D%2B(%3F%3A-build%5C%5C%5C%5C.%5B0-9%5D%2B)%3F-universal%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Sol%20Next%5C%22%2C%5C%22shizukuPretendOrGenerate%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Android%20assistant%20with%20multi-app%20tasks%2C%20interruption%20recovery%2C%20daily%20briefings%20and%20up%20to%20four%20virtual%20screens.%5C%22%2C%5C%22supportFixedAPKURL%5C%22%3Afalse%2C%5C%22categories%5C%22%3A%5B%5C%22Productivity%5C%22%2C%5C%22AI%5C%22%5D%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22categories%22%3A%5B%22Productivity%22%2C%22AI%22%5D%7D">Universal</a>
               </div>
+              <details class="ota-configs">
+                <summary>JSON</summary>
+                <div class="ota-picks">
+                  <span>solnext.app</span>
+                  <a class="dl-sub" download href="obtainium/sol-next-direct-arm64.json">ARM64</a>
+                  <a class="dl-sub" download href="obtainium/sol-next-direct-universal.json">Universal</a>
+                  <span>GitHub</span>
+                  <a class="dl-sub" download href="obtainium/sol-next.json">ARM64</a>
+                  <a class="dl-sub" download href="obtainium/sol-next-universal.json">Universal</a>
+                </div>
+              </details>
             </div>
             <a class="dl-card" style="grid-column:span 2;flex-direction:row;align-items:center" href="https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1037-universal.apk">
               <span class="l"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span><span data-i18n="dlUniTitle">Universal APK</span><small data-i18n="dlUniSub">ARM64 · x86_64 · 353.5 MiB</small></span></span>
@@ -1249,7 +1266,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'ARM64 APK (Recommended)', dlArmSub:'Modern 64-bit Android phones · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'Choose one GitHub update channel for this device',
+      dlObtTitle:'Obtainium', dlObtSub:'Choose one source and one APK. Use solnext.app if GitHub is slow.',
       dlObtAdd:'Open in Obtainium', dlObtJson:'sol-next.json Config',
       dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'sol-bridge Desktop Companion', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -1368,7 +1385,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'ARM64 安装包（推荐）', dlArmSub:'绝大多数现代 64 位安卓手机 · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'为此设备选择一个 GitHub 更新渠道',
+      dlObtTitle:'Obtainium', dlObtSub:'选一个来源和架构。GitHub 较慢时请用官网直连。',
       dlObtAdd:'在 Obtainium 中打开', dlObtJson:'sol-next.json 配置',
       dlUniTitle:'通用安装包 (Universal APK)', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'sol-bridge 跨平台桌面伴侣', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -1487,7 +1504,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'ARM64 APK（推奨）', dlArmSub:'最新の 64-bit Android 端末向け · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'この端末の GitHub 更新チャネルを 1 つ選択',
+      dlObtTitle:'Obtainium', dlObtSub:'配信元と APK を 1 つ選択。GitHub が遅い場合は solnext.app を選択。',
       dlObtAdd:'Obtainium で開く', dlObtJson:'sol-next.json 設定',
       dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'sol-bridge デスクトップ連携', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -1606,7 +1623,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'ARM64 APK (권장)', dlArmSub:'최신 64비트 안드로이드 기기 · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'기기에 맞는 GitHub 업데이트 채널 하나를 선택하세요',
+      dlObtTitle:'Obtainium', dlObtSub:'한 가지 출처와 APK를 선택하세요. GitHub가 느리면 solnext.app을 사용하세요.',
       dlObtAdd:'Obtainium에서 열기', dlObtJson:'sol-next.json 설정',
       dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'sol-bridge 데스크톱 컴패니언', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -1725,7 +1742,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'ملف ARM64 APK (موصى به)', dlArmSub:'لمعظم هواتف أندرويد 64-بت الحديثة · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'اختر قناة تحديث واحدة من GitHub لهذا الجهاز',
+      dlObtTitle:'Obtainium', dlObtSub:'اختر مصدرًا واحدًا وحزمة واحدة. استخدم solnext.app إذا كان GitHub بطيئًا.',
       dlObtAdd:'فتح في Obtainium', dlObtJson:'ملف sol-next.json',
       dlUniTitle:'ملف Universal APK', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'تطبيق سطح المكتب sol-bridge', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -1844,7 +1861,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'APK ARM64 (Recomendado)', dlArmSub:'Móviles Android de 64 bits · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'Elige un canal de actualización de GitHub para este dispositivo',
+      dlObtTitle:'Obtainium', dlObtSub:'Elige una fuente y un APK. Si GitHub va lento, elige solnext.app.',
       dlObtAdd:'Abrir en Obtainium', dlObtJson:'Config sol-next.json',
       dlUniTitle:'APK Universal', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'sol-bridge para escritorio', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -1963,7 +1980,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'APK ARM64 (Recommandé)', dlArmSub:'Smartphones Android 64 bits récents · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'Choisissez un canal de mise à jour GitHub pour cet appareil',
+      dlObtTitle:'Obtainium', dlObtSub:'Choisissez une source et un APK. Si GitHub est lent, utilisez solnext.app.',
       dlObtAdd:'Ouvrir dans Obtainium', dlObtJson:'Config sol-next.json',
       dlUniTitle:'APK Universal', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'Compagnon bureau sol-bridge', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
@@ -2082,7 +2099,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       dlArmTitle:'ARM64 APK (Empfohlen)', dlArmSub:'Moderne 64-Bit-Android-Geräte · 200.7 MiB',
       dlCnTitle:'GitHub Releases', dlCnSub:'v0.3.7 · Build 1037',
       dlCnArm:'ARM64 APK', dlCnUni:'Universal APK',
-      dlObtTitle:'Obtainium', dlObtSub:'Einen GitHub-Updatekanal für dieses Gerät wählen',
+      dlObtTitle:'Obtainium', dlObtSub:'Eine Quelle und ein APK wählen. Bei langsamem GitHub solnext.app verwenden.',
       dlObtAdd:'In Obtainium öffnen', dlObtJson:'sol-next.json Config',
       dlUniTitle:'Universal APK', dlUniSub:'ARM64 · x86_64 · 353.5 MiB',
       dlBridgeTitle:'sol-bridge Desktop-Begleiter', dlBridgeMac:'macOS Apple Silicon', dlBridgeLin:'Linux x86_64',
