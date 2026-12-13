@@ -34,6 +34,7 @@ class SolRoutineWatchdogJobService : JobService() {
                     }
                 }
                 SolRoutineScheduler.rescheduleAll(app, app.routineStore.routines.value)
+                runCatching { AssistantMemory.refresh(app) }
             } finally {
                 jobFinished(params, false)
             }

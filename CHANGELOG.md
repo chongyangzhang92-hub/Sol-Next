@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.3.5 (Build 1026) — 2026-12-13
+
+- 巴黎蓝调新界面，重做首页、登录引导、侧栏、设置、输入区和悬浮窗。从首页进入工作区，集中打开任务规划、执行与教学、虚拟屏、自动化、成果中心和电脑工作台。可以搜索工具、置顶会话和按项目整理对话。
+- Sol Next 支持规划、对话、逐行审核和复用流程。底层集成 Codex CLI 0.173.0。官方目录收录 65 项，按需准备选中插件。部分扩展需要单独登录、外部程序、Git 或电脑环境。
+- 沿用常用模型设置。补充本机空间关系、连续画面和图像语义线索。视觉推断不单独作为操作完成的凭据。
+- 消息值守默认关闭。可在本机试跑规则，选定会话后准备草稿。需要明确确认才能开启 30 分钟模板自动回复。模型建议稿需要人工确认。
+- Sol Next 的自有源代码从本版起按 Apache-2.0 开源。第三方组件遵循各自许可。
+- Sol 建议多屏时会先说明原因、屏数和分工。可以单屏依次做、多屏并行或取消。30 秒未选择时使用单屏。普通队列可在执行中切回单屏。
+- 一项遇到问题时，其他独立项继续。任务中心区分已核验和待处理的结果，支持补做符合条件的独立查询。悬浮窗可以按屏补充指令、接管、交还或结束，并分别回复多个问题。
+- 在首页打开任务中心，管理限期记忆、提醒与待办，粘贴通知并确认改期。可逐站修改行程，沿用同一会话近期仍有效的查询结果。
+- 成果中心支持文件快照、来源备注、校验和恢复副本。支持图片和 PDF 前三页的本地票据 OCR、纠错、去重、日历候选匹配、CSV 与来源报告。内置浏览器可保存正文摘录和首张可见表格，用户确认公开页面后可批量对比最多 6 个标签页，也可逐个收集最多 12 页。
+- 内置 12 个技能模板。可用“教你一个流程”编写有参数的步骤，修改未执行步骤时保留已核验结果。拖入悬浮窗的文字或可读取图片先进入草稿。双击悬浮球改为语音，支持避让键盘与前台焦点。
+- 增加事件待办、技能运行条件检查、电脑交接记录和手动触控体检。修复后台服务连续启停时可能崩溃的问题。页面加载较慢或控件失效时会重新核对，减少重复操作。
+
+实际结果取决于设备、权限、应用状态和模型配置。部分新增界面及指令目前以中文为主。系统可能要求确认安装。
+
+### English
+
+- The redesigned home, sign-in, navigation and composer share a new light and dark palette. Open the workspace from home for planning, step-by-step workflows, virtual screens, automations, files and the paired desktop. Search tools and organize conversations into projects.
+- Includes Codex CLI 0.173.0, a catalog of 65 entries, the existing model settings and local visual cues. Some plugins require accounts, Git, a desktop or additional software.
+- Test reply rules locally. Inbox duty is off by default. Template replies require an explicit, time-limited opt-in. Model suggestions stay in drafts until reviewed.
+- Sol Next project code is now available under Apache-2.0. Third-party software retains its licenses.
+- Sol explains the proposed screen assignments before starting. Choose one screen, opt into parallel work or cancel. No reply in 30 seconds defaults to one screen.
+- Independent steps continue when one step is blocked. Review individual results, retry eligible unfinished queries, and control individual screens from the floating panel.
+- Task Center adds scoped memories, reminders, notification review and itinerary date comparisons. Some new screens and commands are currently in Chinese.
+- Use 12 built-in skill templates, editable steps and local OCR for images or the first three pages of each PDF. Check amounts, correct duplicates and export reviewed expenses with a source report.
+- Compare public tabs, match receipts to calendar dates, export tables and excerpts, review file versions, track a desktop handoff or measure manual tap accuracy. Drag text or a readable image to the floating panel for review. Double-tap the companion for voice input.
+
 ## v0.3.4 (Build 1024) — 2026-12-13
 
 本次更新围绕复杂任务完整性与执行期间的交互。

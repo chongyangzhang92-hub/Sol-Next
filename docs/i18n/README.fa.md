@@ -17,7 +17,7 @@ Sol Next صفحه را می‌خواند و در برنامه‌های واقع�
 
 <br/>
 
-<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; ۱۰۰٪ توسعه خودمان &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.5 · Build 1026</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; ۱۰۰٪ توسعه خودمان &nbsp;·&nbsp; Apache License 2.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@ Sol Next صفحه را می‌خواند و در برنامه‌های واقع�
 
 بسیاری از عامل‌های تلفن در نمایش تأثیرگذارند و بعد در یک روز کاری فرو می‌ریزند: کند، اشغال صفحه اصلی، فراموشی دستور در میانه راه و سپردن کار نهایی به شما. Sol Next برعکس ساخته شده است.
 
-| | عامل تلفن «اسباب‌بازی» معمول | **Sol Next 0.3.4** |
+| | عامل تلفن «اسباب‌بازی» معمول | **Sol Next 0.3.5** |
 | :--- | :--- | :--- |
 | **کار کجا انجام می‌شود** | صفحه اصلی را قفل می‌کند؛ خروج از برنامه کار را می‌کشد. | حداکثر ۴ صفحه پس‌زمینه ۱۰۸۰p جداگانه موازی کار می‌کنند و صفحه اصلی آزاد می‌ماند. پیش‌نمایش، تحویل و بازگرداندن با یک ضربه. |
 | **سرعت و قضاوت** | ثانیه‌ها تأخیر در هر گام؛ اسکریپت‌های شکننده روی پنجره، فیلتر یا پاسخ می‌شکنند. | زمان‌بندی موازی ۵ هسته‌ای، پایبندی به دستور بدون گم‌کردن مسیر و ۴۶۰+ گردش‌کار ساخت‌یافته برنامه، به‌همراه مینی‌برنامه، وب و حرکات بازی. |
@@ -136,13 +136,13 @@ Sol Next برای مردم عادی همه‌جا ساخته شده، نه بر�
 <a name="release"></a>
 ## انتشار
 
-- نسخه فعلی: Sol Next 0.3.4 (Build 1024) · Android 10–17 · HarmonyOS و iOS پشتیبانی نمی‌شوند.
-- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- نسخه فعلی: Sol Next 0.3.5 (Build 1026) · Android 10–17 · HarmonyOS و iOS پشتیبانی نمی‌شوند.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
 - نویسنده و تماس رفاهی: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>
 
-<sub>تحت Sol Next Source-Available License v1.0 منتشر شده. استفاده شخصی غیرتجاری، نصب بیلد رسمی، مطالعه و حسابرسی حریم خصوصی/امنیت رایگان است؛ هر توسعه مشتق، بازتوزیع، یکپارچه‌سازی یا استفاده تجاری نیازمند رضایت کتبی پیشین نویسنده است.</sub>
+<sub>© 2026 重阳 (Chongyang). Sol Next با Apache License 2.0 منتشر می‌شود. استفاده، تغییر، توزیع و استفاده تجاری طبق مجوز مجاز است. اطلاعیه‌های حق نشر و NOTICE را حفظ کنید. اجزای شخص ثالث و مقاله پژوهشی مجوزهای خود را حفظ می‌کنند.</sub>
 
 <br/>
 

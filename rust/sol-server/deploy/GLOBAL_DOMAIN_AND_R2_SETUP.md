@@ -24,7 +24,7 @@ In Cloudflare DNS for `YOUR_DOMAIN`:
 1. In Cloudflare Dashboard → **R2 Object Storage**, create a bucket named `sol-next-releases`.
 2. Open bucket **Settings → Public access → Custom Domains** and connect **`dl.YOUR_DOMAIN`** (Cloudflare provisions DNS + edge TLS automatically with zero egress fees).
 3. Create an R2 API Token (**Object Read & Write** scoped to `sol-next-releases`) and note `CF_ACCOUNT_ID`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`.
-4. Sync `v0.3.4` APKs, `sol-bridge-*` desktop binaries, `SHA256SUMS.txt`, and `latest.json` with SHA-256 verification:
+4. Sync `v0.3.5` APKs, `sol-bridge-*` desktop binaries, `SHA256SUMS.txt`, and `latest.json` with SHA-256 verification:
 
 ```bash
 export R2_BUCKET="sol-next-releases"
@@ -33,7 +33,7 @@ export AWS_ACCESS_KEY_ID="<r2-access-key-id>"
 export AWS_SECRET_ACCESS_KEY="<r2-secret-access-key>"
 
 ./rust/sol-server/deploy/cloudflare-r2-sync.sh \
-  --version v0.3.4 \
+  --version v0.3.5 \
   --source /var/lib/sol-auth-cloud/static/sol-public \
   --public-url https://dl.YOUR_DOMAIN
 ```
@@ -109,7 +109,7 @@ SOL_ADMIN_STATS_TOKEN=<64-char-random-hex-from-openssl>
 
    # 3. Branded R2 download edge headers (`no-cache` for latest.json, `immutable` for APKs)
    curl -fsSI https://dl.YOUR_DOMAIN/latest.json
-   curl -fsSI https://dl.YOUR_DOMAIN/v0.3.4/Sol-Next-v0.3.4-arm64.apk
+   curl -fsSI https://dl.YOUR_DOMAIN/v0.3.5/Sol-Next-v0.3.5-arm64.apk
 
    # 4. Privacy-safe global analytics (zero PII, zero IPs, zero emails)
    curl -fsS -H "Authorization: Bearer ${SOL_ADMIN_STATS_TOKEN}" \

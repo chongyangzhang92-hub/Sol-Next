@@ -20,11 +20,11 @@ object LocalScreenAgent {
     private val press=Regex("""^(?:点击|点按|点开|选择|tap\s+|click\s+)(.{1,64})$""",RegexOption.IGNORE_CASE)
     private val find=Regex("""^(?:找到|查找|定位|find\s+|locate\s+)(.{1,54})$""",RegexOption.IGNORE_CASE)
     private val check=Regex("""^(?:确认显示|检查是否有|查看是否有|确认页面包含|verify\s+|check for\s+)(.{1,64})$""",RegexOption.IGNORE_CASE)
-    private val read=Regex("""^(?:读屏|识别当前屏幕|读取(?:当前)?(?:页面|屏幕|界面)(?:文字|内容)?|提取(?:当前)?(?:页面|屏幕)文字|read (?:the )?(?:page|screen)|extract text)$""",RegexOption.IGNORE_CASE)
+    private val read=Regex("""^(?:读屏|识别当前屏幕|(?:读取|查看)(?:当前)?(?:页面|屏幕|界面)(?:文字|内容)?|提取(?:当前)?(?:页面|屏幕)文字|read (?:the )?(?:page|screen)|extract text)$""",RegexOption.IGNORE_CASE)
     private val search=Regex("""^(?:搜索|搜一下|搜|检索|search (?:for )?)(.{1,72})$""",RegexOption.IGNORE_CASE)
     private val searchField=Regex("""搜索|查找|search|query|検索|검색|buscar|recherch|suchen""",RegexOption.IGNORE_CASE)
     private val restricted=Regex("""密码|验证码|授权|付款|支付|登录|转账|购买|取消订单|发送|移除|清空|重置|卸载|允许|确认订单|订阅|充值|兑换|分享|领取|保存|[Pp]assword|pin code|one.time|passcode|sign in|permission|checkout|allow|subscribe|erase|reset|install|confirm|save|share""",RegexOption.IGNORE_CASE)
-    private val splitApp=Regex("""^((?:打开|启动)[\p{L}\d._-]{2,26}?)(?:里|中|并)?((?:搜索|搜一下|点击|查找|读取|找到).+)$""")
+    private val splitApp=Regex("""^((?:打开|启动)[\p{L}\d._-]{2,26}?)(?:里|中|并)?((?:搜索|搜一下|点击|查找|读取|查看(?=(?:当前)?(?:页面|屏幕|界面)(?:文字|内容)?$)|找到).+)$""")
     private val ordinal=Regex("""^(?:第?[一二三四五六七八九十\d]+个|这[个里]|它|任意|随便|全部|first|any|it)$""",RegexOption.IGNORE_CASE)
     private val arrows=mapOf("下滑" to "down","向下滑动" to "down","往下滑" to "down","向下滚动" to "down",
         "向下滑" to "down","上滑" to "up","往上滑" to "up","向上滑动" to "up","向上滚动" to "up",
@@ -139,6 +139,25 @@ object LocalScreenAgent {
                 } while(attempt<12 && System.nanoTime()<deadline)
                 return null
             }
+            fun requiresHandoff(frame:UiSnapshot) = frame.pkg.startsWith("ai.sol.next") ||
+                frame.pkg=="com.android.systemui" || SolSensitiveGuard.isFinancePackageOrName(frame.pkg) ||
+                SolSensitiveGuard.isPaymentScreen(frame.ocrSummary+"\n"+frame.elements.joinToString("\n"){ it.label })
+
+            // A loading view is not terminal. Refresh observations only, on the same page and display.
+            suspend fun refresh(before:UiSnapshot, ready:(UiSnapshot)->Boolean):UiSnapshot? {
+                val deadline=System.nanoTime()+1_600_000_000L
+                for (attempt in 0..3) {
+                    if (!gate() || System.nanoTime()>=deadline) return null
+                    if (attempt>0) os.awaitForegroundChange(65L*attempt)
+                    if (!gate()) return null
+                    val fresh=observe(visual=attempt>0) ?: continue
+                    if (fresh.pkg!=before.pkg || fresh.displayId!=before.displayId ||
+                        fresh.activity!=before.activity || requiresHandoff(fresh)) return null
+                    if (ready(fresh) && gate()) return fresh
+                }
+                return null
+            }
+
             for ((index,cmd) in plan.steps.withIndex()) {
                 if(!gate()) return@withContext end("指令已变化，请按当前页面继续。")
                 step("${index+1}/${plan.steps.size} · ${cmd.verb.name.lowercase()}")
@@ -152,15 +171,17 @@ object LocalScreenAgent {
                     continue
                 }
                 var frame=current ?: next(null) ?: return@withContext end("没有可核验的页面。")
-                if(frame.pkg.startsWith("ai.sol.next") || frame.pkg=="com.android.systemui" ||
-                    SolSensitiveGuard.isFinancePackageOrName(frame.pkg) ||
-                    SolSensitiveGuard.isPaymentScreen(frame.ocrSummary+"\n"+frame.elements.joinToString("\n"){ it.label }))
+                if(requiresHandoff(frame))
                     return@withContext end("当前页面需要人工核对。")
                 when(cmd.verb) {
                     Verb.OPEN -> Unit
                     Verb.READ -> {
-                        val lines=readable(frame)
-                        if(lines.isEmpty()) return@withContext end("页面暂无可读取内容。")
+                        var lines=readable(frame)
+                        if(lines.isEmpty()) {
+                            frame=refresh(frame) { readable(it).isNotEmpty() }
+                                ?: return@withContext end("页面暂无可读取内容。")
+                            lines=readable(frame)
+                        }
                         answers+=safe(lines.joinToString("\n"))
                     }
                     Verb.FIND,Verb.CHECK -> {
@@ -192,20 +213,36 @@ object LocalScreenAgent {
                             done++
                             continue
                         }
-                        val selected=ranker.choose(frame,cmd.target)
-                            ?: return@withContext end("无法唯一定位「${cmd.target}」，请补充控件名称。")
-                        val e=selected.element
-                        if (restricted.containsMatchIn(e.label) || ExecutionPolicy.risky(e.label) ||
-                            SolSensitiveGuard.evaluateAction("ui_click",e.label,frame.pkg,frame.ocrSummary,policy)?.requiresConfirmation==true)
-                            return@withContext end("该操作需要人工确认。")
-                        if(!gate() || !os.currentForegroundPackage().equals(frame.pkg,true)) return@withContext end("页面发生变化。")
-                        val result=os.groundedClick(id=e.id)
                         val follow=plan.steps.getOrNull(index+1)
-                        if(!result.ok) {
-                            if(gate() && os.currentForegroundPackage()==frame.pkg && result.method=="missing_handle")
-                                ranker.feedback(selected,false)
-                            return@withContext end("操作未核验，不重复点击。")
+                        val missing="无法唯一定位「${cmd.target}」，请补充控件名称。"
+                        val initial=ranker.choose(frame,cmd.target)
+                        if(initial==null) {
+                            frame=refresh(frame) { ranker.choose(it,cmd.target)!=null } ?: return@withContext end(missing)
                         }
+                        var selected=initial ?: ranker.choose(frame,cmd.target) ?: return@withContext end(missing)
+                        var relocated=false
+                        while(true) {
+                            val target=selected.element
+                            if(restricted.containsMatchIn(target.label) || ExecutionPolicy.risky(target.label) ||
+                                SolSensitiveGuard.evaluateAction("ui_click",target.label,frame.pkg,frame.ocrSummary,policy)?.requiresConfirmation==true)
+                                return@withContext end("该操作需要人工确认。")
+                            if(!gate() || !os.currentForegroundPackage().equals(frame.pkg,true)) return@withContext end("页面发生变化。")
+                            val result=os.groundedClick(id=target.id)
+                            if(result.ok) break
+                            // Only the driver's explicit pre-dispatch miss allows re-acquisition.
+                            if(relocated || result.method!="missing_handle" || result.tappedCoord!=null || result.escalatedToGesture)
+                                return@withContext end("操作未核验，不重复点击。")
+                            frame=refresh(frame) { ranker.choose(it,cmd.target)?.element?.id?.let { id->id!=target.id }==true }
+                                ?: return@withContext end(missing)
+                            val replacement=ranker.choose(frame,cmd.target) ?: return@withContext end(missing)
+                            val newTarget=replacement.element
+                            if(newTarget.id==target.id || newTarget.resourceId!=target.resourceId ||
+                                LocalActionRanker.normalize(newTarget.label)!=LocalActionRanker.normalize(target.label))
+                                return@withContext end(missing)
+                            selected=replacement
+                            relocated=true
+                        }
+                        val e=selected.element
                         val after=if(follow?.verb==Verb.CHECK) awaitEvidence(frame,follow,cmd.target) else next(frame)
                         if(after==null || !gate()) return@withContext end("操作未核验，不重复点击。")
                         if(follow?.verb==Verb.CHECK) {

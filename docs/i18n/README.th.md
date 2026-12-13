@@ -17,7 +17,7 @@ Sol Next อ่านหน้าจอและใช้งานแอปจ�
 
 <br/>
 
-<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; พัฒนาเอง 100% &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.5 · Build 1026</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; พัฒนาเอง 100% &nbsp;·&nbsp; Apache License 2.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@ Sol Next อ่านหน้าจอและใช้งานแอปจ�
 
 เอเจนต์บนมือถือหลายตัวดูน่าประทับใจในเดโม แล้วพังในวันทำงานจริง: ช้า ยึดหน้าจอหลัก ลืมคำสั่งกลางทาง และคืนงานสุดท้ายให้คุณทำเอง Sol Next สร้างตรงกันข้าม
 
-| | เอเจนต์มือถือ «ของเล่น» ทั่วไป | **Sol Next 0.3.4** |
+| | เอเจนต์มือถือ «ของเล่น» ทั่วไป | **Sol Next 0.3.5** |
 | :--- | :--- | :--- |
 | **งานทำงานที่ไหน** | ล็อกหน้าจอหลัก ออกจากแอปแล้วงานตาย | หน้าจอเบื้องหลัง 1080p แยกอิสระสูงสุด 4 จอทำงานขนาน หน้าจอหลักว่าง ดูตัวอย่าง รับช่วง และคืนได้ในแตะเดียว |
 | **ความเร็วและการตัดสินใจ** | หน่วงหลายวินาทีต่อขั้น สคริปต์เปราะพังเมื่อเจอป๊อปอัป ตัวกรอง หรือข้อความตอบกลับ | จัดตารางขนาน 5 คอร์ ทำตามคำสั่งไม่หลงทาง และเวิร์กโฟลว์แอปแบบมีโครงสร้าง 460+ พร้อมมินิแอป เว็บ และท่าทางเกม |
@@ -136,13 +136,13 @@ Sol Next สร้างเพื่อคนธรรมดาทุกที�
 <a name="release"></a>
 ## เผยแพร่
 
-- เวอร์ชันปัจจุบัน: Sol Next 0.3.4 (Build 1024) · Android 10–17 · ไม่รองรับ HarmonyOS และ iOS
-- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- เวอร์ชันปัจจุบัน: Sol Next 0.3.5 (Build 1026) · Android 10–17 · ไม่รองรับ HarmonyOS และ iOS
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
 - ผู้เขียนและผู้ติดต่อด้านสวัสดิภาพ: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>
 
-<sub>เผยแพร่ภายใต้ Sol Next Source-Available License v1.0 การใช้ส่วนตัวที่ไม่ใช่เชิงพาณิชย์ การติดตั้งบิลด์ทางการ การศึกษา และการตรวจสอบความเป็นส่วนตัว/ความปลอดภัยทำได้ฟรี ส่วนการพัฒนาต่อยอด การเผยแพร่ซ้ำ การรวมระบบ หรือการใช้เชิงพาณิชย์ต้องได้รับความยินยอมเป็นลายลักษณ์อักษรล่วงหน้าจากผู้เขียน</sub>
+<sub>© 2026 重阳 (Chongyang). Sol Next เผยแพร่ภายใต้ Apache License 2.0 อนุญาตให้ใช้ แก้ไข แจกจ่าย และใช้เชิงพาณิชย์ตามเงื่อนไข โปรดเก็บประกาศลิขสิทธิ์และ NOTICE ส่วนประกอบบุคคลที่สามและงานวิจัยคงใช้ใบอนุญาตของตน</sub>
 
 <br/>
 

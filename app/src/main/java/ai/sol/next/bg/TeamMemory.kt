@@ -108,6 +108,7 @@ internal data class AppBinding(val pkg:String, val upstream:String)
 
 internal class TeamGroup(val memory: TeamMemory, val thread: String, val parent: LiveSteerBus?,
                          val id: String = UUID.randomUUID().toString()) {
+    var independent = true
     val facts = java.util.concurrent.ConcurrentHashMap<String, String>()
     val bindings=java.util.concurrent.ConcurrentHashMap<String, AppBinding>()
     var lookup: ai.sol.next.core.graph.SharedLookup? = null
@@ -115,13 +116,14 @@ internal class TeamGroup(val memory: TeamMemory, val thread: String, val parent:
 }
 
 internal class TeamWorker(val group: TeamGroup, val id: String, goal: String, resume: TeamEntry? = null) {
+    val controlId = UUID.randomUUID().toString()
     val resumed = resume != null
     val bus = LiveSteerBus(goal)
     private var consumed = 0
     @Volatile var record = TeamEntry(group.thread, group.id, resume?.worker ?: id,
         SolTeamJournal.clean(goal, 600).takeIf { goal.length <= 600 }.orEmpty(),
         System.currentTimeMillis(), notes = resume?.notes.orEmpty(), corrections = resume?.corrections.orEmpty(),
-        progress = resume?.progress.orEmpty(), step = resume?.step ?: 0)
+        progress = resume?.progress.orEmpty(), step = resume?.step ?: 0, independent = group.independent)
         private set
     init {
         group.memory.register(record)
@@ -142,7 +144,8 @@ internal class TeamWorker(val group: TeamGroup, val id: String, goal: String, re
     @Synchronized fun steer(text: String): Boolean {
         if (record.state != "running" || bus.enqueue(text) == null) return false
         val safe = SolTeamJournal.clean(text, 300)
-        if (safe.isNotBlank()) save(record.copy(corrections = (record.corrections + safe).takeLast(6)))
+        save(record.copy(independent = false, corrections =
+            if (safe.isBlank()) record.corrections else (record.corrections + safe).takeLast(6)))
         return true
     }
 
@@ -154,7 +157,10 @@ internal class TeamWorker(val group: TeamGroup, val id: String, goal: String, re
     }
 
     @Synchronized fun step(tool: String) {
-        save(record.copy(step = record.step + 1, progress = SolTeamJournal.clean(tool, 60)))
+        if (record.state != "running") return
+        save(record.copy(step = record.step + 1, progress = SolTeamJournal.clean(tool, 60),
+            independent = record.independent && !ExecutionPolicy.external(tool) &&
+                !tool.startsWith("ui_tap") && !tool.startsWith("ui_input")))
     }
 
     @Synchronized fun finish(state: String, summary: String) {

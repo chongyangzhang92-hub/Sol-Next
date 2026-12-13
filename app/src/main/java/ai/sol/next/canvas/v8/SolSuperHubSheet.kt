@@ -71,6 +71,7 @@ fun SolSuperHubSheet(
     onExecuteWorkflow: ((SolSuperHubEngine.SuperWorkflow) -> Unit)? = null,
 ) {
     val palette = rememberOrbitPalette(isDark)
+    val activeLanguageForTools=ai.sol.next.i18n.LocalSolLanguage.current
     val tokenStats by app.tokenSaver.stats.collectAsState()
     val goals by app.superHub.goals.collectAsState()
     val notes by app.superHub.notes.collectAsState()
@@ -168,7 +169,12 @@ fun SolSuperHubSheet(
             when (selectedTab) {
                 // ── Tab 0: 一键行动 (12 Super Workflows) ────────────────────────
                 0 -> {
-                    val rows = remember { SolSuperHubEngine.SUPER_WORKFLOWS.chunked(2) }
+                    val rows = remember(activeLanguageForTools) {
+                        (SolSuperHubEngine.SUPER_WORKFLOWS + listOf(
+                            SolSuperHubEngine.SuperWorkflow("workspace", when(activeLanguageForTools.code){"ru"->"Рабочая область";"en"->"Workspace";else->ai.sol.next.i18n.SolLabels.show("工作区")}, ai.sol.next.i18n.SolLabels.show("工具"), "工作区",true,"workspace"),
+                            SolSuperHubEngine.SuperWorkflow("sol_steps", ai.sol.next.i18n.SolLabels.show("执行与教学"),ai.sol.next.i18n.SolLabels.show("步骤"),"执行与教学",true,"sol_steps")
+                        )).chunked(2)
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                         rows.forEach { pair ->
                             Row(

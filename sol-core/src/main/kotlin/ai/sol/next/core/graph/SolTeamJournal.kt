@@ -8,6 +8,7 @@ data class TeamEntry(
     val at: Long, val state: String = "running", val step: Int = 0,
     val progress: String = "", val result: String = "", val notes: Map<String, String> = emptyMap(),
     val corrections: List<String> = emptyList(),
+    val independent: Boolean = true,
 )
 
 object SolTeamJournal {

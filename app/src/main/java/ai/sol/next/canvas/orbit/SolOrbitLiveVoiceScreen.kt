@@ -301,7 +301,7 @@ fun SolOrbitLiveVoiceScreen(
                         reduceMotion = reduceMotion,
                     )
                     Text(
-                        text = "实时语音",
+                        text = ai.sol.next.i18n.SolLabels.show("实时语音"),
                         style = SolType.Micro.copy(
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
@@ -340,7 +340,7 @@ fun SolOrbitLiveVoiceScreen(
                         shape = RoundedCornerShape(22.dp),
                     ) {
                         Text(
-                            text = "云端高精识别 · 系统自然音色",
+                            text = ai.sol.next.i18n.SolLabels.show("云端高精识别 · 系统自然音色"),
                             style = SolType.Micro.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                             color = Color(0xFF93C5FD),
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -438,7 +438,7 @@ fun SolOrbitLiveVoiceScreen(
 
                         // Natural voice timbre selection
                         Text(
-                            text = "播发音色",
+                            text = ai.sol.next.i18n.SolLabels.show("播发音色"),
                             style = SolType.Micro.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                             color = Color(0xFF94A3B8),
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -476,7 +476,7 @@ fun SolOrbitLiveVoiceScreen(
                                 ) {
                                     OrbitIcon(OrbitIconKind.TOOLS, Color(0xFF93C5FD), 16.dp)
                                     Text(
-                                        text = "模型与语音设置",
+                                        text = ai.sol.next.i18n.SolLabels.show("模型与语音设置"),
                                         style = SolType.Body.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Medium),
                                         color = Color(0xFFBFDBFE),
                                         maxLines = 1,
@@ -600,7 +600,7 @@ fun SolOrbitLiveVoiceScreen(
                     exit = fadeOut(tween(if (reduceMotion) 0 else 120)),
                 ) {
                     Text(
-                        text = "前往配置模型与 API ›",
+                        text = ai.sol.next.i18n.SolLabels.show("前往配置模型与 API ›"),
                         style = SolType.Micro.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
                         color = Color(0xFFBFDBFE),
                         modifier = Modifier
@@ -619,7 +619,7 @@ fun SolOrbitLiveVoiceScreen(
                     exit = fadeOut(tween(if (reduceMotion) 0 else 120)),
                 ) {
                     Text(
-                        text = "说完了 · 立即发送 ▸",
+                        text = ai.sol.next.i18n.SolLabels.show("说完了 · 立即发送 ▸"),
                         style = SolType.Micro.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
                         color = Color(0xFFBFDBFE),
                         modifier = Modifier
@@ -1539,7 +1539,7 @@ private fun OrbitLiveCompactTaskCapsule(
             if (safeImage != null) {
                 Image(
                     bitmap = safeImage,
-                    contentDescription = "虚拟屏实时预览",
+                    contentDescription = ai.sol.next.i18n.SolLabels.show("虚拟屏实时预览"),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -1592,7 +1592,7 @@ private fun OrbitLiveCompactTaskCapsule(
 
         if (isTaskRunning) {
             Text(
-                text = "停止",
+                text = ai.sol.next.i18n.SolLabels.show("停止"),
                 style = SolType.Micro.copy(fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold),
                 color = Color(0xFFFECACA),
                 maxLines = 1,

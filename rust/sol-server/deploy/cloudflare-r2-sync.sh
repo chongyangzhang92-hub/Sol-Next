@@ -18,7 +18,7 @@
 #   CF_ACCOUNT_ID=<32-char-account-id> \
 #   AWS_ACCESS_KEY_ID=<r2-key-id> \
 #   AWS_SECRET_ACCESS_KEY=<r2-secret> \
-#   ./cloudflare-r2-sync.sh --version v0.3.4 --source /var/lib/sol-auth-cloud/static/sol-public
+#   ./cloudflare-r2-sync.sh --version v0.3.5 --source /var/lib/sol-auth-cloud/static/sol-public
 #
 # Optional flags:
 #   --tool auto|aws|wrangler     Upload backend (default: auto)
@@ -84,7 +84,7 @@ if [[ "${VERSION}" != "${manifest_tag}" ]]; then
 fi
 
 if [[ ! "${VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][A-Za-z0-9]+)*$ ]]; then
-  echo "ERROR: invalid release tag '${VERSION}' (expected e.g. v0.3.4)." >&2
+  echo "ERROR: invalid release tag '${VERSION}' (expected e.g. v0.3.5)." >&2
   exit 1
 fi
 

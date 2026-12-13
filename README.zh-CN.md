@@ -12,17 +12,27 @@
 **口袋里的生产力智能体。**
 
 
-## v0.3.4 · Build 1024
+## v0.3.5 · Build 1026
 
-本次更新围绕复杂任务完整性与执行期间的交互。
+<p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
-- 多应用计划保留步骤顺序、往返、过夜和指定 App 等要求。
-- 某一步需要你回复时，无依赖的步骤可以继续。回答回到对应任务。
-- 改进长任务中断恢复，区分已经完成与仍待处理的工作。
-- 支持日程简报与偏好记录，减少重复说明。
-- 改进游戏画面变化下的输入处理、多虚拟屏协作和人工接管。
+<p align="center"><sub>Android 模拟器实测画面 · 日间、夜间、工作区</sub></p>
 
-实际结果取决于设备、应用、权限及模型配置。本版不承诺任意任务全部成功或连续多年游戏运行。
+[使用与构建说明](docs/guides/SOL_NEXT_035.md) · [可导入的技能模板](https://solnext.app/recipes/) · [Apache-2.0](LICENSE)
+
+- 巴黎蓝调新界面，重做首页、登录引导、侧栏、设置、输入区和悬浮窗。从首页进入工作区，集中打开任务规划、执行与教学、虚拟屏、自动化、成果中心和电脑工作台。可以搜索工具、置顶会话和按项目整理对话。
+- Sol Next 支持规划、对话、逐行审核和复用流程。底层集成 Codex CLI 0.173.0。官方目录收录 65 项，按需准备选中插件。部分扩展需要单独登录、外部程序、Git 或电脑环境。
+- 沿用常用模型设置。补充本机空间关系、连续画面和图像语义线索。视觉推断不单独作为操作完成的凭据。
+- 消息值守默认关闭。可在本机试跑规则，选定会话后准备草稿。需要明确确认才能开启 30 分钟模板自动回复。模型建议稿需要人工确认。
+- Sol Next 的自有源代码从本版起按 Apache-2.0 开源。第三方组件遵循各自许可。
+- Sol 建议多屏时会先说明原因、屏数和分工。可以单屏依次做、多屏并行或取消。30 秒未选择时使用单屏。普通队列可在执行中切回单屏。
+- 一项遇到问题时，其他独立项继续。任务中心区分已核验和待处理的结果，支持补做符合条件的独立查询。悬浮窗可以按屏补充指令、接管、交还或结束，并分别回复多个问题。
+- 在首页打开任务中心，管理限期记忆、提醒与待办，粘贴通知并确认改期。可逐站修改行程，沿用同一会话近期仍有效的查询结果。
+- 成果中心支持文件快照、来源备注、校验和恢复副本。支持图片和 PDF 前三页的本地票据 OCR、纠错、去重、日历候选匹配、CSV 与来源报告。内置浏览器可保存正文摘录和首张可见表格，用户确认公开页面后可批量对比最多 6 个标签页，也可逐个收集最多 12 页。
+- 内置 12 个技能模板。可用“教你一个流程”编写有参数的步骤，修改未执行步骤时保留已核验结果。拖入悬浮窗的文字或可读取图片先进入草稿。双击悬浮球改为语音，支持避让键盘与前台焦点。
+- 增加事件待办、技能运行条件检查、电脑交接记录和手动触控体检。修复后台服务连续启停时可能崩溃的问题。页面加载较慢或控件失效时会重新核对，减少重复操作。
+
+实际结果取决于设备、权限、应用状态和模型配置。部分新增界面及指令目前以中文为主。系统可能要求确认安装。
 
 
 ## 四部手机在后台替你干活，你的主屏一寸不让。
@@ -33,7 +43,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 它不是给你写一份计划、然后祝你顺利的聊天框。它是那双手。
 
-**[ARM64 安装包](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk)**（推荐）· **[通用安装包](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
+**[ARM64 安装包](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk)**（推荐）· **[通用安装包](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)** · **[v0.3.5 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
 
 <a href="https://solnext.app/?lang=zh">
 <picture>
@@ -42,7 +52,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 </picture>
 </a>
 
-<sub>v0.3.4（Build 1024） · 支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](SHA256SUMS.txt)</sub>
+<sub>v0.3.5（Build 1026） · 支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](SHA256SUMS.txt)</sub>
 
 ---
 
@@ -90,7 +100,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 <a name="capabilities"></a>
 
-## v0.3.4 能为你做什么
+## v0.3.5 能为你做什么
 
 ### 什么游戏都能玩：双手一起上，或者干脆撒手
 
@@ -189,16 +199,16 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 <a name="release"></a>
 
-## 下载 Sol Next v0.3.4
+## 下载 Sol Next v0.3.5
 
 | 版本 | 包大小 | 适用设备 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64** | 174.6 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) |
-| **通用包** | 198.4 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) |
+| **ARM64** | 191.1 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) |
+| **通用包** | 336.0 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) |
 
-已经安装 **v0.3.3 正式版**？打开 **设置 → 检查更新**，可以原地升级，无需先卸载。部分设备需要按安卓系统提示确认安装。
+已经安装 **v0.3.4 正式版**？打开 **设置 → 检查更新**，可以原地升级，无需先卸载。部分设备需要按安卓系统提示确认安装。
 
-**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)。
+**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)。
 
 <details>
 <summary>v0.3.0 版本横幅</summary>
@@ -212,6 +222,6 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 许可与研究
 
-© 2026 重阳（Chongyang）。依据 Sol Next Source-Available License v1.0，个人非商业使用、安装官方版本、学习，以及隐私与安全审计均免费。修改、衍生开发、再分发、集成与商业使用，须事先取得作者书面同意。[许可协议](LICENSE) · [版权声明](NOTICE)
+© 2026 重阳（Chongyang）。Sol Next 采用 Apache License 2.0 开源，可依据协议使用、修改、分发和商用。请保留适用的版权与 NOTICE 声明。第三方组件和配套论文适用各自许可。 [许可协议](LICENSE) · [版权声明](NOTICE)
 
 技术原理与学术问题，请联系作者申请阅读 AES-256-GCM 加密论文。[加密阅读页](https://solnext.app/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

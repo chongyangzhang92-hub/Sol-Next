@@ -1,12 +1,18 @@
-# Sol Next v0.3.4 (Build 1024)
+# Sol Next v0.3.5 (Build 1026)
 
 > An on-device autonomous mobile productivity agent and super companion for Android 10–16+ (`minSdk 29`, package `ai.sol.next`). Sol reads the screen, acts across real apps and mobile games, and checks live outcomes across up to four isolated 1080p background virtual phones while your main display stays 100% free.
 
-## Updated in v0.3.4
+## Updated in v0.3.5
 
-- Retains ordered steps, return trips, overnight stays and specified apps in multi-app tasks.
-- Lets independent steps continue while a task awaits a reply, with answers routed to the relevant task.
-- Improves interruption recovery, daily briefings, preference records, game input and multiple virtual screens.
+- The redesigned home, sign-in, navigation and composer share a new light and dark palette. Open the workspace from home for planning, step-by-step workflows, virtual screens, automations, files and the paired desktop. Search tools and organize conversations into projects.
+- Includes Codex CLI 0.173.0, a catalog of 65 entries, the existing model settings and local visual cues. Some plugins require accounts, Git, a desktop or additional software.
+- Test reply rules locally. Inbox duty is off by default. Template replies require an explicit, time-limited opt-in. Model suggestions stay in drafts until reviewed.
+- Sol Next project code is now available under Apache-2.0. Third-party software retains its licenses.
+- Sol explains the proposed screen assignments before starting. Choose one screen, opt into parallel work or cancel. No reply in 30 seconds defaults to one screen.
+- Independent steps continue when one step is blocked. Review individual results, retry eligible unfinished queries, and control individual screens from the floating panel.
+- Task Center adds scoped memories, reminders, notification review and itinerary date comparisons. Some new screens and commands are currently in Chinese.
+- Use 12 built-in skill templates, editable steps and local OCR for images or the first three pages of each PDF. Check amounts, correct duplicates and export reviewed expenses with a source report.
+- Compare public tabs, match receipts to calendar dates, export tables and excerpts, review file versions, track a desktop handoff or measure manual tap accuracy. Drag text or a readable image to the floating panel for review. Double-tap the companion for voice input.
 
 ## Other Available Features
 
@@ -23,22 +29,22 @@
 - Zero ads, zero behavioral tracking, zero IP logging (only anonymized 2-letter region counters for mirror health).
 - Optional Accessibility Service is strictly user-initiated with zero silent capture. Optional cloud accounts can be permanently deleted via `DELETE /v1/auth/account`.
 
-## Release Downloads (v0.3.4 · Build 1024)
+## Release Downloads (v0.3.5 · Build 1026)
 
-- Package ID is `ai.sol.next`, version `0.3.4`, version code `1024`, minimum Android SDK `29`.
-- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
-- [ARM64 APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)
-- [Universal APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)
+- Package ID is `ai.sol.next`, version `0.3.5`, version code `1026`, minimum Android SDK `29`.
+- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
+- [ARM64 APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)
+- [Universal APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk)
 - [Obtainium configuration](https://solnext.app/obtainium/sol-next.json)
-- [macOS desktop bridge included in v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-darwin-arm64)
-- [Linux desktop bridge included in v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-linux-x86_64)
+- [macOS desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-darwin-arm64)
+- [Linux desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-linux-x86_64)
 - [Machine-readable facts](https://solnext.app/ai-facts.json)
 - [Privacy policy](https://solnext.app/privacy.html)
 
-Compare downloaded files with the checksums attached to the v0.3.4 release before installation.
+Compare downloaded files with the checksums attached to the v0.3.5 release before installation.
 
 ## Global Compute Grants
 
 Dedicated public-welfare compute grants are available worldwide for underprivileged children under 16, teachers, and students. Contact [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com).
 
-© 2026 重阳 (Chongyang). Sol Next Source-Available License v1.0. [License](https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/LICENSE)
+© 2026 重阳 (Chongyang). Sol Next is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/LICENSE)

@@ -11,6 +11,7 @@ import ai.sol.next.vision.SolVisionEngine
 import ai.sol.next.superapp.SolInteractiveBrowserController
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collect
 import ai.sol.next.vision.ScreenTiles
 import ai.sol.next.os.DeviceBudget
 import ai.sol.next.vision.SolPaddleOcrEngine
@@ -25,6 +26,13 @@ class KernelProbe : Instrumentation() {
     private var assistantProbe=false
     private var assigned=false
     private var sharedTest=false
+    private var consentProbe=false
+    private var centerProbe=false
+    private var centerRussian=false
+    private var codexProbe=false
+    private var extensionsProbe=false
+    private var sceneProbe=false
+    private var workflowProbe=false
     private var touches=false
     private var queueProbe=false
     private var queuePackages:String?=null
@@ -36,6 +44,13 @@ class KernelProbe : Instrumentation() {
         assistantProbe=arguments?.getString("assistant")=="true"
         assigned=arguments?.getString("assigned")=="true"
         sharedTest=arguments?.getString("shared")=="true"
+        consentProbe=arguments?.getString("consent")=="true"
+        workflowProbe=arguments?.getString("workflow")=="true"
+        sceneProbe=arguments?.getString("scene")=="true"
+        extensionsProbe=arguments?.getString("extensions")=="true"
+        codexProbe=arguments?.getString("codex")=="true"
+        centerRussian=arguments?.getString("centerRussian")=="true"
+        centerProbe=centerRussian || arguments?.getString("center")=="true"
         touches=arguments?.getString("touches")=="true"
         queueProbe=arguments?.getString("queue")=="true"
         queuePackages=arguments?.getString("packages")
@@ -47,6 +62,160 @@ class KernelProbe : Instrumentation() {
         val test = runCatching { runBlocking {
             check(targetContext.packageName in setOf("ai.sol.next.coretest","ai.sol.next.corebase"))
             val app = targetContext.applicationContext as SolNextApp
+            if(workflowProbe) {
+                startActivitySync(android.content.Intent(app,ai.sol.next.canvas.SolCanvasActivity::class.java)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                result.putAll(WorkflowProbe.run(app))
+                return@runBlocking
+            }
+            if(sceneProbe) {
+                check(targetContext.packageName=="ai.sol.next.coretest")
+                val verifier=ai.sol.next.vision.SolSceneVerifier
+                val bitmap=Bitmap.createBitmap(448,448,Bitmap.Config.ARGB_8888)
+                try {
+                    val canvas=Canvas(bitmap)
+                    val paint=Paint(Paint.ANTI_ALIAS_FLAG)
+                    val times=mutableListOf<Long>()
+                    for(i in 0 until 31) {
+                        canvas.drawColor(Color.WHITE)
+                        for(y in 0..7)for(x in 0..7) {
+                            paint.color=if((x+y+i)%2==0) Color.DKGRAY else Color.LTGRAY
+                            canvas.drawRect(56f*x,56f*y,56f*x+56,56f*y+56,paint)
+                        }
+                        val start=SystemClock.elapsedRealtimeNanos()
+                        val match=checkNotNull(verifier.observe(app,bitmap))
+                        times+=(SystemClock.elapsedRealtimeNanos()-start)/1000L
+                        check(match.similarity.isFinite() && verifier.agreed(match,emptyList(),0).isEmpty())
+                    }
+                    val ordered=times.drop(1).sorted()
+                    result.putLong("sceneColdUs",times.first())
+                    result.putLong("sceneMedianUs",ordered[ordered.size/2])
+                    result.putLong("sceneP95Us",ordered[28])
+                    val wrong=ai.sol.next.vision.SolSceneVerifier.Match("a shopping app product listing",.43f,.027f)
+                    check(verifier.agreed(wrong,listOf("calendar"),12).isEmpty())
+                    result.putBoolean("rejectedCalendarConflict",true)
+                } finally {bitmap.recycle()}
+                return@runBlocking
+            }
+            if(extensionsProbe) {
+                check(targetContext.packageName=="ai.sol.next.coretest" && !app.hasConfiguredModelApi())
+                result.putAll(ai.sol.next.bridge.SolCodexExtensionsProbe.run(app))
+                return@runBlocking
+            }
+            if(codexProbe) {
+                check(targetContext.packageName=="ai.sol.next.coretest" && !app.hasConfiguredModelApi())
+                result.putAll(ai.sol.next.bridge.SolCodexPlannerProbe.run(app))
+                return@runBlocking
+            }
+            if(centerProbe) {
+                CenterProbe.run(this@KernelProbe,app,result,centerRussian)
+                return@runBlocking
+            }
+            if(consentProbe) {
+                check(targetContext.packageName=="ai.sol.next.coretest" && !app.hasConfiguredModelApi())
+                startActivitySync(android.content.Intent(app,ai.sol.next.canvas.SolCanvasActivity::class.java)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                withTimeout(40000) { while(!app.bgHelper.connected.value) delay(100) }
+                val pool=app.vscreenPool
+                val hub=ai.sol.next.interaction.SolTaskInteractionHub
+                val saved=app.settings.backgroundVirtualDisplay.value
+                val options=listOf("单屏依次执行","多屏并行执行","取消本次任务")
+                val settings="Open com.android.settings; read screen"
+                val clock="Open com.google.android.deskclock; read screen"
+                val failure="Open com.google.android.documentsui; tap SolMissingProbeZZZ; read screen"
+                val appIndex=ai.sol.next.bg.DeviceAppIndex(app)
+                suspend fun cleanScreens() {
+                    pool.closeAll()
+                    withTimeout(5000) { pool.snapshot.first { it.slots.isEmpty() } }
+                    delay(150)
+                }
+                fun displayIds()=app.getSystemService(android.hardware.display.DisplayManager::class.java)
+                    .displays.map { it.displayId }.toSet()
+                try {
+                    app.settings.setBackgroundVirtualDisplay(true)
+                    val scenarios=listOf("single" to listOf(settings,clock),
+                        "partial" to listOf(settings,clock,failure),"cancel" to listOf(settings,clock),
+                        "singleFailure" to listOf(failure,clock,settings),"timeout" to listOf(settings,clock))
+                    for((name,tasks) in scenarios) {
+                        cleanScreens()
+                        check(hub.pendingPrompts.value.isEmpty())
+                        val goal=tasks.joinToString("，同时")
+                        withTimeout(5000) { while(appIndex.resolve(goal)?.tasks?.size!=tasks.size) delay(50) }
+                        val beforeDisplays=displayIds()
+                        val modeIds=java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+                        val seenDisplays=java.util.concurrent.ConcurrentHashMap.newKeySet<Int>()
+                        val promptWatcher=launch(start=CoroutineStart.UNDISPATCHED) {
+                            hub.pendingPrompts.collect { rows -> rows.filter { it.options.containsAll(options) }.forEach { modeIds+=it.id } }
+                        }
+                        val screenWatcher=launch(start=CoroutineStart.UNDISPATCHED) {
+                            pool.snapshot.collect { frame -> frame.slots.filter { it.displayId>0 }.forEach { seenDisplays+=it.displayId } }
+                        }
+                        val since=System.currentTimeMillis()
+                        val started=SystemClock.elapsedRealtime()
+                        val done=async(start=CoroutineStart.UNDISPATCHED) {
+                            withTimeout(65000) { app.session.turnOutcomes.first { it.intent==goal } }
+                        }
+                        try {
+                            app.session.submitIntent(goal,speakReply=false)
+                            val ask=withTimeout(12000) { hub.activePrompt.first { it?.options?.containsAll(options)==true }!! }
+                            check("建议" in ask.question && ("分工" in ask.question || "原因" in ask.question) &&
+                                Regex("[1-4一二三四]").containsMatchIn(ask.question)) { "Choice must explain the proposed displays and work" }
+                            delay(200)
+                            check(!done.isCompleted && pool.snapshot.value.slots.isEmpty() && seenDisplays.isEmpty())
+                            check((displayIds()-beforeDisplays).isEmpty()) { "A display was created before the user's mode choice" }
+                            result.putBoolean("consentWaitNoScreens_$name",true)
+                            check(ask.immediateChoice && !ask.allowFreeText)
+                            val notifications=app.getSystemService(android.app.NotificationManager::class.java)
+                            val actions=notifications.activeNotifications.mapNotNull { it.notification.actions }
+                                .firstOrNull { row -> row.map { it.title.toString() }==options }
+                            if (notifications.areNotificationsEnabled()) check(actions!=null) { "Missing choice actions" }
+                            when (name) {
+                                "timeout" -> Unit
+                                "cancel" -> check(hub.cancelPrompt(ask.id,reason="choice_back"))
+                                "partial" -> if(actions!=null) {
+                                    actions[1].actionIntent.send()
+                                    result.putBoolean("notificationParallel",true)
+                                } else check(hub.deliverReply(options[1],promptId=ask.id))
+                                else -> check(hub.deliverReply(options[0],promptId=ask.id))
+                            }
+                            val outcome=done.await()
+                            result.putLong("consentMs_$name",SystemClock.elapsedRealtime()-started)
+                            result.putBoolean("consentVerified_$name",outcome.verified)
+                            result.putBoolean("consentPartial_$name",outcome.partial)
+                            result.putString("consentError_$name",outcome.error.orEmpty())
+                            result.putString("consentReply_$name",outcome.reply.take(4000))
+                            result.putString("consentDisplays_$name",seenDisplays.sorted().joinToString())
+                            result.putInt("consentPrompts_$name",modeIds.size)
+                            check(modeIds.size==1) { "The same logical request asked for execution mode twice" }
+                            check(hub.pendingPrompts.value.none { it.id==ask.id })
+                            if(name=="cancel") {
+                                check(!outcome.verified && !outcome.partial)
+                                check(seenDisplays.isEmpty() && pool.snapshot.value.slots.isEmpty())
+                            } else {
+                                val rows=pool.teamMemory.entries.value.filter { it.at>=since && it.goal in tasks }
+                                result.putString("consentTasks_$name",rows.joinToString { "${it.goal}=${it.state}" })
+                                check(rows.size==tasks.size && rows.map { it.batch }.distinct().size==1)
+                                check(rows.filter { it.goal in listOf(settings,clock) }.all { it.state=="done" })
+                                check(outcome.error==null)
+                                if(name=="single" || name=="timeout") {
+                                    check(outcome.verified && !outcome.partial && seenDisplays.size==1)
+                                    if(name=="timeout") check(SystemClock.elapsedRealtime()-started>=30_000)
+                                } else {
+                                    check(!outcome.verified && outcome.partial)
+                                    check(seenDisplays.size==if(name=="singleFailure") 1 else 3)
+                                    check(rows.single { it.goal==failure }.state!="done")
+                                }
+                            }
+                            check(!app.session.paused.value)
+                        } finally { done.cancel();promptWatcher.cancelAndJoin();screenWatcher.cancelAndJoin() }
+                    }
+                } finally {
+                    app.session.stopCurrent()
+                    pool.closeAll()
+                    app.settings.setBackgroundVirtualDisplay(saved)
+                }
+                return@runBlocking
+            }
             if(assigned) {
                 check(targetContext.packageName=="ai.sol.next.coretest")
                 startActivitySync(android.content.Intent(app,ai.sol.next.canvas.SolCanvasActivity::class.java)
@@ -80,6 +249,9 @@ class KernelProbe : Instrumentation() {
                 val pool=app.vscreenPool
                 val hub=ai.sol.next.interaction.SolTaskInteractionHub
                 val saved=app.settings.backgroundVirtualDisplay.value
+                var modeReplyJob:Job?=null
+                val modeIds=java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+                val modeOptions=listOf("单屏依次执行","多屏并行执行","取消本次任务")
                 try {
                     app.settings.setBackgroundVirtualDisplay(true)
                     val goal="去设置和Chrome查看"
@@ -87,8 +259,16 @@ class KernelProbe : Instrumentation() {
                     val done=async(start=CoroutineStart.UNDISPATCHED) {
                         withTimeout(45000) { app.session.turnOutcomes.first { it.intent==goal } }
                     }
+                    modeReplyJob=launch(start=CoroutineStart.UNDISPATCHED) {
+                        hub.activePrompt.collect { prompt ->
+                            if(prompt!=null && prompt.options.containsAll(modeOptions) && modeIds.add(prompt.id)) {
+                                check(pool.snapshot.value.slots.isEmpty())
+                                check(hub.deliverReply("多屏并行执行",promptId=prompt.id,source="instrumentation"))
+                            }
+                        }
+                    }
                     app.session.submitIntent(goal,speakReply=false)
-                    val ask=withTimeout(20000) { hub.activePrompt.first { it!=null }!! }
+                    val ask=withTimeout(20000) { hub.activePrompt.first { it!=null && !it.options.containsAll(modeOptions) }!! }
                     val ready=withTimeout(12000) { pool.snapshot.first { s -> s.slots.size==2 && s.slots.all { it.appPkg.isNotBlank() } } }
                     check(ready.slots.map { it.displayId }.distinct().size==2)
                     check(hub.pendingPrompts.value.size==1)
@@ -100,7 +280,10 @@ class KernelProbe : Instrumentation() {
                     check(hub.activePrompt.value==null && !app.session.paused.value)
                     result.putBoolean("verified",outcome.verified)
                     result.putBoolean("sharedAnswerResumed",true)
+                    result.putInt("sharedModePrompts",modeIds.size)
+                    check(modeIds.size==1)
                 } finally {
+                    modeReplyJob?.cancelAndJoin()
                     pool.closeAll()
                     app.settings.setBackgroundVirtualDisplay(saved)
                 }
@@ -242,7 +425,9 @@ class KernelProbe : Instrumentation() {
                 val wallStart=System.currentTimeMillis()
                 val start=SystemClock.elapsedRealtime()
                 try {
-                    val batch=withTimeout(90000) { pool.runParallelBatch(tasks) { snapshot ->
+                    val control=ai.sol.next.core.graph.BatchScreenControl()
+                    val batch=withTimeout(90000) { pool.runParallelBatch(tasks,control=control) { snapshot ->
+                        if(snapshot.any { it.status=="queued" }) control.requestSingle()
                         check(snapshot.map { it.task }==tasks) { "Queue snapshots reordered or lost inputs" }
                         sawQueued=sawQueued || snapshot.any { it.status=="queued" }
                         maxDisplays=maxOf(maxDisplays,snapshot.map { it.displayId }.filter { it>0 }.distinct().size)
@@ -255,6 +440,9 @@ class KernelProbe : Instrumentation() {
                     check(batch.size==tasks.size && batch.map { it.task }==tasks)
                     check(batch.zip(apps).all { (slot,pkg)->slot.status=="done" && slot.appPkg==pkg && slot.displayId>0 })
                     check(sawQueued && maxDisplays in 1..4)
+                    val afterSwitch=batch.drop(4).map { it.displayId }.distinct()
+                    result.putString("displaysAfterReduction",afterSwitch.joinToString())
+                    check(control.single && afterSwitch.size==1)
                     check(batch.map { it.id }.distinct().size<=4) { "The same batch must reuse its freed slots" }
                     val records=pool.teamMemory.entries.value.filter { it.at>=wallStart && it.goal in tasks }
                     result.putInt("queueMemoryRows",records.size)

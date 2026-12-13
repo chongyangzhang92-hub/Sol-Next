@@ -142,6 +142,11 @@ class SolEmbeddedAgentRuntime(
      * native binary, streaming live progress & results back into Normal Chat. Returns `null` if
      * the binary is unavailable or fails before producing output so caller can fall back cleanly.
      */
+    suspend fun executeReadOnlyConversation(
+        text:String,history:List<Pair<String,String>>,planning:Boolean,
+        onEvent:(String)->Unit,onText:(String)->Unit,
+    ):String = SolCodexPlanner(app).run(text,history,planning,onEvent,onText)
+
     suspend fun executeTurn(
         userText: String,
         systemPrompt: String,
@@ -895,6 +900,45 @@ class SolEmbeddedAgentRuntime(
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
         // Internal runtime home directory environment key
+        internal fun buildReadOnlyConfig(proxyPort:Int,token:String,planning:Boolean):String = buildString {
+            require(proxyPort in 1..65535 && token.matches(Regex("[a-f0-9]{64}")))
+            appendLine("model = \"sol-primary\"")
+            appendLine("model_provider = \"sol_text_proxy\"")
+            appendLine("model_reasoning_effort = \""+(if(planning) "high" else "low")+"\"")
+            appendLine("approval_policy = \"never\"")
+            appendLine("sandbox_mode = \"read-only\"")
+            appendLine("web_search = \"disabled\"")
+            appendLine("[features]")
+            listOf("shell_tool","unified_exec","shell_snapshot","apps","browser_use","browser_use_external",
+                "code_mode","code_mode_host","multi_agent","multi_agent_v2","view_image","api_key_model_discovery").forEach {
+                appendLine("$it = false")
+            }
+            appendLine("[model_providers.sol_text_proxy]")
+            appendLine("name = \"Sol text-only Codex proxy\"")
+            appendLine("base_url = \"http://127.0.0.1:$proxyPort/v1/$token\"")
+            appendLine("env_key = \"SOL_CODEX_PROXY_TOKEN\"")
+            appendLine("wire_api = \"responses\"")
+        }
+
+        internal fun readOnlyMessages(request:JsonObject):List<SolMeshClient.ChatMessage> {
+            val translated=translateResponsesRequestToChat(request,"sol-primary","high")
+            return translated["messages"]?.jsonArray.orEmpty().mapNotNull { item ->
+                val message=item as? JsonObject ?: return@mapNotNull null
+                val role=message["role"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+                if(role !in setOf("system","developer","user","assistant"))return@mapNotNull null
+                val content=message["content"]
+                val text=when(content) {
+                    is JsonPrimitive -> content.contentOrNull.orEmpty()
+                    is JsonArray -> content.mapNotNull { part ->
+                        (part as? JsonObject)?.takeIf { it["type"]?.jsonPrimitive?.contentOrNull in setOf("text","input_text","output_text") }
+                            ?.get("text")?.jsonPrimitive?.contentOrNull
+                    }.joinToString("\n")
+                    else -> ""
+                }
+                if(text.isBlank())null else SolMeshClient.ChatMessage(if(role=="developer")"system" else role,text)
+            }
+        }
+
         internal fun runtimeHomeEnvKey(): String =
             byteArrayOf(67, 79, 68, 69, 88, 95, 72, 79, 77, 69).toString(Charsets.US_ASCII)
 

@@ -1,4 +1,6 @@
-Sol Next 0.3.4 · Build 1024
+Sol Next 0.3.5 · Build 1026
+
+Sol erklärt die Aufteilung, bevor mehrere Bildschirme genutzt werden. Bestätigte Ergebnisse bleiben bei blockierten Schritten erhalten. Neu sind die Steuerung einzelner Bildschirme, Erinnerungen, Reiseänderungen, Dateiversionen und CSV-Prüfungen. Einige neue Funktionen sind auf Chinesisch.
 
 Sol Next verwandelt dein Android-Smartphone in bis zu vier isolierte 1080p-Hintergrund-Smartphones, während dein Hauptbildschirm und deine Tastatur zu 100% frei bleiben.
 

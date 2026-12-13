@@ -17,7 +17,7 @@ Binabasa ng Sol Next ang screen at kumikilos sa mga tunay na app. Hanggang apat 
 
 <br/>
 
-<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% sariling-gawa &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.5 · Build 1026</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% sariling-gawa &nbsp;·&nbsp; Apache License 2.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@ Binabasa ng Sol Next ang screen at kumikilos sa mga tunay na app. Hanggang apat 
 
 Maraming phone agent ang kahanga-hanga sa demo at pagkatapos ay bumagsak sa isang araw ng trabaho: mabagal, sinasakop ang home screen, nakakalimutan ang utos sa kalagitnaan at ipinapasa sa iyo ang huling gawain. Baliktad ang pagkakagawa ng Sol Next.
 
-| | Ang karaniwang «laruan» na phone agent | **Sol Next 0.3.4** |
+| | Ang karaniwang «laruan» na phone agent | **Sol Next 0.3.5** |
 | :--- | :--- | :--- |
 | **Saan nangyayari ang trabaho** | Nila-lock ang home screen; ang paglabas sa app ay pumapatay sa gawain. | Hanggang 4 na hiwalay na 1080p background screen ang sabay na tumatakbo habang malaya ang home screen. Preview, takeover at ibalik sa isang tap. |
 | **Bilis at paghuhusga** | Segundong pagkaantala bawat hakbang; nadudurog ang marupok na script sa pop-up, filter o sagot. | 5-core parallel scheduling, pagsunod sa utos nang hindi naliligaw at 460+ structured app workflow, kasama ang mini-app, web at game gestures. |
@@ -136,13 +136,13 @@ Ginawa ang Sol Next para sa ordinaryong tao saanman, hindi para sa isang rehiyon
 <a name="release"></a>
 ## Release
 
-- Kasalukuyang bersyon: Sol Next 0.3.4 (Build 1024) · Android 10–17 · Hindi sinusuportahan ang HarmonyOS at iOS.
-- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- Kasalukuyang bersyon: Sol Next 0.3.5 (Build 1026) · Android 10–17 · Hindi sinusuportahan ang HarmonyOS at iOS.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
 - May-akda at welfare contact: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>
 
-<sub>Inilabas sa ilalim ng Sol Next Source-Available License v1.0. Libre ang personal na di-komersyal na paggamit, pag-install ng opisyal na build, pag-aaral at privacy/security audit; kailangan ng paunang nakasulat na pahintulot ng may-akda ang anumang derivative development, redistribution, integration o commercial na paggamit.</sub>
+<sub>© 2026 重阳 (Chongyang). Inilalathala ang Sol Next sa ilalim ng Apache License 2.0. Pinapayagan ang paggamit, pagbabago, pamamahagi at komersiyal na paggamit ayon sa lisensiya. Panatilihin ang copyright at NOTICE. May sariling lisensiya ang third-party at pananaliksik.</sub>
 
 <br/>
 

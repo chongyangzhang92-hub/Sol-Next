@@ -17,7 +17,7 @@ Sol Next ekranı okur ve gerçek uygulamaları kullanır. Siz ana ekranı kullan
 
 <br/>
 
-<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; %100 kendi geliştirmemiz &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.5 · Build 1026</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; %100 kendi geliştirmemiz &nbsp;·&nbsp; Apache License 2.0</sub>
 
 <br/>
 <br/>
@@ -73,7 +73,7 @@ Sol Next ekranı okur ve gerçek uygulamaları kullanır. Siz ana ekranı kullan
 
 Çoğu telefon ajanı demoda etkileyici görünüp bir iş gününde çöküyor: yavaş, ana ekranı işgal ediyor, talimatı yarıda unutuyor ve son işi size bırakıyor. Sol Next tersine tasarlandı.
 
-| | Yaygın «oyuncak» telefon ajanı | **Sol Next 0.3.4** |
+| | Yaygın «oyuncak» telefon ajanı | **Sol Next 0.3.5** |
 | :--- | :--- | :--- |
 | **İş nerede yürür** | Ana ekranı kilitler; uygulamadan çıkmak görevi öldürür. | En fazla 4 yalıtılmış 1080p arka plan ekranı paralel çalışır, ana ekran serbest kalır. Tek dokunuşla önizleme, devralma ve geri bırakma. |
 | **Hız ve muhakeme** | Adım başına saniyelerce takılma; açılır pencere, filtre veya yanıtta kırılgan betikler çöker. | 5 çekirdekli paralel zamanlama, sapmayan talimat takibi ve 460+ yapılandırılmış uygulama iş akışı; mini uygulama, web ve oyun hareketleri. |
@@ -136,13 +136,13 @@ Sol Next tek bir bölge veya ekosistem için değil, her yerdeki sıradan insanl
 <a name="release"></a>
 ## Sürüm
 
-- Geçerli sürüm: Sol Next 0.3.4 (Build 1024) · Android 10–17 · HarmonyOS ve iOS desteklenmez.
-- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- Geçerli sürüm: Sol Next 0.3.5 (Build 1026) · Android 10–17 · HarmonyOS ve iOS desteklenmez.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
 - Yazar ve refah iletişimi: 重阳 (Chongyang) · chongyangzhang92@gmail.com
 
 <br/>
 
-<sub>Sol Next Source-Available License v1.0 altında yayımlandı. Kişisel ticari olmayan kullanım, resmi derlemeyi kurma, inceleme ve gizlilik/güvenlik denetimi ücretsizdir; türev geliştirme, yeniden dağıtım, entegrasyon veya ticari kullanım yazarın önceden yazılı onayını gerektirir.</sub>
+<sub>© 2026 重阳 (Chongyang). Sol Next, Apache License 2.0 ile yayımlanır. Lisans koşulları kapsamında kullanım, değişiklik, dağıtım ve ticari kullanım serbesttir. Telif hakkı ve NOTICE bildirimlerini koruyun. Üçüncü taraf bileşenler ve araştırma kendi lisanslarını korur.</sub>
 
 <br/>
 

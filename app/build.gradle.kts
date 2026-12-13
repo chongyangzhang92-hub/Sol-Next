@@ -26,8 +26,8 @@ android {
         testInstrumentationRunner = "ai.sol.next.KernelProbe"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1024
-        versionName = "0.3.4"
+        versionCode = 1026
+        versionName = "0.3.5"
 
         val deepseekUrl = providers.gradleProperty("solDeepseekUrl")
             .orElse("https://api.deepseek.com/v1").get().trim()
@@ -144,6 +144,7 @@ android {
 
     packaging {
         jniLibs {
+            keepDebugSymbols += "**/libsol_agent_rt.so"
             // Legacy extraction guarantees executable nativeLibraryDir binaries across Android 10-17 W^X
             // while keeping 64KB/16KB-aligned ELF LOAD segments and compact Deflate APK size.
             useLegacyPackaging = true
@@ -231,6 +232,8 @@ kotlin {
 
 dependencies {
     implementation(project(":sol-core"))
+    implementation("com.google.mlkit:translate:17.0.3")
+    implementation("com.google.mlkit:genai-image-description:1.0.0-beta2")
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.graphics)
@@ -306,11 +309,11 @@ val solAgentRtCacheDir: File = providers.gradleProperty("solAgentRtDir")
     .orNull?.trim()?.takeIf { it.isNotEmpty() }?.let { file(it) }
     ?: File(System.getProperty("user.home"), ".cache/sol-agent-rt")
 val generatedSolAgentRtJniDir = layout.buildDirectory.dir("generated/solAgentRtJni")
-val stageSolAgentRuntime by tasks.registering(Copy::class) {
+val stageSolAgentRuntime by tasks.registering(Sync::class) {
     into(generatedSolAgentRtJniDir)
     if (solAgentRtCacheDir.isDirectory) {
         from(solAgentRtCacheDir) {
-            include("arm64-v8a/libsol_agent_rt.so")
+            include("arm64-v8a/libsol_agent_rt.so","x86_64/libsol_agent_rt.so")
         }
     }
 }

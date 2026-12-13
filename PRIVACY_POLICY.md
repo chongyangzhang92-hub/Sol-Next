@@ -3,7 +3,7 @@
 **Effective Date:** December 4, 2026  
 **Last Updated:** December 4, 2026  
 **Application:** Sol Next (`ai.sol.next`)  
-**Version Covered:** v0.3.3 (Build 1014) and subsequent releases, including v0.3.4 (Build 1024)
+**Version Covered:** v0.3.3 (Build 1014) and subsequent releases, including v0.3.5 (Build 1026)
 **Developer / Data Controller:** 重阳 (Chongyang)  
 **Contact Email:** [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)  
 **Public Privacy Policy URL:** https://solnext.app/privacy.html
@@ -73,6 +73,7 @@ Every permission in Sol Next is requested just-in-time for the specific feature 
 | **Display Over Other Apps (Overlay)** | Floating interactive picture-in-picture (PiP) preview, multi-screen quick switcher, and optional 3D roaming companion | Yes |
 | **Microphone (`RECORD_AUDIO`)** | Live Voice co-driving, offline speech recognition, and voice commands | Yes |
 | **Phone / Call Screening** | Optional AI call answering and call summary where permitted by local law | Yes |
+| **Read calendar (READ_CALENDAR)** | Optional matching of receipt dates to calendar events after confirmation, and calendar queries through the assistant. Read-only. You can instead select an ICS file for receipt review. | Yes |
 | **Notifications (`POST_NOTIFICATIONS`)** | Live task progress notifications and payment confirmation prompts | Yes |
 | **Bluetooth / Nearby Devices / NFC** | USB/Bluetooth Hi-Res audio routing, automatic car-link detection, and Bump-to-Friend pairing | Yes |
 | **Local Files / Media** | Opening and saving local Office documents (DOCX/XLSX/PPTX/PDF), audio, and video | Yes |
@@ -115,7 +116,7 @@ For our global public-welfare compute grant program supporting underprivileged c
 - Hardware-backed Android Keystore encryption for BYOK API keys and local secrets.
 - TLS 1.2+ / HTTPS for all remote network connections and `solbridge://v2` end-to-end encryption for desktop bridge sessions.
 - Signed release APKs (Android APK Signature Scheme v2/v3/v3.1 rotated signing certificate `solnova`, SHA-256 `0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4`) with publicly verifiable SHA-256 checksums.
-- Source-available codebase open for independent security and privacy audits.
+- Open-source code under Apache-2.0, available for independent audits.
 
 ---
 
@@ -128,3 +129,17 @@ For privacy questions, security reports, GDPR/APPI/CCPA requests, or deletion as
 - **Developer:** 重阳 (Chongyang)
 - **Email:** [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)
 - **Repository:** https://github.com/chongyangzhang92-hub/Sol-Next
+
+
+### Optional tools in 0.3.5
+
+If you enable inbox duty, Sol checks supported notification replies for the selected conversation. Rules, drafts and activity records are stored in the app. Generating a model draft sends the redacted message to the configured provider after confirmation. Template auto-replies are off by default and time limited.
+
+Codex native sessions use a separate account workspace. Provider requests, sign-ins, optional plugin downloads and tool calls contact their respective services. Read the permissions and policies of each service before using it. Depending on the task and current model capabilities, requests may include screenshots or extracted screen text. Supplemental interface translation uses on-device translation models, which may require a model download. App language changes do not translate stored user documents or messages.
+
+
+### Receipt and calendar review
+
+Receipt extraction and date comparison run on the device. If you grant calendar access, other calendar queries you initiate through Sol Next can also read event titles, times and locations. You can revoke this permission in Android Settings. Calendar details returned to a task may be included in requests to its configured model service. Selecting an ICS file for local matching does not require calendar permission.
+
+Imported files and saved reports may contain personal information, including OCR text and event names. These files are stored in the app's local file area. Review them before sharing. On a shared installation, changing accounts does not isolate this file area.

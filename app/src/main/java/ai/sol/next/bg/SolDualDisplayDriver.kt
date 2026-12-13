@@ -6733,11 +6733,15 @@ class SolDualDisplayDriver(
                             yNorm = el.bounds.centerY,
                         )
                     }
+                    val temporal=if(isGameCanvas || base.isSparseOrVisual) {
+                        ai.sol.next.vision.TemporalSceneObservation.describe(bmp,displayId,base.pkg,
+                            vd?.lastNonBlackFrameMs?.takeIf { it>0 } ?: android.os.SystemClock.uptimeMillis())
+                    } else ""
                     val finalSnap = base.copy(
                         elements = frame.augmentedElements,
                         imageBase64 = frame.imageBase64.takeIf { it.isNotBlank() },
                         imageMime = frame.imageMime,
-                        ocrSummary = frame.ocrSummary,
+                        ocrSummary = listOf(frame.ocrSummary,temporal).filter {it.isNotBlank()}.joinToString("\n"),
                         qrCodes = frame.qrCodes,
                         captureMs = base.captureMs + frame.captureMs,
                         frameDHash = frame.frameDHash,

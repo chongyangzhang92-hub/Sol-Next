@@ -18,18 +18,18 @@ Returns JSON with:
 - `version_name` / `version_code`: installed Sol Next build
 - `virtual_displays`: active Sol virtual display metadata parsed from `dumpsys display`
 
-### Verify Official v0.3.4 APK SHA-256 Digest (Offline)
-After the user downloads an official APK from `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4`, verify its integrity offline before installing:
+### Verify Official v0.3.5 APK SHA-256 Digest (Offline)
+After the user downloads an official APK from `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5`, verify its integrity offline before installing:
 
 ```bash
-sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.4-arm64.apk
+sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.5-arm64.apk
 ```
 
-Official **Sol Next v0.3.4 (Build 1024)** SHA-256 digests:
-- **ARM64 APK (`Sol-Next-v0.3.4-arm64.apk`, recommended, 174.6 MiB)**:
-  `70f31f19e48a2ba85955f5b646ad6aa4c9c266093b4c1eddaf03dc3e532006bf`
-- **Universal APK (`Sol-Next-v0.3.4-universal.apk`, 198.4 MiB)**:
-  `8af48ba453c524fa91b3cc72add72ffc7871e482ba503815b2a93e1b42ed8d06`
+Official **Sol Next v0.3.5 (Build 1026)** SHA-256 digests:
+- **ARM64 APK (`Sol-Next-v0.3.5-arm64.apk`, recommended, 191.1 MiB)**:
+  `2c662509bc6bc4a3ef7f6f5898933c018a8000356f14aad79b55582653dc945c`
+- **Universal APK (`Sol-Next-v0.3.5-universal.apk`, 336.0 MiB)**:
+  `e31e71e60cd2aedbf47be9aa463671c784babbb6bc4f8936d8317c2a21aacbb4`
 
 ### Launch Sol Next UI
 ```bash
@@ -71,5 +71,5 @@ For users who also want direct MCP tool calls alongside this skill, the official
 
 - **Repository**: `https://github.com/chongyangzhang92-hub/Sol-Next`
 - **Website**: `https://solnext.app/`
-- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4`
-- **License**: Sol Next Source-Available License v1.0 (free for personal non-commercial use, official installation, study, and security/privacy audits; prior written consent required for commercial redistribution or derivative works).
+- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5`
+- Sol Next code uses Apache-2.0. Retain applicable copyright, license and NOTICE text. Third-party components retain their respective terms.

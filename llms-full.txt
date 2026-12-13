@@ -1,14 +1,14 @@
-# Sol Next v0.3.4 (Build 1024) — Complete Product Profile
+# Sol Next v0.3.5 (Build 1026) — Complete Product Profile
 
 Sol Next (`ai.sol.next`) is an on-device autonomous mobile productivity agent and super companion for Android 10–16+ (`minSdk 29`). It sees the screen, operates real apps and mobile games across up to four isolated, hardware-accelerated 1080p background virtual phones, and verifies live results — while your main display, focus, and keyboard stay 100% free.
 
-## Updated in v0.3.4
+## Updated in v0.3.5
 
 - Retains ordered steps, return trips, overnight stays and specified apps in multi-app tasks.
 - Lets independent steps continue while a task awaits a reply, with answers routed to the relevant task.
 - Improves interruption recovery, daily briefings, preference records, game input and multiple virtual screens.
 
-## Features introduced before v0.3.4
+## Features introduced before v0.3.5
 
 1. **144Hz Ultra-Responsive Control & Direct Virtual-Screen Rendering**: Enjoy up to 144Hz touch responsiveness and crisp high-frame-rate live previews across isolated background virtual phones, smooth multi-screen switching, and ultra-low-power idle standby.
 2. **200-Step Long-Horizon Task Planning**: Plan and execute multi-app workflows up to 200 steps ahead. Sol breaks down dependencies, advances actions in smooth batches, and re-plans locally the moment a pop-up or unexpected screen change appears.
@@ -57,19 +57,19 @@ Vendor-locked assistants dictate your model, limits, and pricing. Sol Next lets 
 - **Account Deletion**: No account is required. If you choose to create an optional account, you can permanently delete it and all associated server data anytime in-app or via `DELETE /v1/auth/account`.
 - **Full Privacy Policy**: https://solnext.app/privacy.html
 
-## Release Downloads (v0.3.4 · Build 1024)
+## Release Downloads (v0.3.5 · Build 1026)
 
-- Package ID is `ai.sol.next`, version `0.3.4`, version code `1024`, minimum Android SDK `29`.
-- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
-- [ARM64 APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)
-- [Universal APK](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)
+- Package ID is `ai.sol.next`, version `0.3.5`, version code `1026`, minimum Android SDK `29`.
+- [Release notes, published file sizes and SHA-256 checksums](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
+- [ARM64 APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)
+- [Universal APK](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk)
 - [Obtainium configuration](https://solnext.app/obtainium/sol-next.json)
-- [macOS desktop bridge included in v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-darwin-arm64)
-- [Linux desktop bridge included in v0.3.4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/sol-bridge-linux-x86_64)
+- [macOS desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-darwin-arm64)
+- [Linux desktop bridge included in v0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/sol-bridge-linux-x86_64)
 - [Machine-readable facts](https://solnext.app/ai-facts.json)
 - [Privacy policy](https://solnext.app/privacy.html)
 
-Compare downloaded files with the checksums attached to the v0.3.4 release before installation.
+Compare downloaded files with the checksums attached to the v0.3.5 release before installation.
 
 ## Community & Public-Welfare Grants
 
@@ -80,8 +80,8 @@ Dedicated compute grants are available worldwide exclusively for underprivileged
 - Homepage: https://solnext.app/
 - Privacy Policy: https://solnext.app/privacy.html
 - GitHub Repository: https://github.com/chongyangzhang92-hub/Sol-Next
-- Release Page: https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4
+- Release Page: https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5
 - Machine-Readable Facts: https://solnext.app/ai-facts.json
 - Atom Feed: https://solnext.app/feed.xml
 
-© 2026 重阳 (Chongyang). Personal non-commercial use, installing official builds, study, and privacy or security audits are free under the Sol Next Source-Available License v1.0. Modification, derivative development, redistribution, integration, and commercial use require the author’s prior written consent.
+© 2026 重阳 (Chongyang). Sol Next is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses.

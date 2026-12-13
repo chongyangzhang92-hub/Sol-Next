@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -73,6 +74,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -1037,6 +1041,96 @@ class SolInteractiveBrowserController {
         return unquoteJsResult(raw)
     }
 
+    internal suspend fun captureComparisonPage():WebPageComparison.Page = withContext(Dispatchers.Main) {
+        val meta=state.value.tabs.first {it.id==state.value.activeTabId}
+        captureResearchTab(meta,checkNotNull(activeWebView))
+    }
+
+    /** Reads only the explicitly confirmed set of already-open tabs; no navigation or network request. */
+    internal suspend fun captureResearchTabs(tabIds:List<String>):WebPageComparison.Research = withContext(Dispatchers.Main) {
+        check(state.value.visible && !state.value.agentRunning)
+        val requested=tabIds.distinct().take(6)
+        val targets=state.value.tabs.filter {it.id in requested}
+        val missing=requested.filter {id->targets.none {it.id==id}}.map {id->WebPageComparison.Failure("unavailable",id.take(40),System.currentTimeMillis(),"tab_closed")}
+        val captured=coroutineScope { targets.map {meta->async {
+            try {
+                val view=synchronized(tabWebViews){tabWebViews[meta.id]} ?: error("missing")
+                captureResearchTab(meta,view) to null
+            } catch(cancel:kotlinx.coroutines.CancellationException){throw cancel}
+            catch(_:Exception){null to WebPageComparison.Failure(
+                ai.sol.next.core.graph.SolDeskTools.origin(meta.url) ?: "unsupported",
+                ai.sol.next.core.privacy.SolPrivacyRedactor.redactStrict(meta.title).take(160),System.currentTimeMillis(),"capture_unverified")}
+        }}.awaitAll() }
+        WebPageComparison.Research(captured.mapNotNull {it.first},captured.mapNotNull {it.second}+missing)
+    }
+
+    private suspend fun captureResearchTab(meta:BrowserTabMeta,view:WebView):WebPageComparison.Page {
+        check(state.value.visible && !state.value.agentRunning && view.url==meta.url && view.progress==100)
+        val source=ai.sol.next.core.graph.SolDeskTools.origin(meta.url) ?: error("unsupported")
+        val reply=CompletableDeferred<String>()
+        view.evaluateJavascript("""(function(){
+          if(document.readyState!=='complete' || document.querySelector('input[type="password"]'))return '';
+          var root=document.querySelector('main,article,[role="main"]')||document.body;
+          if(!root)return '';
+          var rows=[], walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node,visited=0;
+          while((node=walker.nextNode()) && rows.length<1200 && ++visited<20000){
+            var p=node.parentElement;
+            if(!p || p.closest('table,input,textarea,select,form,script,style,noscript,[contenteditable],[role="textbox"],[hidden],[aria-hidden="true"],[data-private],[data-sensitive],.sol-ref-badge'))continue;
+            var style=getComputedStyle(p);if(!p.getClientRects().length || style.visibility==='hidden' || style.display==='none' || style.opacity==='0' || (p.checkVisibility && !p.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})))continue;
+            var text=(node.textContent||'').trim();if(text)rows.push(text);
+          }
+          Array.from(root.querySelectorAll('table tr')).slice(0,300).forEach(function(row){
+            if(!row.getClientRects().length || (row.checkVisibility && !row.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) || row.closest('form,[hidden],[aria-hidden="true"],[data-private],[data-sensitive]') || row.querySelector('input,textarea,select,[contenteditable],[data-private],[data-sensitive]'))return;
+            var cells=Array.from(row.cells||[]).slice(0,36).map(c=>(c.innerText||'').trim().slice(0,512));if(cells.length)rows.push(cells.join(' '));
+          });
+          return JSON.stringify({url:location.href,title:document.title,text:rows.join('\n').slice(0,24000)});
+        })()""") {reply.complete(it ?: "")}
+        val raw=withTimeoutOrNull(4000){reply.await()} ?: error("timeout")
+        val data=org.json.JSONObject(unquoteJsResult(raw))
+        check(state.value.visible && !state.value.agentRunning && view.url==meta.url && view.progress==100 &&
+            state.value.tabs.any {it.id==meta.id && it.url==meta.url} && synchronized(tabWebViews){tabWebViews[meta.id]}===view && data.optString("url")==meta.url)
+        val clean=withContext(Dispatchers.Default){ai.sol.next.core.privacy.SolPrivacyRedactor.redactStrict(data.optString("text"))}
+        check(clean.isNotBlank())
+        val title=ai.sol.next.core.privacy.SolPrivacyRedactor.redactStrict(data.optString("title")).take(160)
+        val fingerprint=java.security.MessageDigest.getInstance("SHA-256").digest(meta.url.toByteArray()).take(6).joinToString(""){"%02x".format(it)}
+        return WebPageComparison.Page("$source · #$fingerprint",title,System.currentTimeMillis(),clean)
+    }
+
+    suspend fun saveResearchPage(fileAssistant:SolFileAssistantManager,table:Boolean):String {
+        val initial=state.value
+        if (!initial.visible || initial.agentRunning || initial.loadingProgress in 1..99)
+            return "请等网页加载完成或先接管页面。"
+        val source=ai.sol.next.core.graph.SolDeskTools.origin(initial.url) ?: return "请选择普通网页。"
+        val at=System.currentTimeMillis()
+        val data=if(table) {
+            val raw=unquoteJsResult(evaluateJs("""(function(){
+              var t=Array.from(document.querySelectorAll('table')).find(function(el){return el.getClientRects().length>0 && el.rows.length>0;});
+              if(!t)return '[]';
+              return JSON.stringify(Array.from(t.rows).filter(r=>r.getClientRects().length>0).slice(0,300).map(function(row){
+                  return Array.from(row.cells).slice(0,36).map(e=>e.getClientRects().length ? (e.innerText||'').trim().slice(0,512) : '');
+              }));
+            })()"""))
+            val rows=domJson.decodeFromString<List<List<String>>>(raw)
+            if(rows.isEmpty()) return "当前页没有可见表格"
+            withContext(Dispatchers.Default) {
+                ai.sol.next.core.graph.SolDeskTools.table(source,initial.title,at,rows)
+            }
+        } else {
+            val text=extractReadableText(12000)
+            if(text.isBlank()) return "没有可读取的正文"
+            ai.sol.next.core.privacy.SolPrivacyRedactor.redactStrict(
+                "${initial.title.take(160)}\n$source\n${java.time.Instant.ofEpochMilli(at)}\n\n$text")
+        }
+        val now=state.value
+        if(!now.visible || now.activeTabId!=initial.activeTabId || now.url!=initial.url || now.agentRunning)
+            return "页面发生变化，未保存。请重新核对页面。"
+        val file=withContext(Dispatchers.IO) {
+            fileAssistant.saveBytes("docs",if(table)"网页表格" else "网页摘录",if(table)"csv" else "txt",
+                data.toByteArray(),if(table)"text/csv" else "text/plain","$source · ${java.time.Instant.ofEpochMilli(at)}",false)
+        }
+        return "已存到成果中心 · ${file.name}"
+    }
+
     suspend fun extractTables(maxRows: Int = 20): String {
         val raw = evaluateJs(
             """(function(){
@@ -1346,6 +1440,61 @@ fun SolInteractiveBrowserOverlay(
     if (!st.visible) return
 
     val scope = rememberCoroutineScope()
+    val compareApp=androidx.compose.ui.platform.LocalContext.current.applicationContext as? ai.sol.next.SolNextApp
+    val compareAccount=compareApp?.auth?.account?.collectAsState()?.value?.uid
+    val compareThread=compareApp?.conversations?.activeThreadId?.collectAsState()?.value
+    val compareLanguage=ai.sol.next.i18n.LocalSolLanguage.current.code.substringBefore('-')
+    fun compareTr(zh:String,en:String,ru:String)=when(compareLanguage){"ru"->ru;"en"->en;else->zh}
+    fun sameComparisonOwner()=compareApp!=null && compareApp.auth.account.value?.uid==compareAccount && compareApp.conversations.activeThread().id==compareThread
+    var comparePages by remember(compareAccount,compareThread) {mutableStateOf<List<WebPageComparison.Page>>(emptyList())}
+    var compareFailures by remember(compareAccount,compareThread) {mutableStateOf<List<WebPageComparison.Failure>>(emptyList())}
+    var compareReport by remember(compareAccount,compareThread) {mutableStateOf("")}
+    var compareOpen by remember(compareAccount,compareThread) {mutableStateOf(false)}
+    var compareBusy by remember {mutableStateOf(false)}
+    var publicConfirmed by remember(compareOpen,compareAccount,compareThread) {mutableStateOf(false)}
+    fun collectResearch(allTabs:Boolean) {
+        if(!sameComparisonOwner() || !publicConfirmed || compareBusy)return
+        val selected=if(allTabs)st.tabs.map {it.id} else listOf(st.activeTabId)
+        compareBusy=true
+        scope.launch {
+            try {
+                val captured=controller.captureResearchTabs(selected);check(sameComparisonOwner())
+                val pages=(comparePages+captured.pages).asReversed().distinctBy {it.source}.asReversed().takeLast(12)
+                val failures=(compareFailures+captured.failures).takeLast(12)
+                val report=withContext(Dispatchers.Default){WebPageComparison.researchReport(WebPageComparison.Research(pages,failures),compareLanguage)}
+                check(sameComparisonOwner());comparePages=pages;compareFailures=failures;compareReport=report
+                if(captured.pages.isEmpty())onNotify(compareTr("未获取到新页面，请核对失败项后重试","No new pages captured. Review the failures and retry.","Новые страницы не получены. Проверьте ошибки и повторите."))
+                else if(!allTabs){compareOpen=false;onNotify(compareTr("已加入研究，可继续打开另一页","Added. You can collect another page.","Добавлено. Можно собрать другую страницу."))}
+            } catch(cancel:kotlinx.coroutines.CancellationException){throw cancel}
+            catch(_:Exception){onNotify(compareTr("研究已中断，请重新核对页面","Research interrupted; check the pages.","Исследование прервано. Проверьте страницы."))}
+            finally{compareBusy=false}
+        }
+    }
+    if(compareOpen) androidx.compose.material3.AlertDialog(
+        onDismissRequest={if(!compareBusy)compareOpen=false},
+        title={Text(compareTr("多页面研究","Multi-page research","Исследование страниц"))},
+        text={Column(Modifier.height(360.dp).verticalScroll(rememberScrollState())) {
+            Text(compareTr("只在本机读取你已打开的标签，不访问新链接、不调用模型。排除表单、密码页和已标记私密区域；请先关闭私人页面。",
+                "Reads existing tabs locally, without opening links or using a model. Forms, password pages and marked private areas are excluded. Close private pages first.",
+                "Читает открытые вкладки локально, без новых ссылок и модели. Формы, страницы с паролем и отмеченные личные области исключены. Сначала закройте личные страницы."))
+            st.tabs.forEach {Text(ai.sol.next.core.privacy.SolPrivacyRedactor.redactStrict(it.title).take(120))}
+            Row {androidx.compose.material3.Checkbox(publicConfirmed,{publicConfirmed=it},enabled=!compareBusy);Text(compareTr("这些标签都是可研究的公开内容","These tabs contain public research material","Эти вкладки содержат общедоступные материалы"))}
+            Text(compareTr("已采集 ${comparePages.size} 页 · 失败 ${compareFailures.size} 项","Captured ${comparePages.size} · Failed ${compareFailures.size}","Собрано ${comparePages.size} · Ошибок ${compareFailures.size}"))
+            androidx.compose.material3.TextButton({collectResearch(false)},enabled=!compareBusy && publicConfirmed) {Text(compareTr("只收集当前页，继续浏览","Collect this page and keep browsing","Собрать текущую страницу и продолжить"))}
+            if(compareReport.isNotBlank())Text(compareReport)
+            androidx.compose.material3.TextButton({comparePages=emptyList();compareFailures=emptyList();compareReport=""},enabled=!compareBusy) {Text(compareTr("清除研究摘录","Clear research","Очистить исследование"))}
+        }},
+        confirmButton={androidx.compose.material3.TextButton(enabled=!compareBusy && publicConfirmed,onClick={collectResearch(true)}) {Text(compareTr("研究已打开的 ${st.tabs.size} 页","Research ${st.tabs.size} open tabs","Исследовать ${st.tabs.size} вкладок"))}},
+        dismissButton={androidx.compose.material3.TextButton(enabled=!compareBusy && compareReport.isNotBlank(),onClick={
+            if(sameComparisonOwner()) {val report=compareReport;compareBusy=true;scope.launch {
+                try {val file=withContext(Dispatchers.IO){check(sameComparisonOwner());fileAssistant.saveBytes("docs",compareTr("多页面研究","Page research","Исследование страниц"),"txt",report.toByteArray(),"text/plain","User-confirmed open pages; local comparison",false)}
+                    if(sameComparisonOwner())onNotify(compareTr("已保存到成果中心","Saved to results","Сохранено в результатах")+" · "+file.name)
+                } catch(cancel:kotlinx.coroutines.CancellationException){throw cancel}
+                catch(_:Exception){onNotify(compareTr("保存失败","Save failed","Ошибка сохранения"))}
+                finally{compareBusy=false}
+            }}
+        }){Text(compareTr("保存研究报告","Save research report","Сохранить отчет"))}}
+    )
     var urlDraft by remember { mutableStateOf(st.url) }
     var urlFieldFocused by remember { mutableStateOf(false) }
     var commandBarOpen by remember { mutableStateOf(false) }
@@ -1376,7 +1525,7 @@ fun SolInteractiveBrowserOverlay(
         when {
             st.agentRunning && !st.humanTakeover -> {
                 controller.pauseForHumanTakeover("已暂停 Sol 自动操控，现在由你接管")
-                onNotify("✋ 已暂停 Sol 自动操控，操作完点「交回 AI 续跑」")
+                onNotify(ai.sol.next.i18n.SolLabels.show("✋ 已暂停 Sol 自动操控，操作完点「交回 AI 续跑」"))
             }
             commandBarOpen -> commandBarOpen = false
             controller.activeWebView?.canGoBack() == true -> controller.activeWebView?.goBack()
@@ -1425,7 +1574,7 @@ fun SolInteractiveBrowserOverlay(
                                 if (SolInteractiveBrowserController.isUrlAllowed(next)) {
                                     controller.activeWebView?.loadUrl(next)
                                 } else {
-                                    onNotify("已拦截不安全的协议或内网地址")
+                                    onNotify(ai.sol.next.i18n.SolLabels.show("已拦截不安全的协议或内网地址"))
                                 }
                             }),
                             modifier = Modifier
@@ -1452,7 +1601,7 @@ fun SolInteractiveBrowserOverlay(
                     if (SolInteractiveBrowserController.isUrlAllowed(next)) {
                         controller.activeWebView?.loadUrl(next)
                     } else {
-                        onNotify("已拦截不安全的协议或内网地址")
+                        onNotify(ai.sol.next.i18n.SolLabels.show("已拦截不安全的协议或内网地址"))
                     }
                 }
             }
@@ -1584,11 +1733,11 @@ fun SolInteractiveBrowserOverlay(
                                         commandDraft = ""
                                         commandBarOpen = false
                                         controller.handBackToAgent(note)
-                                        onNotify("▶ 已交回 Sol，基于最新页面状态无缝续跑")
+                                        onNotify(ai.sol.next.i18n.SolLabels.show("▶ 已交回 Sol，基于最新页面状态无缝续跑"))
                                     },
                             ) {
                                 Text(
-                                    text = "▶ 交回 AI",
+                                    text = ai.sol.next.i18n.SolLabels.show("▶ 交回 AI"),
                                     color = ink,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -1603,11 +1752,11 @@ fun SolInteractiveBrowserOverlay(
                                     .clip(RoundedCornerShape(999.dp))
                                     .clickable {
                                         controller.pauseForHumanTakeover("你已暂停 AI，现在可亲自操作页面")
-                                        onNotify("✋ 已接管页面，完成后点「▶ 交回 AI」即可续跑")
+                                        onNotify(ai.sol.next.i18n.SolLabels.show("✋ 已接管页面，完成后点「▶ 交回 AI」即可续跑"))
                                     },
                             ) {
                                 Text(
-                                    text = "✋ 接管",
+                                    text = ai.sol.next.i18n.SolLabels.show("✋ 接管"),
                                     color = ink,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -1622,11 +1771,11 @@ fun SolInteractiveBrowserOverlay(
                                 .clip(RoundedCornerShape(999.dp))
                                 .clickable {
                                     controller.requestAgentTakeover()
-                                    onNotify("已停止 Sol 自动任务")
+                                    onNotify(ai.sol.next.i18n.SolLabels.show("已停止 Sol 自动任务"))
                                 },
                         ) {
                             Text(
-                                text = "停",
+                                text = ai.sol.next.i18n.SolLabels.show("停"),
                                 color = cream,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.ExtraBold,
@@ -1682,6 +1831,16 @@ fun SolInteractiveBrowserOverlay(
                                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                             ) {
+                                androidx.compose.material3.OutlinedButton({compareOpen=true}) {Text(compareTr("多页研究","Research pages","Исследовать страницы"))}
+                                listOf("存正文摘录" to false,"存首张表格 CSV" to true).forEach { (label,isTable) ->
+                                    androidx.compose.material3.OutlinedButton({
+                                        scope.launch {
+                                            try { onNotify(controller.saveResearchPage(fileAssistant,isTable)) }
+                                            catch(cancel:kotlinx.coroutines.CancellationException) { throw cancel }
+                                            catch(_:Exception) { onNotify(ai.sol.next.i18n.SolLabels.show("保存失败，请核对页面内容和可用空间")) }
+                                        }
+                                    }) { Text(label) }
+                                }
                                 listOf(
                                     "总结本页" to "在当前网页总结核心要点并列出关键信息",
                                     "提取链接" to "提取当前网页所有主要链接并整理给我",
@@ -1756,7 +1915,7 @@ fun SolInteractiveBrowserOverlay(
                                             commandBarOpen = false
                                             if (st.agentRunning && st.humanTakeover) {
                                                 controller.handBackToAgent(cmd)
-                                                onNotify("▶ 已交回 Sol 继续执行")
+                                                onNotify(ai.sol.next.i18n.SolLabels.show("▶ 已交回 Sol 继续执行"))
                                             } else {
                                                 val u = controller.activeWebView?.url.orEmpty().ifBlank { st.url }
                                                 val t = controller.activeWebView?.title.orEmpty().ifBlank { st.title }
@@ -1783,7 +1942,7 @@ fun SolInteractiveBrowserOverlay(
                                 commandBarOpen = false
                                 if (st.agentRunning && st.humanTakeover) {
                                     controller.handBackToAgent(cmd)
-                                    onNotify("▶ 已交回 Sol 继续执行")
+                                    onNotify(ai.sol.next.i18n.SolLabels.show("▶ 已交回 Sol 继续执行"))
                                 } else {
                                     val u = controller.activeWebView?.url.orEmpty().ifBlank { st.url }
                                     val t = controller.activeWebView?.title.orEmpty().ifBlank { st.title }
@@ -1866,11 +2025,11 @@ fun SolInteractiveBrowserOverlay(
                             commandDraft = ""
                             commandBarOpen = false
                             controller.handBackToAgent(note)
-                            onNotify("▶ 已交回 Sol 无缝续跑")
+                            onNotify(ai.sol.next.i18n.SolLabels.show("▶ 已交回 Sol 无缝续跑"))
                         }
                         st.agentRunning -> {
                             controller.pauseForHumanTakeover("你已暂停 AI，现在可亲自操作页面")
-                            onNotify("✋ 已接管网页，操作完点「▶ 交回」续跑")
+                            onNotify(ai.sol.next.i18n.SolLabels.show("✋ 已接管网页，操作完点「▶ 交回」续跑"))
                         }
                         else -> {
                             commandBarOpen = !commandBarOpen

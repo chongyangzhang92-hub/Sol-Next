@@ -53,6 +53,29 @@ class TravelWorkflow(val plan: ItineraryPlan) {
     val byId=tasks.associateBy { it.id }
     val graph=WorkGraph<List<String>>(tasks.map { WorkGraph.Node(it.id,it.lane,it.deps.toSet()) })
     val lanes=tasks.map { it.lane }.distinct()
+    var reused:Set<String> = emptySet()
+        private set
+    /** Revise the stop identified by ordinal, even when several visits share a city. */
+    fun revise(legIndex:Int,nights:Int,attraction:String,now:Long=System.currentTimeMillis()):TravelWorkflow {
+        val current=plan.legs[legIndex]
+        require(nights in 0..30 && attraction.length<=80 && !attraction.contains(Regex("[\\r\\n]")))
+        val delta=(nights-current.nights).toLong()
+        val changed=plan.legs.mapIndexed { n,leg ->when {
+            n<legIndex->leg
+            n==legIndex->leg.copy(nights=nights,attraction=attraction.trim())
+            else->leg.copy(day=leg.day.plusDays(delta))
+        } }
+        val next=TravelWorkflow(plan.copy(legs=changed))
+        val safe=next.tasks.filter { item ->
+            val former=byId[item.id]
+            val before=plan.legs[item.index]
+            val after=changed[item.index]
+            former==item && (before==after || (item.kind==Kind.TICKET && before.day==after.day &&
+                before.from==after.from && before.to==after.to))
+        }.mapTo(mutableSetOf()){it.id}
+        if(plan.clarifications.isEmpty()) next.reused=next.graph.inherit(graph.snapshot(),graph.nodes,safe,now,5*60_000L)
+        return next
+    }
     private fun result(id:String)=graph.row(id).result.orEmpty()
     private val clock=Regex("""(?:[01]\d|2[0-3]):[0-5]\d""")
     private val price=Regex("""(?:[¥￥]\s*\d{1,6}(?:\.\d{1,2})?|\d{1,6}(?:\.\d{1,2})?\s*元)""")
@@ -152,6 +175,7 @@ class TravelWorkflow(val plan: ItineraryPlan) {
         val count=rows.values.count { it.state==WorkGraph.State.DONE }
         appendLine("**行程核对 $count/${tasks.size} 项** · ${plan.legs.size} 段 · ${plan.legs.sumOf { it.nights }} 晚")
         appendLine("大交通及住宿用${plan.intercityApp}，小交通及餐饮用${plan.localApp}。换乘预留 60 分钟为规划假设。")
+        if(reused.isNotEmpty())appendLine("沿用近期查到且条件未变的 ${reused.size} 项，按原查询时间计算，实际预订前请刷新。")
         (plan.assumptions+plan.clarifications).forEach { appendLine(it) }
         for((i,leg) in plan.legs.withIndex()) {
             appendLine()
@@ -165,7 +189,7 @@ class TravelWorkflow(val plan: ItineraryPlan) {
                     val dep=byId[row.reason.substringAfter("依赖项 ").substringBefore(" ")]
                     if(dep==null) row.reason else "需先查到${dep.kind.title}（${dep.title}）"
                 } else row.reason
-                appendLine("- ${t.kind.title} ${if(t.kind==Kind.TICKET) "" else t.title+" "}${row.result?.joinToString(" · ") ?: "待核验 "+reason}")
+                appendLine("- ${if(t.id in reused) "〔沿用〕" else ""}${t.kind.title} ${if(t.kind==Kind.TICKET) "" else t.title+" "}${row.result?.joinToString(" · ") ?: "待核验 "+reason}")
             }
         }
     }.trim()

@@ -1243,7 +1243,7 @@ private fun FloatingVirtualPhonePip(
                         )
                         Column(Modifier.weight(1f)) {
                             Text(
-                                text = "虚拟屏实时画面",
+                                text = ai.sol.next.i18n.SolLabels.show("虚拟屏实时画面"),
                                 style = SolType.Caption.copy(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold),
                                 color = colors.ink,
                                 maxLines = 1,
@@ -1320,7 +1320,7 @@ private fun FloatingVirtualPhonePip(
                                 )
                                 if (expanded) {
                                     Text(
-                                        text = "系统禁止虚拟屏录制敏感窗口，请移至主屏继续操作",
+                                        text = ai.sol.next.i18n.SolLabels.show("系统禁止虚拟屏录制敏感窗口，请移至主屏继续操作"),
                                         style = SolType.Micro.copy(fontSize = 10.5.sp, lineHeight = 14.sp),
                                         color = colors.ink2,
                                         textAlign = TextAlign.Center,
@@ -1427,13 +1427,13 @@ private fun FloatingVirtualPhonePip(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "✋ 人工接管中 · Sol 已暂停",
+                                text = ai.sol.next.i18n.SolLabels.show("✋ 人工接管中 · Sol 已暂停"),
                                 style = SolType.Micro.copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
                                 color = Color(0xFFFDE68A),
                                 maxLines = 1,
                             )
                             Text(
-                                text = "▶ 交回 AI",
+                                text = ai.sol.next.i18n.SolLabels.show("▶ 交回 AI"),
                                 style = SolType.Micro.copy(fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
                                 color = Color(0xFF111827),
                                 modifier = Modifier
@@ -1491,7 +1491,7 @@ private fun FloatingVirtualPhonePip(
                             }
                         }
                         Text(
-                            text = "点此展开",
+                            text = ai.sol.next.i18n.SolLabels.show("点此展开"),
                             style = SolType.Micro.copy(fontSize = 9.sp, lineHeight = 11.sp, fontWeight = FontWeight.SemiBold),
                             color = colors.ink,
                             maxLines = 1,
@@ -2029,7 +2029,7 @@ private fun PipLiveFrameViewport(
                 PipLiveFrameSurface(
                     frameFlow = frameFlow,
                     mustClearFrame = mustClearFrame,
-                    contentDescription = "后台虚拟手机实时画面",
+                    contentDescription = ai.sol.next.i18n.SolLabels.show("后台虚拟手机实时画面"),
                     modifier = Modifier.fillMaxSize(),
                 )
             }

@@ -1,5 +1,5 @@
 // Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
-// Licensed under the Sol Next Source-Available License v1.0 (see LICENSE and NOTICE). Prior written consent required for derivative works.
+// Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 
 //! Sol Next Public Edition (`ai.sol.next`) — Zero-Dependency Rust 2024 CLI & Stdio MCP Core.
 //!
@@ -51,8 +51,8 @@ macro_rules! release_asset {
 }
 
 pub const ARTIFACTS: &[ArtifactSpec] = &[
-    release_asset!("arm64", "70f31f19e48a2ba85955f5b646ad6aa4c9c266093b4c1eddaf03dc3e532006bf"),
-    release_asset!("universal", "8af48ba453c524fa91b3cc72add72ffc7871e482ba503815b2a93e1b42ed8d06"),
+    release_asset!("arm64", "2c662509bc6bc4a3ef7f6f5898933c018a8000356f14aad79b55582653dc945c"),
+    release_asset!("universal", "e31e71e60cd2aedbf47be9aa463671c784babbb6bc4f8936d8317c2a21aacbb4"),
 ];
 
 pub const RUNTIME_PERMISSIONS: &[&str] = &[

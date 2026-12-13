@@ -43,7 +43,9 @@ object AssistantBriefing {
         memory.entries.value.filter { it.thread==accountThread }.forEach {
             tasks+=Task("team/"+it.batch+"/"+it.worker,it.goal,it.state,it.at)
         }
-        return render(text,app.routineStore.routines.value,tasks,now,ZoneId.systemDefault(),app.routineStore.loadFailed)
+        val base=render(text,app.routineStore.routines.value,tasks,now,ZoneId.systemDefault(),app.routineStore.loadFailed)
+        val reminders=AssistantMemory.briefing(app)
+        return if(reminders.isBlank()) base else base+"\n\n个人提醒与待办\n"+reminders
     }
 
     fun render(text:String,routines:List<SolRoutine>,tasks:List<Task>,now:Long,zone:ZoneId,storeLocked:Boolean=false):String? {

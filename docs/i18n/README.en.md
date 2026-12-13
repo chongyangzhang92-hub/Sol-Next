@@ -19,7 +19,7 @@ You give it one sentence. Sol finds the right buttons, handles the pop-ups, read
 
 This is not a chat window that writes you a plan and wishes you luck. This is the hands.
 
-**[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** — recommended · **[Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)** — recommended · **[Universal APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)** · **[v0.3.5 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <a href="https://solnext.app/">
 <picture>
@@ -28,7 +28,7 @@ This is not a chat window that writes you a plan and wishes you luck. This is th
 </picture>
 </a>
 
-<sub>v0.3.4 · Build 1024 · Android 10–17 · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](../../SHA256SUMS.txt)</sub>
+<sub>v0.3.5 · Build 1026 · Android 10–17 · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](../../SHA256SUMS.txt)</sub>
 
 ---
 
@@ -85,7 +85,7 @@ No studio, no speed-up, no actors. **Flagship highlight — real user playing a 
 
 <a name="capabilities"></a>
 
-## What you can do with v0.3.4
+## What you can do with v0.3.5
 
 ### Play any game — with both hands, or with none
 
@@ -184,16 +184,16 @@ Your apps, your sign-ins and your touch input never leave your handset. There is
 
 <a name="release"></a>
 
-## Get Sol Next v0.3.4
+## Get Sol Next v0.3.5
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | 174.6 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) |
-| **Universal** | 198.4 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) |
+| **ARM64** | 191.1 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) |
+| **Universal** | 336.0 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) |
 
-Updating from **v0.3.3**? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
+Updating from **v0.3.4**? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](../../SHA256SUMS.txt), read the [changelog](../../CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](../../SHA256SUMS.txt), read the [changelog](../../CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5).
 
 ---
 
@@ -201,7 +201,7 @@ Updating from **v0.3.3**? Open **Settings → Check for Updates**. You can insta
 
 Drive your Android 10–17 phone directly from Claude Code, Cursor, or any open-standard `SKILL.md` AI agent while your main phone display stays completely free:
 
-- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) — POSIX shell controller with local ADB commands (offline v0.3.4 SHA-256 verification, virtual display checks, and on-device payment confirmation guardrails).
+- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) — POSIX shell controller with local ADB commands (offline v0.3.5 SHA-256 verification, virtual display checks, and on-device payment confirmation guardrails).
 - **Agensi.io Skill Marketplace:** Official free (**$0**) listing **`Sol Next — Background Android Agent`** (paired with optional ElevenLabs & MiniMax hosted voice briefings) is **LIVE** at [**Sol Next — Background Android Agent @ Agensi.io**](https://www.agensi.io/skills/sol-next-background-android-agent) ([Creator profile](https://www.agensi.io/skills/sol-next-background-android-agent)).
 
 ---
@@ -235,6 +235,6 @@ Browse [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/lab
 
 ## License and research
 
-© 2026 重阳 (Chongyang). Under the Sol Next Source-Available License v1.0, personal non-commercial use, installing official builds, studying the app, and auditing its privacy or security are free. Modification, derivative development, redistribution, integration and commercial use require the author's prior written consent. [License](../../LICENSE) · [Notice](../../NOTICE)
+© 2026 重阳 (Chongyang). Sol Next is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](../../LICENSE) · [Notice](../../NOTICE)
 
 For technical and academic questions, request access to the AES-256-GCM encrypted companion paper. [Encrypted reader](https://solnext.app/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

@@ -161,7 +161,8 @@ class SolConversationStore(private val storeFile: File) {
                 else {
                     val idx = th.turns.indexOfFirst { it.id == turn.id }
                     val nextTurns = if (idx >= 0) {
-                        th.turns.toMutableList().apply { this[idx] = turn }
+                        // Relative dates in the request belong to its first recorded day, even after midnight.
+                        th.turns.toMutableList().apply { this[idx] = turn.copy(createdAtMs=th.turns[idx].createdAtMs) }
                     } else {
                         (th.turns + turn).takeLast(MAX_TURNS_PER_THREAD)
                     }

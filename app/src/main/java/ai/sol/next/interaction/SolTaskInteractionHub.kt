@@ -87,6 +87,7 @@ data class TaskInteractionPrompt(
     val needManualAction: Boolean = false,
     val createdAtMs: Long = System.currentTimeMillis(),
     val remindedCount: Int = 0,
+    val immediateChoice: Boolean = false,
     val typedOptions: List<TaskInteractionOption> = options.map { label ->
         TaskInteractionOption(
             label = label,
@@ -172,6 +173,7 @@ object SolTaskInteractionHub {
         needManualAction: Boolean = false,
         isAppInForeground: () -> Boolean = { false },
         timeoutMs: Long = DEFAULT_LONG_WAIT_TIMEOUT_MS,
+        immediateChoice: Boolean = false,
     ): TaskInteractionReply {
         val ctx = context.applicationContext
         appContext = ctx
@@ -194,6 +196,7 @@ object SolTaskInteractionHub {
             options = cleanOptions,
             allowFreeText = allowFreeText,
             needManualAction = needManualAction,
+            immediateChoice = immediateChoice,
         )
         val entry = synchronized(lock) {
             requests.enqueue(prompt.id, turnId, Pending(prompt,ctx,isAppInForeground)).also {
@@ -224,6 +227,11 @@ object SolTaskInteractionHub {
         appContext?.let(::cancelNotification)
         _activePrompt.value = next?.prompt?.prompt
         if (next == null) return
+        if (next.prompt.prompt.immediateChoice) {
+            // Short decisions must be reachable before their timeout, including over another dialog.
+            postEscalationNotification(next.prompt.context,next.prompt.prompt,isFollowup=false)
+            return
+        }
         reminderJob = scope.launch {
             val initialDelay = if(next.prompt.foreground()) FG_REMINDER_DELAY_MS else BG_REMINDER_DELAY_MS
             delay(initialDelay)
@@ -272,7 +280,7 @@ object SolTaskInteractionHub {
             })
             if (!cancelled && !stop && clean.isEmpty()) return false
             if (!cancelled && !stop && !prompt.allowFreeText && clean !in prompt.options) return false
-            if(stop) stoppedTurn=entry.owner
+            if(stop && !prompt.immediateChoice) stoppedTurn=entry.owner
             val completed=requests.complete(entry.id,TaskInteractionReply(entry.id,clean,cancelled || stop,source))
             publishHeadLocked()
             completed
@@ -286,14 +294,16 @@ object SolTaskInteractionHub {
     /** Stop applies to this question's owning task. Other owners retain their own waits. */
     fun cancelPrompt(promptId:String?=null, reason:String="stop_option", text:String=""):Boolean {
         val owner:String
+        val stopOwner:Boolean
         val completed=synchronized(lock) {
             val entry=requests.find(promptId) ?: return false
             owner=entry.owner
+            stopOwner=!entry.prompt.prompt.immediateChoice
             val result=requests.complete(entry.id,TaskInteractionReply(entry.id,text.trim(),true,reason))
             publishHeadLocked()
             result
         }
-        if(completed && !owner.startsWith("takeover_") && !owner.startsWith("wb_")) {
+        if(completed && stopOwner && !owner.startsWith("takeover_") && !owner.startsWith("wb_")) {
             runCatching { onStopTaskRequested?.invoke(owner) }
         }
         return completed
@@ -360,7 +370,8 @@ object SolTaskInteractionHub {
             )
         }
 
-        val title = if (isFollowup) {
+        val copy=ai.sol.next.i18n.SolLabels
+        val title = if (prompt.immediateChoice) copy.show(prompt.taskTitle) else if (isFollowup) {
             "⏰ 任务仍在等待回复 · ${prompt.taskTitle.take(24)}"
         } else {
             "💬 Sol 需要你的回复 · ${prompt.taskTitle.take(24)}"
@@ -369,7 +380,7 @@ object SolTaskInteractionHub {
         val publicNotification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("Sol Next")
-            .setContentText("Sol Next 需要你的确认")
+            .setContentText(ai.sol.next.i18n.SolLabels.show("Sol Next 需要你的确认"))
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .apply {
@@ -380,20 +391,38 @@ object SolTaskInteractionHub {
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(title)
-            .setContentText(prompt.question)
+            .setContentText(copy.show(prompt.question))
             .setStyle(
                 NotificationCompat.BigTextStyle()
-                    .bigText("${prompt.question}\n\n可直接在通知栏回复或点击快捷按钮，任务将原地继续执行。"),
+                    .bigText(if(prompt.immediateChoice) prompt.question else copy.show(prompt.question)+"\n"+copy.show("可直接在通知栏回复或点击快捷按钮，任务将原地继续执行。")),
             )
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setAutoCancel(false)
-            .setOnlyAlertOnce(false)
+            .setOnlyAlertOnce(prompt.immediateChoice)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(publicNotification)
             .apply {
                 if (contentPi != null) setContentIntent(contentPi)
             }
+
+        if (prompt.immediateChoice) {
+            // Each PendingIntent is bound to both the prompt and the actual option. No fixed STOP
+            // action is added because cancelling this choice must leave its parent task running.
+            prompt.options.take(3).forEachIndexed { index, option ->
+                val optionIntent=Intent(context,SolTaskInteractionReceiver::class.java).apply {
+                    action=ACTION_OPTION
+                    data=Uri.parse("solnext://interaction/"+prompt.id+"/choice/"+index)
+                    putExtra(EXTRA_PROMPT_ID,prompt.id)
+                    putExtra(EXTRA_OPTION_TEXT,option)
+                }
+                val optionPi=PendingIntent.getBroadcast(context,49560+index,optionIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                builder.addAction(0,copy.show(option),optionPi)
+            }
+            runCatching { nm.notify(NOTIFICATION_ID,builder.build()) }
+            return
+        }
 
         // 1. Direct inline RemoteInput reply right from notification shade / smartwatch!
         if (prompt.allowFreeText) {
@@ -434,7 +463,7 @@ object SolTaskInteractionHub {
                 optIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
-            builder.addAction(0, firstOpt.take(14), optPi)
+            builder.addAction(0, copy.show(firstOpt), optPi)
         }
 
         // 3. Stop-task safety button (or second option if non-stop)
@@ -449,7 +478,7 @@ object SolTaskInteractionHub {
             stopIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        builder.addAction(0, "停止任务", stopPi)
+        builder.addAction(0, copy.show("停止任务"), stopPi)
 
         runCatching { nm.notify(NOTIFICATION_ID, builder.build()) }
     }

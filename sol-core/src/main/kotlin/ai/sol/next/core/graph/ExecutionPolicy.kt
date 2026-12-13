@@ -47,13 +47,22 @@ class RetryBarrier(goal:String) {
 
 /** Take a bounded, stable snapshot of progress, with the freshest record for each assignment. */
 object ResumePlan {
+    private val readOnly = Regex("""打开|启动|查询|查看|读取|读屏|检索|搜索|查找|询价|比价|对比|核对|\b(?:open|launch|read|find|compare|query|lookup|search|check|verify)\b""",RegexOption.IGNORE_CASE)
+    private val change = Regex("""点击|点按|长按|修改|切换|输入|保存|清空|安装|移除|添加|点赞|关注|分享|授权|登录|确认|填写|签署|开启|关闭|\b(?:tap|click|press|toggle|write|update|input|edit|save|install|like|follow|share|switch|set|enable|disable)\b""", RegexOption.IGNORE_CASE)
+
+    fun canResume(entry: TeamEntry) = entry.independent &&
+        entry.state in setOf("interrupted", "error", "incomplete") &&
+        entry.corrections.isEmpty() && readOnly.containsMatchIn(entry.goal) &&
+        !ExecutionPolicy.risky(entry.goal) && !change.containsMatchIn(entry.goal) &&
+        !ExecutionPolicy.external(entry.progress)
+
     fun recover(records:List<TeamEntry>,scope:String,tasks:List<String>,now:Long):List<TeamEntry> {
-        if (tasks.size !in 2..4 || tasks.distinct().size!=tasks.size) return emptyList()
+        if (tasks.size !in 2..48 || tasks.distinct().size!=tasks.size) return emptyList()
         val matching=records.asSequence().filter { it.thread==scope && now-it.at in 0..SolTeamJournal.TTL }
             .groupBy { it.batch }.values.filter { rows ->
                 rows.size==tasks.size && rows.map { it.goal }.toSet()==tasks.toSet()
             }.maxByOrNull { rows -> rows.maxOf { it.at } } ?: return emptyList()
         if(matching.any { it.state=="running" })return emptyList()
-        return tasks.mapNotNull { goal -> matching.single { it.goal==goal }.takeIf { it.state!="done" } }
+        return tasks.mapNotNull { goal -> matching.single { it.goal==goal }.takeIf(::canResume) }
     }
 }

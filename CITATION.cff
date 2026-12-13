@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you reference Sol Next in research or engineering work, please cite it as below. Note: any secondary/derivative development or commercial use requires prior written consent from the author."
+message: "If you reference Sol Next in research or engineering work, please cite it as below."
 type: software
 title: "Sol Next: Native Rust 2024 + Kotlin Android AI Agent with Clean-Room On-Device Engines"
 authors:
@@ -7,8 +7,9 @@ authors:
     email: "chongyangzhang92@gmail.com"
 repository-code: "https://github.com/chongyangzhang92-hub/Sol-Next"
 url: "https://solnext.app/"
+license: Apache-2.0
 license-url: "https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/LICENSE"
-version: "0.3.4"
+version: "0.3.5"
 date-released: "2026-12-13"
 keywords:
   - android-ai-agent
@@ -16,4 +17,4 @@ keywords:
   - rust-2024
   - kotlin
   - on-device-ai
-  - source-available
+  - open-source

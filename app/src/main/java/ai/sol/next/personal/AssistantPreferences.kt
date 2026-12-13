@@ -29,11 +29,12 @@ object AssistantPreferences {
     }
     fun matches(text:String):Boolean {
         val s=command(text)
-        return s=="查看我的偏好" || s in recent || save.matches(s) || forget.matches(s)
+        return AssistantMemory.matches(text) || s=="查看我的偏好" || s in recent || save.matches(s) || forget.matches(s)
     }
-    private fun allowed(text:String)=!secret.containsMatchIn(text) && SolPrivacyRedactor.redactStrict(text)==text
+    private fun allowed(text:String)=!ai.sol.next.i18n.SolProductLocalizer.containsSensitiveTerm(text) && !secret.containsMatchIn(text) && SolPrivacyRedactor.redactStrict(text)==text
 
     suspend fun reply(app:SolNextApp,text:String):String? {
+        if(AssistantMemory.matches(text)) return AssistantMemory.reply(app,text)
         if(!matches(text)) return null
         return withContext(Dispatchers.IO) {
             if(command(text) in recent) {

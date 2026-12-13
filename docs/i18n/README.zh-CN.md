@@ -12,7 +12,7 @@
 **口袋里的生产力智能体。**
 
 
-## v0.3.4 · Build 1024
+## v0.3.5 · Build 1026
 
 本次更新围绕复杂任务完整性与执行期间的交互。
 
@@ -33,7 +33,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 它不是给你写一份计划、然后祝你顺利的聊天框。它是那双手。
 
-**[ARM64 安装包](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)**（推荐）· **[通用安装包](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk)** · **[v0.3.4 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
+**[ARM64 安装包](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)**（推荐）· **[通用安装包](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk)** · **[GitHub 下载](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk)** · **[v0.3.5 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
 
 <a href="https://solnext.app/?lang=zh">
 <picture>
@@ -42,7 +42,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 </picture>
 </a>
 
-<sub>v0.3.4 · Build 1024 · 支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](../../SHA256SUMS.txt)</sub>
+<sub>v0.3.5 · Build 1026 · 支持 Android 10–17 · [看实机演示](#live-demos) · [四类方案对比](#why-sol-next) · [游戏与任务](#capabilities) · [实机界面](#screenshots) · [公益资助](#grants) · [校验和](../../SHA256SUMS.txt)</sub>
 
 ---
 
@@ -106,7 +106,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 <a name="capabilities"></a>
 
-## v0.3.4 能为你做什么
+## v0.3.5 能为你做什么
 
 ### 什么游戏都能玩：双手一起上，或者干脆撒手
 
@@ -206,16 +206,16 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 <a name="release"></a>
 
-## 下载 Sol Next v0.3.4
+## 下载 Sol Next v0.3.5
 
 | 版本 | 包大小 | 适用设备 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64** | 174.6 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) |
-| **通用包** | 198.4 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) |
+| **ARM64** | 191.1 MiB | 多数 64 位安卓手机 | [官网直连](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) |
+| **通用包** | 336.0 MiB | ARM64 和 x86_64 基础支持 | [官网直连](https://dl.solnext.app/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) |
 
-已经安装 **v0.3.3 正式版**？打开 **设置 → 检查更新**，可以原地升级，无需先卸载。部分设备需要按安卓系统提示确认安装。
+已经安装 **v0.3.4 正式版**？打开 **设置 → 检查更新**，可以原地升级，无需先卸载。部分设备需要按安卓系统提示确认安装。
 
-**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](../../SHA256SUMS.txt) 校验，也可以读 [更新日志](../../CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)。
+**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](../../SHA256SUMS.txt) 校验，也可以读 [更新日志](../../CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)。
 
 ---
 
@@ -223,7 +223,7 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 直接从 Claude Code、Cursor 或任意支持开放 `SKILL.md` 规范的桌面 AI Agent 驱动你的 Android 10–17 真机，后台多虚拟屏干活、主屏完全不抢占：
 
-- **仓库内置官方 Skill：** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) —— POSIX Shell 本地 ADB 控制器（离线 `v0.3.4` SHA-256 校验、1:1 虚拟屏检查与端侧支付安全护栏）。
+- **仓库内置官方 Skill：** [`skills/sol-next-android-agent/`](../../skills/sol-next-android-agent/) —— POSIX Shell 本地 ADB 控制器（离线 `v0.3.5` SHA-256 校验、1:1 虚拟屏检查与端侧支付安全护栏）。
 - **Agensi.io Skill 商店：** 官方免费（**$0**）版本 **`Sol Next — Background Android Agent`**（已接入 ElevenLabs 与 MiniMax 托管语音简报工具）已提交上架审核，欢迎关注创作者主页：[**Chongyang (Sol Next) @ Agensi.io**](https://www.agensi.io/skills/sol-next-background-android-agent)。
 
 ---
@@ -259,6 +259,6 @@ Sol Next 把你手里的安卓手机，变成另外四部手机。真实的应�
 
 ## 许可与研究
 
-© 2026 重阳（Chongyang）。依据 Sol Next Source-Available License v1.0，个人非商业使用、安装官方版本、学习，以及隐私与安全审计均免费。修改、衍生开发、再分发、集成与商业使用，须事先取得作者书面同意。[许可协议](../../LICENSE) · [版权声明](../../NOTICE)
+© 2026 重阳（Chongyang）。Sol Next 采用 Apache License 2.0 开源，可依据协议使用、修改、分发和商用。请保留适用的版权与 NOTICE 声明。第三方组件和配套论文适用各自许可。 [许可协议](../../LICENSE) · [版权声明](../../NOTICE)
 
 技术原理与学术问题，请联系作者申请阅读 AES-256-GCM 加密论文。[加密阅读页](https://solnext.app/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

@@ -23,9 +23,9 @@ Sol Next v0.3.0은 Android 10–17용으로 100% 자체 개발한 온디바이�
 
 <br/>
 
-<sub><b>v0.3.4 · Build 1024</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% 자체 개발 &nbsp;·&nbsp; Source-Available License v1.0</sub>
+<sub><b>v0.3.5 · Build 1026</b> &nbsp;·&nbsp; Android 10–17 &nbsp;·&nbsp; 100% 자체 개발 &nbsp;·&nbsp; Apache License 2.0</sub>
 
-[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [범용 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [릴리스 페이지](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+[ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [범용 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [릴리스 페이지](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
 
 <sub>공개 배포 후 아래 링크에서 설치 파일을 받을 수 있습니다.</sub>
 
@@ -146,13 +146,13 @@ Sol Next는 특정 지역이나 생태계가 아니라 전 세계 평범한 사�
 <a name="release"></a>
 ## 릴리스
 
-- 현재 버전: Sol Next 0.3.4 (Build 1024) · Android 10–17 · HarmonyOS와 iOS는 지원하지 않습니다.
-- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-arm64.apk) · [범용 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.4/Sol-Next-v0.3.4-universal.apk) · [릴리스 페이지](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.4)
+- 현재 버전: Sol Next 0.3.5 (Build 1026) · Android 10–17 · HarmonyOS와 iOS는 지원하지 않습니다.
+- [ARM64 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-arm64.apk) · [범용 APK](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.5/Sol-Next-v0.3.5-universal.apk) · [릴리스 페이지](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.5)
 - 작성자 및 지원 문의: 重阳(Chongyang) · chongyangzhang92@gmail.com
 
 <br/>
 
-<sub>Sol Next Source-Available License v1.0에 따라 공개됩니다. 개인 비상업적 사용, 공식 빌드 설치, 학습, 개인정보/보안 감사는 무료입니다. 파생 개발, 재배포, 제품 통합, 상업적 사용에는 작성자의 사전 서면 동의가 필요합니다.</sub>
+<sub>© 2026 重阳 (Chongyang). Sol Next는 Apache License 2.0으로 공개됩니다. 조건에 따라 사용, 수정, 배포 및 상업적 이용이 허용됩니다. 저작권 및 NOTICE 고지를 보존하세요. 타사 구성요소와 연구 논문은 각각의 라이선스를 유지합니다.</sub>
 
 <br/>
 

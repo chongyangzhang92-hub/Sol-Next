@@ -44,6 +44,15 @@ import java.util.concurrent.atomic.AtomicReference
  */
 class SolRoutineReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
+        if(AssistantMemory.handles(intent)) {
+            val app=context.applicationContext as? SolNextApp ?: return
+            val pending=goAsync()
+            app.appScope.launch(Dispatchers.IO) {
+                try { runCatching { AssistantMemory.receive(app,checkNotNull(intent)) } }
+                finally { pending.finish() }
+            }
+            return
+        }
         if (intent?.action != SolRoutineScheduler.ACTION_RUN_ROUTINE) return
         val routineId = intent.getStringExtra(SolRoutineScheduler.EXTRA_ROUTINE_ID)?.trim().orEmpty()
         if (routineId.isEmpty()) return
@@ -220,6 +229,7 @@ class SolRoutineReceiver : BroadcastReceiver() {
                                 verified = out.verified && out.error == null,
                                 reply = out.reply,
                                 error = out.error,
+                                partial = out.partial,
                             ),
                         )
                     }
@@ -319,12 +329,14 @@ class SolRoutineReceiver : BroadcastReceiver() {
                         val failReason = finalOutcome?.error?.take(96)
                             ?: finalOutcome?.reply?.take(96)?.ifBlank { null }
                             ?: "执行超时或未核验完成，已自动安排重试"
-                        if (finalOutcome != null && ExecutionPolicy.shouldRetryScheduled(
+                        if (finalOutcome != null && !finalOutcome.partial && ExecutionPolicy.shouldRetryScheduled(
                                 failReason, routine.prompt, assignedTurnId.get() != null
                             )) {
                             handleTransientRetry(failReason)
                         } else {
-                            app.routineStore.recordTransientFailure(routine.id, finalOutcome?.error ?: "待核验，已停止自动重试",
+                            val note = if (finalOutcome?.partial == true) "部分完成，已保留核验结果。仅需处理剩余项。"
+                                else finalOutcome?.error ?: "待核验，已停止自动重试"
+                            app.routineStore.recordTransientFailure(routine.id, note,
                                 attemptId=routine.attemptId, releaseAttempt=false)
                         }
                     }
@@ -351,6 +363,7 @@ class SolRoutineReceiver : BroadcastReceiver() {
             val verified: Boolean,
             val reply: String,
             val error: String?,
+            val partial: Boolean = false,
         )
 
         private val processOwner = java.util.UUID.randomUUID().toString()

@@ -1834,7 +1834,7 @@ private fun SolBumpToBefriendModal(
                     if (bmp != null) {
                         Image(
                             bitmap = bmp.asImageBitmap(),
-                            contentDescription = "Sol 碰一碰好友二维码",
+                            contentDescription = ai.sol.next.i18n.SolLabels.show("Sol 碰一碰好友二维码"),
                             modifier = Modifier
                                 .size(156.dp)
                                 .padding(8.dp),

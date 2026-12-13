@@ -235,7 +235,7 @@ private fun OrbitInlineImageCard(
                     }
                     else -> {
                         Text(
-                            text = "正在加载高清图片…",
+                            text = ai.sol.next.i18n.SolLabels.show("正在加载高清图片…"),
                             style = SolType.Micro.copy(fontSize = 12.sp),
                             color = palette.ink3,
                             modifier = Modifier.padding(16.dp),
@@ -439,7 +439,7 @@ private fun OrbitInlineVideoCard(
                             }
                         } else {
                             Text(
-                                text = "视频文件已移动或清理",
+                                text = ai.sol.next.i18n.SolLabels.show("视频文件已移动或清理"),
                                 style = SolType.Micro.copy(fontSize = 12.sp),
                                 color = Color(0xCCFFFFFF),
                             )
@@ -873,7 +873,7 @@ private fun OrbitInlineDocumentCard(
     fun openDocument() {
         val target = file
         if (target == null || !target.exists()) {
-            runCatching { Toast.makeText(context, "文档文件已移动或清理", Toast.LENGTH_SHORT).show() }
+            runCatching { Toast.makeText(context, ai.sol.next.i18n.SolLabels.show("文档文件已移动或清理"), Toast.LENGTH_SHORT).show() }
             return
         }
         val mime = mimeTypeForExtension(ext)
@@ -887,7 +887,7 @@ private fun OrbitInlineDocumentCard(
             true
         }.getOrDefault(false)
         if (!ok) {
-            runCatching { Toast.makeText(context, "未找到可打开该格式的应用，可点击「分享」转发或另存", Toast.LENGTH_LONG).show() }
+            runCatching { Toast.makeText(context, ai.sol.next.i18n.SolLabels.show("未找到可打开该格式的应用，可点击「分享」转发或另存"), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -898,7 +898,7 @@ private fun OrbitInlineDocumentCard(
             return
         }
         if (target == null || !target.exists()) {
-            runCatching { Toast.makeText(context, "文档文件已移动或清理", Toast.LENGTH_SHORT).show() }
+            runCatching { Toast.makeText(context, ai.sol.next.i18n.SolLabels.show("文档文件已移动或清理"), Toast.LENGTH_SHORT).show() }
             return
         }
         val mime = mimeTypeForExtension(ext)

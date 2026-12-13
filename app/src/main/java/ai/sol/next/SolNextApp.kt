@@ -40,6 +40,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -62,6 +64,7 @@ class SolNextApp : Application() {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default + crashHandler)
 
     val settings: SolSettingsStore by lazy { SolSettingsStore(this) }
+    val eventRules by lazy { ai.sol.next.personal.SolEventRules(this) }
 
     val flagshipBridge: ai.sol.next.preview.SolPreviewRuntimeBridge by lazy {
         ai.sol.next.preview.SolPreviewRuntimeBridge(this)
@@ -1393,6 +1396,18 @@ class SolNextApp : Application() {
         super.onCreate()
         ai.sol.next.core.SolProductIdentity.versionName = BuildConfig.VERSION_NAME
         SolCrashGuard.install(this)
+        eventRules.start()
+        appScope.launch(Dispatchers.IO) {
+            settings.appLanguage.collect { code ->
+                val lang=ai.sol.next.i18n.SolI18n.resolveForContext(this@SolNextApp,code)
+                ai.sol.next.i18n.SolLabels.select(lang)
+            }
+        }
+        appScope.launch(Dispatchers.IO) {
+            auth.account.map { it?.uid }.distinctUntilChanged().collect {
+                ai.sol.next.personal.AssistantMemory.refresh(this@SolNextApp)
+            }
+        }
         registerActivityLifecycleCallbacks(
             object : ActivityLifecycleCallbacks {
                 override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {

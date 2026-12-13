@@ -2423,7 +2423,7 @@ class SolLiveVoiceEngine(private val app: SolNextApp) {
         _state.update {
             it.copy(
                 phase = VoicePhase.EXECUTING,
-                statusPrompt = "收到，已派多路分身开始处理…",
+                statusPrompt = "收到，正在安排执行步骤…",
             )
         }
         app.session.submitIntent(

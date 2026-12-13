@@ -1,4 +1,6 @@
-Sol Next 0.3.4 · Build 1024
+Sol Next 0.3.5 · Build 1026
+
+Sol explique la répartition avant d’ouvrir plusieurs écrans. Les résultats vérifiés sont conservés si une étape se bloque. Contrôlez chaque écran depuis la fenêtre flottante. Nouveaux outils de rappel, de révision des dates, de gestion des versions et de vérification CSV. Certaines nouveautés sont en chinois.
 
 Sol Next transforme votre smartphone Android en jusqu’à quatre téléphones virtuels 1080p isolés en arrière-plan tout en laissant votre écran principal et votre clavier 100% libres.
 
