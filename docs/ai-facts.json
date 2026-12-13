@@ -170,5 +170,57 @@
     "Measured throughput and provider-reported usage",
     "Up to four optional virtual screens",
     "Sol Next Mirror for macOS is available as source"
+  ],
+  "slogan": "A mobile productivity agent for everyone, right in your pocket.",
+  "sloganZh": "全世界人民口袋里的生产力手机智能体",
+  "subjectOf": [
+    {
+      "@type": "VideoObject",
+      "name": "Taobao · Compare three 5090 listings",
+      "description": "See why a desktop, a card and an external GPU dock carry different prices.",
+      "contentUrl": "https://solnext.app/media/v030/demo-v030-taobao.mp4",
+      "thumbnailUrl": "https://solnext.app/media/v030/demo-v030-taobao-poster.png",
+      "about": "Sol Next 0.3.0"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Douyin · Search and play",
+      "description": "Follow a search from the first instruction to picture-in-picture playback.",
+      "contentUrl": "https://solnext.app/media/v030/demo-v030-douyin.mp4",
+      "thumbnailUrl": "https://solnext.app/media/v030/demo-v030-douyin-poster.png",
+      "about": "Sol Next 0.3.0"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Two screens · Side by side",
+      "description": "Check device status, then follow two apps on separate screens.",
+      "contentUrl": "https://solnext.app/media/v030/demo-v030-multiscreen.mp4",
+      "thumbnailUrl": "https://solnext.app/media/v030/demo-v030-multiscreen-poster.png",
+      "about": "Sol Next 0.3.0"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Taobao · Check the reply",
+      "description": "Sol tries to send a price inquiry. It cannot verify delivery and asks the user to check.",
+      "contentUrl": "https://solnext.app/media/demo/sol-next-demo.mp4",
+      "thumbnailUrl": "https://solnext.app/media/demo/sol-next-demo-poster.png",
+      "about": "Sol Next 0.1.0"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "AskTao · A floating game",
+      "description": "A landscape game runs in a floating window alongside the task log.",
+      "contentUrl": "https://solnext.app/media/v030/demo-v030-asktao.mp4",
+      "thumbnailUrl": "https://solnext.app/media/v030/demo-v030-asktao-poster.png",
+      "about": "Sol Next 0.3.0"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "AskTao · Voice and quests",
+      "description": "Watch a spoken request turn into a longer sequence of quest actions.",
+      "contentUrl": "https://solnext.app/media/v031/demo-v031-asktao-quests.mp4",
+      "thumbnailUrl": "https://solnext.app/media/v031/demo-v031-asktao-quests-poster.png",
+      "about": "Sol Next 0.3.1"
+    }
   ]
 }

@@ -1,7 +1,55 @@
 <h1 align="center">Sol Next</h1>
 
-<p align="center"><strong>An Android assistant that can use your apps.</strong><br>
-Ask a question, give Sol a task, or change the instructions while it works, all in one conversation.</p>
+<p align="center"><strong>A mobile productivity agent for everyone, right in your pocket.</strong><br><strong>全世界人民口袋里的生产力手机智能体</strong></p>
+
+<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>▶ Start with Taobao · 28 seconds</strong></a>　·　<a href="https://solnext.app/demo.html">All videos</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">Android 0.3.6</a>　·　<a href="README.zh-CN.md">简体中文</a></p>
+
+<a name="live-demos"></a>
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>Taobao · Compare three 5090 listings</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="215" alt="Taobao · Compare three 5090 listings · 0:28"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>▶ 0:28</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>See why a desktop, a card and an external GPU dock carry different prices.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><strong>Douyin · Search and play</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><img src="docs/media/v030/demo-v030-douyin-preview.gif" width="215" alt="Douyin · Search and play · 0:13"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><strong>▶ 0:13</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>Follow a search from the first instruction to picture-in-picture playback.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><strong>Two screens · Side by side</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="215" alt="Two screens · Side by side · 0:10"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><strong>▶ 0:10</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>Check device status, then follow two apps on separate screens.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><strong>Taobao · Check the reply</strong></a><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><img src="docs/media/demo/sol-next-demo-preview.gif" width="215" alt="Taobao · Check the reply · 0:27"></a><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><strong>▶ 0:27</strong></a>　<sub>v0.1.0</sub><br>
+      <sub>Sol tries to send a price inquiry. It cannot verify delivery and asks the user to check.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><strong>AskTao · A floating game</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><img src="docs/media/v030/demo-v030-asktao-preview.gif" width="215" alt="AskTao · A floating game · 0:54"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><strong>▶ 0:54</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>A landscape game runs in a floating window alongside the task log.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><strong>AskTao · Voice and quests</strong></a><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="215" alt="AskTao · Voice and quests · 2:21"></a><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><strong>▶ 2:21</strong></a>　<sub>v0.3.1</sub><br>
+      <sub>Watch a spoken request turn into a longer sequence of quest actions.</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>Click any preview for the original recording. These six videos show earlier versions. The current release is 0.3.6. <a href="https://dl.solnext.app/media/demo-v031-asktao-quests.mp4">AskTao mirror</a></sub>
 
 <p align="center">
   <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk"><strong>Download for Android · ARM64</strong></a>　·
@@ -11,6 +59,32 @@ Ask a question, give Sol a task, or change the instructions while it works, all 
 </p>
 
 <p align="center"><sub>Build 1035　·　Android 10+　·　Apache-2.0　·　<a href="https://solnext.app/">Website</a>　·　<a href="docs/guides/v036-en.md">User guide</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/discussions">Community</a></sub></p>
+
+<details>
+<summary>More demos · Android 17 walkthrough and the early interface</summary>
+
+[![Android 17 · v0.3.0](docs/media/v030/demo-v030-walkthrough.gif)](docs/media/v030/demo-v030-walkthrough.gif)
+
+[Early UI · GIF](docs/media/sol-next-hero-demo.gif)
+
+</details>
+
+<a name="why-sol-next"></a>
+
+## Why choose Sol Next?
+
+Ask your phone to compare a few offers. Can it look in more than one app, show what it found and ask you to take over only where needed?
+
+| Job | What other tools document | What you can test in Sol Next |
+| --- | --- | --- |
+| Work across apps | [Mika](https://github.com/wangzan101/Mika/blob/main/docs/features.md) documents background app use and queuing. | Review the split, choose sequential or parallel work, and take over one screen while the others continue. Up to four virtual displays on supported devices. [Watch two apps](https://solnext.app/media/v030/demo-v030-multiscreen.mp4). |
+| Avoid a duplicate action | [Andee](https://github.com/kuafuai/andee/blob/v0.17.0/docs/reference.zh-CN.md) documents repeated-tap protection. | Check the target before a web action, then wait for a result before tapping again. A delayed button fired once per trial in 20 emulator runs. [Test notes](docs/guides/v036-verification.md). |
+| Identify one object | [Google Circle to Search](https://support.google.com/websearch/answer/14508957?hl=en) lets you search selected screen content. | With `/circle` you can inspect a region locally, correct the selection and choose how much to share. Text models can use extracted clues. [Data flow](docs/guides/v036-en.md). |
+| See how tokens were used | [Mika](https://github.com/wangzan101/Mika/blob/main/docs/features.md) reports task summaries and usage. | Inspect measured throughput, reported usage, cache reads and verified reductions in history text within the conversation. Missing data stays unknown. [Worked example](docs/guides/v036-verification.md). |
+
+This comparison covers documented workflows. Other tools may offer similar abilities. We have not run a controlled speed, battery or success-rate comparison across products.
+
+## Sol Next today · 0.3.6
 
 **Start with a local note.** After setup, type `/notes Check the delivery date on Friday` and tap **Save note**. This works without a model. Open **＋ → Personal assistant** or type `/assist` for the rest of the tools.
 
@@ -74,18 +148,6 @@ Use a compatible local or remote model for AI tasks. Remote services may receive
 The Android test run passed **1,031 distinct unit tests**. Android 13 and 16 ARM64 emulators were used for installation and interaction checks. An Android 16 emulator also upgraded directly from the public 0.3.5 build with test data intact. The signed build was exercised with a local test service for usage reporting and crop delivery.
 
 These checks cover specific workflows. Opening all 17 tools does not establish call audio compatibility, third-party sign-in or provider accuracy. [Test scope and limitations](docs/guides/v036-verification.md)
-
-### Earlier recordings from Android phones
-
-[<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="285" align="right" alt="AskTao running in a floating Android window">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)
-
-**[Watch the community AskTao (问道) recording](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)**
-
-A player gives a voice instruction and follows the quest in a floating window. This recording is from v0.3.1. The layout and behavior can differ in the current build.
-
-[Shopping on Taobao](https://solnext.app/media/v030/demo-v030-taobao.mp4) · [Douyin search](https://solnext.app/media/v030/demo-v030-douyin.mp4) · [Multiple screens](https://solnext.app/media/v030/demo-v030-multiscreen.mp4) · [Earlier gameplay](https://solnext.app/media/v030/demo-v030-asktao.mp4) · [Drafting a message](https://solnext.app/media/demo/sol-next-demo.mp4)
-
-<br clear="right">
 
 ## Mac companion · source preview
 

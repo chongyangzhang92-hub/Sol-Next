@@ -1,7 +1,11 @@
 # Sol Next for Android · v0.3.6 · Build 1035
 
+A mobile productivity agent for everyone, right in your pocket. 全世界人民口袋里的生产力手机智能体。
+
 An open-source Android assistant with a unified conversation for questions, files and device tasks. Virtual displays are optional. Users choose multi-screen mode. Maximum display count and performance depend on the device. Third-party tools, accounts, permissions, models and downloaded language packs have separate requirements.
 
+- Six earlier phone recordings https://solnext.app/demo.html
+- Compare prices on Taobao https://solnext.app/media/v030/demo-v030-taobao.mp4
 - Website https://solnext.app/
 - Source https://github.com/chongyangzhang92-hub/Sol-Next
 - Release https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6

@@ -1,7 +1,55 @@
 <h1 align="center">Sol Next</h1>
 
-<p align="center"><strong>能操作手机应用的 Android 个人助理</strong><br>
-在同一段对话里提问、交办任务，也能在执行途中补一句，改时间、换条件或查看进度。</p>
+<p align="center"><strong>全世界人民口袋里的生产力手机智能体</strong></p>
+
+<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>▶ 先看淘宝比价 · 28 秒</strong></a>　·　<a href="https://solnext.app/demo.html">完整视频馆</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6">Android 0.3.6</a>　·　<a href="README.en.md">English</a></p>
+
+<a name="live-demos"></a>
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>淘宝 · 三款 5090 比价</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="215" alt="淘宝 · 三款 5090 比价 · 0:28"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>▶ 0:28</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>搜出三项报价，区分整机、单卡和外接显卡坞。</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><strong>抖音 · 搜索并播放</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><img src="docs/media/v030/demo-v030-douyin-preview.gif" width="215" alt="抖音 · 搜索并播放 · 0:13"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><strong>▶ 0:13</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>说出关键词，观察搜索和画中画播放。</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><strong>双屏 · 并排查看</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="215" alt="双屏 · 并排查看 · 0:10"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><strong>▶ 0:10</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>先看设备状态，再看两个应用并排运行。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><strong>淘宝 · 询价与回执</strong></a><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><img src="docs/media/demo/sol-next-demo-preview.gif" width="215" alt="淘宝 · 询价与回执 · 0:27"></a><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><strong>▶ 0:27</strong></a>　<sub>v0.1.0</sub><br>
+      <sub>向商家询价。结尾未能核实发送结果，Sol 停下提示用户核对。</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><strong>问道 · 小窗任务</strong></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><img src="docs/media/v030/demo-v030-asktao-preview.gif" width="215" alt="问道 · 小窗任务 · 0:54"></a><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><strong>▶ 0:54</strong></a>　<sub>v0.3.0</sub><br>
+      <sub>游戏留在横向小窗里，主屏显示执行步骤。</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><strong>问道 · 语音交代任务</strong></a><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="215" alt="问道 · 语音交代任务 · 2:21"></a><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><strong>▶ 2:21</strong></a>　<sub>v0.3.1</sub><br>
+      <sub>从语音指令开始，跟随连续任务的进展。</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>点击动图播放原片。六段均为往期手机录像，时长标在下方。当前下载版本为 0.3.6。 <a href="https://dl.solnext.app/media/demo-v031-asktao-quests.mp4">问道备用播放</a></sub>
 
 <p align="center">
   <a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk"><strong>下载 Android 版 · ARM64</strong></a>　·
@@ -11,6 +59,32 @@
 </p>
 
 <p align="center"><sub>Build 1035　·　Android 10 及以上　·　Apache-2.0　·　<a href="https://solnext.app/?lang=zh">官网</a>　·　<a href="docs/guides/v036.md">使用手册</a>　·　<a href="https://github.com/chongyangzhang92-hub/Sol-Next/discussions">社区讨论</a></sub></p>
+
+<details>
+<summary>更多往期画面 · Android 17 操作导览与早期演示</summary>
+
+[![Android 17 · v0.3.0](docs/media/v030/demo-v030-walkthrough.gif)](docs/media/v030/demo-v030-walkthrough.gif)
+
+[Early UI · GIF](docs/media/sol-next-hero-demo.gif)
+
+</details>
+
+<a name="why-sol-next"></a>
+
+## 为什么选 Sol Next
+
+把“帮我看看哪家更合适”交给手机时，我们关心三件事。它能否分头查，能否说清结果，遇到问题时能否只让人接手必要的一步。
+
+| 你想完成的事 | 同类产品的公开能力 | Sol Next 可以直接验证的优势 |
+| --- | --- | --- |
+| 几个应用同时查 | [Mika](https://github.com/wangzan101/Mika/blob/main/docs/features.md) 支持后台屏和任务排队 | 先说明分工，由你选择串行或并行。兼容设备上最多四屏，能单独接管一屏，未完成的分支单列。[看双屏录像](https://solnext.app/media/v030/demo-v030-multiscreen.mp4) |
+| 少走错路，少点一次 | [Andee](https://github.com/kuafuai/andee/blob/v0.17.0/docs/reference.zh-CN.md) 提供重复点击拦截 | Sol 在动作前检查目标是否失效或被遮挡，动作后等待结果。模拟器的延迟按钮测试中，20 次冷启动均只触发一次。[看验证过程](docs/guides/v036-verification.md) |
+| 查清楚图里的一个目标 | [Google 圈选搜索](https://support.google.com/websearch/answer/14508957?hl=zh-Hans) 支持从屏幕选中内容搜索 | `/circle` 支持本机候选框、手动调整和仅本机模式。文字模型可用提取的线索，视觉模型可用确认的裁片。[看数据范围](docs/guides/meter-036.md) |
+| 知道模型消耗在哪里 | [Mika](https://github.com/wangzan101/Mika/blob/main/docs/features.md) 支持查看任务摘要与用量 | 同一段对话展示吞吐、Token 消耗、缓存命中率和已核验的历史精简量。命中量与少发量分开，缺失值不冒充零。[看计算示例](docs/guides/meter-036.md) |
+
+以上按公开功能和 Sol 的验证记录对照。其他产品也可能支持相似流程，未做同机速度、功耗或成功率排名。
+
+## 现在的 Sol Next · 0.3.6
 
 **先试一条本机笔记**　完成首次引导后，输入 `/notes 周五确认送货日期`，点「保存笔记」。无需调用模型。点 **＋ → 个人助理** 或输入 `/assist`，还可找到转录、阅读和相片编辑等工具。
 
@@ -74,18 +148,6 @@ AI 任务可使用兼容的本地或远程模型。远程服务可能收到相�
 Android 端共通过 **1,031 项独立单元测试**。在 Android 13 和 16 的 ARM64 模拟器上检查了安装和交互，还在 Android 16 模拟器上从正式版 0.3.5 直接覆盖升级，测试数据保留。签名包的用量显示和选区发送范围使用本地测试服务核对。
 
 17 个工具已逐页检查入口和操作界面。各厂商手机的通话音轨、第三方账号登录和在线模型回答质量，仍需结合实际设备与服务判断。[查看测试范围与限制](docs/guides/v036-verification.md)
-
-### 往期真机演示
-
-[<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="285" align="right" alt="用户录制的《问道》悬浮小窗任务演示">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)
-
-**[观看用户录制的《问道》任务视频](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)**
-
-玩家用语音交代任务，在悬浮小窗里查看执行过程。视频录制于 v0.3.1，界面和操作表现可能与当前版本不同。
-
-[淘宝查价](https://solnext.app/media/v030/demo-v030-taobao.mp4) · [抖音搜索](https://solnext.app/media/v030/demo-v030-douyin.mp4) · [多屏任务](https://solnext.app/media/v030/demo-v030-multiscreen.mp4) · [早期游戏演示](https://solnext.app/media/v030/demo-v030-asktao.mp4) · [起草消息](https://solnext.app/media/demo/sol-next-demo.mp4)
-
-<br clear="right">
 
 ## Mac 配套应用 · 源码试用
 
