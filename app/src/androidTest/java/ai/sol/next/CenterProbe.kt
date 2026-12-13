@@ -306,6 +306,11 @@ internal object CenterProbe {
                 app.settings.setAppLanguage(previousLanguage)
                 ai.sol.next.i18n.SolLabels.select(previousResolved)
             }
+            // Instrumentation can kill this process as soon as the probe returns.
+            // Flush the restored language and loopback profile before the next run.
+            withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
+                check(app.getSharedPreferences("sol_next_zero_config_settings", 0).edit().commit())
+            }
         }
     }
 }
