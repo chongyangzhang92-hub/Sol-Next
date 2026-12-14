@@ -15,7 +15,7 @@
 
 Sol Next opens Android apps, reads the screen and brings the results back to your conversation. Halfway through, you can say “Only include official stores” or ask “Which shop is still pending?” If a shop asks you to sign in, take over that screen while the other search continues.
 
-**[ARM64 APK](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-arm64.apk)** · **[Latest release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1039-build.1039)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[ARM64 APK](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-arm64.apk)** · **[Latest release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043-build.1043)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
@@ -222,12 +222,12 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | 200.7 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-arm64.apk) |
-| **Universal** | 353.5 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-universal.apk) |
+| **ARM64** | 200.7 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-arm64.apk) |
+| **Universal** | 353.5 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-universal.apk) |
 
 Updating an official build? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1039-build.1039).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043-build.1043).
 
 <details>
 <summary>Archived release banner</summary>

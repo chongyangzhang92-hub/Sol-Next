@@ -1,16 +1,16 @@
 # Changelog
 
-## v0.3.7 (Build 1039) — 2026-12-13
+## v0.3.7 (Build 1043) — 2026-12-13
 
-[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1039) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
 
 ### 中文
-- 基于 Build 1036 稳定正式版代码重新签发为构建号 **1039**，保持版本名 `0.3.7`，便于所有已有官方正式版直接通过 OTA 原地覆盖升级，无需卸载。
+- 基于 Build 1036 稳定正式版代码重新签发为构建号 **1043**，保持版本名 `0.3.7`，便于所有已有官方正式版直接通过 OTA 原地覆盖升级，无需卸载。
 - 保留 Build 1036 全部能力：自然语言任务路由、竖向刷视频与搜索核验、微信小游戏续跑、短倒计时决策窗口、复杂多指触控轨迹、`/recall` 跨会话记忆、`/hub` 插件工作台、`/handoff` 跨应用协作、独立输入自适应校准与用量回执显示。
 - 配套同步 Obtainium 多来源配置与向后兼容的 OTA 清单格式。
 
 ### English
-- Republishes the verified Build 1036 release baseline as build **1039** under version `0.3.7` so all earlier official installations can update in place via OTA without uninstalling.
+- Republishes the verified Build 1036 release baseline as build **1043** under version `0.3.7` so all earlier official installations can update in place via OTA without uninstalling.
 - Retains the full Build 1036 feature set: natural phone task routing, verified video browsing and search, mini-game continuation, short countdown windows, complex multi-touch timelines, `/recall` task memory, `/hub` plugin imports, `/handoff` app collaboration, independent input calibration, and usage receipts.
 - Includes updated Obtainium profiles and backward-compatible OTA manifest fields.
 

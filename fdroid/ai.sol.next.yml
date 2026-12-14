@@ -116,9 +116,9 @@ Builds:
       - perl -0777 -i -pe 's/[ \t]*require\(!\(solPublicEdition && solKeystorePath == null\)\)\s*\{[^}]*\}\n?//g; s/[ \t]*require\(!\(isReleaseArtifactTask && solKeystorePath == null\)\)\s*\{[^}]*\}\n?//g' build.gradle.kts
 
   - versionName: 0.3.7
-    versionCode: 1039
-    commit: v0.3.7-build.1039
-    binary: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-arm64.apk
+    versionCode: 1043
+    commit: v0.3.7-build.1043
+    binary: https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-arm64.apk
     subdir: app
     ndk: 29.0.13846066
     gradle:
@@ -135,4 +135,4 @@ AutoUpdateMode: Version
 UpdateCheckMode: Tags
 UpdateCheckData: app/build.gradle.kts|versionCode\s*=\s*(\d+)|.|versionName\s*=\s*"([^"]+)"
 CurrentVersion: 0.3.7
-CurrentVersionCode: 1039
+CurrentVersionCode: 1043

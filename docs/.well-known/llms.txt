@@ -1,4 +1,4 @@
-# Sol Next for Android · v0.3.7 · Build 1039
+# Sol Next for Android · v0.3.7 · Build 1043
 
 A mobile productivity agent for everyone, right in your pocket. 全世界人民口袋里的生产力手机智能体。
 
@@ -8,7 +8,7 @@ An open-source Android assistant with a unified conversation for questions, file
 - Compare prices on Taobao https://solnext.app/media/v030/demo-v030-taobao.mp4
 - Website https://solnext.app/
 - Source https://github.com/chongyangzhang92-hub/Sol-Next
-- Release https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1039
+- Release https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043
 - English guide https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v037-en.md
 - 中文指南 https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v037.md
 - Verification https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/v036-verification.md
@@ -21,12 +21,12 @@ An open-source Android assistant with a unified conversation for questions, file
 
 Android 10 or newer. The app package is ai.sol.next. Install over a prior official version to retain local data. Save drafts first. Do not install test or beta packages over the public app.
 
-- ARM64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-arm64.apk
-- Alternative download https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-arm64.apk
-- SHA-256 03fc4949f803543a182e7299c993b94cc912118d01bbb603f7d8e7746f8b0440
-- Universal ARM64 + x86_64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1039/Sol-Next-v0.3.7-build.1039-universal.apk
-- Alternative download https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1039-universal.apk
-- SHA-256 e619b7152d1054de41c434315e4a8aab0ebe2b7aacd4be9b3affee65b4670c32
+- ARM64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-arm64.apk
+- Alternative download https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-arm64.apk
+- SHA-256 e17d11feeedd3910bbb166473cf6526024f3861a6ccfbf8239331009ca62c144
+- Universal ARM64 + x86_64 https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-universal.apk
+- Alternative download https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-universal.apk
+- SHA-256 261df25ea1f1649fa2fb4f7d5dc06db8d8096f2af22c39c9942a64910156debe
 
 ## Start
 

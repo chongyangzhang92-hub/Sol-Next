@@ -19,7 +19,7 @@ pub const MAIN_ACTIVITY: &str = "ai.sol.next/ai.sol.next.canvas.SolCanvasActivit
 // Android and MCP retain the product version across in-place build updates.
 macro_rules! release_tag {
     () => {
-        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1039")
+        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1043")
     };
 }
 pub const RELEASE_TAG: &str = release_tag!();
@@ -62,8 +62,8 @@ macro_rules! release_asset {
 }
 
 pub const ARTIFACTS: &[ArtifactSpec] = &[
-    release_asset!("arm64", "03fc4949f803543a182e7299c993b94cc912118d01bbb603f7d8e7746f8b0440"),
-    release_asset!("universal", "e619b7152d1054de41c434315e4a8aab0ebe2b7aacd4be9b3affee65b4670c32"),
+    release_asset!("arm64", "e17d11feeedd3910bbb166473cf6526024f3861a6ccfbf8239331009ca62c144"),
+    release_asset!("universal", "261df25ea1f1649fa2fb4f7d5dc06db8d8096f2af22c39c9942a64910156debe"),
 ];
 
 pub const RUNTIME_PERMISSIONS: &[&str] = &[
