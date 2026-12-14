@@ -76,9 +76,9 @@ class SolVirtualDisplay(
     calibration:ai.sol.next.os.TouchCalibration?=null,
     internal val measurementOnly:Boolean=false,
 ) {
-    internal val adaptiveInput=calibration?.let { VirtualInputProfile(it,dpi) }
+    internal val adaptiveInput=if(ai.sol.next.os.TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED) calibration?.let { VirtualInputProfile(it,dpi) } else null
     private fun inputMap(vp:SolDisplayGeometry.RenderAndInputViewport,kind:VirtualInputProfile.Kind)=
-        adaptiveInput?.map(vp.inputWidth,vp.inputHeight,vp.rotation,kind)
+        if(ai.sol.next.os.TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED) adaptiveInput?.map(vp.inputWidth,vp.inputHeight,vp.rotation,kind) else null
 
     private val effectiveMaxImages: Int = maxImages.coerceIn(2, 4)
     private val thread = HandlerThread("sol-next-vdisplay", android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY).apply {

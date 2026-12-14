@@ -28,4 +28,43 @@ class GroundedClickSafetyTest {
         assertFalse(GroundedClickSafety.changed("app|empty","active"))
         assertTrue(GroundedClickSafety.changed("before","after"))
     }
+
+    @Test fun freshnessWindowAndFrameHammingTolerateThinkingLatencyAndTinyAnimationNoise() {
+        assertTrue(GroundedClickSafety.SNAPSHOT_FRESH_WINDOW_MS >= 45_000L)
+        assertTrue(GroundedClickSafety.frameStillMatches("1080x2400|0000000000000000", "1080x2400|0000000000000007", maxHamming = 3))
+        assertFalse(GroundedClickSafety.frameStillMatches("1080x2400|0000000000000000", "1080x2400|000000000000000f", maxHamming = 3))
+        assertFalse(GroundedClickSafety.frameStillMatches("1080x2400|0000000000000000", "2400x1080|0000000000000000", maxHamming = 3))
+    }
+
+    @Test fun silentClickEscalationIsAuthorizedForSafeNavControlsAndBlockedForSensitiveOrToggleControls() {
+        assertTrue(GroundedClickSafety.shouldEscalateSilentClick("搜索", isToggle = false, longPress = false, changed = false))
+        assertTrue(GroundedClickSafety.shouldEscalateSilentClick("工业搬运机器人厂家", isToggle = false, longPress = false, changed = false))
+        assertFalse(GroundedClickSafety.shouldEscalateSilentClick("搜索", isToggle = false, longPress = false, changed = true))
+        assertFalse(GroundedClickSafety.shouldEscalateSilentClick("自动续费开关", isToggle = true, longPress = false, changed = false))
+        assertFalse(GroundedClickSafety.shouldEscalateSilentClick("搜索", isToggle = false, longPress = true, changed = false))
+        assertFalse(GroundedClickSafety.shouldEscalateSilentClick("立即支付 ¥520", isToggle = false, longPress = false, changed = false))
+        assertFalse(GroundedClickSafety.shouldEscalateSilentClick("发送消息", isToggle = false, longPress = false, changed = false))
+        assertFalse(GroundedClickSafety.shouldEscalateSilentClick("确认删除", isToggle = false, longPress = false, changed = false))
+    }
+
+    @Test fun pageScopedDeadTapKeyAndContainerImeSafeScrollSegmentWork() {
+        val k1 = GroundedClickSafety.pageScopedActivityKey("MainActivity", "hashA")
+        val k2 = GroundedClickSafety.pageScopedActivityKey("MainActivity", "hashB")
+        assertNotEquals(k1, k2)
+
+        // Left sidebar container [0, 120, 260, 880] must stay strictly inside x=0..260
+        val sidebar = GroundedClickSafety.computeScrollDragSegment("down", intArrayOf(0, 120, 260, 880), imeVisible = false)
+        assertTrue("Sidebar drag x=${sidebar[0]} must stay inside left pane", sidebar[0] in 20..250 && sidebar[2] in 20..250)
+        assertTrue("Down scroll must drag bottom->top", sidebar[1] > sidebar[3])
+
+        // Bottom sheet [0, 560, 999, 960] must stay strictly inside y>=560 so modal is never dismissed
+        val sheet = GroundedClickSafety.computeScrollDragSegment("down", intArrayOf(0, 560, 999, 960), imeVisible = false)
+        assertTrue("Bottom sheet drag must stay inside sheet (y1=${sheet[1]}, y2=${sheet[3]})", sheet[1] in 580..950 && sheet[3] in 580..950)
+
+        // Open keyboard at y=580 must keep scroll strictly above y<=552
+        val imeSafe = GroundedClickSafety.computeScrollDragSegment("down", null, imeVisible = true, imeTopNorm = 580)
+        assertTrue("IME-safe scroll must stay above keyboard (y1=${imeSafe[1]}, y2=${imeSafe[3]})", imeSafe[1] <= 552 && imeSafe[3] <= 552)
+        assertFalse("Adaptive calibration must be permanently disabled for 1:1 native touch", TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED)
+        assertFalse("Slow multi-pass HD OCR must be abolished in favor of frontier zero-copy live vision", ai.sol.next.vision.SolVisionEngine.LEGACY_HD_OCR_ENABLED)
+    }
 }

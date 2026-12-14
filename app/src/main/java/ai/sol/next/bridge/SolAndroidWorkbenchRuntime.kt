@@ -940,6 +940,61 @@ class SolAndroidWorkbenchRuntime(private val app: SolNextApp) {
         remoteBridgeOnline = app.desktopBridge.state.value.online,
     )
 
+    /**
+     * Zero-Blocking Parallel Codex CLI Task Architect:
+     * invokes the built-in native CLI runtime (`libsol_agent_rt.so`) in pure-planning fast mode
+     * (no shell/file tool calls, fast `low` reasoning effort unless `max` is selected, bounded 7.5s cap)
+     * to decompose complex multi-step / multi-app tasks into a structured numbered blueprint for
+     * [ai.sol.next.core.agent.SolGroundedAgent] to execute end-to-end in one shot.
+     *
+     * Returns `null` with 0ms latency for trivial 1-step commands, real-time games, or when busy/offline.
+     */
+    suspend fun planTaskWithCodexCli(
+        goal: String,
+        installedAppsHint: String = "",
+        foregroundHint: String = "",
+        existingBrief: String = "",
+        onStatus: (String) -> Unit = {},
+    ): String? {
+        val cleanGoal = goal.trim()
+        if (!SolWorkbenchCliEngine.shouldUseCodexCliPlanner(cleanGoal)) return null
+        if (!embeddedRuntime.isAvailable() || embeddedRuntime.isBusy()) return null
+        val baseRoute = resolveActiveChatCliRoute() ?: resolveActiveBuilderRoute() ?: return null
+        val fastPlannerEffort = if (baseRoute.effort == "max") "medium" else "low"
+        val plannerRoute = baseRoute.copy(effort = fastPlannerEffort)
+        val userPrompt = buildString {
+            appendLine("用户任务：$cleanGoal")
+            if (foregroundHint.isNotBlank()) appendLine("当前前台：$foregroundHint")
+            if (installedAppsHint.isNotBlank()) appendLine("已安装相关应用：${installedAppsHint.take(400)}")
+            if (existingBrief.isNotBlank()) {
+                appendLine("已有结构化预解析参考（请在其基础上优化步骤顺序与操作细节，勿丢失任何城市/约束）：")
+                appendLine(existingBrief.take(1200))
+            }
+            append("请立即输出精炼的一次性执行蓝图（禁止调用工具）。")
+        }
+        return runCatching {
+            kotlinx.coroutines.withTimeoutOrNull(7_500L) {
+                onStatus("内置 Codex CLI 并行规划蓝图…")
+                val res = embeddedRuntime.executeTurn(
+                    userText = userPrompt,
+                    systemPrompt = SolWorkbenchCliEngine.buildCodexCliTaskArchitectSystemPrompt(),
+                    history = emptyList(),
+                    selectedBuilder = plannerRoute,
+                    onStatus = {},
+                    onLog = {},
+                    onToken = {},
+                    planOnlyNoMcp = true,
+                )
+                val reply = res?.reply?.trim().orEmpty()
+                if (reply.length >= 24) {
+                    "【内置 Codex CLI 任务执行蓝图 · 一次性闭环】\n${reply.take(1600)}"
+                } else {
+                    null
+                }
+            }
+        }.getOrNull()
+    }
+
     fun bindingSummaryLine(): String {
         val model = app.mesh.activePrimaryRouteLabel()
         val pc = if (app.desktopBridge.state.value.online) " · 电脑协同在线" else ""

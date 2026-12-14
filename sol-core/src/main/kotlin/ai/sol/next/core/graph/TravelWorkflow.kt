@@ -198,6 +198,7 @@ class TravelWorkflow(val plan: ItineraryPlan) {
         if (plan.intercityApp.isNotBlank()) appendLine("- 大交通（高铁/航班）及住宿查询：仅使用「${plan.intercityApp}」App。")
         if (plan.localApp.isNotBlank()) appendLine("- 小交通（市内公交/地铁/接驳路线）及周边餐饮查询：仅使用「${plan.localApp}」App。")
         appendLine("- 每个过夜目的地须留宿并核对入住/退房日期，不得排成当天来回；返程中转须保证衔接时间合理（预留至少 60 分钟）。")
+        appendLine("- 若任意指定 App（如「${plan.intercityApp}」或「${plan.localApp}」）本机尚未安装，绝不放弃，立即通过应用商店自动下载安装并启动后再无缝继续全部查询。")
         appendLine("分阶段核验清单（先集中打开「${plan.intercityApp}」逐段查完大交通与住宿，再集中打开「${plan.localApp}」逐城查完小交通与餐饮，减少来回切换 App 耗时）：")
         for ((i, leg) in plan.legs.withIndex()) {
             val stayPart = if (leg.nights > 0) "，住 ${leg.nights} 晚（${leg.day}入住/${leg.day.plusDays(leg.nights.toLong())}退房）" else "（返程中转/结束）"

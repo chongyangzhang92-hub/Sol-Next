@@ -158,7 +158,14 @@ object SolGroundedActionValidator {
 
         // 1. Pre-check negative dead-tap blacklist for raw coordinate taps (NEVER blacklist game/canvas coords!)
         if (id == null && x != null && y != null && snapshot != null && !snapshot.isGameOrCanvas && negativeStore != null) {
-            if (negativeStore.isTapBlacklisted(snapshot.pkg, snapshot.activity, screenBucket, x, y)) {
+            val pageAct = when {
+                snapshot.structuralHash.isNotBlank() -> "${snapshot.activity.ifBlank { "unknown" }}#${snapshot.structuralHash}"
+                snapshot.frameDHash.isNotBlank() -> "${snapshot.activity.ifBlank { "unknown" }}#f:${snapshot.frameDHash.takeLast(16)}"
+                else -> snapshot.activity
+            }
+            if (negativeStore.isTapBlacklisted(snapshot.pkg, pageAct, screenBucket, x, y) ||
+                (pageAct != snapshot.activity && negativeStore.isTapBlacklisted(snapshot.pkg, snapshot.activity, screenBucket, x, y))
+            ) {
                 val topLegal = snapshot.elements.filter { it.clickable && it.enabled }.take(5)
                 val listText = topLegal.joinToString(", ") { "#${it.id}「${it.displayName.take(14)}」" }
                 return Verdict.Rejected(

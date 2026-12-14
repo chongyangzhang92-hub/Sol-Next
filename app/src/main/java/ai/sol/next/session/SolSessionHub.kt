@@ -3489,6 +3489,29 @@ class SolSessionHub(private val app: SolNextApp) {
                 val turnScratchpadFile = java.io.File(app.filesDir, "sol_scratchpads/turn_${turnId}.json")
                 var lastAppOpenArg = ""
                 val retryBarrier = RetryBarrier(displayIntent)
+                // Zero-latency parallel Codex CLI Task Architect:
+                // launches concurrently at t=0ms alongside app pre-launch & initial snapshot capture so
+                // complex multi-step tasks receive a complete Codex CLI blueprint with 0ms added stall!
+                val plannerGoalText = (originalTask ?: displayIntent).trim()
+                val codexBlueprintRef = java.util.concurrent.atomic.AtomicReference<String?>(null)
+                val codexBlueprintJob = if (
+                    !readOnlySystemTask &&
+                    ai.sol.next.core.hyper.SolWorkbenchCliEngine.shouldUseCodexCliPlanner(plannerGoalText)
+                ) {
+                    launch(Dispatchers.IO) {
+                        val built = app.workbenchRuntime.planTaskWithCodexCli(
+                            goal = plannerGoalText,
+                            foregroundHint = app.dualDriver.currentForegroundPackage(),
+                            existingBrief = systemContextAppendix,
+                        )?.takeIf { it.isNotBlank() }
+                        if (built != null) {
+                            codexBlueprintRef.set(built)
+                            mutate { it.copy(logs = it.logs + "🧭 内置 Codex CLI 已完成任务拆解规划，已移交执行内核一次性闭环") }
+                        }
+                    }
+                } else null
+                fun pollCodexBlueprintNonBlocking(): String? = codexBlueprintRef.get()
+                try {
                 for (autoPass in 0..7) {
                     awaitIfPaused()
                     var transientFailureMsg: String? = null
@@ -3508,6 +3531,7 @@ class SolSessionHub(private val app: SolNextApp) {
                                 if(shortContext.isNotBlank())appendLine(shortContext)
                                 val wbBrief = app.workbenchRuntime.buildTaskModeBriefing(originalTask ?: displayIntent)
                                 if (wbBrief.isNotBlank()) append(wbBrief).append("\n")
+                                pollCodexBlueprintNonBlocking()?.let { append(it).append("\n") }
                                 if (systemContextAppendix.isNotBlank()) append(systemContextAppendix)
                             }.trim(),
                             peerObservations = if (ExecutionPolicy.useHistory(displayIntent)) {
@@ -3517,6 +3541,9 @@ class SolSessionHub(private val app: SolNextApp) {
                             onNoteUpdated = { k, v -> turnNotes[k] = v },
                             pauseGate = { awaitIfPaused() },
                             scratchpadCheckpointFile = turnScratchpadFile,
+                            asyncBlueprintProvider = if (codexBlueprintJob != null) {
+                                { pollCodexBlueprintNonBlocking() }
+                            } else null,
                         ).collect { ev ->
                         awaitIfPaused()
                         lastEventMs = SystemClock.elapsedRealtime()
@@ -3843,6 +3870,9 @@ class SolSessionHub(private val app: SolNextApp) {
                         goalWithSteers
                     }
                     currentSnap = null
+                }
+                } finally {
+                    codexBlueprintJob?.cancel()
                 }
             } catch (te: TimeoutCancellationException) {
                 reachedTerminal = true

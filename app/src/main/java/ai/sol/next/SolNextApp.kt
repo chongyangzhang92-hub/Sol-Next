@@ -888,7 +888,10 @@ class SolNextApp : Application() {
 
     /** v9.5.0 Universal App Installation Engine (220+ Store Deep-Links + Verified HTTPS/GitHub APK Installer). */
     val universalInstaller: ai.sol.next.os.SolUniversalAppInstaller by lazy {
-        ai.sol.next.os.SolUniversalAppInstaller(this)
+        ai.sol.next.os.SolUniversalAppInstaller(
+            context = this,
+            displayUriLauncher = { uri -> dualDriver.launchStoreUriOnActiveDisplay(uri) },
+        )
     }
 
     /** v9.5.0 Frontier Zero-Context-Bloat Knowledge-to-Skill Compiler (write-time compilation + O(1) inverted index). */
@@ -967,6 +970,7 @@ class SolNextApp : Application() {
                 ai.sol.next.bridge.SolCodexPlanner(this@SolNextApp, timeoutMs = 5_800L)
                     .run(prompt, emptyList(), planning = true, onEvent = {}, onText = {})
             },
+            proactiveRealTimeMode = true,
         )
     }
 

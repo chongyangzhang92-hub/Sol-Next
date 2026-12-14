@@ -97,6 +97,7 @@ private fun px(value:Double)=String.format(Locale.ROOT,"%.2f px",value)
     afterPermissions:Boolean=false,
     accessibilityReady:Boolean=true,
 ) {
+    if (!TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED) return
     val view=LocalView.current
     val account by app.auth.account.collectAsState()
     val config=androidx.compose.ui.platform.LocalConfiguration.current

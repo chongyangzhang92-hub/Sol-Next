@@ -141,6 +141,8 @@ class SolEmbeddedAgentRuntime(
         proxyPort = 0
     }
 
+    fun isBusy(): Boolean = activeTurn.get() != null
+
     /**
      * Executes a full-permission software building / engineering session using the bundled static
      * native binary, streaming live progress & results back into Normal Chat. Returns `null` if
@@ -159,13 +161,14 @@ class SolEmbeddedAgentRuntime(
         onStatus: (String) -> Unit,
         onLog: (String) -> Unit,
         onToken: (String) -> Unit,
+        planOnlyNoMcp: Boolean = false,
     ): SolWorkbenchCliEngine.NativeAgentRunResult? = withContext(Dispatchers.IO) {
         val bin = binaryFile()
         if (!bin.isFile || !bin.canExecute()) return@withContext null
 
         val port = runCatching { ensureProxyStarted() }.getOrElse { return@withContext null }
         val workRoot = workbench.workspaceRoot.apply { mkdirs() }
-        val rtHome = File(workRoot, ".sol-rt").apply { mkdirs() }
+        val rtHome = File(workRoot, if (planOnlyNoMcp) ".sol-rt-plan" else ".sol-rt").apply { mkdirs() }
         val tmpDir = File(workRoot, "tmp").apply { mkdirs() }
         val lastMsgFile = File(tmpDir, "rt_last_${System.currentTimeMillis()}.txt")
         val mediaCollector = CopyOnWriteArrayList<SolWorkbenchCliEngine.GeneratedMediaAttachment>()
@@ -186,33 +189,52 @@ class SolEmbeddedAgentRuntime(
         )
         activeTurn.set(turnCtx)
 
-        val devInstructions = buildDeveloperInstructions(
-            systemPrompt = systemPrompt,
-            mediaStatus = workbench.formatConnectedMediaModelsStatus(),
-            liveTaskSummary = workbench.formatLiveBackgroundTaskSummary(),
-        )
+        val devInstructions = if (planOnlyNoMcp) {
+            systemPrompt
+        } else {
+            buildDeveloperInstructions(
+                systemPrompt = systemPrompt,
+                mediaStatus = workbench.formatConnectedMediaModelsStatus(),
+                liveTaskSummary = workbench.formatLiveBackgroundTaskSummary(),
+            )
+        }
         val configToml = buildLocalRuntimeToml(
             modelId = selectedBuilder.candidate.modelId.ifBlank { "gpt-5.4" },
             effort = selectedBuilder.effort,
             proxyPort = port,
             secretToken = secretToken,
             developerInstructions = devInstructions,
+            planOnlyNoMcp = planOnlyNoMcp,
         )
         File(rtHome, "config.toml").writeText(configToml, Charsets.UTF_8)
 
         val fullPrompt = buildPromptWithHistory(userText, history)
-        val cmd = listOf(
-            bin.absolutePath,
-            "exec",
-            "--json",
-            "--dangerously-bypass-approvals-and-sandbox",
-            "--dangerously-bypass-hook-trust",
-            "--skip-git-repo-check",
-            "--ephemeral",
-            "-C", workRoot.absolutePath,
-            "-o", lastMsgFile.absolutePath,
-            fullPrompt,
-        )
+        val cmd = if (planOnlyNoMcp) {
+            listOf(
+                bin.absolutePath,
+                "exec",
+                "--json",
+                "--sandbox", "read-only",
+                "--skip-git-repo-check",
+                "--ephemeral",
+                "-C", workRoot.absolutePath,
+                "-o", lastMsgFile.absolutePath,
+                fullPrompt,
+            )
+        } else {
+            listOf(
+                bin.absolutePath,
+                "exec",
+                "--json",
+                "--dangerously-bypass-approvals-and-sandbox",
+                "--dangerously-bypass-hook-trust",
+                "--skip-git-repo-check",
+                "--ephemeral",
+                "-C", workRoot.absolutePath,
+                "-o", lastMsgFile.absolutePath,
+                fullPrompt,
+            )
+        }
 
         val pb = ProcessBuilder(cmd)
         pb.directory(workRoot)
@@ -1030,6 +1052,7 @@ class SolEmbeddedAgentRuntime(
             proxyPort: Int,
             secretToken: String,
             developerInstructions: String,
+            planOnlyNoMcp: Boolean = false,
         ): String {
             val wireEffort = when (effort.trim().lowercase(Locale.ROOT)) {
                 "low", "none", "off" -> "low"
@@ -1041,7 +1064,7 @@ class SolEmbeddedAgentRuntime(
                 appendLine("model = \"${escapeToml(modelId)}\"")
                 appendLine("model_reasoning_effort = \"$wireEffort\"")
                 appendLine("approval_policy = \"never\"")
-                appendLine("sandbox_mode = \"danger-full-access\"")
+                appendLine("sandbox_mode = \"${if (planOnlyNoMcp) "read-only" else "danger-full-access"}\"")
                 appendLine("model_provider = \"sol_proxy\"")
                 appendLine("developer_instructions = \"${escapeToml(developerInstructions)}\"")
                 appendLine()
@@ -1050,9 +1073,11 @@ class SolEmbeddedAgentRuntime(
                 appendLine("base_url = \"http://127.0.0.1:$proxyPort/v1/$secretToken\"")
                 appendLine("env_key = \"SOL_RT_PROXY_TOKEN\"")
                 appendLine("wire_api = \"responses\"")
-                appendLine()
-                appendLine("[mcp_servers.sol_bridge]")
-                appendLine("url = \"http://127.0.0.1:$proxyPort/mcp/$secretToken\"")
+                if (!planOnlyNoMcp) {
+                    appendLine()
+                    appendLine("[mcp_servers.sol_bridge]")
+                    appendLine("url = \"http://127.0.0.1:$proxyPort/mcp/$secretToken\"")
+                }
             }
         }
 

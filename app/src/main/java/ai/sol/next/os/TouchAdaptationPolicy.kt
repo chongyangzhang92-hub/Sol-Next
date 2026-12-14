@@ -15,6 +15,12 @@ import kotlin.math.sqrt
  * shift limits aligned with [ai.sol.next.core.agent.TouchFit], and authoritative snapshot input sizing.
  */
 internal object TouchAdaptationPolicy {
+    /**
+     * Pure 1:1 native coordinate mode: adaptive calibration is permanently disabled so noisy
+     * probe samples or stale warp profiles can never shift taps, drags, or multi-touch off-target.
+     */
+    const val ADAPTIVE_CALIBRATION_ENABLED = false
+
     const val MAX_SAMPLE_ERROR_DP = 23f
     const val MAX_CORRECTION_SHIFT_DP = 12f
 

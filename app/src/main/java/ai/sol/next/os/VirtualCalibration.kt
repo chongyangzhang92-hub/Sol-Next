@@ -190,6 +190,7 @@ internal object VirtualCalibration {
 
 /** Runs once per account/geometry after the wireless helper is ready. Failure never becomes a pass. */
 @Composable internal fun VirtualTouchCheck(app:SolNextApp,afterPermissions:Boolean=false,mainReady:Boolean=true) {
+    if (!TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED) return
     val connected by app.bgHelper.connected.collectAsState()
     val context=LocalContext.current
     val view=LocalView.current

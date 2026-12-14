@@ -1638,8 +1638,9 @@ class SolOsAccessibilityService : AccessibilityService() {
                 return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
             }
             val age = SystemClock.uptimeMillis() - handle.capturedAtMs
-            if (age !in 0L..5000L || handle.boundsPx.isEmpty || handle.boundsPx.centerX() !in 0 until dw ||
-                handle.boundsPx.centerY() !in 0 until dh) {
+            if (age !in 0L..GroundedClickSafety.SNAPSHOT_FRESH_WINDOW_MS || handle.boundsPx.isEmpty ||
+                handle.boundsPx.centerX() !in 0 until dw || handle.boundsPx.centerY() !in 0 until dh
+            ) {
                 return ResolvedGroundedHandle(null, Rect(), handle, ownedByCaller = false)
             }
             val (_, liveAct, liveHash) = readActivityAndHierarchyHash(displayId, bypassCache = true)
@@ -1910,10 +1911,11 @@ class SolOsAccessibilityService : AccessibilityService() {
         }
     }
 
-    /** Raw 0.0px precision tap on [displayId] (zero normalized quantization drift!). */
+    /** Raw 0.0px precision 1:1 coordinate on [displayId] (adaptive calibration disabled to eliminate warp drift). */
     private fun calibratedPoint(displayId:Int,w:Int,h:Int,x:Float,y:Float):Pair<Float,Float> {
         val px=x.coerceIn(1f,(w-1).coerceAtLeast(1).toFloat())
         val py=y.coerceIn(1f,(h-1).coerceAtLeast(1).toFloat())
+        if (!TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED) return px to py
         val calibration=(application as? SolNextApp)?.touchCalibration ?: return px to py
         val rotation=getSystemService(android.hardware.display.DisplayManager::class.java)
             ?.getDisplay(displayId)?.rotation ?: return px to py

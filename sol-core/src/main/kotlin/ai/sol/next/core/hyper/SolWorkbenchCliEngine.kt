@@ -1246,10 +1246,62 @@ class SolWorkbenchCliEngine(
             RegexOption.IGNORE_CASE,
         )
 
+        private val SIMPLE_SINGLE_STEP_REGEX = Regex(
+            """^(?:请|帮我)?(?:打开|启动|返回|回到桌面|锁屏|截屏|截图|拍照|调大音量|调小音量|静音|打开手电筒|关闭手电筒)\s*[\p{L}\d._-]{0,10}$""",
+            RegexOption.IGNORE_CASE,
+        )
+
+        private val REALTIME_GAME_TASK_REGEX = Regex(
+            """(王者荣耀|和平精英|金铲铲|英雄联盟手游|原神|崩坏|星穹铁道|蛋仔派对|第五人格|火影忍者|部落冲突|皇室战争|跳一跳|消消乐|打游戏|玩游戏|帮我打|排位|吃鸡|刷副本)""",
+            RegexOption.IGNORE_CASE,
+        )
+
+        private val COMPLEX_PLAN_SIGNAL_REGEX = Regex(
+            """(然后|接着|并且|再去|再从|最后|对比|比价|询价|询询价|问价|报价|找个商家|找商家|找客服|规划|大交通|小交通|住宿|酒店|吃饭|美食|只用.{0,8}app|筛选|汇总|整理|发给|发送给|转发|预订|预约|下单|加购|依次|分别|每个|每到|多个|多城|一步步|帮我查.+并)""",
+            RegexOption.IGNORE_CASE,
+        )
+
         fun isTrivialSmallTalk(text: String): Boolean {
             val clean = text.trim()
             return clean.isEmpty() || (clean.length <= 16 && TRIVIAL_SMALL_TALK_REGEX.matches(clean))
         }
+
+        /**
+         * Returns `true` ONLY for multi-step / multi-app / complex tasks that benefit from
+         * parallel built-in Codex CLI task architecture; trivial 1-step commands and real-time games
+         * return `false` so they incur strictly 0ms planning latency.
+         */
+        fun shouldUseCodexCliPlanner(goal: String): Boolean {
+            val clean = goal.trim()
+            if (clean.length < 14) return false
+            if (isTrivialSmallTalk(clean)) return false
+            if (SIMPLE_SINGLE_STEP_REGEX.matches(clean)) return false
+            if (REALTIME_GAME_TASK_REGEX.containsMatchIn(clean)) return false
+            return COMPLEX_PLAN_SIGNAL_REGEX.containsMatchIn(clean) || clean.length >= 42
+        }
+
+        /** Pure-planning zero-tool system prompt so built-in Codex CLI emits a tight blueprint in ~1-2s. */
+        fun buildCodexCliTaskArchitectSystemPrompt(): String = """
+            你是 Sol Next 内置 Codex CLI 任务总规划师。
+            【极速与零废步铁律】
+            1. 严禁执行任何 Shell 命令、严禁读写文件、严禁调用任何工具！直接纯文本秒出执行蓝图。
+            2. 全文控制在 850 字以内，极度精炼、零废话，直接交给执行内核一次性闭环完成。
+            3. 优先规划 Deep-Link 直达（`app_open(app, query)`）、`ui_compound_action(op="app_search")` 与 `ui_action_chain` 多步连招，按 App 聚类把切应用次数与云端轮次压到最低。
+            4. 泛化缺应用自补齐：任意任务所需目标 App 若本机未安装，规划“自动拉起应用商店→安装→打开→继续原任务”的闭环，绝不因缺应用消极中断。
+            5. 必须严格包含三节：
+               【硬性约束】逐条钉死用户要求（指定 App、只用 App 不开网页、必须过夜/询价/比价、严禁编造数据）。
+               【顺序执行步骤】用 `1. ...` `2. ...` 编号列出最少切换 App 的最优执行链路（每步写清：目标 App -> 直达/连招动作 -> 需用 task_note 记录的真实核验字段）。
+               【防卡死与验收标准】标明关键避坑与调用 task_finish 前必须核实的真实结果。
+        """.trimIndent()
+
+        /** Extracts ordered numbered milestones (`1. ...`, `2. ...`) from a Codex CLI blueprint. */
+        fun extractCodexBlueprintMilestones(blueprint: String): List<String> =
+            Regex("""(?m)^\s*\d+[\.\)、]\s+(.+)$""").findAll(blueprint)
+                .map { it.groupValues[1].trim() }
+                .filter { it.length >= 4 }
+                .distinct()
+                .take(24)
+                .toList()
 
         fun shouldEnableWorkbenchTools(text: String): Boolean {
             val clean = text.trim()

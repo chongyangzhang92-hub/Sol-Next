@@ -18,6 +18,46 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
     val pendingTap=ai.sol.next.core.agent.PendingTap()
     val observations=ai.sol.next.core.agent.ReadProgress()
     companion object Key : CoroutineContext.Key<SolTaskRun> {
+        private val OFFICIAL_APP_STORE_PACKAGES = setOf(
+            "com.android.vending",
+            "com.xiaomi.market",
+            "com.xiaomi.mipicks",
+            "com.huawei.appmarket",
+            "com.hihonor.appmarket",
+            "com.heytap.market",
+            "com.oppo.market",
+            "com.oplus.appdetail",
+            "com.bbk.appstore",
+            "com.vivo.appstore",
+            "com.sec.android.app.samsungapps",
+            "com.tencent.android.qqdownloader",
+            "com.meizu.mstore",
+            "com.lenovo.leos.appstore",
+            "com.coolapk.market",
+            "com.wandoujia.phoenix2",
+            "com.baidu.appsearch",
+            "com.qihoo.appstore",
+            "com.android.packageinstaller",
+            "com.google.android.packageinstaller",
+            "com.miui.packageinstaller",
+            "com.samsung.android.packageinstaller",
+            "com.oplus.packageinstaller",
+            "com.vivo.secime.service",
+        )
+
+        fun isOfficialAppStorePackage(pkg: String): Boolean {
+            val low = pkg.trim().lowercase()
+            if (low.isEmpty()) return false
+            if (low in OFFICIAL_APP_STORE_PACKAGES) return true
+            return "appmarket" in low ||
+                "appstore" in low ||
+                "packageinstaller" in low ||
+                low.endsWith(".market") ||
+                low.contains("heytap.market") ||
+                low.contains("samsungapps") ||
+                low.contains("vending")
+        }
+
         private val quoted = Regex("""「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"""")
         private val clauses = Regex(
             """[，,；;。\n]+|然后|接着|之后|随后|(?<=.{2})(?:和|与|以及|跟|对比|比价|转给|发给|复制到)(?=.{2})|(?:并且|同时|顺便|再)(?=打开|在|去|用|进入|切到|切换到|发|定|设)|\b(?:and\s+then|then|after\s+that|also)\b""",
@@ -231,6 +271,20 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
     @Volatile private var queried = false
     @Volatile private var observedEffect = false
     @Volatile private var dispatchedSensitiveAction = false
+    @Volatile private var appStoreInstallActive = false
+    private val autoInstallStoreLaunchedApps = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    fun allowAppStoreForInstall() {
+        appStoreInstallActive = true
+    }
+
+    fun isAppStoreInstallActive(): Boolean = appStoreInstallActive
+
+    fun tryMarkAutoInstallStoreLaunched(normalizedAppKey: String): Boolean {
+        val k = normalizedAppKey.trim().lowercase()
+        if (k.isEmpty()) return false
+        return autoInstallStoreLaunchedApps.add(k)
+    }
 
     fun updateGoalWithUserSteer(text: String) {
         observations.clear()
@@ -288,6 +342,9 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
             "intentresolver" in low ||
             low == "com.android.systemui"
         ) {
+            return true
+        }
+        if (appStoreInstallActive && isOfficialAppStorePackage(low)) {
             return true
         }
         return apps.any { entry ->

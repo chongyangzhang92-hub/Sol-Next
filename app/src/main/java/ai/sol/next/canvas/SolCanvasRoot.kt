@@ -349,15 +349,6 @@ fun SolCanvasRoot(
             }
         }
         ai.sol.next.os.SolPermissionBootstrap.StartupGateStage.READY -> {
-            if(isSignedIn && onboardingCompletedOnce && ((corePermsReady && osConnected) || bgConnected) &&
-                incomingIntent.isNullOrBlank() && pendingDeepLinkConfirm==null &&
-                !pendingScreenRadarConfirm && !app.session.isActiveTaskRunning()) {
-                ai.sol.next.os.AutomaticTouchCheck(
-                    app = app,
-                    afterPermissions = true,
-                    accessibilityReady = corePermsReady && osConnected,
-                )
-            }
             SolCanvasWorkspaceRoot(
                 app = app,
                 incomingIntent = incomingIntent,
