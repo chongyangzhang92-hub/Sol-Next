@@ -970,7 +970,9 @@ class SolNextApp : Application() {
                 ai.sol.next.bridge.SolCodexPlanner(this@SolNextApp, timeoutMs = 5_800L)
                     .run(prompt, emptyList(), planning = true, onEvent = {}, onText = {})
             },
-            proactiveRealTimeMode = true,
+            // Activate background second-opinion review ONLY on actual stalls/repeats/steers instead of firing
+            // redundant concurrent API calls every 2 rounds (eliminates API rate-limit contention & latency spikes!).
+            proactiveRealTimeMode = false,
         )
     }
 

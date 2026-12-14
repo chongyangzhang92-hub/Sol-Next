@@ -338,12 +338,19 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
         val apps = allowed
         if (apps.isEmpty()) return true
         val low = pkg.lowercase()
-        // Always permit transient Android OS runtime permission / installer / intent-chooser dialogs
-        // triggered by the authorized app (e.g. Android 14-16 PermissionController "Allow" dialog)!
-        if ("permissioncontroller" in low ||
+        // Always permit transient Android OS / OEM runtime permission, security, installer & chooser dialogs
+        // triggered by the authorized app (e.g. Android 14-16 PermissionController, Chooser "android",
+        // OPPO/OnePlus safecenter, Vivo permissionmanager/iqoo.secure, Huawei systemmanager, MIUI permcenter)!
+        if (low == "android" ||
+            "permissioncontroller" in low ||
             "packageinstaller" in low ||
             "lbe.security" in low ||
             "securitycenter" in low ||
+            "safecenter" in low ||
+            "permissionmanager" in low ||
+            "permcenter" in low ||
+            "systemmanager" in low ||
+            "iqoo.secure" in low ||
             "intentresolver" in low ||
             low == "com.android.systemui"
         ) {

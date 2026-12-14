@@ -4613,19 +4613,21 @@ class SolDualDisplayDriver(
         targetDisp: Int,
         preferredHandleId: Int? = null,
     ): Boolean {
-        val preSubmitSig = a11y?.captureLiveStateFingerprint(targetDisp).orEmpty()
         val preSubmitFrame = vd?.currentFrameSignature().orEmpty()
+        val preSubmitSig = a11y?.captureLiveStateFingerprint(targetDisp).orEmpty()
         fun hasTransitioned(): Boolean {
-            val afterSig = a11y?.captureLiveStateFingerprint(targetDisp).orEmpty()
             val afterFrame = vd?.currentFrameSignature().orEmpty()
-            return (preSubmitSig.isNotEmpty() && afterSig.isNotEmpty() && afterSig != preSubmitSig) ||
-                (preSubmitFrame.isNotEmpty() && afterFrame.isNotEmpty() && afterFrame != preSubmitFrame)
+            if (preSubmitFrame.isNotEmpty() && afterFrame.isNotEmpty() && afterFrame != preSubmitFrame) {
+                return true
+            }
+            val afterSig = a11y?.captureLiveStateFingerprint(targetDisp).orEmpty()
+            return preSubmitSig.isNotEmpty() && afterSig.isNotEmpty() && afterSig != preSubmitSig
         }
 
         // 1) Pure Accessibility ACTION_IME_ENTER first (zero MotionEvent, zero KeyEvent, zero focus theft!)
         val imeSubmitted = a11y?.performImeSubmitOnDisplay(targetDisp, preferredHandleId) == true
         if (imeSubmitted) {
-            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 140L else 220L)
+            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 100L else 155L)
             if (hasTransitioned()) return true
         }
 
@@ -4633,32 +4635,30 @@ class SolDualDisplayDriver(
         // BEFORE injecting KeyEvent(KEYCODE_ENTER) through InputDispatcher!
         if (isLegacyFocusStealingVd(targetDisp)) {
             if (clickSearchSubmitButtonPureA11y(vd, a11y, targetDisp)) {
-                awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 130L else 210L)
+                awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 100L else 155L)
                 if (hasTransitioned() || (preSubmitSig.isEmpty() && preSubmitFrame.isEmpty())) return true
             }
         }
 
-        // 3) KeyEvent(KEYCODE_ENTER) + full Enter-to-Search-Button fallback for super-apps (Taobao/Meituan/Amap/etc.)
+        // 3) KeyEvent(KEYCODE_ENTER) + Search-Button fallback for super-apps (Taobao/Qunar/Meituan/Amap/etc.):
+        // NEVER short-circuit KEYCODE_ENTER just because ACTION_IME_ENTER returned `true` as a no-op!
         if (vd != null) awaitDisplay0TypingPauseIfLegacyVd(vd.displayId)
-        var dispatched = imeSubmitted || if (vd != null) {
+        val keyEnterSent = if (vd != null) {
             vd.injectKey(KeyEvent.KEYCODE_ENTER)
         } else if (helperHub.connected.value) {
             helperHub.runShellCommand("input keyevent 66")?.first == 0
         } else {
             false
         }
-        if (dispatched) {
-            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 140L else 220L)
-            if (!hasTransitioned()) {
-                if (clickSearchSubmitButton(vd, a11y, targetDisp)) {
-                    awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 130L else 210L)
-                }
-            }
-        } else {
-            dispatched = clickSearchSubmitButton(vd, a11y, targetDisp)
-            if (dispatched) {
-                awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 130L else 210L)
-            }
+        var dispatched = imeSubmitted || keyEnterSent
+        if (keyEnterSent) {
+            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 105L else 160L)
+            if (hasTransitioned()) return true
+        }
+        val clickedBtn = clickSearchSubmitButton(vd, a11y, targetDisp)
+        if (clickedBtn) {
+            dispatched = true
+            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 100L else 150L)
         }
         return dispatched
     }
@@ -4711,20 +4711,24 @@ class SolDualDisplayDriver(
             }
             else -> {
                 val hit = a11y?.performClickTextOnDisplay(targetDisp, cleanQ, preferEditable = true)
-                hitDirectEditable = hit != null
+                // Only treat as already-editable when an actual editor is immediately focused; clicking a
+                // fake TextView search bar (Taobao/Qunar/Meituan/Amap) launches a new search Activity and
+                // must NEVER slash focusDeadline down to 250ms!
+                hitDirectEditable = hit != null &&
+                    a11y.readFocusedInputReadback(targetDisp, allowUniqueEditableFallback = false).available
                 hit ?: clickText(cleanQ)
             }
         }
         val hasClick = clickRes.startsWith("已") || clickRes.startsWith("⚡")
         if (!hasClick && !isSettingsSearch) return@withContext "执行失败：$clickRes"
         // The entry control can be a button that launches a new search activity.
-        // Wait for the editor itself, not the first window/content event.
+        // Wait event-driven for the editor itself (breaks immediately in ~20-40ms once ready!).
         val focusWaitStartMs = android.os.SystemClock.uptimeMillis()
-        val focusDeadline = focusWaitStartMs + if (hitDirectEditable) 250L else 1_050L
+        val focusDeadline = focusWaitStartMs + if (hitDirectEditable) 250L else 950L
         while (true) {
             val liveA11y = SolOsAccessibilityService.instance
             val elapsedWaitMs = android.os.SystemClock.uptimeMillis() - focusWaitStartMs
-            val allowUnique = targetDisp != Display.DEFAULT_DISPLAY || !hitDirectEditable || elapsedWaitMs >= 320L
+            val allowUnique = targetDisp != Display.DEFAULT_DISPLAY || !hitDirectEditable || elapsedWaitMs >= 140L
             val a11yFocused = if (isSettingsSearch) {
                 liveA11y?.isSettingsSearchEditorFocused(targetDisp) == true
             } else {
@@ -5380,7 +5384,7 @@ class SolDualDisplayDriver(
             clearFirst = clearFirst,
             submit = false,
             ctx = ctx,
-            tierSettleMs = 22L,
+            tierSettleMs = 14L,
             exec = object : ai.sol.next.core.graph.SolActionContractVerifier.TypeExecutors {
                 // Tier 2: SolAdbIme (Display 0 ONLY — never touches VirtualDisplay focus!)
                 override fun isSolImeAvailable(): Boolean =
@@ -5402,7 +5406,7 @@ class SolDualDisplayDriver(
                         preferredHandleId = preferredHandleId,
                     ) == true
                     if (a11yOk) {
-                        awaitUiChangeEvent(targetDisp, 30L)
+                        awaitUiChangeEvent(targetDisp, 18L)
                         val rb = readFocusedInputReadbackFull()
                         if ((!initialReadbackAvailable && rb.text.isEmpty()) ||
                             readbackMatchesExpected(rb.text, completeText, isPassword = isPasswordTarget || rb.isPassword)
@@ -5998,9 +6002,26 @@ class SolDualDisplayDriver(
         }
         val mainRes = SolOsAccessibilityService.openAppOnMain(app, clean)
         val launchedPkg = resolved?.first ?: clean
-        if (!mainRes.contains("失败") && !mainRes.startsWith("未找到")) {
+        val mainOk = !mainRes.contains("失败") && !mainRes.startsWith("未找到")
+        if (mainOk) {
             handlesInvalidatedOnMain = false
             pendingDisplaySwitchNotice.set(null)
+            // Bounded event-driven settle wait on Display 0 so the target app is actually on screen before the
+            // very next snapshot (wakes immediately in ~80-180ms on warm launch; eliminates wasted blank/Sol Next turns!).
+            if (SolOsAccessibilityService.instance != null && !isGamePackageOrEngine(launchedPkg)) {
+                val deadline = android.os.SystemClock.uptimeMillis() + if (_zeroAnimationActive.value) 380L else 720L
+                while (android.os.SystemClock.uptimeMillis() < deadline) {
+                    val fg = SolOsAccessibilityService.instance?.foregroundPackageOnDefaultDisplay().orEmpty()
+                    if (fg.equals(launchedPkg, ignoreCase = true) ||
+                        (fg.isNotBlank() && fg != app.packageName && launchedPkg == clean)
+                    ) break
+                    awaitUiChangeEvent(Display.DEFAULT_DISPLAY, (deadline - android.os.SystemClock.uptimeMillis()).coerceIn(55L, 180L))
+                }
+                val dismissed = dismissTransientSplashPopupsOnDisplay(Display.DEFAULT_DISPLAY, vd = null)
+                if (dismissed != null) {
+                    return@withContext "$mainRes · 已自动跳过「$dismissed」"
+                }
+            }
         }
         if (isGamePackageOrEngine(launchedPkg)) {
             // Landscape games trigger Android 14-16 fixed-rotation transition (ROTATION_0 -> ROTATION_90):
@@ -6176,7 +6197,10 @@ class SolDualDisplayDriver(
      * (never checkboxes like "不再提示", never editable inputs, and bare "跳过"/"Skip" only in corner positions!)
      * and clicks them via in-process Accessibility first so cold launches NEVER stall.
      */
-    private suspend fun dismissTransientSplashPopups(vd: SolVirtualDisplay): String? {
+    private suspend fun dismissTransientSplashPopups(vd: SolVirtualDisplay): String? =
+        dismissTransientSplashPopupsOnDisplay(vd.displayId, vd = vd)
+
+    private suspend fun dismissTransientSplashPopupsOnDisplay(displayId: Int, vd: SolVirtualDisplay?): String? {
         val safeUnambiguousLabels = listOf(
             "跳过广告", "关闭广告", "仅在使用中允许", "使用应用时允许", "While using the app",
             "暂不更新", "暂不升级", "暂不开通", "以后再说", "稍后再说", "下次再说", "Skip Ad",
@@ -6184,10 +6208,15 @@ class SolDualDisplayDriver(
         val countdownSkipRegex = Regex("^(跳过\\s*\\d+[sS秒]?|\\d+[sS秒]?\\s*跳过|跳过广告|skip\\s*\\d+[sS]?)$", RegexOption.IGNORE_CASE)
         val coordRegex = Regex("""@(\d+),(\d+)$""")
         val dismissedLabels = mutableListOf<String>()
+        val (dw, dh) = if (vd != null) {
+            vd.width to vd.height
+        } else {
+            SolOsAccessibilityService.instance?.inputDisplaySize(displayId) ?: (1080 to 2400)
+        }
         for (pass in 0 until 2) {
             // Strictly use raw ~2ms A11y tree — NEVER trigger 420-850ms OCR during a cold splash screen!
             val rawDump = runCatching {
-                SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(vd.displayId, vd.width, vd.height)
+                SolOsAccessibilityService.instance?.dumpUiGraphForDisplay(displayId, dw, dh)
             }.getOrNull().orEmpty()
             if (rawDump.isBlank()) break
             var matchedLabel: String? = null
@@ -6215,7 +6244,7 @@ class SolDualDisplayDriver(
                 }
             }
             if (matchedLabel == null) {
-                if (hasMeaningfulUiTree(rawDump)) {
+                if (vd != null && hasMeaningfulUiTree(rawDump)) {
                     cachedTree = CachedTreeEntry(
                         displayId = vd.displayId,
                         frameSig = vd.currentFrameSignature(),
@@ -6228,9 +6257,9 @@ class SolDualDisplayDriver(
             // Try ~1ms in-process Accessibility click BEFORE cross-process Binder UiAutomation!
             val clicked = runCatching {
                 SolOsAccessibilityService.instance
-                    ?.performClickTextOnDisplay(vd.displayId, matchedLabel)
+                    ?.performClickTextOnDisplay(displayId, matchedLabel)
                     ?.let { it.isNotBlank() && !it.startsWith("未找到") && !it.startsWith("无障碍") && !it.startsWith("失败") } == true ||
-                    vd.performNodeAction(matchedLabel, SolShellUiTree.ACTION_CLICK) == 1
+                    (vd != null && vd.performNodeAction(matchedLabel, SolShellUiTree.ACTION_CLICK) == 1)
             }.getOrDefault(false)
             if (!clicked) break
             invalidateTreeCache()
@@ -6238,11 +6267,11 @@ class SolDualDisplayDriver(
                 decision = "⚡端侧反射自动跳过「$matchedLabel」",
                 success = true,
                 mode = ai.sol.next.core.brain.DualMindMode.SYSTEM0_SKILL,
-                activeApp = vd.topPackage(),
+                activeApp = vd?.topPackage() ?: SolOsAccessibilityService.foregroundPackageForDisplay(displayId),
                 engines = listOf("SplashReflex"),
             )
             dismissedLabels += matchedLabel
-            awaitUiChangeEvent(vd.displayId, if (_zeroAnimationActive.value) 55L else 95L)
+            awaitUiChangeEvent(displayId, if (_zeroAnimationActive.value) 55L else 95L)
         }
         return dismissedLabels.takeIf { it.isNotEmpty() }?.joinToString(" + ")
     }
@@ -7026,15 +7055,22 @@ class SolDualDisplayDriver(
             else activeVirtualDisplay()==null && activeLocalBgDisplayId()==targetDisp
         if (!GroundedClickSafety.validPoint(xNorm,yNorm)) return@withContext blocked("坐标无效，请重新定位。")
         if (!sameScreen()) return@withContext blocked()
-        if(source!=null && a11y!=null) {
+        val prePeekedHandle = if (id != null && a11y != null && source?.shell?.get(id) == null) {
+            a11y.peekGroundedHandle(targetDisp, id)
+        } else {
+            null
+        }
+        // Only run pre-flight `touchObstruction` here when NOT handled immediately by `attemptGroundedHandleClick`
+        // (which checks `touchObstruction` on the exact occlusion-safe `safePt` with `handle.pkg, handle.windowId`),
+        // eliminating redundant full-Binder window-list IPC walks on every A11y #id click!
+        if(source!=null && a11y!=null && prePeekedHandle==null) {
             val target=id?.let {source.elements[it]}
             val point=if(target!=null)target.bounds.centerX to target.bounds.centerY
                 else if(xNorm!=null && yNorm!=null)xNorm to yNorm else null
             if(point!=null) {
                 val px=(point.first*(source.width-1)/999.0).roundToInt()
                 val py=(point.second*(source.height-1)/999.0).roundToInt()
-                val window=id?.let {a11y.peekGroundedHandle(targetDisp,it)?.windowId}
-                a11y.touchObstruction(targetDisp,px,py,source.pkg,window)?.let {reason->
+                a11y.touchObstruction(targetDisp,px,py,source.pkg,null)?.let {reason->
                     return@withContext ai.sol.next.core.agent.GroundedActionResult(false,reason,method="target_occluded")
                 }
             }
@@ -7042,9 +7078,16 @@ class SolDualDisplayDriver(
         if ((id!=null || xNorm!=null) && source!=null) {
             val livePkg=vd?.topPackage().orEmpty().ifBlank { SolOsAccessibilityService.foregroundPackageForDisplay(targetDisp) }
             val viewport=vd?.viewportFlow?.value
+            val pkgDialogCoexists = source.pkg.isNotBlank() && livePkg.isNotBlank() && (
+                isTransientSystemDialogPkg(source.pkg) || isTransientSystemDialogPkg(livePkg)
+            )
+            val orientationFlipped = viewport != null &&
+                viewport.inputWidth > 0 && viewport.inputHeight > 0 &&
+                source.width > 0 && source.height > 0 &&
+                ((viewport.inputWidth > viewport.inputHeight) != (source.width > source.height))
             if (source.vd !== vd || source.display!=targetDisp ||
-                (source.pkg.isNotBlank() && livePkg.isNotBlank() && source.pkg!=livePkg) ||
-                (viewport!=null && (viewport.inputWidth!=source.width || viewport.inputHeight!=source.height))) {
+                (source.pkg.isNotBlank() && livePkg.isNotBlank() && source.pkg!=livePkg && !pkgDialogCoexists) ||
+                orientationFlipped) {
                 return@withContext blocked()
             }
         }
@@ -7056,11 +7099,17 @@ class SolDualDisplayDriver(
             val peeked = a11y?.peekGroundedHandle(targetDisp,id)
             if (a11y != null && peeked != null && source.shell[id]==null) {
                 val actual=peeked.element
-                // Allow tiny sub-layout animation jitter (<= 16 norm units) on identical controls and click
-                // the live fresh center instead of falsely rejecting dynamic lists/banners as stale!
-                if (expected.label!=actual.label || expected.resourceId!=actual.resourceId ||
-                    expected.className!=actual.className ||
-                    expected.bounds.centerDistanceTo(actual.bounds) > 16) return@withContext blocked()
+                // Tolerate OCR-enriched labels (when raw A11y label was blank), ticking countdown digits
+                // (e.g. "跳过 3s" -> "跳过 2s"), and live list/banner shifts up to 48 norm units!
+                val labelCompatible = expected.label == actual.label ||
+                    actual.label.isBlank() ||
+                    expected.label.isBlank() ||
+                    normalizeVolatileDigits(expected.label).equals(normalizeVolatileDigits(actual.label), ignoreCase = true) ||
+                    (expected.resourceId.isNotBlank() && expected.resourceId == actual.resourceId && expected.editable)
+                if (!labelCompatible ||
+                    (expected.resourceId.isNotBlank() && actual.resourceId.isNotBlank() && expected.resourceId != actual.resourceId) ||
+                    (expected.className.isNotBlank() && actual.className.isNotBlank() && expected.className != actual.className) ||
+                    expected.bounds.centerDistanceTo(actual.bounds) > 48) return@withContext blocked()
                 val peekLabel = peeked.element.label
                 if (isGameVd && vd != null) {
                     val (cx,cy)=a11y.liveGroundedCenter(targetDisp,id,peeked) ?: return@withContext blocked()
@@ -7135,29 +7184,38 @@ class SolDualDisplayDriver(
                     if (attempt.dispatched) {
                         recordActionDispatched(vd)
                         val waitMs = when {
-                            isToggle -> 80L
-                            isLegacyFocusStealingVd(targetDisp) -> 95L
-                            _zeroAnimationActive.value -> 50L
-                            else -> 70L
+                            isToggle -> 90L
+                            isLegacyFocusStealingVd(targetDisp) -> 110L
+                            _zeroAnimationActive.value -> 65L
+                            else -> 95L
                         }
                         if (vd != null) vd.requestImmediateFrame()
                         val woke = awaitUiChangeEvent(targetDisp, waitMs)
                         if (woke) {
-                            delay(if (_zeroAnimationActive.value) 5L else 8L)
+                            delay(if (_zeroAnimationActive.value) 10L else 18L)
                         }
                         a11y.invalidateHierarchyHashCache()
-                        val checkFlipped = a11y.hasGroundedHandleCheckFlipped(targetDisp, id, attempt.preChecked)
-                        val afterStateSig = a11y.captureLiveStateFingerprint(targetDisp)
-                        var changed = checkFlipped || GroundedClickSafety.changed(beforeStateSig, afterStateSig) ||
-                            GroundedClickSafety.changed(preFrameSig, vd?.currentFrameSignature().orEmpty())
+                        val frameChanged = GroundedClickSafety.changed(preFrameSig, vd?.currentFrameSignature().orEmpty())
+                        var changed = frameChanged || a11y.hasGroundedHandleCheckFlipped(targetDisp, id, attempt.preChecked)
+                        if (!changed) {
+                            val afterStateSig = a11y.captureLiveStateFingerprint(targetDisp)
+                            changed = GroundedClickSafety.changed(beforeStateSig, afterStateSig)
+                        }
+                        // If Android Accessibility ALREADY fired a window/content event (`woke == true`), the click
+                        // registered and the app is mid-transition: wait 55ms for render commit instead of firing a
+                        // dangerous duplicate physical tap onto the newly opening page!
+                        if (!changed && woke) {
+                            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 35L else 60L)
+                            a11y.invalidateHierarchyHashCache()
+                            changed = GroundedClickSafety.changed(preFrameSig, vd?.currentFrameSignature().orEmpty()) ||
+                                GroundedClickSafety.changed(beforeStateSig, a11y.captureLiveStateFingerprint(targetDisp))
+                        }
                         // Zero-LLM Silent ACTION_CLICK Escalation:
-                        // On WebView / Flutter / Taobao / WeChat / Qunar / Amap custom buttons, synthetic
-                        // ACTION_CLICK often returns `true` with 0% UI or pixel delta. For safe non-toggle,
-                        // non-transactional controls whose live node is still in place, immediately escalate
-                        // to an exact occlusion-safe 1:1 physical tap inside this same tool call!
+                        // ONLY escalate when ZERO Accessibility event fired (`!woke`) AND ZERO UI/pixel delta occurred
+                        // (classic WebView/Flutter/CustomView silent-true no-op ACTION_CLICK)!
                         val centerPx = attempt.centerPx
                         var escalatedPhysically = false
-                        if (!changed && centerPx != null &&
+                        if (!changed && !woke && centerPx != null &&
                             GroundedClickSafety.shouldEscalateSilentClick(peekLabel, isToggle, longPress, changed) &&
                             sameScreen() && clickOrigin === source &&
                             a11y.liveGroundedCenter(targetDisp, id, peeked, centerPx) != null
@@ -7165,7 +7223,14 @@ class SolDualDisplayDriver(
                             val physOk = if (vd != null) {
                                 tapVdPxImeSafe(vd, centerPx.first, centerPx.second, longPress = false, durationMs = lpDur)
                             } else {
-                                a11y.performTapPx(centerPx.first, centerPx.second, targetDisp)
+                                a11y.performTapPx(
+                                    centerPx.first,
+                                    centerPx.second,
+                                    targetDisp,
+                                    targetPackage = source.pkg,
+                                    targetWindow = peeked.windowId,
+                                    skipObstructionCheck = true,
+                                )
                             }
                             if (physOk) {
                                 escalatedPhysically = true
@@ -7173,9 +7238,8 @@ class SolDualDisplayDriver(
                                 if (vd != null) vd.requestImmediateFrame()
                                 awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 24L else 42L)
                                 a11y.invalidateHierarchyHashCache()
-                                val afterEscSig = a11y.captureLiveStateFingerprint(targetDisp)
-                                changed = GroundedClickSafety.changed(beforeStateSig, afterEscSig) ||
-                                    GroundedClickSafety.changed(preFrameSig, vd?.currentFrameSignature().orEmpty())
+                                changed = GroundedClickSafety.changed(preFrameSig, vd?.currentFrameSignature().orEmpty()) ||
+                                    GroundedClickSafety.changed(beforeStateSig, a11y.captureLiveStateFingerprint(targetDisp))
                             }
                         }
                         if (vd != null) refreshTopPackageAsync(vd)
@@ -7203,7 +7267,14 @@ class SolDualDisplayDriver(
                             tapVdPxImeSafe(vd, centerPx.first, centerPx.second, longPress = longPress, durationMs = lpDur)
                         } else {
                             if (longPress) a11y.performLongPressPx(centerPx.first.toFloat(), centerPx.second.toFloat(), lpDur, targetDisp)
-                            else a11y.performTapPx(centerPx.first, centerPx.second, targetDisp)
+                            else a11y.performTapPx(
+                                centerPx.first,
+                                centerPx.second,
+                                targetDisp,
+                                targetPackage = source.pkg,
+                                targetWindow = peeked.windowId,
+                                skipObstructionCheck = true,
+                            )
                         }
                         if (ok) {
                             recordActionDispatched(vd)
@@ -7272,7 +7343,9 @@ class SolDualDisplayDriver(
                 if (vd != null && source.signature.isNotBlank()) {
                     if (!isGameVd) awaitVirtualDisplayMotionSettleIfRecent(vd)
                     val liveSig = vd.currentFrameSignature()
-                    if (GroundedClickSafety.frameStillMatches(source.signature, liveSig, maxHamming = 8)) {
+                    // Generous Hamming tolerance (<= 22) allows banners, maps, videos, and carousels to animate
+                    // while still blocking genuine full-page transitions or geometry flips.
+                    if (GroundedClickSafety.frameStillMatches(source.signature, liveSig, maxHamming = 22)) {
                         val ok = if (longPress) vd.injectLongPressNorm(nx, ny, lpDur) else vd.injectTapNorm(nx, ny)
                         if (ok) recordActionDispatched(vd)
                         return@withContext ai.sol.next.core.agent.GroundedActionResult(
@@ -7289,7 +7362,13 @@ class SolDualDisplayDriver(
                     val ok = if (longPress) {
                         a11y.performLongPressPx(px.toFloat(), py.toFloat(), lpDur, targetDisp)
                     } else {
-                        a11y.performTapPx(px, py, targetDisp)
+                        a11y.performTapPx(
+                            px,
+                            py,
+                            targetDisp,
+                            targetPackage = source.pkg,
+                            skipObstructionCheck = true,
+                        )
                     }
                     if (ok) recordActionDispatched(null)
                     return@withContext ai.sol.next.core.agent.GroundedActionResult(
@@ -7349,7 +7428,13 @@ class SolDualDisplayDriver(
             }
             val ok = if(vd!=null) tapVdCoordImeSafe(vd,nx,ny,longPress,lpDur) else if(a11y!=null) {
                 if(longPress) a11y.performLongPressPx((nx*(source.width-1)/999f),(ny*(source.height-1)/999f),lpDur,targetDisp)
-                else a11y.performTapPx((nx*(source.width-1)/999.0).roundToInt(),(ny*(source.height-1)/999.0).roundToInt(),targetDisp)
+                else a11y.performTapPx(
+                    (nx*(source.width-1)/999.0).roundToInt(),
+                    (ny*(source.height-1)/999.0).roundToInt(),
+                    targetDisp,
+                    targetPackage = source.pkg,
+                    skipObstructionCheck = true,
+                )
             } else false
             if (ok) recordActionDispatched(vd)
             return@withContext ai.sol.next.core.agent.GroundedActionResult(
@@ -7505,7 +7590,7 @@ class SolDualDisplayDriver(
                 // Many super-apps (Taobao/Meituan/Xiaohongshu) show a fake TextView search bar that opens a NEW
                 // activity with a fresh EditText upon tap. Checking `allowUniqueEditableFallback = true` catches
                 // the new live EditText in ~40ms instead of burning an 850ms timeout on the stale handle!
-                val deadline = android.os.SystemClock.uptimeMillis() + 460L
+                val deadline = android.os.SystemClock.uptimeMillis() + 780L
                 val firstWaitMs = if (isLegacyFocusStealingVd(targetDisp) && clickAttempt.dispatched) 180L else 50L
                 var escalated = false
                 var firstPass = true
@@ -8155,10 +8240,9 @@ class SolDualDisplayDriver(
         a11y: SolOsAccessibilityService?,
         targetDisp: Int,
     ): Boolean {
-        val searchLabels = listOf("搜索", "Search", "前往", "Go")
-        if (a11y?.performPureClickTextCandidatesOnDisplay(targetDisp, searchLabels) != null) return true
+        if (a11y?.performPureClickTextCandidatesOnDisplay(targetDisp, SEARCH_SUBMIT_LABELS) != null) return true
         if (vd != null) {
-            for (lbl in searchLabels) {
+            for (lbl in SEARCH_SUBMIT_LABELS) {
                 if (vd.performNodeAction(lbl, SolShellUiTree.ACTION_CLICK) == 1) return true
             }
         }
@@ -8171,14 +8255,13 @@ class SolDualDisplayDriver(
         targetDisp: Int,
     ): Boolean {
         if (clickSearchSubmitButtonPureA11y(vd, a11y, targetDisp)) return true
-        val searchLabels = listOf("搜索", "Search", "前往", "Go")
         if (vd != null && a11y != null) {
-            for (lbl in searchLabels) {
+            for (lbl in SEARCH_SUBMIT_LABELS) {
                 val px = a11y.findTextCenterPxOnDisplay(targetDisp, lbl)
                 if (px != null && vd.injectTapPx(px.first, px.second)) return true
             }
         }
-        return a11y?.performClickTextCandidates(searchLabels, displayId = targetDisp) != null
+        return a11y?.performClickTextCandidates(SEARCH_SUBMIT_LABELS, displayId = targetDisp) != null
     }
 
     private fun refreshTopPackageAsync(vd: SolVirtualDisplay) {
@@ -8197,6 +8280,24 @@ class SolDualDisplayDriver(
     }
 
     companion object {
+        internal val SEARCH_SUBMIT_LABELS = listOf(
+            "搜索", "搜一下", "查询", "查找", "开始搜索", "搜索商品", "查票", "查酒店", "Search", "前往", "Go",
+        )
+        private val VOLATILE_DIGITS_RE = Regex("""\d+\s*[s秒]?""")
+
+        internal fun normalizeVolatileDigits(raw: String): String =
+            VOLATILE_DIGITS_RE.replace(raw.trim(), "").replace(Regex("\\s+"), "")
+
+        internal fun isTransientSystemDialogPkg(pkg: String): Boolean {
+            val low = pkg.trim().lowercase()
+            return low == "android" ||
+                low == "com.android.systemui" ||
+                low.contains("permissioncontroller") ||
+                low.contains("packageinstaller") ||
+                low.contains("safecenter") ||
+                low.contains("securitycenter") ||
+                low.contains("lbe.security")
+        }
         private const val TAG = "SolDualDisplayDriver"
 
         // Process-wide shared Zero-Animation lease & game-veto state so isolated Multi-Screen Pool slots

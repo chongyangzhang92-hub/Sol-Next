@@ -2860,7 +2860,7 @@ class SolVirtualDisplay(
     fun injectTapPx(px: Int, py: Int): Boolean {
         if (destroyed) return false
         notifyActivityInteraction()
-        val vp = currentViewport(forceShellPoll = true)
+        val vp = currentViewport(forceShellPoll = false)
         val safeX = px.coerceIn(0, (vp.inputWidth - 1).coerceAtLeast(0))
         val safeY = py.coerceIn(0, (vp.inputHeight - 1).coerceAtLeast(0))
         return dispatchTap(safeX, safeY, vp.inputWidth, vp.inputHeight)
@@ -2870,7 +2870,7 @@ class SolVirtualDisplay(
     fun injectTapFraction(xFrac: Float, yFrac: Float): Boolean {
         if (destroyed) return false
         notifyActivityInteraction()
-        val vp = currentViewport(forceShellPoll = true)
+        val vp = currentViewport(forceShellPoll = false)
         val px = fracToPx(xFrac, vp.inputWidth)
         val py = fracToPx(yFrac, vp.inputHeight)
         return dispatchTap(px, py, vp.inputWidth, vp.inputHeight)
@@ -2879,7 +2879,7 @@ class SolVirtualDisplay(
     fun injectTapNorm(xNorm: Int, yNorm: Int): Boolean {
         if (destroyed) return false
         notifyActivityInteraction()
-        val vp = currentViewport(forceShellPoll = true)
+        val vp = currentViewport(forceShellPoll = false)
         val px = normToPx(xNorm, vp.inputWidth)
         val py = normToPx(yNorm, vp.inputHeight)
         return dispatchTap(px, py, vp.inputWidth, vp.inputHeight)
@@ -2894,7 +2894,7 @@ class SolVirtualDisplay(
         durationMs: Long = 320L,
     ): Boolean {
         if (destroyed) return false
-        val vp = currentViewport(forceShellPoll = true)
+        val vp = currentViewport(forceShellPoll = false)
         val inputW = vp.inputWidth.coerceAtLeast(2)
         val inputH = vp.inputHeight.coerceAtLeast(2)
         val fx1 = (safeFraction(x1Frac).toDouble() * (inputW - 1)).toFloat()
@@ -2906,7 +2906,7 @@ class SolVirtualDisplay(
 
     fun injectSwipeNorm(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long = 320L): Boolean {
         if (destroyed) return false
-        val vp = currentViewport(forceShellPoll = true)
+        val vp = currentViewport(forceShellPoll = false)
         val inputW = vp.inputWidth.coerceAtLeast(2)
         val inputH = vp.inputHeight.coerceAtLeast(2)
         val fx1 = (x1.coerceIn(0, 999).toDouble() * (inputW - 1) / 999.0).toFloat()
@@ -2996,7 +2996,7 @@ class SolVirtualDisplay(
     ): Boolean {
         if (destroyed || removedBySystem.get() || points.size !in 2..SolTouchTimeline.MAX_POINTS ||
             points.any { it.first !in 0..999 || it.second !in 0..999 })return false
-        val vp=currentViewport(forceShellPoll = true)
+        val vp=currentViewport(forceShellPoll = false)
         val pixels=points.map { (x,y)->normToPx(x,vp.inputWidth) to normToPx(y,vp.inputHeight) }
         val effectiveSettle = if (settleMs == 0L && durationMs >= 160L && points.size + (if (holdMs > 0L) 1 else 0) < SolTouchTimeline.MAX_POINTS) 18L else settleMs
         return sendDrag(vp,pixels,holdMs,durationMs,effectiveSettle)
@@ -3047,7 +3047,7 @@ class SolVirtualDisplay(
     fun injectJoystickHoldNorm(cx: Int, cy: Int, tx: Int, ty: Int, holdMs: Long = 800L): Boolean {
         if (destroyed || removedBySystem.get() || isSecureProtected) return false
         notifyActivityInteraction()
-        val vp = currentViewport(forceShellPoll = true)
+        val vp = currentViewport(forceShellPoll = false)
         val inputW = vp.inputWidth.coerceAtLeast(2)
         val inputH = vp.inputHeight.coerceAtLeast(2)
         val maxX = (inputW - 1).toFloat()
@@ -3094,7 +3094,7 @@ class SolVirtualDisplay(
     /** Stationary long-press (`1ms..12000ms`, supporting short game charge holds & Jump-Jump!). */
     fun injectLongPressPx(px: Int, py: Int, durationMs: Long = 750L): Boolean {
         if(destroyed || durationMs !in 1L..12000L)return false
-        return sendDrag(currentViewport(forceShellPoll = true),listOf(px to py,px to py),0L,durationMs,0L)
+        return sendDrag(currentViewport(forceShellPoll = false),listOf(px to py,px to py),0L,durationMs,0L)
     }
 
     fun injectLongPressFraction(xFrac: Float, yFrac: Float, durationMs: Long = 750L): Boolean {

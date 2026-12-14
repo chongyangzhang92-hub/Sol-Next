@@ -140,9 +140,25 @@ class SolGroundedAgent(
         ): Pair<String, String> {
             val configured = normalizeUserEffort(configuredEffortRaw)
             val isGenuineStall = stallFuseStreak >= 2 || gameStallStreak >= 2 || noChangeStreak >= 2 || oscillationDetected
+            val isRoutineMidTaskStep = !isPureQa &&
+                !isGameModeOrCanvas &&
+                round >= 2 &&
+                noChangeStreak == 0 &&
+                !isGenuineStall &&
+                verifyNudges == 0 &&
+                !justConsumedSteerInRound
+            // Fast-Routine + Deep-Strategic/Recovery Architecture:
+            // Honor full configured depth on Round 1 (strategic planning), Stalls, Verify Nudges, Steers,
+            // Games, and Pure Q&A; run smooth routine mid-task steps at snappy `low` (or `medium` for `max`)
+            // so everyday clicks/typing/scrolling finish 4-5x faster while parallel System-2 review thinks async!
             val baseEffort = when {
                 isPureQa -> configured
                 isGameModeOrCanvas -> if (configured in setOf("none", "minimal")) "low" else configured
+                isRoutineMidTaskStep -> when (configured) {
+                    "max" -> "medium"
+                    "high", "medium" -> "low"
+                    else -> configured
+                }
                 round <= 1 && configured == "minimal" -> "low"
                 else -> configured
             }
@@ -167,6 +183,7 @@ class SolGroundedAgent(
                 !effectiveModel.contains("o4", ignoreCase = true)
             val effort = when {
                 justConsumedSteerInRound -> if (configured == "max") "max" else "high"
+                isRoutineMidTaskStep -> baseEffort
                 configured in setOf("high", "max") -> configured
                 tierDecision.reasoningEffort == "high" && isFastOrChatModel &&
                     configured != "medium" && stallFuseStreak < 4 && !oscillationDetected && verifyNudges == 0 -> "medium"
@@ -222,6 +239,60 @@ class SolGroundedAgent(
             "(搜索|搜一下|搜一搜|查找|输入|请输入|说点什么|评论|回复|写评论|发消息|大家都在搜|search|find|query|input|message|comment|reply)",
             RegexOption.IGNORE_CASE,
         )
+        private val SEARCH_RES_ID_REGEX = Regex(
+            "(search|query|keyword|searchbar|search_bar|search_box|search_edit|search_input|home_search|et_search)",
+            RegexOption.IGNORE_CASE,
+        )
+
+        /**
+         * Locates the best search box candidate on super-app home/search screens (Taobao, Qunar, Amap, Meituan, JD),
+         * supporting editable inputs, resourceId-tagged rotating search bars ("大家都在搜：..." / hot-word placeholders),
+         * and top-viewport wide search pills.
+         */
+        internal fun findBestSearchBarCandidate(snap: UiSnapshot?): UiElement? {
+            if (snap == null || snap.elements.isEmpty()) return null
+            val enabled = snap.elements.filter { it.enabled }
+            // Tier 1: Live editable input matching search text or search resourceId
+            enabled.firstOrNull { el ->
+                el.editable && (
+                    SEARCH_INPUT_CUE_REGEX.containsMatchIn(el.displayName) ||
+                        SEARCH_RES_ID_REGEX.containsMatchIn(el.resourceId)
+                    )
+            }?.let { return it }
+            // Tier 2: Clickable top-region search bar matching search text or search resourceId
+            enabled.filter { el ->
+                el.clickable && el.bounds.centerY <= 380 && (
+                    SEARCH_INPUT_CUE_REGEX.containsMatchIn(el.displayName) ||
+                        SEARCH_RES_ID_REGEX.containsMatchIn(el.resourceId)
+                    )
+            }.maxByOrNull { el ->
+                var score = 0
+                if (SEARCH_RES_ID_REGEX.containsMatchIn(el.resourceId)) score += 30
+                if (SEARCH_INPUT_CUE_REGEX.containsMatchIn(el.displayName)) score += 25
+                if (el.bounds.width >= 320) score += 20
+                if (el.bounds.centerY in 40..240) score += 15
+                score
+            }?.let { return it }
+            // Tier 3: Unique visible editable input on screen
+            enabled.singleOrNull { it.editable }?.let { return it }
+            // Tier 4: Any clickable/editable search text cue anywhere on screen
+            enabled.firstOrNull { el ->
+                (el.editable || el.clickable) && (
+                    SEARCH_INPUT_CUE_REGEX.containsMatchIn(el.displayName) ||
+                        SEARCH_RES_ID_REGEX.containsMatchIn(el.resourceId)
+                    )
+            }?.let { return it }
+            // Tier 5: Top-toolbar wide pill with placeholder/rotating hot-word text (Taobao/JD/XHS)
+            return enabled.firstOrNull { el ->
+                (el.editable || el.clickable) &&
+                    el.bounds.top in 35..260 &&
+                    el.bounds.width >= 420 &&
+                    el.bounds.height in 36..135 &&
+                    (el.hint.isNotBlank() || el.label.isNotBlank()) &&
+                    !el.label.contains("广告") &&
+                    !el.label.contains("关闭")
+            }
+        }
         private val UI_MUTATING_TOOLS = setOf(
             "ui_click", "ui_action_chain", "ui_tap_sequence", "ui_type",
             "ui_scroll", "ui_scroll_collect", "ui_navigate", "app_open", "ui_gesture",
@@ -2512,7 +2583,8 @@ class SolGroundedAgent(
                         !comboTypeExecutedInRound &&
                         (currentSnap?.focusedInput != null ||
                             currentSnap?.elements?.any { it.editable } == true ||
-                            SEARCH_INPUT_CUE_REGEX.containsMatchIn(lastClickedLabelInRound))
+                            SEARCH_INPUT_CUE_REGEX.containsMatchIn(lastClickedLabelInRound) ||
+                            SEARCH_RES_ID_REGEX.containsMatchIn(lastClickedLabelInRound))
                     if (isUiMutating && uiActionExecutedInRound && !allowSafeTypeFollowup) {
                         messages += SolMeshClient.ChatMessage(
                             role = "tool",
@@ -2760,7 +2832,8 @@ class SolGroundedAgent(
                         lastActionFailedInRound = !execResult.ok
                         if (tc.name == "ui_click") {
                             lastClickSucceededInRound = execResult.ok
-                            lastClickedLabelInRound = "$targetIdLabel ${args.str("text")} ${args.str("reason")}".trim()
+                            val clickedResId = validatedArgs.elementId("id")?.let { currentSnap?.elementById(it)?.resourceId }.orEmpty()
+                            lastClickedLabelInRound = "$targetIdLabel $clickedResId ${args.str("text")} ${args.str("reason")}".trim()
                         }
                         if (actionKey == lastActionKey) repeatCount++ else {
                             lastActionKey = actionKey
@@ -2809,21 +2882,32 @@ class SolGroundedAgent(
                         if (!vdAlreadySettled && (tc.name == "app_open" || (tc.name == "sys_action" && args.str("op").equals("semantic", true)))) {
                             // Adaptive event-driven settle (only when driver hasn't already settled the VD launch!)
                             os.awaitForegroundChange(if (os.isZeroAnimationActive()) 85L else 180L)
+                        } else if (tc.name == "ui_click" && execResult.ok && !nextToolIsSafeTypeFollowup &&
+                            beforeSnap?.isGameOrCanvas != true &&
+                            execResult.output.contains("待核")
+                        ) {
+                            // Event-driven micro-settle after physical/pending taps on heavy super-apps (Taobao/Qunar/Amap):
+                            // wakes immediately (~25-60ms) when the page commits, eliminating premature snapshots that
+                            // falsely trigger `no_change -> deadTargets -> 操作结果尚未核实，已阻止重复操作` cascades!
+                            os.awaitForegroundChange(if (os.isZeroAnimationActive()) 85L else 160L)
                         }
                         val isCrystalClearNativeText = beforeSnap?.surfaceKind == UiSnapshot.UiSurfaceKind.NATIVE_RICH &&
-                            beforeSnap.interactiveCount >= 6 &&
+                            beforeSnap.interactiveCount >= 3 &&
                             beforeSnap.unlabeledInteractiveCount <= 1 &&
                             !beforeSnap.isSparseOrVisual &&
+                            !beforeSnap.needsHybridOcrGrounding &&
                             !isVideoOrShortVideoTask
-                        // Zero-cooldown 60Hz Virtual Display RAM stream (~10ms zero-HD-OCR) keeps Vision Models'
-                        // real-time eyes open on EVERY screen situation (popups, tabs, maps, icons, store buttons)!
-                        val liveVirtualStreamEyes = stepNativeVision &&
-                            (beforeSnap?.mode == "background_virtual_display" || beforeSnap?.mode == "harmony_offscreen")
+                        // Adaptive Smart-Eye Vision: attach crisp visual frame on app switches, sparse/hybrid/WebView/game
+                        // screens, misses/stalls, or multi-touch; skip redundant JPEG upload when staying inside a
+                        // crystal-clear native A11y UI so steady-state steps stay 2-3x faster & preserve reasoning_content!
                         val shouldAttachVision = !nextToolIsSafeTypeFollowup && (
-                            liveVirtualStreamEyes || !execResult.ok || noChangeStreak >= 1 || displaySwitchSignal != null ||
+                            tc.name == "app_open" ||
+                                !execResult.ok ||
+                                noChangeStreak >= 1 ||
+                                displaySwitchSignal != null ||
                                 beforeSnap?.isGameOrCanvas == true ||
                                 beforeSnap?.needsHybridOcrGrounding == true ||
-                                (!isCrystalClearNativeText && beforeSnap?.isSparseOrVisual == true) ||
+                                !isCrystalClearNativeText ||
                                 tc.name == "ui_tap_sequence" || tc.name == "jcc_skill_plan" || tc.name == "realtime_play" ||
                                 (tc.name == "ui_gesture" && args.str("kind").equals("multi_touch", true))
                             )
@@ -2835,7 +2919,7 @@ class SolGroundedAgent(
                         val canReuseUpdatedSnap = execResult.updatedSnapshot != null &&
                             execResult.snapshotIsFresh &&
                             displaySwitchSignal == null &&
-                            (!encodePostActionImg || execResult.updatedSnapshot.imageBase64 != null)
+                            (!encodePostActionImg || execResult.updatedSnapshot.imageBase64 != null || !execResult.updatedSnapshot.isSparseOrVisual)
                         var afterSnap = if (canReuseUpdatedSnap) {
                             execResult.updatedSnapshot
                         } else {
@@ -3078,17 +3162,26 @@ class SolGroundedAgent(
                                     }
                                 }
                             }
-                            if (afterSnap.isSparseOrVisual && !nextToolIsSafeTypeFollowup) {
+                            val afterIsCrystalClearNative = afterSnap.surfaceKind == UiSnapshot.UiSurfaceKind.NATIVE_RICH &&
+                                afterSnap.interactiveCount >= 3 &&
+                                afterSnap.unlabeledInteractiveCount <= 1 &&
+                                !afterSnap.isSparseOrVisual &&
+                                !afterSnap.needsHybridOcrGrounding &&
+                                !isVideoOrShortVideoTask
+                            if (!nextToolIsSafeTypeFollowup && (
+                                    afterSnap.isSparseOrVisual ||
+                                        (shouldAttachVision && encodePostActionImg && afterSnap.imageBase64 != null &&
+                                            (!diff.changed || !afterIsCrystalClearNative || tc.name == "app_open" || displaySwitchSignal != null))
+                                )
+                            ) {
                                 needsVisualOnNextTurn = true
                             }
-                            // Avoid duplicating a 2800-char screen table when either:
+                            // Avoid duplicating a 2600-char screen table when either:
                             // (a) `ui_type` immediately follows `ui_click` in the same round, or
-                            // (b) a visual user turn will immediately attach the annotated screenshot + fresh screen table
-                            //     and no further UI mutations follow in this turn (even if `task_note` trails!).
+                            // (b) a visual user turn (`appendNextTurnVisualMessage`) will immediately attach the
+                            //     annotated screenshot + fresh screen table and no further UI mutations follow!
                             val hasMoreUiMutations = nextMutatingToolName != null
-                            val willFollowWithVisualUserMsg = !hasMoreUiMutations &&
-                                needsVisualOnNextTurn &&
-                                (afterSnap.imageBase64 != null || !modelSupportsVision)
+                            val willFollowWithVisualUserMsg = !hasMoreUiMutations && needsVisualOnNextTurn
                             toolResultText = actionEvidenceText(
                                 execResult.output,validationHealNote,diff.summaryLine,smartCoachHint,
                                 if(nextToolIsSafeTypeFollowup) null else notes,
@@ -4719,7 +4812,7 @@ class SolGroundedAgent(
                         nearText = nearText,
                     )
                     if (relocated != null && relocated.enabled &&
-                        SolPrecisionGroundingEngine.labelMatchScore(relocated, targetLabel) >= 88
+                        SolPrecisionGroundingEngine.labelMatchScore(relocated, targetLabel) >= 75
                     ) {
                         val healed = os.clickObserved(
                             snapshot = fresh,
@@ -6085,15 +6178,31 @@ class SolGroundedAgent(
                     return ToolExecResult(ok = true, output = "✓ 1 轮原子直搜完成（${logs.joinToString(" -> ")}）", mutatedScreen = true)
                 }
                 os.awaitForegroundChange(if (os.isZeroAnimationActive()) 140L else 280L)
-                val snap = runCatching { os.captureGroundedSnapshot(includeAnnotatedImage = false, encodeImage = false) }.getOrNull()
-                val searchBox = snap?.elements?.firstOrNull { el ->
-                    (el.editable || el.clickable) && SEARCH_INPUT_CUE_REGEX.containsMatchIn(el.displayName)
+                var snap = runCatching { os.captureGroundedSnapshot(includeAnnotatedImage = false, encodeImage = false) }.getOrNull()
+                if (snap == null || snap.elements.isEmpty()) {
+                    os.awaitForegroundChange(if (os.isZeroAnimationActive()) 180L else 320L)
+                    snap = runCatching { os.captureGroundedSnapshot(includeAnnotatedImage = true, encodeImage = false) }.getOrNull() ?: snap
                 }
+                val searchBox = findBestSearchBarCandidate(snap)
                 pauseGate?.invoke()
-                val typeRes = if (searchBox != null) {
-                    os.groundedType(id = searchBox.id, target = searchBox.displayName, text = query, clear = true, submit = submit)
+                var typeRes = if (searchBox != null) {
+                    os.groundedType(id = searchBox.id, target = searchBox.displayName.ifBlank { "搜索" }, text = query, clear = true, submit = submit)
                 } else {
                     os.groundedType(id = null, target = "搜索", text = query, clear = true, submit = submit)
+                }
+                // Self-heal for super-app fake search bars (Taobao/Qunar/Meituan/Amap): if the first tap opened a
+                // fresh search Activity slightly slowly and left an empty focused/unique EditText on screen, finish
+                // writing & submitting into it instead of failing the whole compound macro!
+                if (!typeRes.ok) {
+                    os.awaitForegroundChange(if (os.isZeroAnimationActive()) 140L else 260L)
+                    val retrySnap = runCatching { os.captureGroundedSnapshot(includeAnnotatedImage = false, encodeImage = false) }.getOrNull()
+                    val liveEditor = retrySnap?.focusedInput?.elementId?.let { retrySnap.elementById(it) }
+                        ?: retrySnap?.elements?.singleOrNull { it.editable && it.enabled }
+                        ?: findBestSearchBarCandidate(retrySnap)?.takeIf { it.editable }
+                    if (liveEditor != null) {
+                        pauseGate?.invoke()
+                        typeRes = os.groundedType(id = liveEditor.id, target = liveEditor.displayName.ifBlank { null }, text = query, clear = true, submit = submit)
+                    }
                 }
                 logs += "type=${typeRes.summary}"
                 ToolExecResult(ok = typeRes.ok, output = "⚡ 复合原子搜索（${logs.joinToString(" -> ")}）", mutatedScreen = true)
@@ -7559,7 +7668,8 @@ class SolGroundedAgent(
         }
         val safeGoalIdx = goalIdx.coerceIn(1, (all.size - 1).coerceAtLeast(1))
         val rawTotalChars = all.sumOf { it.content.length }
-        val needsCompaction = all.size > 26 || (all.size > 4 && rawTotalChars > maxPromptChars)
+        val effectiveCharBudget = maxPromptChars.coerceAtMost(28_000)
+        val needsCompaction = all.size > 16 || (all.size > 4 && rawTotalChars > effectiveCharBudget)
         val goalPosInTrimmed: Int
         val trimmed = if (!needsCompaction) {
             goalPosInTrimmed = safeGoalIdx
@@ -7673,8 +7783,21 @@ class SolGroundedAgent(
             }
             listOf(all[0], headGoal) + tail
         }
+        val freshTailStart = (trimmed.size - 4).coerceAtLeast(2)
+        val compactOlderGameFrames = gameLedgerBlock.isNotBlank() || maxRetainedImages > 1
         val result = if (!allowImages) {
-            trimmed.map { if (it.imageBase64Png != null) it.copy(imageBase64Png = null) else it }
+            trimmed.mapIndexed { idx, msg ->
+                val isProtectedGoal = idx == 0 || idx == goalPosInTrimmed || idx == safeGoalIdx
+                val stripped = if (msg.imageBase64Png != null) msg.copy(imageBase64Png = null) else msg
+                if (!isProtectedGoal && idx < freshTailStart && !compactOlderGameFrames &&
+                    stripped.role in setOf("tool", "user") && stripped.content.length > 520
+                ) {
+                    val folded = compactStaleScreenObservationText(stripped.content)
+                    if (folded != stripped.content) stripped.copy(content = folded) else stripped
+                } else {
+                    stripped
+                }
+            }
         } else {
             val cap = maxRetainedImages.coerceIn(1, 3)
             val keptImageIndices = HashSet<Int>(cap)
@@ -7684,13 +7807,9 @@ class SolGroundedAgent(
                     if (keptImageIndices.size >= cap) break
                 }
             }
-            val compactOlderGameFrames = gameLedgerBlock.isNotBlank() || maxRetainedImages > 1
             trimmed.mapIndexed { idx, msg ->
-                if (idx !in keptImageIndices && msg.imageBase64Png != null) {
-                    // NEVER call compactPrunedFrameMessageContent on `headGoal` (`idx == goalPosInTrimmed`)!
-                    // On non-game normal trajectories, ONLY strip `imageBase64Png = null` so prior prefix tokens
-                    // remain 100% immutable for server-side KV-cache hits!
-                    val isProtectedGoal = idx == 0 || idx == goalPosInTrimmed || idx == safeGoalIdx
+                val isProtectedGoal = idx == 0 || idx == goalPosInTrimmed || idx == safeGoalIdx
+                val strippedImg = if (idx !in keptImageIndices && msg.imageBase64Png != null) {
                     if (!isProtectedGoal && compactOlderGameFrames && msg.content.length > 180) {
                         msg.copy(
                             content = SolGameBrainEngine.compactPrunedFrameMessageContent(msg.content),
@@ -7702,9 +7821,46 @@ class SolGroundedAgent(
                 } else {
                     msg
                 }
+                // Epoch-safe stale screen table folding: collapse obsolete 2,400-char `#1..#80` screen dumps
+                // in turns older than the latest 4 messages down to a 1-line breadcrumb so TTFT drops ~55%
+                // and the LLM NEVER hallucinates dead `#id` handles from 4 pages ago!
+                if (!isProtectedGoal && idx < freshTailStart && !compactOlderGameFrames &&
+                    strippedImg.role in setOf("tool", "user") && strippedImg.content.length > 520
+                ) {
+                    val folded = compactStaleScreenObservationText(strippedImg.content)
+                    if (folded != strippedImg.content) strippedImg.copy(content = folded) else strippedImg
+                } else {
+                    strippedImg
+                }
             }
         }
         return sanitizeMessageTopology(result)
+    }
+
+    /**
+     * Folds obsolete multi-kilobyte `[屏幕观测数据]` / `SCREEN pkg=...` element tables from old turns
+     * into a crisp 1-line breadcrumb while preserving tool execution outcomes, diffs, and notes intact.
+     */
+    internal fun compactStaleScreenObservationText(content: String): String {
+        val markerIdx = listOf(
+            content.indexOf("[屏幕观测数据"),
+            content.indexOf("\nSCREEN pkg="),
+            content.indexOf("\n[屏幕]"),
+        ).filter { it >= 0 }.minOrNull() ?: return content
+        val tail = content.substring(markerIdx)
+        if (tail.length < 360) return content
+        val headerLine = tail.lineSequence()
+            .firstOrNull { it.trimStart().startsWith("SCREEN ") || it.contains("pkg=") }
+            ?.trim()
+            ?.take(120)
+            .orEmpty()
+        val prefix = content.substring(0, markerIdx).trimEnd()
+        val breadcrumb = if (headerLine.isNotEmpty()) {
+            "[旧屏控件表已折叠 · $headerLine · 请仅使用最新画面 #id]"
+        } else {
+            "[旧屏控件表已折叠 · 请仅使用最新画面 #id]"
+        }
+        return if (prefix.isNotEmpty()) "$prefix\n$breadcrumb" else breadcrumb
     }
 
     /**

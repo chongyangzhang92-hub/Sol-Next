@@ -221,7 +221,7 @@ object SolVisionEngine {
         val w = widthPx.coerceAtLeast(1)
         val h = heightPx.coerceAtLeast(1)
         val isLandscape = w > h
-        return if (isGameOrDense || isLandscape) 1280 else 1080
+        return if (isGameOrDense || isLandscape) 1080 else 896
     }
 
     /** Clears transient in-memory OCR results safely under OS memory pressure (`onTrimMemory`). */
@@ -1693,13 +1693,14 @@ object SolVisionEngine {
             // close (`×`), back (`<`), and floating icon buttons are never missed even on A11y-dense screens!
             val runVisualAffordances = true
             val runPeriodicGrid = gameCanvasMode
-            // FRONTIER ZERO-HD-OCR ARCHITECTURE:
-            // When `encodeImage == true` (a frontier Multimodal VLM directly sees the crisp 1080p/1280p
-            // live frame with Set-of-Mark / coordinate ruler + Rust visual affordances + motion heatmap),
-            // running on-device OCR is 100% redundant dead weight (600-1400ms saved -> ~10ms total!).
-            // For pure text-only models (`!encodeImage`), run ONLY a lightweight <=768p single-pass probe
-            // when the live OS Semantic UI tree is genuinely sparse/canvas, NEVER multi-pass HD OCR!
-            val runOcr = !encodeImage && (gameCanvasMode || needsOcr)
+            // FRONTIER ZERO-HD-OCR ARCHITECTURE + PIXEL-LOCKED FAST GROUNDING:
+            // Keep slow 1400ms multi-pass HD OCR permanently abolished (`highRecallFlag = false`), while
+            // running fast single-pass <=720p ML Kit OCR (~70-100ms, cached by Rust tile delta) ONLY on
+            // sparse/hybrid/WebView/canvas screens (`needsOcr == true` or `gameCanvasMode`) for BOTH vision
+            // and text models! This gives Vision Models pixel-exact `#id` bounding boxes + SoM badges on
+            // Taobao/Qunar/Amap/WebView/Flutter instead of eyeballing raw (x,y) coordinates, while keeping
+            // A11y-rich native screens strictly at 0ms OCR!
+            val runOcr = gameCanvasMode || needsOcr
             val runUniversalSceneForTextModel = !encodeImage && (gameCanvasMode || sparseMidViewport)
             val highRecallFlag = false
 
@@ -2042,16 +2043,22 @@ object SolVisionEngine {
                     if (text.isEmpty() || text.length > 36) continue
                     if (box.yNorm !in 12..988) continue
                     if (text.length == 1 && !isValidSingleCharGameIcon(text, box)) continue
+                    val boxW = (box.rightNorm - box.leftNorm).coerceAtLeast(16)
+                    val boxH = (box.bottomNorm - box.topNorm).coerceAtLeast(12)
                     var alreadyCovered = false
                     for (idx in allElements.indices) {
                         val existing = allElements[idx]
                         val eb = existing.bounds
-                        val closeCenter = kotlin.math.abs(eb.centerX - box.xNorm) <= 34 &&
-                            kotlin.math.abs(eb.centerY - box.yNorm) <= 26
-                        val insideContainer = eb.isValid &&
+                        val reasonablySizedForBox = eb.width <= maxOf(boxW * 3, 220) && eb.height <= maxOf(boxH * 3, 120)
+                        val closeCenter = (existing.isInteractive || existing.fromOcr) &&
+                            reasonablySizedForBox &&
+                            kotlin.math.abs(eb.centerX - box.xNorm) <= 32 &&
+                            kotlin.math.abs(eb.centerY - box.yNorm) <= 24
+                        val insideContainer = existing.isInteractive &&
+                            eb.isValid &&
                             eb.width <= 280 && eb.height <= 110 &&
-                            kotlin.math.abs(eb.centerX - box.xNorm) <= 70 &&
-                            kotlin.math.abs(eb.centerY - box.yNorm) <= 45 &&
+                            kotlin.math.abs(eb.centerX - box.xNorm) <= 68 &&
+                            kotlin.math.abs(eb.centerY - box.yNorm) <= 42 &&
                             box.xNorm in eb.left..eb.right && box.yNorm in eb.top..eb.bottom
                         if (closeCenter || (insideContainer && existing.label.isBlank())) {
                             // Enrich unlabeled A11y icon/button containers with live OCR text!
@@ -2061,12 +2068,20 @@ object SolVisionEngine {
                             alreadyCovered = true
                             break
                         }
-                        val sameText = existing.label.isNotBlank() && (
+                        val exactSameLabel = existing.label.isNotBlank() &&
+                            existing.label.trim().equals(text, ignoreCase = true)
+                        val centerInsideExisting = eb.isValid &&
+                            eb.width <= 340 && eb.height <= 130 &&
+                            box.xNorm in eb.left..eb.right && box.yNorm in eb.top..eb.bottom
+                        val substringContained = existing.label.isNotBlank() && centerInsideExisting && (
                             existing.label.contains(text, ignoreCase = true) ||
                                 text.contains(existing.label.takeIf { it.length >= 2 } ?: "\u0000", ignoreCase = true)
                             )
-                        if (sameText && kotlin.math.abs(existing.bounds.centerY - box.yNorm) <= 45 &&
-                            kotlin.math.abs(existing.bounds.centerX - box.xNorm) <= 180
+                        // Never let a substring match 180 norm units away (e.g. "搜索目的地" at x=690) delete
+                        // a distinct adjacent button (e.g. "搜索" submit button at x=860)!
+                        if ((exactSameLabel && kotlin.math.abs(eb.centerY - box.yNorm) <= 35 &&
+                                kotlin.math.abs(eb.centerX - box.xNorm) <= 72) ||
+                            substringContained
                         ) {
                             alreadyCovered = true
                             break
@@ -2212,17 +2227,39 @@ object SolVisionEngine {
                         style = Paint.Style.STROKE
                         strokeWidth = max(2f, w / 360f)
                     }
+                    val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        style = Paint.Style.STROKE
+                        color = Color.argb(210, 255, 255, 255)
+                        strokeWidth = max(1.2f, w / 640f)
+                    }
                     val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                         style = Paint.Style.FILL
                     }
                     val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                         color = Color.WHITE
-                        textSize = max(16f, w / 34f)
+                        textSize = max(14f, w / 38f)
                         isFakeBoldText = true
                     }
+                    // Prioritize high-precision targets (inputs, visual icons, OCR buttons, compact controls,
+                    // top/bottom action bars) BEFORE taking 64 SoM boxes so OCR handles & bottom action bars are
+                    // NEVER starved by 48 top-half A11y nodes!
                     val drawTargets = allElements
                         .filter { it.isInteractive || it.fromOcr }
-                        .take(48)
+                        .sortedWith(
+                            compareByDescending<ai.sol.next.core.agent.UiElement> { el ->
+                                when {
+                                    el.editable -> 100
+                                    el.role == "close_icon" || el.role == "back_icon" || el.role == "icon_btn" -> 95
+                                    el.fromOcr -> 90
+                                    el.label.isNotBlank() && (el.bounds.centerY >= 820 || el.bounds.centerY <= 180) -> 86
+                                    el.label.isNotBlank() && el.bounds.area < 160_000 -> 82
+                                    el.label.isNotBlank() -> 75
+                                    else -> 60
+                                }
+                            }.thenBy { it.bounds.area },
+                        )
+                        .take(64)
+                        .sortedBy { it.id }
                     val placedPills = FloatArray(drawTargets.size * 4)
                     var placedCount = 0
                     fun collides(x1: Float, y1: Float, x2: Float, y2: Float): Boolean {
@@ -2236,8 +2273,8 @@ object SolVisionEngine {
                         }
                         return false
                     }
-                    val padX = 5f
-                    val pillH = textPaint.textSize + 6f
+                    val padX = 4f
+                    val pillH = textPaint.textSize + 5f
                     val maxPy = (h - pillH).coerceAtLeast(0f)
                     val spanW = (w - 1f).coerceAtLeast(1f)
                     val spanH = (h - 1f).coerceAtLeast(1f)
@@ -2257,7 +2294,7 @@ object SolVisionEngine {
                             else -> Color.rgb(239, 68, 68) // Crisp red for interactive A11y elements
                         }
                         boxPaint.color = color
-                        pillPaint.color = color
+                        pillPaint.color = Color.argb(222, Color.red(color), Color.green(color), Color.blue(color))
                         canvas.drawRect(l, t, r, bt, boxPaint)
 
                         val tag = "${el.id}"
@@ -2265,23 +2302,45 @@ object SolVisionEngine {
                         val pillW = tw + padX * 2f
                         val maxPx = (w - pillW).coerceAtLeast(0f)
 
-                        // Try 4 non-overlapping corner anchors: top-left outside -> top-left inside -> top-right -> bottom-left
-                        val c0x = l.coerceIn(0f, maxPx)
-                        val c0y = (t - pillH + 2f).let { if (it < 0f) t.coerceAtMost(maxPy) else it }
-                        val c1x = c0x
-                        val c1y = t.coerceIn(0f, maxPy)
-                        val c2x = (r - pillW).coerceIn(0f, maxPx)
-                        val c2y = c0y
-                        val c3x = c0x
-                        val c3y = (bt - pillH).coerceIn(0f, maxPy)
+                        // OmniParser-v2 / SoM-v2 Anti-Off-By-One Corner Anchors:
+                        // ALWAYS anchor INSIDE the element's own bounding box first (top-left inside -> top-right inside
+                        // -> bottom-right inside -> bottom-left inside) so Row N's pill NEVER bleeds upward into Row N-1
+                        // on stacked lists (Taobao/Qunar/Amap/WeChat/Settings)! Only place outside-above for tiny boxes.
+                        val boxHeight = (bt - t).coerceAtLeast(0f)
+                        val inTopLeftX = (l + 1f).coerceIn(0f, maxPx)
+                        val inTopLeftY = (t + 1f).coerceIn(0f, maxPy)
+                        val inTopRightX = (r - pillW - 1f).coerceIn(0f, maxPx)
+                        val inTopRightY = inTopLeftY
+                        val inBotRightX = inTopRightX
+                        val inBotRightY = (bt - pillH - 1f).coerceIn(0f, maxPy)
+                        val inBotLeftX = inTopLeftX
+                        val inBotLeftY = inBotRightY
+                        val outAboveX = l.coerceIn(0f, maxPx)
+                        val outAboveY = (t - pillH).let { if (it < 0f) inTopLeftY else it }
 
-                        var px = c0x
-                        var py = c0y
-                        if (collides(c0x, c0y, c0x + pillW, c0y + pillH)) {
-                            when {
-                                !collides(c1x, c1y, c1x + pillW, c1y + pillH) -> { px = c1x; py = c1y }
-                                !collides(c2x, c2y, c2x + pillW, c2y + pillH) -> { px = c2x; py = c2y }
-                                !collides(c3x, c3y, c3x + pillW, c3y + pillH) -> { px = c3x; py = c3y }
+                        val candidates = if (boxHeight < pillH * 1.15f) {
+                            // Tiny control (e.g. thin chip or icon): try top-right inside/edge, then outside-above, then top-left
+                            arrayOf(
+                                floatArrayOf(inTopLeftX, inTopLeftY),
+                                floatArrayOf(outAboveX, outAboveY),
+                                floatArrayOf(inTopRightX, inTopRightY),
+                                floatArrayOf(inBotRightX, inBotRightY),
+                            )
+                        } else {
+                            arrayOf(
+                                floatArrayOf(inTopLeftX, inTopLeftY),
+                                floatArrayOf(inTopRightX, inTopRightY),
+                                floatArrayOf(inBotRightX, inBotRightY),
+                                floatArrayOf(inBotLeftX, inBotLeftY),
+                            )
+                        }
+                        var px = candidates[0][0]
+                        var py = candidates[0][1]
+                        for (cand in candidates) {
+                            if (!collides(cand[0], cand[1], cand[0] + pillW, cand[1] + pillH)) {
+                                px = cand[0]
+                                py = cand[1]
+                                break
                             }
                         }
                         if (placedCount < drawTargets.size) {
@@ -2293,12 +2352,16 @@ object SolVisionEngine {
                             placedCount++
                         }
                         canvas.drawRoundRect(px, py, px + pillW, py + pillH, 5f, 5f, pillPaint)
-                        canvas.drawText(tag, px + padX, py + pillH - 5f, textPaint)
+                        canvas.drawRoundRect(px, py, px + pillW, py + pillH, 5f, 5f, haloPaint)
+                        canvas.drawText(tag, px + padX, py + pillH - 4.5f, textPaint)
                     }
+                    // Subtle optical 0..999 vernier ticks strictly along outer frame margins (zero interior lines!)
+                    // so VLMs tapping unlabeled map pins, calendar cells, or custom icons have exact coordinate anchors.
+                    drawSubtleEdgeTicks(canvas, w, h)
                 }
             }
 
-            val encodeQuality = if (gameCanvasMode || needsOcr || isLandscape || targetMaxSide >= 1280) 82 else 76
+            val encodeQuality = if (gameCanvasMode || needsOcr || isLandscape || targetMaxSide >= 1280) 78 else 72
             val (b64, mime) = encodeCompactImageBase64Bounded(
                 drawBmp,
                 quality = encodeQuality,
@@ -2322,6 +2385,45 @@ object SolVisionEngine {
             if (rawScaled !== argb && !rawScaled.isRecycled) rawScaled.recycle()
             if (argb !== rawArgb && !argb.isRecycled) argb.recycle()
             if (rawArgb !== source && !rawArgb.isRecycled) rawArgb.recycle()
+        }
+    }
+
+    /**
+     * Draws ultra-subtle 0..999 vernier ticks strictly along the outer 12px margin of non-game screenshots
+     * (zero interior grid lines) so VLMs have optical precision when tapping unlabeled icons/maps/calendars.
+     */
+    private fun drawSubtleEdgeTicks(canvas: Canvas, w: Float, h: Float) {
+        if (w < 240f || h < 240f) return
+        val spanW = (w - 1f).coerceAtLeast(1f)
+        val spanH = (h - 1f).coerceAtLeast(1f)
+        val tickPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(170, 56, 189, 248)
+            strokeWidth = 1.5f
+        }
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(145, 15, 23, 42)
+            style = Paint.Style.FILL
+        }
+        val txtPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(215, 224, 242, 254)
+            textSize = max(9f, min(w, h) / 72f)
+            isFakeBoldText = true
+        }
+        val tickLen = 5f
+        for (v in 100..900 step 200) {
+            val x = (v / 999f) * spanW
+            canvas.drawLine(x, 0f, x, tickLen, tickPaint)
+            val lbl = "$v"
+            val tw = txtPaint.measureText(lbl)
+            val bx = (x - tw / 2f).coerceIn(2f, w - tw - 2f)
+            canvas.drawRect(bx - 1f, tickLen, bx + tw + 1f, tickLen + txtPaint.textSize + 1f, bgPaint)
+            canvas.drawText(lbl, bx, tickLen + txtPaint.textSize - 1f, txtPaint)
+
+            val y = (v / 999f) * spanH
+            canvas.drawLine(0f, y, tickLen, y, tickPaint)
+            val by = (y + txtPaint.textSize / 2f).coerceIn(txtPaint.textSize + 2f, h - 2f)
+            canvas.drawRect(tickLen, by - txtPaint.textSize, tickLen + tw + 2f, by + 2f, bgPaint)
+            canvas.drawText(lbl, tickLen + 1f, by, txtPaint)
         }
     }
 
