@@ -66,5 +66,21 @@ class GroundedClickSafetyTest {
         assertTrue("IME-safe scroll must stay above keyboard (y1=${imeSafe[1]}, y2=${imeSafe[3]})", imeSafe[1] <= 552 && imeSafe[3] <= 552)
         assertFalse("Adaptive calibration must be permanently disabled for 1:1 native touch", TouchAdaptationPolicy.ADAPTIVE_CALIBRATION_ENABLED)
         assertFalse("Slow multi-pass HD OCR must be abolished in favor of frontier zero-copy live vision", ai.sol.next.vision.SolVisionEngine.LEGACY_HD_OCR_ENABLED)
+
+        // Pure 1:1 sub-pixel complex touch densification: preserves exact endpoints, monotonic clock, and smooth <=48px steps
+        val dense = ComplexTouchGeometry.densifyAndCalibrateTimedPath(
+            rawPoints = listOf(
+                ComplexTouchGeometry.TimedPoint(100f, 1800f, 0L),
+                ComplexTouchGeometry.TimedPoint(900f, 400f, 360L),
+            ),
+            maxSegmentPx = 48f,
+            maxPoints = 256,
+        )
+        assertTrue("Long gesture must densify into smooth sub-pixel steps (got ${dense.size})", dense.size >= 10)
+        assertEquals(100f, dense.first().x, 0.001f)
+        assertEquals(1800f, dense.first().y, 0.001f)
+        assertEquals(900f, dense.last().x, 0.001f)
+        assertEquals(400f, dense.last().y, 0.001f)
+        assertTrue("Timestamps must stay strictly monotonic", dense.zipWithNext().all { (a, b) -> b.atMs > a.atMs })
     }
 }

@@ -382,18 +382,30 @@ class SolWorkbenchCliEngine(
                 onLog("⚠️ 原生内核回退至内置工作台：${t.message?.take(80) ?: "unavailable"}")
                 null
             }
-            if (nativeRes != null && (nativeRes.reply.isNotBlank() || nativeRes.toolCallsExecuted > 0)) {
+            val cleanNativeReply = nativeRes?.reply?.let {
+                ai.sol.next.core.net.SolUniversalModelAdapter.stripThinkingTags(it).trim()
+            }.orEmpty()
+            // Never return an empty/stub reply from native runtime when a real report/answer is expected:
+            // require non-blank text (or real touched files/media in software builder mode), otherwise seamlessly
+            // fall through to the direct 9-tool streaming workbench loop!
+            if (nativeRes != null && (cleanNativeReply.isNotBlank() || (useDeepBuilderModel && (nativeRes.touchedFiles.isNotEmpty() || nativeRes.generatedMedia.isNotEmpty())))) {
                 val ms = ((System.nanoTime() - t0) / 1_000_000L).coerceAtLeast(1L)
-                val cleanReply = ai.sol.next.core.net.SolUniversalModelAdapter
-                    .stripThinkingTags(nativeRes.reply)
-                    .trim()
+                val cleanReply = cleanNativeReply
                 val routeTag = when {
                     useDeepBuilderModel && nativeRoute.autoStrongestFallback -> "Sol 全权限内核 · 自动最强($modelLabel·最高推理)"
                     useDeepBuilderModel -> "Sol 全权限内核 · 做软件专用($modelLabel)"
                     else -> "Sol 全权限 CLI · ${nativeRoute.label}"
                 }
                 return WorkbenchRunResult(
-                    reply = cleanReply.ifBlank { "已完成全权限工作台执行。" },
+                    reply = cleanReply.ifBlank {
+                        buildString {
+                            append("已完成工作区构建")
+                            if (nativeRes.touchedFiles.isNotEmpty()) {
+                                append("，更新文件：").append(nativeRes.touchedFiles.joinToString("、"))
+                            }
+                            append("。")
+                        }
+                    },
                     toolLogs = toolLogs + nativeRes.toolLogs,
                     planSteps = planSteps,
                     touchedFiles = (touchedFiles + nativeRes.touchedFiles).toList(),
@@ -1287,7 +1299,7 @@ class SolWorkbenchCliEngine(
             1. 严禁执行任何 Shell 命令、严禁读写文件、严禁调用任何工具！直接纯文本秒出执行蓝图。
             2. 全文控制在 850 字以内，极度精炼、零废话，直接交给执行内核一次性闭环完成。
             3. 优先规划 Deep-Link 直达（`app_open(app, query)`）、`ui_compound_action(op="app_search")` 与 `ui_action_chain` 多步连招，按 App 聚类把切应用次数与云端轮次压到最低。
-            4. 泛化缺应用自补齐：任意任务所需目标 App 若本机未安装，规划“自动拉起应用商店→安装→打开→继续原任务”的闭环，绝不因缺应用消极中断。
+            4. 第一性原理与自主智慧（举一反三）：永远以达成用户的真实最终目标为中心，把常见前置障碍（缺 App 就商店安装再用、新装 App 协议权限顺手通过、可跳过登录窗就点暂不登录、断网开 Wi-Fi 重试、搜不到/售罄/无直达就换词或查中转/高口碑替代、常识补全日期与换乘衔接）全部纳入自主闭环，绝不遇小坎就消极放弃。
             5. 必须严格包含三节：
                【硬性约束】逐条钉死用户要求（指定 App、只用 App 不开网页、必须过夜/询价/比价、严禁编造数据）。
                【顺序执行步骤】用 `1. ...` `2. ...` 编号列出最少切换 App 的最优执行链路（每步写清：目标 App -> 直达/连招动作 -> 需用 task_note 记录的真实核验字段）。

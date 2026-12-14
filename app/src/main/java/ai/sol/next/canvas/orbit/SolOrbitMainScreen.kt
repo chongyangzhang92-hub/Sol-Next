@@ -141,6 +141,8 @@ import java.util.Locale
 @Composable
 fun SolOrbitMainScreen(
     isDark: Boolean,
+    mode: SolOrbitMode = SolOrbitMode.CHAT,
+    onModeChange: (SolOrbitMode) -> Unit = {},
     activeModelName: String,
     activeProfileId: String,
     customProfiles: List<SolSettingsStore.CustomModelProfile>,
@@ -286,7 +288,7 @@ fun SolOrbitMainScreen(
     val isPhoneTaskRunning=phoneTurn!=null
     val isChatRunning=speakingTurn!=null
     val activeRunning=isPhoneTaskRunning || isChatRunning
-    val isTaskMode=isPhoneTaskRunning
+    val isTaskMode = mode == SolOrbitMode.TASK || isPhoneTaskRunning
     val liveMessages=listOfNotNull(phoneTurn,speakingTurn).distinctBy { it.id }
     val latestMessage=liveMessages.lastOrNull()
     // Unified turn model with stable `id` key across streaming (`inProgress = true`) -> persisted (`inProgress = false`)
@@ -745,6 +747,8 @@ fun SolOrbitMainScreen(
             }
             OrbitConversationTools(
                 palette = palette,
+                mode = mode,
+                onModeChange = onModeChange,
                 onWorkspace = onOpenWorkspace,
                 onProgress = onOpenMission,
                 virtualScreen = virtualScreen,
@@ -779,10 +783,13 @@ fun SolOrbitMainScreen(
                 onRemoveAttachedImage = onRemoveAttachedImage,
                 onRemoveAttachedFile = onRemoveAttachedFile,
                 placeholder = when {
-                    isPhoneTaskRunning -> if(activeLang.code=="ru")"Уточните задачу или задайте вопрос" else solTr("补充要求，或问我进度","Add details or ask about progress")
+                    isPhoneTaskRunning && mode == SolOrbitMode.TASK ->
+                        if (activeLang.code == "ru") "Уточните задачу или спросите прогресс" else solTr("任务模式 · 补充要求、纠偏或问进度", "Task mode · Steer or ask progress")
+                    mode == SolOrbitMode.TASK ->
+                        if (activeLang.code == "ru") "Режим задачи · поручите действие на телефоне" else solTr("任务模式 · 输入目标，自动操控手机执行", "Task mode · Tell Sol Next what to run")
                     activeAgent != null -> "${activeAgent.name}"
-                    activeLang.code=="ru" -> "Спросите или поручите задачу"
-                    else -> solTr("问我，或交给我做","Ask or give me a task")
+                    activeLang.code == "ru" -> "Режим чата · вопрос, код или планирование"
+                    else -> solTr("对话模式 · 聊天、深度问答或内置 CLI", "Chat mode · Ask, write, or code with CLI")
                 },
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
             )

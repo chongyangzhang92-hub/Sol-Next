@@ -1018,8 +1018,8 @@ private fun SolCanvasWorkspaceRoot(
     // Strictly synchronize voice engine routing with explicit Chat Mode vs Task Mode!
     // Chat Mode = pure conversational voice chat; Task Mode = full phone automation + simultaneous voice steering!
     LaunchedEffect(activeTab, orbitMode, vDisplayActive, rootTurnSummary.liveTaskActive) {
-        val inTaskContext = orbitMode == SolOrbitMode.TASK || vDisplayActive || rootTurnSummary.liveTaskActive
-        app.liveVoice.setChatOnlyMode(false)
+        val inTaskContext = orbitMode == SolOrbitMode.TASK || rootTurnSummary.liveTaskActive
+        app.liveVoice.setChatOnlyMode(orbitMode == SolOrbitMode.CHAT)
         app.liveVoice.setTaskScreenActive(inTaskContext)
     }
 
@@ -1319,86 +1319,61 @@ private fun SolCanvasWorkspaceRoot(
         )
     }
 
-    // Resolve only uncertain, user-authored turns. A pending decision must never consume a
-    // newer attachment or steer an unrelated turn. The model returns a label, not an action.
-    val intentGeneration=remember { java.util.concurrent.atomic.AtomicLong() }
+    // Explicit 1-tap `对话 | 任务` routing: honors the user's selected mode directly with zero guesswork or 3s classifier lag.
     fun submitHomeText(text: String) {
-        val generation=intentGeneration.incrementAndGet()
-        val clean=text.trim()
-        if(attachedImageBase64==null && pendingSnap==null && attachedFileContent==null && !attachedImageBusy) {
-            ai.sol.next.assist.AssistCatalog.match(clean)?.let { request->
-                openAssist(request.id,request.text)
+        val clean = text.trim()
+        if (attachedImageBase64 == null && pendingSnap == null && attachedFileContent == null && !attachedImageBusy) {
+            ai.sol.next.assist.AssistCatalog.match(clean)?.let { request ->
+                openAssist(request.id, request.text)
                 return
             }
         }
-        if(CircleIntent.requested(clean,attachedImageBase64!=null || pendingSnap!=null)) {
-            if(attachedImageBusy) mediaDraft.restoreText=clean else startCircle(clean)
+        if (CircleIntent.requested(clean, attachedImageBase64 != null || pendingSnap != null)) {
+            if (attachedImageBusy) mediaDraft.restoreText = clean else startCircle(clean)
             return
         }
-        val withAttachment=attachedImageBase64!=null || attachedFileContent!=null || pendingSnap!=null
-        if(clean.isEmpty() && !withAttachment)return
-        dismissedChatTurnId=null
-        activeTab=SolTab.CHAT
-        val live=app.session.liveTurn.value
-        val running=live?.active==true && !live.conversational
-        val sameThread=running && live?.threadId==app.conversations.activeThread().id
-        val prior=persistedTurns.lastOrNull()?.takeIf { it.errorMsg.isNullOrBlank() && it.replyText.isNotBlank() &&
-            it.replyText!="已停止本次执行。" && it.mediaAttachments.isEmpty() }
-        val followUp=!running && !withAttachment && prior!=null && ai.sol.next.core.graph.ShortTaskContext.deviceFollowUp(
-            clean,prior.intentText,System.currentTimeMillis()-prior.createdAtMs)
-        val route=if(followUp)UnifiedInput.Route.TASK else UnifiedInput.route(clean,sameThread,app.session.deviceLabels())
-        if(!withAttachment && (clean.startsWith("/") || clean.trim().lowercase() in setOf(
-                "任务中心","工作区","消息值守","技能模板","成果中心","执行与教学","行程改期","工作台","任务规划",
-                "workspace","task center","рабочая область","центр задач"
-            )) && openCodexMessage(clean))return
-        if(running && withAttachment) {
-            if(pendingSnap!=null) {
-                android.widget.Toast.makeText(app,ai.sol.next.i18n.SolLabels.show("屏幕任务进行中，截屏仍保留在当前会话"),android.widget.Toast.LENGTH_SHORT).show()
-                return
+        val withAttachment = attachedImageBase64 != null || attachedFileContent != null || pendingSnap != null
+        if (clean.isEmpty() && !withAttachment) return
+        dismissedChatTurnId = null
+        activeTab = SolTab.CHAT
+        if (!withAttachment && (clean.startsWith("/") || clean.trim().lowercase() in setOf(
+                "任务中心", "工作区", "消息值守", "技能模板", "成果中心", "执行与教学", "行程改期", "工作台", "任务规划",
+                "workspace", "task center", "рабочая область", "центр задач",
+            )) && openCodexMessage(clean)
+        ) return
+
+        val live = app.session.liveTurn.value
+        val running = live?.active == true && !live.conversational
+        val sameThread = running && live?.threadId == app.conversations.activeThread().id
+
+        if (orbitMode == SolOrbitMode.CHAT && pendingSnap == null) {
+            // Explicit Chat Mode: pure conversation + full Codex CLI (never hijacked into phone actions!)
+            submitChatOnlyText(clean, resolvedConversation = true)
+            return
+        }
+
+        // Explicit Task Mode (or pending screen snapshot): ALWAYS execute phone automation / steer running task!
+        if (running && withAttachment && pendingSnap != null) {
+            android.widget.Toast.makeText(
+                app,
+                ai.sol.next.i18n.SolLabels.show("屏幕任务进行中，截屏仍保留在当前会话"),
+                android.widget.Toast.LENGTH_SHORT,
+            ).show()
+            return
+        }
+        if (!withAttachment && sameThread) {
+            val question = ai.sol.next.interaction.SolTaskInteractionHub.activePrompt.value
+            if (!UnifiedInput.progress(clean) && question != null && question.turnId == live?.id &&
+                ai.sol.next.interaction.SolTaskInteractionHub.deliverReply(clean, question.id, source = "composer")
+            ) return
+            if (UnifiedInput.independent(clean)) {
+                app.session.submitIntent(clean, cancelRunning = false)
+            } else {
+                app.session.steerCurrent(clean)
             }
-            submitChatOnlyText(clean)
             return
         }
-        if(!withAttachment && !followUp && !attachedImageBusy && (!running || sameThread) &&
-            app.hasConfiguredModelApi()) {
-            val input=app.session.semanticContext(clean,sameThread)
-            if(SemanticIntent.needsModel(input,route)) {
-                val account=app.auth.account.value?.uid
-                val thread=app.conversations.activeThread().id
-                val owner=live?.id
-                val decisionTurn="intent_"+android.os.SystemClock.elapsedRealtimeNanos()
-                scope.launch(ai.sol.next.core.net.LiveUsage.scope(decisionTurn)) {
-                    val decision=app.session.resolveIntent(input,route)
-                    val task=app.session.liveTurn.value
-                    if(thread!=app.conversations.activeThread().id || account!=app.auth.account.value?.uid ||
-                        generation!=intentGeneration.get() || task?.id!=owner ||
-                        input.running!=app.session.isActiveTaskRunning() || app.session.pendingSnapshot.value!=null) {
-                        android.widget.Toast.makeText(app,ai.sol.next.i18n.SolLabels.show("会话或任务已变化，未执行先前指令"),android.widget.Toast.LENGTH_SHORT).show()
-                        return@launch
-                    }
-                    when(decision) {
-                        UnifiedInput.Route.STEER -> if(task?.active==true) app.session.steerCurrent(clean)
-                        UnifiedInput.Route.TASK, UnifiedInput.Route.ADD -> app.session.submitIntent(clean,cancelRunning=false,reuseTurnId=decisionTurn)
-                        UnifiedInput.Route.CHAT -> app.session.converse(text=clean,chatOnlyMode=true,reuseTurnId=decisionTurn,
-                            speakReply=voiceState.active || app.settings.voiceAutoSpeak.value)
-                    }
-                }
-                return
-            }
-        }
-        if(!withAttachment && sameThread && route==UnifiedInput.Route.STEER) {
-            val question=ai.sol.next.interaction.SolTaskInteractionHub.activePrompt.value
-            if(!UnifiedInput.progress(clean) && question!=null && question.turnId==live?.id &&
-                ai.sol.next.interaction.SolTaskInteractionHub.deliverReply(clean,question.id,source="composer")) return
-            app.session.steerCurrent(clean)
-            return
-        }
-        when {
-            running && (route==UnifiedInput.Route.ADD || route==UnifiedInput.Route.TASK) ->
-                app.session.submitIntent(clean,cancelRunning=false)
-            pendingSnap!=null || route==UnifiedInput.Route.TASK -> sendOrSteer(clean)
-            else -> submitChatOnlyText(clean)
-        }
+        sendOrSteer(clean)
     }
 
     fun openVoiceLiveScreen() {
@@ -1559,6 +1534,33 @@ private fun SolCanvasWorkspaceRoot(
         } else {
             app.notificationReader.stop()
             showToast(ai.sol.next.i18n.SolLabels.show("已关闭通知语音朗读"))
+        }
+    }
+
+    fun selectOrbitModeQuiet(target: SolOrbitMode) {
+        if (orbitMode == target) return
+        orbitMode = target
+        activeTab = SolTab.CHAT
+        app.liveVoice.setChatOnlyMode(target == SolOrbitMode.CHAT)
+        app.liveVoice.setTaskScreenActive(target == SolOrbitMode.TASK || app.session.isActiveTaskRunning())
+        if (target == SolOrbitMode.TASK) {
+            app.session.onWakeupPrewarm(source = "task_mode_enter", warmKv = true)
+            if (virtualScreen.active) {
+                explicitFloatingPip = true
+                app.session.setVirtualPhoneHidden(false)
+                app.session.setVirtualPhoneExpanded(false)
+            } else if (app.bgHelper.connected.value && app.settings.backgroundVirtualDisplay.value) {
+                preparingVirtualDisplay = true
+                app.session.setVirtualPhoneHidden(false)
+                app.session.prepareTaskVirtualDisplay(expandWhenReady = false) { _ ->
+                    preparingVirtualDisplay = false
+                    explicitFloatingPip = app.session.virtualDisplayActive.value
+                }
+            }
+        } else {
+            preparingVirtualDisplay = false
+            if (pipExpanded) app.session.setVirtualPhoneExpanded(false)
+            if (!virtualScreen.active) explicitFloatingPip = false
         }
     }
 
@@ -1847,6 +1849,8 @@ private fun SolCanvasWorkspaceRoot(
                         onOpenMission = { openAssistantPanel("desk") },
                         onOpenResults = { openAssistantPanel("results") },
                             isDark = isThemeDark,
+                            mode = orbitMode,
+                            onModeChange = ::selectOrbitModeQuiet,
                         activeModelName = activeModelName,
                         activeProfileId = activeModelProfileId,
                         customProfiles = customModelProfiles,

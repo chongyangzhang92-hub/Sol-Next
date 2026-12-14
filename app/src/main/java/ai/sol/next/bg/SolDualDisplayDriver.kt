@@ -7310,7 +7310,7 @@ class SolDualDisplayDriver(
             val ok = ai.sol.next.os.TouchOcclusion.acceptedReply(raw)
             if (ok) {
                 recordActionDispatched(vd)
-                awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 35L else 55L)
+                awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 25L else 40L)
             }
             return@withContext ai.sol.next.core.agent.GroundedActionResult(
                 ok = ok,
@@ -7505,13 +7505,13 @@ class SolDualDisplayDriver(
                 // Many super-apps (Taobao/Meituan/Xiaohongshu) show a fake TextView search bar that opens a NEW
                 // activity with a fresh EditText upon tap. Checking `allowUniqueEditableFallback = true` catches
                 // the new live EditText in ~40ms instead of burning an 850ms timeout on the stale handle!
-                val deadline = android.os.SystemClock.uptimeMillis() + 650L
-                val firstWaitMs = if (isLegacyFocusStealingVd(targetDisp) && clickAttempt.dispatched) 220L else 75L
+                val deadline = android.os.SystemClock.uptimeMillis() + 460L
+                val firstWaitMs = if (isLegacyFocusStealingVd(targetDisp) && clickAttempt.dispatched) 180L else 50L
                 var escalated = false
                 var firstPass = true
                 while (android.os.SystemClock.uptimeMillis() < deadline) {
                     if (a11y.readFocusedInputReadback(targetDisp, preferredHandleId = id, allowUniqueEditableFallback = true).available) break
-                    awaitUiChangeEvent(targetDisp, if (firstPass) firstWaitMs else 75L)
+                    awaitUiChangeEvent(targetDisp, if (firstPass) firstWaitMs else 50L)
                     firstPass = false
                     if (!escalated && !a11y.readFocusedInputReadback(targetDisp, preferredHandleId = id, allowUniqueEditableFallback = true).available && clickAttempt.centerPx != null) {
                         escalated = true
@@ -7702,7 +7702,7 @@ class SolDualDisplayDriver(
         val ok = !raw.startsWith("执行失败") && !raw.startsWith("未找到") && !raw.startsWith("OS 驱动未连接")
         if (ok) recordActionDispatched(vd)
         if (ok && submit) {
-            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 80L else 140L)
+            awaitUiChangeEvent(targetDisp, if (_zeroAnimationActive.value) 55L else 95L)
         }
         ai.sol.next.core.agent.GroundedActionResult(
             ok = ok,

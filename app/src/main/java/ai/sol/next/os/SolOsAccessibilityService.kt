@@ -3389,16 +3389,20 @@ class SolOsAccessibilityService : AccessibilityService() {
         val (px, py) = calibratedPoint(displayId, w, h, rawX, rawY)
         val p1 = Path().apply { moveTo(px, py) }
         val p2 = Path().apply { moveTo(px, py) }
-        val g1 = b1.addStroke(GestureDescription.StrokeDescription(p1, 0L, 45L)).build()
-        val g2 = b2.addStroke(GestureDescription.StrokeDescription(p2, 0L, 45L)).build()
+        val g1 = b1.addStroke(GestureDescription.StrokeDescription(p1, 0L, 36L)).build()
+        val g2 = b2.addStroke(GestureDescription.StrokeDescription(p2, 0L, 36L)).build()
         val overlay = if (displayId == Display.DEFAULT_DISPLAY) capsuleOverlay else null
+        val guard = if (displayId == Display.DEFAULT_DISPLAY) touchGuardOverlay else null
         val runDouble: suspend () -> Boolean = {
             val ok1 = dispatchAsync(g1, skipOverlayHide = true, targetDisplayId = displayId)
-            kotlinx.coroutines.delay(80L)
+            kotlinx.coroutines.delay(62L)
             val ok2 = dispatchAsync(g2, skipOverlayHide = true, targetDisplayId = displayId)
             ok1 && ok2
         }
-        val ok = if (overlay != null) overlay.passThroughForGesture { runDouble() } else runDouble()
+        val guardedDouble: suspend () -> Boolean = {
+            if (guard != null) guard.passThroughForGesture(runDouble) else runDouble()
+        }
+        val ok = if (overlay != null) overlay.passThroughForGesture(guardedDouble) else guardedDouble()
         return if (ok) "已精准双击 ($xNorm,$yNorm)" else "双击被系统取消"
     }
 
@@ -3425,31 +3429,20 @@ class SolOsAccessibilityService : AccessibilityService() {
             requestedDurationMs = durationMs,
             pkg = foregroundPackageForDisplay(displayId),
         )
-        val effectiveArc = if (rawX1 == rawX2 || rawY1 == rawY2) 0f else humanArc
-        val curved = SolNativeKernel.generateHumanSwipe(
-            x1 = rawX1,
-            y1 = rawY1,
-            x2 = rawX2,
-            y2 = rawY2,
-            steps = 14,
-            arcRatio = effectiveArc,
-            maxX = (w - 1).toFloat(),
-            maxY = (h - 1).toFloat(),
-        )
-        val rawPoints: List<Pair<Float, Float>> = if (curved != null && curved.size >= 4) {
-            buildList(curved.size / 2) {
-                var idx = 0
-                while (idx + 1 < curved.size) {
-                    add(curved[idx].coerceIn(1f, w - 1f) to curved[idx + 1].coerceIn(1f, h - 1f))
-                    idx += 2
-                }
+        // Pure zero-drift exact vector swipe (no artificial lateral curvature!) for maximum touch precision
+        val steps = 14
+        val rawPoints: List<Pair<Float, Float>> = buildList(steps) {
+            for (i in 0 until steps) {
+                val u = i.toFloat() / (steps - 1)
+                val eased = ComplexTouchGeometry.minimumJerk(u)
+                val rx = (rawX1 + (rawX2 - rawX1) * eased).coerceIn(1f, w - 1f)
+                val ry = (rawY1 + (rawY2 - rawY1) * eased).coerceIn(1f, h - 1f)
+                add(rx to ry)
             }
-        } else {
-            listOf(rawX1 to rawY1, rawX2 to rawY2)
         }
         val calibratedPoints = ComplexTouchGeometry.densifyAndCalibrateSpatialPath(
             rawPoints = rawPoints,
-            maxSegmentPx = 84f,
+            maxSegmentPx = 48f,
             maxPoints = 64,
         ) { rx, ry ->
             calibratedPoint(displayId, w, h, rx, ry)
@@ -3461,10 +3454,9 @@ class SolOsAccessibilityService : AccessibilityService() {
             val pt = calibratedPoints[i]
             path.lineTo(pt.first.coerceIn(1f, w - 1f), pt.second.coerceIn(1f, h - 1f))
         }
-        val stroke = GestureDescription.StrokeDescription(path, 0L, humanDurMs.coerceIn(140L, 1200L))
+        val stroke = GestureDescription.StrokeDescription(path, 0L, humanDurMs.coerceIn(110L, 900L))
         val ok = dispatchAsync(builder.addStroke(stroke).build(), targetDisplayId = displayId)
-        val mode = if (curved != null) "Rust弧线" else "直线"
-        return if (ok) "已滑动($mode) ($x1,$y1)->($x2,$y2)" else "滑动被取消"
+        return if (ok) "已精准滑动 ($x1,$y1)->($x2,$y2)" else "滑动被取消"
     }
 
     /** Zero-ADB 2-finger pinch via native Accessibility GestureDescription (symmetric diagonal TPS-calibrated + settle). */

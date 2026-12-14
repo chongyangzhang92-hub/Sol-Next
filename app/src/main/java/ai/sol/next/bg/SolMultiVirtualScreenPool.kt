@@ -3432,8 +3432,10 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                 ocrCoordLines = ocrCoordLines,
                 ocrSummary = ocrSummary,
             )
-            val resp = runCatchingNonFatal {
-                withTimeout(28_000L) {
+            val configuredEffort = app.settings.deepseekEffort.value.trim().lowercase()
+            val safeSlotEffort = if (configuredEffort in setOf("none", "off", "0", "disabled", "minimal")) "none" else "low"
+            val rawResp = runCatchingNonFatal {
+                withTimeout(45_000L) {
                     app.mesh.chatDirect(
                         modelAlias = SolMeshClient.DEFAULT_MODEL,
                         messages = listOf(
@@ -3447,8 +3449,8 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                                 imageMime = snap?.imageMime ?: "image/jpeg",
                             ),
                         ),
-                        maxTokens = 900,
-                        reasoningEffort = app.settings.deepseekEffort.value.trim().lowercase().ifBlank { "low" },
+                        maxTokens = 2_048,
+                        reasoningEffort = safeSlotEffort,
                     )
                 }
             }.onFailure { err ->
@@ -3456,6 +3458,7 @@ class SolMultiVirtualScreenPool(private val app: SolNextApp) {
                     runCatching { app.mesh.evictIdleConnections() }
                 }
             }.getOrNull()?.text.orEmpty()
+            val resp = ai.sol.next.core.net.SolUniversalModelAdapter.stripThinkingTags(rawResp).trim()
             // Re-check human takeover & generation AFTER LLM network latency! Never inject a pre-takeover plan!
             if (takeoverChangedSince(stepGen)) {
                 awaitNotHumanTakeover()

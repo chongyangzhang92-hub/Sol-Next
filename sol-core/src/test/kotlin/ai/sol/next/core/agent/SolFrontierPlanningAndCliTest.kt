@@ -265,4 +265,153 @@ class SolFrontierPlanningAndCliTest {
         assertEquals("优先核对日期筛选并直达目的地列表", run.next(page2, emptyList(), historyActions, round = 3, milestone = 0, stalled = false))
         run.close()
     }
+
+    @Test
+    fun wisdomObstacleEngineHandlesDismissibleLoginOfflineLocationEmptySearchAndFreshPrivacyOnboarding() {
+        // 1. Dismissible login modal does NOT prematurely halt via BlockerStateMachine, and Wisdom surfaces exact skip #id!
+        val dismissibleLoginText = "一键登录领取新人优惠 手机号验证码登录 暂不登录"
+        val blockerSkip = ai.sol.next.core.hyper.SolBlockerStateMachine.assess(
+            screenOrDomText = dismissibleLoginText,
+            elementCount = 6,
+            consecutiveBlockerHits = 1,
+        )
+        assertEquals(ai.sol.next.core.hyper.SolBlockerStateMachine.RecoveryAction.CONTINUE, blockerSkip.action)
+        val hardLogin = ai.sol.next.core.hyper.SolBlockerStateMachine.assess(
+            screenOrDomText = "请先登录后查看您的个人资料",
+            elementCount = 6,
+            consecutiveBlockerHits = 1,
+        )
+        assertEquals(ai.sol.next.core.hyper.SolBlockerStateMachine.RecoveryAction.HANDOFF_TO_USER, hardLogin.action)
+
+        val loginSnap = UiSnapshot(
+            snapshotId = 10L, pkg = "com.Qunar",
+            elements = listOf(
+                UiElement(1, "text", "一键登录", bounds = UiBounds(100, 300, 900, 400)),
+                UiElement(2, "btn", "暂不登录", bounds = UiBounds(760, 80, 940, 140), clickable = true),
+            ),
+        )
+        val loginAdvice = ai.sol.next.core.hyper.SolWisdomObstacleEngine.analyzeLiveScreen(loginSnap, "帮我查明天南通到北京的高铁")
+        assertEquals(ai.sol.next.core.hyper.SolWisdomObstacleEngine.ObstacleKind.DISMISSIBLE_LOGIN_MODAL, loginAdvice?.kind)
+        assertTrue(loginAdvice!!.coachHint.contains("#2"))
+        // Account-required goal must NOT blindly skip login
+        assertNull(ai.sol.next.core.hyper.SolWisdomObstacleEngine.analyzeLiveScreen(loginSnap, "查看我的订单"))
+
+        // 2. Network offline -> Wi-Fi self-heal advice
+        val offlineSnap = UiSnapshot(
+            snapshotId = 11L, pkg = "com.autonavi.minimap",
+            elements = listOf(
+                UiElement(1, "text", "当前无网络连接，请检查网络设置", bounds = UiBounds(100, 400, 900, 480)),
+                UiElement(2, "btn", "点击重试", bounds = UiBounds(350, 540, 650, 620), clickable = true),
+            ),
+        )
+        val offlineAdvice = ai.sol.next.core.hyper.SolWisdomObstacleEngine.analyzeLiveScreen(offlineSnap, "规划天安门路线")
+        assertEquals(ai.sol.next.core.hyper.SolWisdomObstacleEngine.ObstacleKind.NETWORK_OFFLINE, offlineAdvice?.kind)
+        assertTrue(offlineAdvice!!.coachHint.contains("wifi_on"))
+
+        // 3. Location off -> authorizes transient System Settings scope on SolTaskRun
+        val locSnap = UiSnapshot(
+            snapshotId = 12L, pkg = "com.autonavi.minimap",
+            elements = listOf(
+                UiElement(1, "text", "定位服务未开启，无法获取当前位置", bounds = UiBounds(100, 400, 900, 480)),
+                UiElement(2, "btn", "去开启", bounds = UiBounds(350, 540, 650, 620), clickable = true),
+            ),
+        )
+        val locAdvice = ai.sol.next.core.hyper.SolWisdomObstacleEngine.analyzeLiveScreen(locSnap, "导航去夫子庙")
+        assertEquals(ai.sol.next.core.hyper.SolWisdomObstacleEngine.ObstacleKind.LOCATION_OR_PERMISSION_OFF, locAdvice?.kind)
+        assertTrue(locAdvice!!.needsSystemSettingsScope)
+        val scopedRun = SolTaskRun("打开高德导航去夫子庙")
+        assertFalse(scopedRun.acceptsForeground("com.android.settings"))
+        scopedRun.allowTransientSystemSettingsForPrerequisite()
+        assertTrue(scopedRun.acceptsForeground("com.android.settings"))
+
+        // 4. Empty search / sold out -> creative pivot cue
+        val emptySnap = UiSnapshot(
+            snapshotId = 13L, pkg = "com.Qunar",
+            elements = listOf(UiElement(1, "text", "暂无直达车次，换个关键词试试", bounds = UiBounds(100, 400, 900, 480))),
+        )
+        val emptyAdvice = ai.sol.next.core.hyper.SolWisdomObstacleEngine.analyzeLiveScreen(emptySnap, "南通到北京高铁")
+        assertEquals(ai.sol.next.core.hyper.SolWisdomObstacleEngine.ObstacleKind.EMPTY_OR_SOLD_OUT, emptyAdvice?.kind)
+
+        // 5. Freshly installed app Privacy Policy modal auto-dismisses safely at 0ms while keeping delete/payment veto intact
+        val privacySnap = UiSnapshot(
+            snapshotId = 14L, pkg = "com.Qunar",
+            elements = listOf(
+                UiElement(1, "text", "欢迎使用去哪儿旅行，请阅读用户协议与隐私政策", bounds = UiBounds(80, 260, 920, 460)),
+                UiElement(2, "btn", "同意并继续", bounds = UiBounds(160, 560, 840, 640), clickable = true),
+            ),
+        )
+        val privacyHit = SolPrecisionGroundingEngine.detectSafeAutoDismissPopup(privacySnap)
+        assertNotNull("Fresh-install privacy onboarding should auto-accept safely", privacyHit)
+        assertEquals(2, privacyHit!!.element.id)
+
+        // 6. Equivalent-app fallback respects strict single-app mandates
+        assertTrue(ai.sol.next.core.hyper.SolWisdomObstacleEngine.suggestEquivalentApps("去哪儿", "帮我查明天南通到北京的高铁").contains("携程"))
+        assertTrue(ai.sol.next.core.hyper.SolWisdomObstacleEngine.suggestEquivalentApps("去哪儿", "只用去哪儿 App 规划行程").isEmpty())
+    }
+
+    @Test
+    fun multiAppPromptsDefaultToSingleScreenUnlessMultiScreenExplicitlyRequested() {
+        // Normal multi-app tasks must NEVER silently split into error-prone parallel multi-screen!
+        assertFalse(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("在淘宝和京东搜索降噪耳机比价"))
+        assertFalse(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("小交通用高德 App，大交通用去哪儿 App，规划南通到北京行程"))
+        assertFalse(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("打开微信看消息再去飞书回复"))
+        assertFalse(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("不要多屏，分别在淘宝和京东比价"))
+
+        // Explicit multi-screen opt-in is respected cleanly
+        assertTrue(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("用多屏并行打开淘宝和京东搜降噪耳机"))
+        assertTrue(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("开启多虚拟屏同时查高德和去哪儿"))
+        assertTrue(ai.sol.next.core.graph.ScreenChoice.explicitlyRequestsMultiScreen("Use multi-screen to compare prices on Amazon and eBay"))
+    }
+
+    @Test
+    fun narrativeGoalMilestonesAndFallbackReportNeverDropFinalReportOutput() {
+        // Narrative clauses without tracked action keywords must not deadlock final report delivery
+        val clauses = listOf("去北京天安门玩", "然后在那住一晚", "无锡到太湖", "南京到夫子庙")
+        val graph = SolGoalGraphEngine(rootGoal = clauses.joinToString("，"), clauses = clauses)
+        val missing = graph.findFirstUnverifiedMilestone(
+            finalSummary = "已完整核验行程：北京天安门游玩并入住全季酒店1晚；无锡太湖游玩住1晚；南京夫子庙游玩住1晚。",
+            finalEvidence = "去哪儿高铁G888与高德路线均已核对",
+            notesText = "北京天安门 酒店380元；太湖 地铁1号线；夫子庙 鸭血粉丝汤人均28元",
+        )
+        assertNull("Covered narrative milestones must not reject final report delivery", missing)
+
+        // Fallback report always renders structured details (notes + timeline) and is never blank
+        val agent = SolGroundedAgent(
+            mesh = SolMeshClient(routerBaseUrl = "", worldDirectUrl = "", worldPublicUrl = ""),
+            rsi = RsiSkillCompiler(File.createTempFile("rsi_report_fallback", ".json")),
+            rawOs = object : OsDriverPort {
+                override fun isConnected() = false
+                override fun currentForegroundPackage() = ""
+                override fun readUiGraphSummary() = ""
+                override suspend fun tap(xNorm: Int, yNorm: Int) = "ok"
+                override suspend fun swipe(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long) = "ok"
+                override suspend fun openApp(query: String) = "ok"
+                override suspend fun globalAction(action: String) = "ok"
+            },
+        )
+        val fallback = agent.buildConversationalFallbackReport(
+            userIntent = "帮我规划南通到北京行程",
+            notes = mapOf("北京大交通" to "G888 08:00-13:00 ¥520"),
+            observedScreens = emptyMap(),
+            hitStepLimit = false,
+            rawSummary = "",
+            rawEvidence = "",
+            stepTimeline = listOf("S1: app_open(去哪儿)", "S2: ui_type(北京)"),
+        )
+        assertTrue(fallback.contains("G888"))
+        assertTrue(fallback.contains("已记录内容"))
+
+        // Even with empty notes & empty observed screens, step timeline yields a non-blank report
+        val timelineFallback = agent.buildConversationalFallbackReport(
+            userIntent = "打开淘宝搜索机器人询价",
+            notes = emptyMap(),
+            observedScreens = emptyMap(),
+            hitStepLimit = true,
+            rawSummary = "",
+            rawEvidence = "",
+            stepTimeline = listOf("S1: app_open(淘宝)", "S2: ui_type(工厂搬运机器人)"),
+        )
+        assertTrue(timelineFallback.contains("已执行轨迹"))
+        assertTrue(timelineFallback.contains("工厂搬运机器人"))
+    }
 }

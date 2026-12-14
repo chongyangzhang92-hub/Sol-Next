@@ -859,8 +859,11 @@ class SolGroundedAgent(
    - **打破“一步一截图一等待”旧模式（快如闪电 · 步步精准）**：
      - **优先级 1（直达瞬移）**：跨 App 或站内检索首选 `app_open(app, query)` Deep-Link 一步直达目标页，或用 `ui_compound_action(op="app_search"|"fill_form")` 一轮打通“打开→搜索→出结果”，跳过所有冗余首页点击！
      - **优先级 2（一轮多步连招）**：连续 2~5 步确定性动作（如“点搜索框→输入关键词→提交”、“填出发/到达/日期→查询”）优先合并到 `ui_action_chain` 一次性连续执行，消除多轮云端往返停顿！
-     - **优先级 3（实时控件流零废步 · 废除慢速截图与高清OCR）**：系统已通过实时事件流 + 60Hz 内存帧流 + Rust 零拷贝视觉感知直通最新控件 `#id` 与画面，目标可见时**立刻直接执行动作，严禁识别完不动、重复 `ui_inspect` 或无意义空等**！若上下文包含 `[内置 Codex CLI 任务执行蓝图]` 或实时并行建议，严格按最优聚类顺序一次性闭环推进，每查完关键数据随手 `task_note` 记牢不漏项。
-     - **优先级 4（泛化自主补齐缺失应用）**：任意任务中若目标 App 尚未安装（无论去哪儿、小红书、美团、12306 或任意其他软件），**绝不消极回复「没有该应用」放弃**！除非用户明确要求不要下载安装，否则系统会（或你主动调用 `app_install(op="install_store", app=...)`）直达官方应用商店安装页：立即点击「安装 / 下载 / 获取」（系统权限或安装确认直接点允许/安装；下载安装中可短暂 `wait` 观察进度直至出现「打开」），安装完成后立刻打开目标 App 无缝继续完成原任务全部步骤！仅在商店不可用或需要用户账号密码/人脸验证时再提示用户协助。
+     - **优先级 3（实时视觉流零废步 · 废除慢速截图与高清OCR）**：系统已通过实时无障碍事件树 + 60Hz 虚拟屏内存帧流 + Rust 零拷贝视觉感知直通最新控件 `#id` 与实时画面（局部放大图自带全局 `x/y` 标尺），目标可见时**立刻直接执行动作，严禁识别完不动、重复 `ui_inspect` 或无意义空等**！若上下文包含 `[内置 Codex CLI 任务执行蓝图]` 或实时并行建议，严格按最优聚类顺序一次性闭环推进，每查完关键数据随手 `task_note` 记牢不漏项。
+     - **优先级 4（第一性原理与自主智慧 · 举一反三解决一切前置障碍）**：把用户当成委托人，你是全权靠谱的聪明助理——**永远围绕用户的真实最终目标主动破局，绝不遇到一个小障碍就消极回复“做不到/没有/找不到”交差**：
+       - **缺软件就自己装**：任意目标 App 未安装时（除非用户明确禁止下载），自动通过应用商店点击安装→等待完成→打开并继续原任务；若商店不可用且用户未限定“只用某 App”，智慧改用同类已装 App 或 `browser_agent` 达成目标。
+       - **前置环境/弹窗自己清**：新装 App 协议/运行时权限顺手通过；非必需登录弹窗有「暂不登录/跳过/先逛逛」直接跳过，不无故打断用户；断网先开 Wi-Fi 重试，缺定位顺手开启后返回；页面卡死/报错先重试或重开恢复。
+       - **死路懂得变通、常识补全细节**：搜索无结果/售罄/无直达/打烊时，主动缩短泛化关键词、查中转或临近车次、挑选同价位高评分可替代项并说明理由；非关键细节（常规排序、就近优选、真实日期推算与换乘衔接）按常识自主做最优决策，**只有真正付款转账、必须本人密码/人脸或人机滑块验证才请用户协助**。
    - **倒计时浏览/赚积分任务闭环**：遇「浏览15秒得积分 / 逛一逛得积分 / 看一看」等倒计时任务，进入页面后缓慢下滑浏览 2~3 次并配合 `ui_navigate(action="wait", duration_ms=5000)` 耐心等满 15 秒看到「已完成/已领积分/返回领积分」后再 `ui_navigate(action="back")` 回到任务列表点击「领取」，切勿刚进入 1 秒就返回导致任务不算数！遇到需要花钱、理财、借贷、办卡、充值的任务直接跳过，专注做完所有免费签到与浏览任务！
    - **精准点击与高效输入**：屏幕已按视觉行分组并标出 `#id`、控件角色与中心坐标 `@(cx,cy)`。首选 `ui_click(id=...)`（列表有多个同名「去完成/去逛逛/领取」按钮时务必传 `near_text` 精准绑定目标行）；点击搜索框后可在同轮紧接 `ui_type(text=..., submit=true)` 1 轮完成搜索！
    - **防死磕**：遇到 NO_CHANGE 先复核是否已生效或还在加载，禁止重复点击和盲目返回。
@@ -1933,6 +1936,7 @@ class SolGroundedAgent(
             var hitStallFuse = false
             var codexBlueprintInjected = systemContextAppendix.contains("【内置 Codex CLI 任务执行蓝图")
             var round = 0
+            var lastWisdomObstacleTag = ""
             var justConsumedSteerInRound = false
             var actionExecutedAfterLastSteer = true
             var everExecutedUiAction = false
@@ -2113,6 +2117,7 @@ class SolGroundedAgent(
                 val advice = if(decisionWindow!=null) null else review?.next(
                     currentSnap, activeSteerDirectives, stepTimeline, round, activeMilestoneIdx,
                     noChangeStreak >= 2 || stallFuseStreak >= 2 || gameState.stallStreak >= 2 || oscillationDetected,
+                    lastObstacle = lastWisdomObstacleTag,
                 )
                 // Per-request copy only. No advice reaches the transcript, evidence or replay ledger.
                 val requestMessages = withDecisionHint(SolGroundedReview.forModel(baseMessages,advice),decisionWindow)
@@ -2810,8 +2815,12 @@ class SolGroundedAgent(
                             beforeSnap.unlabeledInteractiveCount <= 1 &&
                             !beforeSnap.isSparseOrVisual &&
                             !isVideoOrShortVideoTask
+                        // Zero-cooldown 60Hz Virtual Display RAM stream (~10ms zero-HD-OCR) keeps Vision Models'
+                        // real-time eyes open on EVERY screen situation (popups, tabs, maps, icons, store buttons)!
+                        val liveVirtualStreamEyes = stepNativeVision &&
+                            (beforeSnap?.mode == "background_virtual_display" || beforeSnap?.mode == "harmony_offscreen")
                         val shouldAttachVision = !nextToolIsSafeTypeFollowup && (
-                            !execResult.ok || noChangeStreak >= 1 || displaySwitchSignal != null ||
+                            liveVirtualStreamEyes || !execResult.ok || noChangeStreak >= 1 || displaySwitchSignal != null ||
                                 beforeSnap?.isGameOrCanvas == true ||
                                 beforeSnap?.needsHybridOcrGrounding == true ||
                                 (!isCrystalClearNativeText && beforeSnap?.isSparseOrVisual == true) ||
@@ -2884,6 +2893,15 @@ class SolGroundedAgent(
                             )
                             if (dynPriorHint.isNotEmpty()) {
                                 smartCoachHint += dynPriorHint
+                            }
+                            val (wisdomTag, wisdomHint) = evaluateWisdomObstacleAdvice(
+                                afterSnap = afterSnap,
+                                goalText = explicitGoalText,
+                                taskRun = taskRun,
+                            )
+                            lastWisdomObstacleTag = wisdomTag
+                            if (wisdomHint.isNotEmpty()) {
+                                smartCoachHint += wisdomHint
                             }
 
                             // deadTargets are now scoped by `screenFp|actionKey` (capped at 128), so bouncing A <-> B
@@ -3193,7 +3211,9 @@ class SolGroundedAgent(
                 val missing=checklist.missing()
                 if (missing!=null) {
                     finalVerified=false
-                    finalReply="部分结果尚未核验。"+missing.substringBefore("。请")+"。"
+                    val note = "部分结果尚未核验。" + missing.substringBefore("。请") + "。"
+                    // NEVER wipe out an already-produced report! Preserve the full report and append a concise unverified note.
+                    finalReply = if (finalReply.isBlank()) note else "$finalReply\n\n> ⚠️ $note"
                 }
             }
             finalizeAndDistillPostRun(
@@ -4525,6 +4545,24 @@ class SolGroundedAgent(
             (text.contains("%") || text.contains("等待中") || text.contains("pending"))
     }
 
+    private fun evaluateWisdomObstacleAdvice(
+        afterSnap: UiSnapshot,
+        goalText: String,
+        taskRun: SolTaskRun,
+    ): Pair<String, String> {
+        val advice = ai.sol.next.core.hyper.SolWisdomObstacleEngine.analyzeLiveScreen(
+            snapshot = afterSnap,
+            goalText = goalText,
+        ) ?: return "" to ""
+        if (advice.needsSystemSettingsScope) {
+            taskRun.allowTransientSystemSettingsForPrerequisite()
+        }
+        if (advice.needsAppStoreScope) {
+            taskRun.allowAppStoreForInstall()
+        }
+        return advice.compactTag to advice.coachHint
+    }
+
     /**
      * Generalized Autonomous Missing-App Self-Provisioning Reflex:
      * Works for ANY uninstalled Android app across ANY user task (not hardcoded to any single app).
@@ -4532,28 +4570,36 @@ class SolGroundedAgent(
      * prohibit installing), immediately opens that app's official App Store install page on the active
      * display, authorizes official App Store foreground scope, and guides the execution kernel to tap
      * Install -> wait for completion -> launch -> seamlessly resume and finish the original task.
+     * If installation is prohibited or the store is unavailable AND the user did NOT impose a strict
+     * single-app mandate, proactively suggests smart equivalent apps / web alternatives!
      */
     private suspend fun tryAutoOpenStoreForMissingApp(
         rawApp: String,
         openOutput: String,
         trustedUserIntent: String,
     ): String? {
-        val provider = appInstallToolProvider ?: return null
         if (!isMissingAppOpenResult(openOutput)) return null
-        if (isInstallProhibitedByIntent(trustedUserIntent)) return null
         val cleanName = normalizeMissingAppName(rawApp)
         if (cleanName.isBlank()) return null
+        val provider = appInstallToolProvider
+        val prohibited = isInstallProhibitedByIntent(trustedUserIntent)
         val scope = currentCoroutineContext()[SolTaskRun]
-        if (scope != null && !scope.tryMarkAutoInstallStoreLaunched(cleanName)) return null
-        scope?.allowAppStoreForInstall()
-        val storeRes = runCatching { provider("install_store", cleanName, "", "") }.getOrNull().orEmpty()
-        if (storeRes.isBlank() || storeRes.startsWith("ERROR") || storeRes.startsWith("安装失败")) {
-            return null
+        if (provider != null && !prohibited && (scope == null || scope.tryMarkAutoInstallStoreLaunched(cleanName))) {
+            scope?.allowAppStoreForInstall()
+            val storeRes = runCatching { provider("install_store", cleanName, "", "") }.getOrNull().orEmpty()
+            if (storeRes.isNotBlank() && !storeRes.startsWith("ERROR") && !storeRes.startsWith("安装失败")) {
+                os.awaitForegroundChange(if (os.isZeroAnimationActive()) 90L else 180L)
+                return "⚡ 检测到本机尚未安装「$cleanName」，已自动直达官方应用商店安装页（$storeRes）。" +
+                    "请立即点击商店页面中的「安装 / 下载 / 获取 / Install」按钮完成安装（下载安装中可观察进度直至出现「打开」按钮），" +
+                    "安装完成后立刻打开「$cleanName」并无缝继续完成用户的原始任务！"
+            }
         }
-        os.awaitForegroundChange(if (os.isZeroAnimationActive()) 110L else 220L)
-        return "⚡ 检测到本机尚未安装「$cleanName」，已自动直达官方应用商店安装页（$storeRes）。" +
-            "请立即点击商店页面中的「安装 / 下载 / 获取 / Install」按钮完成安装（下载安装中可观察进度直至出现「打开」按钮），" +
-            "安装完成后立刻打开「$cleanName」并无缝继续完成用户的原始任务！"
+        // Wise generalized fallback when user forbade installing or store unavailable (unless strict single-app mandate)
+        val equivalents = ai.sol.next.core.hyper.SolWisdomObstacleEngine.suggestEquivalentApps(cleanName, trustedUserIntent)
+        if (equivalents.isNotEmpty()) {
+            return "💡 手机未安装「$cleanName」且无法直接通过商店安装；用户未限定唯一软件，请展现智慧自动改用已安装的同类应用（优先尝试：${equivalents.joinToString(" / ")}）或 `browser_agent` 达成用户的原始目标，并向用户说明替代方案！"
+        }
+        return null
     }
 
     private fun isSafeAutoRelocateLabel(label: String): Boolean {
@@ -5373,7 +5419,8 @@ class SolGroundedAgent(
                 trustedUserIntent = trustedUserIntent,
             )
             if (autoStoreNote != null) {
-                ToolExecResult(ok = true, output = autoStoreNote, mutatedScreen = true)
+                val openedStore = autoStoreNote.startsWith("⚡")
+                ToolExecResult(ok = openedStore, output = autoStoreNote, mutatedScreen = openedStore)
             } else {
                 val ok = !out.startsWith("执行失败") && !out.startsWith("未找到") && !out.contains("失败")
                 ToolExecResult(ok = ok, output = out)
@@ -6027,7 +6074,8 @@ class SolGroundedAgent(
                 logs += "launch=$dl"
                 val autoStoreNote = tryAutoOpenStoreForMissingApp(app, dl, trustedUserIntent)
                 if (autoStoreNote != null) {
-                    return ToolExecResult(ok = true, output = autoStoreNote, mutatedScreen = true)
+                    val openedStore = autoStoreNote.startsWith("⚡")
+                    return ToolExecResult(ok = openedStore, output = autoStoreNote, mutatedScreen = openedStore)
                 }
                 if (dl.startsWith("执行失败") || dl.startsWith("未找到") || dl.contains("失败")) {
                     return ToolExecResult(ok = false, output = "执行失败：未能打开目标应用「$app」（$dl）")
@@ -6267,7 +6315,7 @@ class SolGroundedAgent(
             val stepObj = runCatching { item.jsonObject }.getOrNull() ?: continue
             val op = stepObj.str("op").lowercase(Locale.ROOT)
             val expectText = stepObj.str("expect_text")
-            val waitAfterMs = (stepObj.long("wait_ms") ?: 95L).coerceIn(45L, 380L)
+            val waitAfterMs = (stepObj.long("wait_ms") ?: 65L).coerceIn(35L, 320L)
 
             // If Step 0 was ALREADY launched speculatively mid-SSE stream, reuse its live result at 0ms!
             if (idx == 0 && op == "app_open" && speculativeStep0 != null &&
@@ -6634,11 +6682,12 @@ class SolGroundedAgent(
                     val out = if (q.isNotBlank() || app.contains("://")) os.openDeepLink(app, q) else os.openApp(app)
                     val autoStoreNote = tryAutoOpenStoreForMissingApp(app, out, trustedUserIntent)
                     if (autoStoreNote != null) {
+                        val openedStore = autoStoreNote.startsWith("⚡")
                         return ToolExecResult(
-                            ok = true,
+                            ok = openedStore,
                             output = autoStoreNote,
                             tappedCoord = lastCoord,
-                            mutatedScreen = true,
+                            mutatedScreen = openedStore,
                         )
                     }
                     stepOk = !out.startsWith("执行失败") && !out.startsWith("未找到") && !out.contains("失败")
@@ -6651,7 +6700,7 @@ class SolGroundedAgent(
                     var tries = 0
                     while (!matched && tries < 3) {
                         tries++
-                        os.awaitForegroundChange(if (zeroAnim) 150L else 300L)
+                        os.awaitForegroundChange(if (zeroAnim) 95L else 180L)
                         val pollSnap = runCatching {
                             os.captureGroundedSnapshot(includeAnnotatedImage = false, encodeImage = false)
                         }.getOrNull()
@@ -7179,20 +7228,31 @@ class SolGroundedAgent(
         }
 
         val synthEffort = resolveSynthesisEffort(deepseekEffortProvider())
-        val synthReply = runCatching {
+        val synthMessages = listOf(
+            SolMeshClient.ChatMessage("system", synthesisSystem),
+            SolMeshClient.ChatMessage("user", contextPrompt),
+        )
+        suspend fun trySynthWithEffort(effortLevel: String): String = runCatching {
             val rawSynth = invokeLlmWithRetry(
                 modelAlias = modelAlias,
-                messages = listOf(
-                    SolMeshClient.ChatMessage("system", synthesisSystem),
-                    SolMeshClient.ChatMessage("user", contextPrompt),
-                ),
+                messages = synthMessages,
                 toolsJson = null,
-                reasoningEffort = synthEffort,
+                reasoningEffort = effortLevel,
                 onRouteMeta = { _, _, _, _, _ -> },
                 onToken = {},
             ).text
             ai.sol.next.core.net.SolUniversalModelAdapter.stripThinkingTags(rawSynth).trim()
         }.getOrNull().orEmpty()
+
+        // Try configured effort first; if high/max/medium times out or exhausts token budget in <think>
+        // leaving empty visible text, automatically fail over to fast "low" -> "none" before local fallback!
+        var synthReply = trySynthWithEffort(synthEffort)
+        if (synthReply.isBlank() && synthEffort != "low") {
+            synthReply = trySynthWithEffort("low")
+        }
+        if (synthReply.isBlank() && synthEffort != "none") {
+            synthReply = trySynthWithEffort("none")
+        }
 
         if (synthReply.isNotBlank()) return synthReply
         return buildConversationalFallbackReport(
@@ -7203,6 +7263,7 @@ class SolGroundedAgent(
             rawSummary = rawSummary,
             rawEvidence = rawEvidence,
             preferredLang = preferredLang,
+            stepTimeline = stepTimeline,
         )
     }
 
@@ -7214,6 +7275,7 @@ class SolGroundedAgent(
         rawSummary: String,
         rawEvidence: String,
         preferredLang: String = "",
+        stepTimeline: List<String> = emptyList(),
     ): String {
         val isZh = isChineseContext(userIntent, preferredLang)
         return buildString {
@@ -7230,9 +7292,9 @@ class SolGroundedAgent(
             } else {
                 appendLine(
                     if (isZh) {
-                        "我已经帮你查了「${userIntent.take(28)}」，以下是目前在页面里看到的信息："
+                        "我已经帮你处理了「${userIntent.take(28)}」，以下是目前在页面里看到的信息："
                     } else {
-                        "I checked \"${userIntent.take(40)}\". Here is what was observed on screen:"
+                        "I worked on \"${userIntent.take(40)}\". Here is what was observed on screen:"
                     },
                 )
             }
@@ -7251,10 +7313,14 @@ class SolGroundedAgent(
                 appendLine(if (isZh) "\n### 页面核验信息" else "\n### Verification Evidence")
                 appendLine("- $rawEvidence")
             }
-            val screenLines = observedScreens.values.toList().takeLast(5)
+            val screenLines = observedScreens.values.toList().takeLast(6)
             if (cleanNotes.isEmpty() && screenLines.isNotEmpty()) {
                 appendLine(if (isZh) "\n### 页面可见内容" else "\n### Visible Screen Info")
                 screenLines.forEach { line -> appendLine("- ${line.substringAfter("] ").take(140)}") }
+            }
+            if (cleanNotes.isEmpty() && screenLines.isEmpty() && stepTimeline.isNotEmpty()) {
+                appendLine(if (isZh) "\n### 已执行轨迹" else "\n### Execution Steps")
+                stepTimeline.takeLast(8).forEach { s -> appendLine("- $s") }
             }
             if (hitStepLimit) {
                 append(
@@ -8437,7 +8503,7 @@ class SolGroundedAgent(
             }.getOrNull()
             if (clickRes?.ok != true) break
             clearedNotes += "已自动清理${hit.category}「${hit.element.displayName.take(14)}」"
-            os.awaitForegroundChange(if (os.isZeroAnimationActive()) 140L else 320L)
+            os.awaitForegroundChange(if (os.isZeroAnimationActive()) 85L else 170L)
             cur = runCatching {
                 os.captureGroundedSnapshot(
                     includeAnnotatedImage = attachImage,
@@ -8467,7 +8533,7 @@ class SolGroundedAgent(
         val staleOwnUi = firstSnap != null && (firstSnap.pkg == "ai.sol.next" || firstSnap.pkg.startsWith("ai.sol.next."))
         val wrongScopedApp = firstSnap != null && taskRun.hasAppScope() && !taskRun.acceptsForeground(firstSnap.pkg)
         if (hasPrelaunch && (firstSnap == null || staleOwnUi || wrongScopedApp || (firstSnap.elements.size <= 1 && !firstSnap.isGameOrCanvas))) {
-            os.awaitForegroundChange(if (os.isZeroAnimationActive()) 180L else 420L)
+            os.awaitForegroundChange(if (os.isZeroAnimationActive()) 110L else 220L)
             firstSnap = runCatching {
                 os.captureGroundedSnapshot(
                     includeAnnotatedImage = wantsInitialVision,
@@ -8682,8 +8748,20 @@ class SolGroundedAgent(
                 }
             }
         }
-        val cleanFinal = ai.sol.next.core.net.SolUniversalModelAdapter.stripThinkingTags(finalReply)
-        val auditedFinalReply = ai.sol.next.core.hyper.SolPostActionAuditor.auditFinalText(cleanFinal).sanitizedText
+        val cleanFinal = ai.sol.next.core.net.SolUniversalModelAdapter.stripThinkingTags(finalReply).trim()
+        val auditedRaw = ai.sol.next.core.hyper.SolPostActionAuditor.auditFinalText(cleanFinal).sanitizedText.trim()
+        val auditedFinalReply = auditedRaw.ifBlank {
+            buildConversationalFallbackReport(
+                userIntent = cleanIntent,
+                notes = notes,
+                observedScreens = observedScreens,
+                hitStepLimit = hitStallFuse,
+                rawSummary = "",
+                rawEvidence = "",
+                preferredLang = preferredLang,
+                stepTimeline = stepTimeline,
+            )
+        }
         if (isPureQa && finalVerified && auditedFinalReply.isNotBlank()) {
             tokenSaver?.storeCache(cleanIntent, auditedFinalReply)
         }

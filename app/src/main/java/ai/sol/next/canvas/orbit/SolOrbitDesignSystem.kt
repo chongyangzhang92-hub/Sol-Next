@@ -955,10 +955,12 @@ internal fun OrbitTopBar(
     }
 }
 
-/** Flat mode tabs share one baseline with the active display and the screen wall. */
+/** Flat `对话 | 任务` mode switcher shares one baseline with Workspace, Virtual Display, and Screen Wall. */
 @Composable
 internal fun OrbitConversationTools(
     palette: OrbitPalette,
+    mode: SolOrbitMode = SolOrbitMode.CHAT,
+    onModeChange: (SolOrbitMode) -> Unit = {},
     onWorkspace: () -> Unit,
     onProgress: () -> Unit,
     virtualScreen: SolVirtualScreenStatus? = null,
@@ -968,26 +970,70 @@ internal fun OrbitConversationTools(
     onOpenMultiVirtualScreen: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
+    val chatTabLabel = dockText("对话", "Chat", "Чат")
+    val taskTabLabel = dockText("任务", "Task", "Задача")
     BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         val width = maxWidth
-        val density = LocalDensity.current.fontScale
+        val density = LocalDensity.current.fontScale.coerceAtLeast(1f)
         val showStatus = virtualScreen != null && onOpenVirtualScreen != null
-        val allowLabels = maxWidth >= (if (showStatus) 442.dp else 316.dp) * density.coerceAtLeast(1f)
-        val statusLimit = if (showStatus && width >= 352.dp && density <= 1.15f) width * .26f else 44.dp
-        val reserve = (if (showStatus) statusLimit else 0.dp) +
-            (if (onOpenMultiVirtualScreen == null) 0.dp else if (allowLabels) 122.dp else 58.dp)
-        val labelLimit = (width-reserve-6.dp).coerceIn(48.dp,212.dp)
-        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            val label=if(isTaskRunning)dockText("查看进度","Progress","Ход задачи") else dockText("工作区","Workspace","Рабочая область")
-            Row(Modifier.widthIn(min=48.dp,max=labelLimit).heightIn(min=44.dp)
-                .testTag("orbit-conversation-tools")
-                .dawnPressable(onClick=if(isTaskRunning)onProgress else onWorkspace,label=label)
-                .padding(horizontal=5.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-                OrbitIcon(if(isTaskRunning)OrbitIconKind.CLOCK else OrbitIconKind.GRID_LIBRARY,palette.blue,19.dp)
-                if(labelLimit>78.dp)Text(label,color=palette.blue,fontSize=14.sp,fontWeight=FontWeight.Medium,
-                    maxLines=1,overflow=TextOverflow.Ellipsis)
+        val allowMultiLabel = width >= (if (showStatus) 500.dp else 400.dp) * density
+        val statusLimit = if (showStatus && width >= 410.dp * density) width * .20f else 44.dp
+        val showWorkspaceLabel = width >= 372.dp * density
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            // Explicit 1-tap `对话 | 任务` mode switcher — zero guesswork, zero blocking popup!
+            Row(
+                Modifier
+                    .selectableGroup()
+                    .keepsKeyboard()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(palette.surface)
+                    .border(1.dp, palette.hairline, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 3.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OrbitModeTab(
+                    palette = palette,
+                    label = chatTabLabel,
+                    selected = mode == SolOrbitMode.CHAT,
+                    tag = "orbit-mode-chat",
+                    onClick = { onModeChange(SolOrbitMode.CHAT) },
+                )
+                Spacer(Modifier.width(2.dp))
+                OrbitModeTab(
+                    palette = palette,
+                    label = taskTabLabel,
+                    selected = mode == SolOrbitMode.TASK,
+                    tag = "orbit-mode-task",
+                    onClick = { onModeChange(SolOrbitMode.TASK) },
+                )
             }
             Spacer(Modifier.weight(1f))
+            val label = if (isTaskRunning) dockText("进度", "Progress", "Ход") else dockText("工作区", "Workspace", "Рабочая")
+            Row(
+                Modifier
+                    .heightIn(min = 44.dp)
+                    .testTag("orbit-conversation-tools")
+                    .dawnPressable(onClick = if (isTaskRunning) onProgress else onWorkspace, label = label)
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                OrbitIcon(if (isTaskRunning) OrbitIconKind.CLOCK else OrbitIconKind.GRID_LIBRARY, palette.blue, 19.dp)
+                if (showWorkspaceLabel || isTaskRunning) {
+                    Text(
+                        label,
+                        color = palette.blue,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
             if (showStatus) {
                 val app = virtualScreen.appName.takeIf { it.isNotBlank() && !it.contains("虚拟") }
                 val active = virtualScreen.active || virtualScreen.ready
@@ -1027,22 +1073,64 @@ internal fun OrbitConversationTools(
                 val description = if (count == null) label else "$label · $count"
                 val tint = if (count == null) palette.ink2 else palette.blue
                 Row(
-                    Modifier.heightIn(min = 44.dp).widthIn(min = 44.dp, max = if (allowLabels) 122.dp else 58.dp)
+                    Modifier.heightIn(min = 44.dp).widthIn(min = 44.dp, max = if (allowMultiLabel) 122.dp else 54.dp)
                         .semantics { contentDescription = description }.testTag("orbit-screen-wall")
                         .dawnPressable(onClick = onOpenMultiVirtualScreen, label = description)
-                        .padding(horizontal = 7.dp),
+                        .padding(horizontal = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
                 ) {
                     OrbitIcon(OrbitIconKind.LAYERS, tint, 20.dp)
-                    if (allowLabels || count != null) Text(
-                        if (allowLabels) description else count.orEmpty(), color = tint,
+                    if (allowMultiLabel || count != null) Text(
+                        if (allowMultiLabel) description else count.orEmpty(), color = tint,
                         fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun OrbitModeTab(
+    palette: OrbitPalette,
+    label: String,
+    selected: Boolean,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    val duration = if (ai.sol.next.ui.theme.SolTheme.reduceMotion) 0 else 180
+    val bg by animateColorAsState(
+        if (selected) palette.blue else Color.Transparent,
+        tween(duration),
+        label = "modePillBg",
+    )
+    val tint by animateColorAsState(
+        if (selected) palette.onBlue else palette.ink2,
+        tween(duration),
+        label = "modePillInk",
+    )
+    Box(
+        Modifier
+            .heightIn(min = 36.dp)
+            .widthIn(min = 52.dp)
+            .clip(RoundedCornerShape(11.dp))
+            .background(bg)
+            .selectable(selected, role = Role.Tab) { if (!selected) onClick() }
+            .testTag(tag)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = tint,
+            fontSize = 13.5.sp,
+            lineHeight = 18.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

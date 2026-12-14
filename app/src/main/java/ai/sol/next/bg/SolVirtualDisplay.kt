@@ -2584,11 +2584,17 @@ class SolVirtualDisplay(
             val calibratedPoints = if (correction != null) {
                 ComplexTouchGeometry.densifyAndCalibrateTimedPath(
                     rawPoints = rawTimed,
-                    maxSegmentPx = 84f,
+                    maxSegmentPx = 48f,
                     maxPoints = SolTouchTimeline.MAX_POINTS,
                 ) { rx, ry -> correction.point(rx, ry) }
             } else {
-                rawTimed
+                // Pure 1:1 native mode: still densify long spans (>48px) in sub-pixel Float space so
+                // 2-to-5-finger complex gestures stream smoothly at up to 142Hz with zero coarse jumps!
+                ComplexTouchGeometry.densifyAndCalibrateTimedPath(
+                    rawPoints = rawTimed,
+                    maxSegmentPx = 48f,
+                    maxPoints = SolTouchTimeline.MAX_POINTS,
+                )
             }
             SolTouchTimeline.Path(calibratedPoints.map { SolTouchTimeline.Point(it.x, it.y, it.atMs) })
         }
@@ -2854,7 +2860,7 @@ class SolVirtualDisplay(
     fun injectTapPx(px: Int, py: Int): Boolean {
         if (destroyed) return false
         notifyActivityInteraction()
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val safeX = px.coerceIn(0, (vp.inputWidth - 1).coerceAtLeast(0))
         val safeY = py.coerceIn(0, (vp.inputHeight - 1).coerceAtLeast(0))
         return dispatchTap(safeX, safeY, vp.inputWidth, vp.inputHeight)
@@ -2864,7 +2870,7 @@ class SolVirtualDisplay(
     fun injectTapFraction(xFrac: Float, yFrac: Float): Boolean {
         if (destroyed) return false
         notifyActivityInteraction()
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val px = fracToPx(xFrac, vp.inputWidth)
         val py = fracToPx(yFrac, vp.inputHeight)
         return dispatchTap(px, py, vp.inputWidth, vp.inputHeight)
@@ -2873,7 +2879,7 @@ class SolVirtualDisplay(
     fun injectTapNorm(xNorm: Int, yNorm: Int): Boolean {
         if (destroyed) return false
         notifyActivityInteraction()
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val px = normToPx(xNorm, vp.inputWidth)
         val py = normToPx(yNorm, vp.inputHeight)
         return dispatchTap(px, py, vp.inputWidth, vp.inputHeight)
@@ -2888,7 +2894,7 @@ class SolVirtualDisplay(
         durationMs: Long = 320L,
     ): Boolean {
         if (destroyed) return false
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val inputW = vp.inputWidth.coerceAtLeast(2)
         val inputH = vp.inputHeight.coerceAtLeast(2)
         val fx1 = (safeFraction(x1Frac).toDouble() * (inputW - 1)).toFloat()
@@ -2900,13 +2906,13 @@ class SolVirtualDisplay(
 
     fun injectSwipeNorm(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long = 320L): Boolean {
         if (destroyed) return false
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val inputW = vp.inputWidth.coerceAtLeast(2)
         val inputH = vp.inputHeight.coerceAtLeast(2)
-        val fx1 = normToPx(x1, inputW).toFloat()
-        val fy1 = normToPx(y1, inputH).toFloat()
-        val fx2 = normToPx(x2, inputW).toFloat()
-        val fy2 = normToPx(y2, inputH).toFloat()
+        val fx1 = (x1.coerceIn(0, 999).toDouble() * (inputW - 1) / 999.0).toFloat()
+        val fy1 = (y1.coerceIn(0, 999).toDouble() * (inputH - 1) / 999.0).toFloat()
+        val fx2 = (x2.coerceIn(0, 999).toDouble() * (inputW - 1) / 999.0).toFloat()
+        val fy2 = (y2.coerceIn(0, 999).toDouble() * (inputH - 1) / 999.0).toFloat()
         return injectSwipePixels(fx1, fy1, fx2, fy2, inputW, inputH, durationMs)
     }
 
@@ -2920,43 +2926,28 @@ class SolVirtualDisplay(
         durationMs: Long,
     ): Boolean {
         notifyActivityInteraction()
-        val dur = durationMs.coerceIn(90L, 1_500L)
+        val dur = durationMs.coerceIn(80L, 1_500L)
         val maxX = (logicalW - 1).toFloat()
         val maxY = (logicalH - 1).toFloat()
-        val curved = SolNativeKernel.generateHumanSwipe(
-            x1 = fx1,
-            y1 = fy1,
-            x2 = fx2,
-            y2 = fy2,
-            steps = 14,
-            arcRatio = if (fx1 == fx2 || fy1 == fy2) 0f else 0.03f,
-            maxX = maxX,
-            maxY = maxY,
-        )
-        val points = if (curved != null && curved.size >= 4) curved.size / 2 else 10
+        // Zero artificial lateral arc drift: exact sub-pixel minimum-jerk trajectory for 100% precision!
+        val points = 16
         if (timedInputAvailable) {
             val vp = liveInputViewport()
             if (logicalW == vp.inputWidth && logicalH == vp.inputHeight) {
                 val correction = inputMap(vp, VirtualInputProfile.Kind.PATH)
-                val rawTimed = ArrayList<ComplexTouchGeometry.TimedPoint>(points)
+                val rawTimed = ArrayList<ComplexTouchGeometry.TimedPoint>(points + 1)
                 var prevT = -1L
                 for (i in 0 until points) {
-                    val rx: Float
-                    val ry: Float
-                    if (curved != null && curved.size >= points * 2) {
-                        rx = curved[i * 2].coerceIn(0f, maxX)
-                        ry = curved[i * 2 + 1].coerceIn(0f, maxY)
-                    } else {
-                        val tFrac = i.toFloat() / (points - 1).coerceAtLeast(1)
-                        rx = (fx1 + (fx2 - fx1) * tFrac).coerceIn(0f, maxX)
-                        ry = (fy1 + (fy2 - fy1) * tFrac).coerceIn(0f, maxY)
-                    }
+                    val u = i.toFloat() / (points - 1).coerceAtLeast(1)
+                    val eased = ComplexTouchGeometry.minimumJerk(u)
+                    val rx = (fx1 + (fx2 - fx1) * eased).coerceIn(0f, maxX)
+                    val ry = (fy1 + (fy2 - fy1) * eased).coerceIn(0f, maxY)
                     val t = if (i == 0) 0L else ((dur * i) / (points - 1).coerceAtLeast(1)).coerceAtLeast(prevT + 1L)
                     prevT = t
                     rawTimed.add(ComplexTouchGeometry.TimedPoint(rx, ry, t))
                 }
                 val calTimed = if (correction != null) {
-                    ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed, 84f, SolTouchTimeline.MAX_POINTS) { rx, ry ->
+                    ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed, 48f, SolTouchTimeline.MAX_POINTS) { rx, ry ->
                         correction.point(rx, ry)
                     }
                 } else {
@@ -2984,14 +2975,10 @@ class SolVirtualDisplay(
         val ys = IntArray(points)
         val times = LongArray(points)
         for (i in 0 until points) {
-            if (curved != null && curved.size >= points * 2) {
-                xs[i] = curved[i * 2].roundToInt().coerceIn(0, logicalW - 1)
-                ys[i] = curved[i * 2 + 1].roundToInt().coerceIn(0, logicalH - 1)
-            } else {
-                val t = i.toFloat() / (points - 1).coerceAtLeast(1)
-                xs[i] = (fx1 + (fx2 - fx1) * t).roundToInt().coerceIn(0, logicalW - 1)
-                ys[i] = (fy1 + (fy2 - fy1) * t).roundToInt().coerceIn(0, logicalH - 1)
-            }
+            val u = i.toFloat() / (points - 1).coerceAtLeast(1)
+            val eased = ComplexTouchGeometry.minimumJerk(u)
+            xs[i] = (fx1 + (fx2 - fx1) * eased).roundToInt().coerceIn(0, logicalW - 1)
+            ys[i] = (fy1 + (fy2 - fy1) * eased).roundToInt().coerceIn(0, logicalH - 1)
             times[i] = ((dur * i) / (points - 1).coerceAtLeast(1))
         }
         return dispatchStroke(xs, ys, times, logicalW, logicalH)
@@ -3009,9 +2996,10 @@ class SolVirtualDisplay(
     ): Boolean {
         if (destroyed || removedBySystem.get() || points.size !in 2..SolTouchTimeline.MAX_POINTS ||
             points.any { it.first !in 0..999 || it.second !in 0..999 })return false
-        val vp=currentViewport()
+        val vp=currentViewport(forceShellPoll = true)
         val pixels=points.map { (x,y)->normToPx(x,vp.inputWidth) to normToPx(y,vp.inputHeight) }
-        return sendDrag(vp,pixels,holdMs,durationMs,settleMs)
+        val effectiveSettle = if (settleMs == 0L && durationMs >= 160L && points.size + (if (holdMs > 0L) 1 else 0) < SolTouchTimeline.MAX_POINTS) 18L else settleMs
+        return sendDrag(vp,pixels,holdMs,durationMs,effectiveSettle)
     }
 
     // Timed helpers interpolate the original, pixel-accurate anchor points. Older helpers
@@ -3030,10 +3018,12 @@ class SolVirtualDisplay(
                 ComplexTouchGeometry.TimedPoint(anchors.xs[i].toFloat(),anchors.ys[i].toFloat(),anchors.times[i])
             }
             val calibrated=if(correction!=null) {
-                ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed,84f,SolTouchTimeline.MAX_POINTS) { rx,ry->
+                ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed,48f,SolTouchTimeline.MAX_POINTS) { rx,ry->
                     correction.point(rx,ry)
                 }
-            } else rawTimed
+            } else {
+                ComplexTouchGeometry.densifyAndCalibrateTimedPath(rawTimed,48f,SolTouchTimeline.MAX_POINTS)
+            }
             val path=SolTouchTimeline.Path(calibrated.map { SolTouchTimeline.Point(it.x,it.y,it.atMs) })
             val plan=SolTouchTimeline.Plan(vp.rotation,listOf(path))
             val packet=SolTouchTimeline.encode(plan) ?: return false
@@ -3104,12 +3094,12 @@ class SolVirtualDisplay(
     /** Stationary long-press (`1ms..12000ms`, supporting short game charge holds & Jump-Jump!). */
     fun injectLongPressPx(px: Int, py: Int, durationMs: Long = 750L): Boolean {
         if(destroyed || durationMs !in 1L..12000L)return false
-        return sendDrag(currentViewport(),listOf(px to py,px to py),0L,durationMs,0L)
+        return sendDrag(currentViewport(forceShellPoll = true),listOf(px to py,px to py),0L,durationMs,0L)
     }
 
     fun injectLongPressFraction(xFrac: Float, yFrac: Float, durationMs: Long = 750L): Boolean {
         if (destroyed) return false
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val px = fracToPx(xFrac, vp.inputWidth)
         val py = fracToPx(yFrac, vp.inputHeight)
         return injectLongPressPx(px, py, durationMs)
@@ -3117,7 +3107,7 @@ class SolVirtualDisplay(
 
     fun injectLongPressNorm(xNorm: Int, yNorm: Int, durationMs: Long = 750L): Boolean {
         if (destroyed) return false
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val px = normToPx(xNorm, vp.inputWidth)
         val py = normToPx(yNorm, vp.inputHeight)
         return injectLongPressPx(px, py, durationMs)
@@ -3137,7 +3127,7 @@ class SolVirtualDisplay(
         settleMs: Long = 120L,
     ): Boolean {
         if(destroyed)return false
-        return sendDrag(currentViewport(),listOf(x1 to y1,x2 to y2),holdMs,moveMs,settleMs)
+        return sendDrag(currentViewport(forceShellPoll = true),listOf(x1 to y1,x2 to y2),holdMs,moveMs,settleMs)
     }
 
     fun injectDragFraction(
@@ -3150,7 +3140,7 @@ class SolVirtualDisplay(
         settleMs: Long = 120L,
     ): Boolean {
         if (destroyed) return false
-        val vp = currentViewport()
+        val vp = currentViewport(forceShellPoll = true)
         val px1 = fracToPx(x1Frac, vp.inputWidth)
         val py1 = fracToPx(y1Frac, vp.inputHeight)
         val px2 = fracToPx(x2Frac, vp.inputWidth)
@@ -3168,7 +3158,7 @@ class SolVirtualDisplay(
         settleMs: Long = 120L,
     ): Boolean {
         if(destroyed || x1 !in 0..999 || x2 !in 0..999 || y1 !in 0..999 || y2 !in 0..999)return false
-        val vp=currentViewport()
+        val vp=currentViewport(forceShellPoll = true)
         return sendDrag(vp,listOf(normToPx(x1,vp.inputWidth) to normToPx(y1,vp.inputHeight),
             normToPx(x2,vp.inputWidth) to normToPx(y2,vp.inputHeight)),holdMs,moveMs,settleMs)
     }

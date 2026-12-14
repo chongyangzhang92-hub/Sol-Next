@@ -593,23 +593,31 @@ class SolEmbeddedAgentRuntime(
         route: SolMeshClient.PrimaryRouteSnapshot,
         effort: String,
     ): String {
-        val chatBody = translateResponsesRequestToChat(responsesReq, route.model, effort)
         val url = normalizeBaseUrl(route.baseUrl) + "/chat/completions"
-        val rb = Request.Builder()
-            .url(url)
-            .header("Content-Type", "application/json")
-            .post(chatBody.toString().toRequestBody(JSON_MEDIA_TYPE))
-        if (route.apiKey.isNotBlank()) {
-            rb.header("Authorization", "Bearer ${route.apiKey}")
-        }
-        httpClient.newCall(rb.build()).execute().use { resp ->
-            val raw = resp.body?.string().orEmpty()
-            if (!resp.isSuccessful) {
-                throw IllegalStateException("HTTP ${resp.code}: ${raw.take(280)}")
+        fun executeChat(includeEffort: Boolean): Pair<Int, String> {
+            val chatBody = translateResponsesRequestToChat(responsesReq, route.model, if (includeEffort) effort else "")
+            val rb = Request.Builder()
+                .url(url)
+                .header("Content-Type", "application/json")
+                .post(chatBody.toString().toRequestBody(JSON_MEDIA_TYPE))
+            if (route.apiKey.isNotBlank()) {
+                rb.header("Authorization", "Bearer ${route.apiKey}")
             }
-            val obj = json.parseToJsonElement(raw).jsonObject
-            return buildResponsesSseFromChat(obj)
+            return httpClient.newCall(rb.build()).execute().use { resp ->
+                resp.code to resp.body?.string().orEmpty()
+            }
         }
+        var (code, raw) = executeChat(includeEffort = true)
+        if (code in listOf(400, 422) && raw.contains("reasoning_effort", ignoreCase = true)) {
+            val retry = executeChat(includeEffort = false)
+            code = retry.first
+            raw = retry.second
+        }
+        if (code !in 200..299) {
+            throw IllegalStateException("HTTP $code: ${raw.take(280)}")
+        }
+        val obj = json.parseToJsonElement(raw).jsonObject
+        return buildResponsesSseFromChat(obj)
     }
 
     private fun callAnthropicAndBuildResponsesSse(
@@ -1013,12 +1021,13 @@ class SolEmbeddedAgentRuntime(
             if (proto == "openai_responses") return true
             if (proto in setOf("anthropic", "gemini", "openai_chat")) return false
             val base = route.baseUrl.lowercase(Locale.ROOT)
-            val model = route.model.lowercase(Locale.ROOT)
             if (base.contains("deepseek.com") || base.contains("dashscope") || base.contains("moonshot") ||
                 base.contains("bigmodel.cn") || base.contains("openrouter.ai") || base.contains("anthropic.com") ||
                 base.contains("googleapis.com") || base.contains("volces.com")
             ) return false
-            return base.contains("api.openai.com") || model.startsWith("gpt-5")
+            // Only use native /responses pass-through for official OpenAI endpoints (or explicit protocol=openai_responses);
+            // custom third-party relays hosting gpt-5* frequently only implement /chat/completions.
+            return base.contains("api.openai.com")
         }
 
         internal fun buildDeveloperInstructions(
@@ -1381,7 +1390,7 @@ class SolEmbeddedAgentRuntime(
                     put("tool_choice", "auto")
                 }
                 val lowerModel = targetModel.lowercase(Locale.ROOT)
-                if (lowerModel.startsWith("o1") || lowerModel.startsWith("o3") || lowerModel.startsWith("o4") || lowerModel.startsWith("gpt-5")) {
+                if (effort.isNotBlank() && (lowerModel.startsWith("o1") || lowerModel.startsWith("o3") || lowerModel.startsWith("o4") || lowerModel.startsWith("gpt-5"))) {
                     val mappedEff = when (effort.trim().lowercase(Locale.ROOT)) {
                         "low" -> "low"
                         "medium" -> "medium"
@@ -1396,7 +1405,12 @@ class SolEmbeddedAgentRuntime(
         internal fun buildResponsesSseFromChat(chatResp: JsonObject): String {
             val choice = chatResp["choices"]?.jsonArray?.firstOrNull()?.jsonObject
             val msg = choice?.get("message")?.jsonObject
-            val text = msg?.get("content")?.jsonPrimitive?.contentOrNull.orEmpty()
+            val contentEl = msg?.get("content")
+            val text = when (contentEl) {
+                is JsonPrimitive -> contentEl.contentOrNull.orEmpty()
+                is JsonArray -> extractMessageText(contentEl)
+                else -> ""
+            }
             val calls = msg?.get("tool_calls")?.jsonArray?.mapNotNull { tcEl ->
                 val tc = tcEl as? JsonObject ?: return@mapNotNull null
                 val fn = tc["function"]?.jsonObject ?: return@mapNotNull null

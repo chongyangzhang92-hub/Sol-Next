@@ -272,6 +272,7 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
     @Volatile private var observedEffect = false
     @Volatile private var dispatchedSensitiveAction = false
     @Volatile private var appStoreInstallActive = false
+    @Volatile private var transientSystemSettingsActive = false
     private val autoInstallStoreLaunchedApps = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     fun allowAppStoreForInstall() {
@@ -279,6 +280,10 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
     }
 
     fun isAppStoreInstallActive(): Boolean = appStoreInstallActive
+
+    fun allowTransientSystemSettingsForPrerequisite() {
+        transientSystemSettingsActive = true
+    }
 
     fun tryMarkAutoInstallStoreLaunched(normalizedAppKey: String): Boolean {
         val k = normalizedAppKey.trim().lowercase()
@@ -345,6 +350,17 @@ internal class SolTaskRun(initialGoal: String) : AbstractCoroutineContextElement
             return true
         }
         if (appStoreInstallActive && isOfficialAppStorePackage(low)) {
+            return true
+        }
+        if (transientSystemSettingsActive && (
+            low == "com.android.settings" ||
+                low.contains("settings.intelligence") ||
+                low.contains("location") ||
+                low.contains("safecenter") ||
+                low.contains("systemmanager") ||
+                low.contains("iqoo.secure")
+            )
+        ) {
             return true
         }
         return apps.any { entry ->
