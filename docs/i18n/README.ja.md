@@ -53,7 +53,7 @@
 
 Android 10+ · Build 1043 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[リリースノート](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [検証結果と制限](../guides/v036-verification.md) · [コミュニティ](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[リリースノート](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [検証結果と制限](../guides/v036-verification.md) · [コミュニティ](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>過去のデモ</summary>

@@ -53,7 +53,7 @@
 
 Android 10+ · Build 1043 · [Apache-2.0](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[এই সংস্করণে যা বদলেছে](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [পরীক্ষার ফল ও সীমাবদ্ধতা](../guides/v036-verification.md) · [কমিউনিটি](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/16) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[এই সংস্করণে যা বদলেছে](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [পরীক্ষার ফল ও সীমাবদ্ধতা](../guides/v036-verification.md) · [কমিউনিটি](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>আগের সংস্করণগুলোর ডেমো সংগ্রহ</summary>

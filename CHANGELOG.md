@@ -1,18 +1,22 @@
 # Changelog
 
-## v0.3.7 (Build 1043) — 2026-12-13
+## v0.3.7 (Build 1043) — 2026-12-14
 
-[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [全球发布讨论 / Discussion #17](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
 
 ### 中文
-- 基于 Build 1036 稳定正式版代码重新签发为构建号 **1043**，保持版本名 `0.3.7`，便于所有已有官方正式版直接通过 OTA 原地覆盖升级，无需卸载。
-- 保留 Build 1036 全部能力：自然语言任务路由、竖向刷视频与搜索核验、微信小游戏续跑、短倒计时决策窗口、复杂多指触控轨迹、`/recall` 跨会话记忆、`/hub` 插件工作台、`/handoff` 跨应用协作、独立输入自适应校准与用量回执显示。
-- 配套同步 Obtainium 多来源配置与向后兼容的 OTA 清单格式。
+- **触控与视觉定位全面精校**：修复 Set-of-Mark 编号在紧密列表行向上错位问题，胶囊严格锚定框内四角并附外框 `0..999` 游标刻度尺；剔除 OCR 文本层与父容器伪遮挡，不再把安全点击挤出按钮边缘；高密页面优先保活搜索、关闭、客服与底栏按钮。
+- **恢复超级 App 快速单通道 OCR 锁点**：永久关闭慢速高清 OCR，原生无障碍清晰页面保持 0ms OCR，在淘宝 / 去哪儿 / 高德 / WebView / Flutter 等混合页提供 `<=720p` 快速像素锁点，并修复相邻「搜索」按钮去重误吞。
+- **根除执行期高频报错与误拦截**：排除自身悬浮窗与系统状态/导航/侧边栏误报 `target_occluded`；消除时钟/倒计时/轮播图跳动引发的 `stale_handle_blocked`；修复 `ACTION_CLICK` 双击抢跑、重型 App 假 `NO_CHANGE` 拉黑、`submitAfterType` 短路跳过回车、伪搜索框 250ms 超时以及国产 ROM 权限弹窗 `scope_blocked`。
+- **全链路提速与报告必出**：恢复「对话 | 任务」一键切换与单屏默认执行（多屏并行按需显式开启）；取消每轮并发后台审阅争抢额度；历史旧屏表按轮次自动折叠降约 55% 输入 Token；常规步极速思考、规划/纠偏/终稿全深度思考；取消每点击同步视口轮询；补齐任务总结报告兜底与 `/recall` 归档。
+- **升级后自动权限巡检与全渠道 OTA**：升级后自动引导完整权限巡检（含无障碍真实在线检测），保持原生 1:1 触控直出。通过 **1,307 项 Kotlin 单元测试（`sol-core` 680 + `app` 627）+ 9 项 Rust 2024 测试**，支持所有历史官方正式版直接覆盖升级，无需卸载。
 
 ### English
-- Republishes the verified Build 1036 release baseline as build **1043** under version `0.3.7` so all earlier official installations can update in place via OTA without uninstalling.
-- Retains the full Build 1036 feature set: natural phone task routing, verified video browsing and search, mini-game continuation, short countdown windows, complex multi-touch timelines, `/recall` task memory, `/hub` plugin imports, `/handoff` app collaboration, independent input calibration, and usage receipts.
-- Includes updated Obtainium profiles and backward-compatible OTA manifest fields.
+- **Precision Touch & Set-of-Mark Grounding**: Anchors SoM ID pills strictly inside each element's four corners with contrast halos and outer-margin `0..999` optical vernier ticks, eliminating dense-list off-by-one misattribution; excludes OCR text layers and enclosing parent wrappers from pseudo-occlusion so safe taps stay centered.
+- **Fast Single-Pass `<=720p` OCR on Hybrid Super-Apps**: Permanently disables slow HD OCR. Clean native Accessibility views stay at 0ms OCR, while WebView/Flutter/hybrid super-apps receive fast `<=720p` pixel-locked `#id` labels with fixed adjacent-button deduplication.
+- **Zero-False-Block Runtime Execution**: Filters Sol overlays and passive OS chrome out of `target_occluded`, stops clocks/countdowns/carousels from triggering `stale_handle_blocked`, and fixes `ACTION_CLICK` double-tap races, false `NO_CHANGE` blacklisting, Enter-key short-circuiting, fake search-bar 250ms timeouts, and OEM permission dialog `scope_blocked`.
+- **Full-Pipeline Speed & Guaranteed Reports**: Restores explicit 1-tap Chat | Task switching and single-screen default execution (parallel virtual screens only on explicit request); disables concurrent mid-task LLM review contention; folds stale screen tables across epochs (~55% input token reduction); scales routine steps to fast reasoning while keeping planning/recovery/final reports at full reasoning; guarantees complete task report synthesis and `/recall` archival.
+- **Post-Upgrade Permission Check & In-Place OTA**: Verified by **1,307 Kotlin unit tests (`sol-core` 680 + `app` 627) + 9 Rust 2024 tests**. Runs an automatic post-upgrade permission check (including live Accessibility liveness) and upgrades in place over every prior official build.
 
 ## v0.3.7 (Build 1036) — 2026-12-13
 

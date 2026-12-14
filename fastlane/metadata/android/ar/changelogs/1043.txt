@@ -1,1 +1,1 @@
-Sol Next 0.3.7 (Build 1043): Major touch & SoM grounding precision upgrades, eliminates occlusion/stale-handle/submit errors, restores 1-tap Chat|Task switching, guarantees task reports, and accelerates execution.
+Sol Next 0.3.7 (Build 1043): دقة لمس فائقة بوسوم Set-of-Mark الداخلية ومقياس 0..999، تعرف ضوئي سريع <=720p للتطبيقات الهجينة (0ms للواجهات الأصلية)، إزالة أخطاء الحجب وانتهاء المقابض، خفض رموز الإدخال بنسبة ~55%، تبديل بنقرة واحدة بين الدردشة والمهام وضمان تقارير المهام، واجتياز 1,307 اختبار Kotlin و9 اختبارات Rust.
