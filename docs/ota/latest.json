@@ -5,12 +5,12 @@
   "versionCode": 1059,
   "version_code": 1059,
   "publishedAt": "2026-12-15T10:12:09Z",
-  "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059",
-  "notes": "solnext 0.3.8 · Build 1059\n\n- 新对话统一了日常提问和项目操作。侧边栏可直接进入虚拟屏、悬浮窗与共享、内置浏览器、AI 接打电话与模型设置等功能。\n- 修复部分手机浏览器地址栏无法操作和推理强度重启后恢复默认的问题。\n- 正式版自动检查更新。开启自动下载后，Wi-Fi 和移动数据均可下载，可能产生流量费。可在「权限与连接」关闭自动下载。请在 Android 系统安装界面确认。\n- 安装前请保存工作，结束虚拟屏任务和通话，预留至少 3 GB 空间。请直接覆盖安装，勿卸载旧版。新版使用新的会话界面，不保证旧界面的全部历史在新会话列表中显示。\n- 登录后按引导检查权限并配置模型。执行工具可在已授权范围内直接读写文件并运行命令，请只使用可信项目和插件。屏幕共享、接管和通话须另行授权。\n\nOne chat for questions and projects. Open phone tools from the sidebar. Updates download over Wi-Fi and mobile data by default. Data charges may apply. Disable automatic downloads in Permissions & connections. Confirm installation when prompted. Finish calls and tasks before upgrading in place. The new chat view may not show older conversations. Command tools can change files within granted permissions. Use trusted projects only.",
+  "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/CHANGELOG.md",
+  "notes": "solnext 0.3.8 · Build 1059\n\n- 新对话统一了日常提问和项目操作。侧边栏可直接进入虚拟屏、悬浮窗与共享、内置浏览器、AI 接打电话与模型设置等功能。\n- 修复部分手机浏览器地址栏无法操作和推理强度重启后恢复默认的问题。\n- 正式版自动检查更新。开启自动下载后，Wi-Fi 和移动数据均可下载，可能产生流量费。可在「权限与连接」关闭自动下载。请在 Android 系统安装界面确认。\n- 登录后按引导检查权限并配置模型。执行工具可在已授权范围内直接读写文件并运行命令，请只使用可信项目和插件。屏幕共享、接管和通话须另行授权。\n\nOne chat for questions and projects. Open phone tools from the sidebar. Updates download over Wi-Fi and mobile data by default. Data charges may apply. Disable automatic downloads in Permissions & connections. Confirm installation when prompted. The new chat view may not show older conversations. Command tools can change files within granted permissions. Use trusted projects only.",
   "mirrors": [],
   "tag_name": "v0.3.8-build.1059",
   "name": "solnext 0.3.8 · Build 1059 · 新版对话与应用内更新",
-  "html_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059",
+  "html_url": "https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/CHANGELOG.md",
   "published_at": "2026-12-15T10:12:09Z",
   "draft": false,
   "prerelease": false,
@@ -20,27 +20,13 @@
       "size": 580571116,
       "digest": "sha256:3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
       "sha256": "3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
-      "browser_download_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk",
-      "content_type": "application/vnd.android.package-archive",
-      "state": "uploaded"
-    },
-    {
-      "name": "Sol-Next-v0.3.8-build.1059-universal.apk",
-      "size": 817590278,
-      "digest": "sha256:7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773",
-      "sha256": "7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773",
-      "browser_download_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk",
+      "browser_download_url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-arm64.apk",
       "content_type": "application/vnd.android.package-archive",
       "state": "uploaded"
     }
   ],
   "arm64Url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-arm64.apk",
-  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk",
   "arm64SizeBytes": 580571116,
   "arm64Sha256": "3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
-  "universalUrl": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-universal.apk",
-  "universalGithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk",
-  "universalSizeBytes": 817590278,
-  "universalSha256": "7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773",
-  "body": "solnext 0.3.8 · Build 1059\n\n- 新对话统一了日常提问和项目操作。侧边栏可直接进入虚拟屏、悬浮窗与共享、内置浏览器、AI 接打电话与模型设置等功能。\n- 修复部分手机浏览器地址栏无法操作和推理强度重启后恢复默认的问题。\n- 正式版自动检查更新。开启自动下载后，Wi-Fi 和移动数据均可下载，可能产生流量费。可在「权限与连接」关闭自动下载。请在 Android 系统安装界面确认。\n- 安装前请保存工作，结束虚拟屏任务和通话，预留至少 3 GB 空间。请直接覆盖安装，勿卸载旧版。新版使用新的会话界面，不保证旧界面的全部历史在新会话列表中显示。\n- 登录后按引导检查权限并配置模型。执行工具可在已授权范围内直接读写文件并运行命令，请只使用可信项目和插件。屏幕共享、接管和通话须另行授权。\n\nOne chat for questions and projects. Open phone tools from the sidebar. Updates download over Wi-Fi and mobile data by default. Data charges may apply. Disable automatic downloads in Permissions & connections. Confirm installation when prompted. Finish calls and tasks before upgrading in place. The new chat view may not show older conversations. Command tools can change files within granted permissions. Use trusted projects only.\n\nAndroid 10+ · ai.sol.next · versionCode=1059\nThe repository retains the previously published source base. This release adds separately licensed desktop components and plugins. The source archives generated by GitHub do not contain the full 1059 client.\n\nSol-Next-v0.3.8-build.1059-arm64.apk SHA-256 3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c\nSol-Next-v0.3.8-build.1059-universal.apk SHA-256 7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773\n"
+  "body": "solnext 0.3.8 · Build 1059\n\n- 新对话统一了日常提问和项目操作。侧边栏可直接进入虚拟屏、悬浮窗与共享、内置浏览器、AI 接打电话与模型设置等功能。\n- 修复部分手机浏览器地址栏无法操作和推理强度重启后恢复默认的问题。\n- 正式版自动检查更新。开启自动下载后，Wi-Fi 和移动数据均可下载，可能产生流量费。可在「权限与连接」关闭自动下载。请在 Android 系统安装界面确认。\n- 登录后按引导检查权限并配置模型。执行工具可在已授权范围内直接读写文件并运行命令，请只使用可信项目和插件。屏幕共享、接管和通话须另行授权。\n\nOne chat for questions and projects. Open phone tools from the sidebar. Updates download over Wi-Fi and mobile data by default. Data charges may apply. Disable automatic downloads in Permissions & connections. Confirm installation when prompted. The new chat view may not show older conversations. Command tools can change files within granted permissions. Use trusted projects only.\n\nAndroid 10+ · ai.sol.next · versionCode=1059\nThe repository retains the previously published source base. This release adds separately licensed desktop components and plugins. The source archives generated by GitHub do not contain the full 1059 client.\n\nSol-Next-v0.3.8-build.1059-arm64.apk SHA-256 3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c\n"
 }
