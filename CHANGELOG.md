@@ -4,12 +4,12 @@
 
 [Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059)
 
-- 新对话统一了日常提问和项目操作。侧边栏可直接进入虚拟屏、悬浮窗与共享、内置浏览器、AI 接打电话与模型设置等功能。
+- 直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。侧边栏可直接打开悬浮窗与共享、内置浏览器、AI 接打电话和模型设置。
 - 修复部分手机浏览器地址栏无法操作和推理强度重启后恢复默认的问题。
 - 正式版自动检查更新。开启自动下载后，Wi-Fi 和移动数据均可下载，可能产生流量费。可在「权限与连接」关闭自动下载。请在 Android 系统安装界面确认。
 - 登录后按引导检查权限并配置模型。执行工具可在已授权范围内直接读写文件并运行命令，请只使用可信项目和插件。屏幕共享、接管和通话须另行授权。
 
-One chat for questions and projects. Open phone tools from the sidebar. Updates download over Wi-Fi and mobile data by default. Data charges may apply. Disable automatic downloads in Permissions & connections. Confirm installation when prompted. The new chat view may not show older conversations. Command tools can change files within granted permissions. Use trusted projects only.
+Just say what you need. solnext decides when to use a virtual screen. The sidebar gives you access to screen sharing, the floating window, the browser, AI calls and model settings. Updates download over Wi-Fi and mobile data by default. Data charges may apply. Disable automatic downloads in Permissions & connections. Confirm installation when prompted. The new chat view may not show older conversations. Command tools can change files within granted permissions. Use trusted projects only.
 
 ## v0.3.7 (Build 1043) — 2026-12-14
 
