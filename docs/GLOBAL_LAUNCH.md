@@ -55,28 +55,28 @@ With /circle, check a selection and choose an offline lookup or an online search
 
 ## codex go 0.3.8 · Global press kit
 
-**Android 10+ · ARM64 Build 1064 · `ai.sol.next`**
+**Android 10+ · ARM64 Build 1065 · `ai.sol.next`**
 
 The public Android source covers Sol Next through Build 1043 under Apache-2.0. The current APK includes separately licensed components. Its release tag does not contain all the source needed to reproduce that APK.
 
-[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release · 0.3.8](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
+[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release · 0.3.8](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
 
 For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@gmail.com) with your outlet, subject and deadline.
 
-## Distribution · Android 0.3.8 (Build 1064)
+## Distribution · Android 0.3.8 (Build 1065)
 
 [Fast ARM64 download](https://dl.solnext.app/fast/)
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [ARM64 · 554.7 MiB](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) | 581595172 | `ded0f17e640a05be4389822b3928f6104df6f5c9aaf94ebfe268d136d8de4fee` |
+| [ARM64 · 554.7 MiB](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) | 581623844 | `4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2` |
 | [Universal · Legacy Build 1059 · 779.7 MiB](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) | 817590278 | `7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773` |
 
 Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64 and requires manual updates. Verify the file against the [release checksums](../SHA256SUMS.txt). For an update, install over the existing public version.
 
-Older public ARM64 versions can use the [optional updater](https://dl.solnext.app/fast/?lang=en#updater) for a direct upgrade. Pause any current download first. Future in-app updates prefer patches. Large changes may require most or all of the APK. Leave space for reconstruction and installation.
+ARM64 Build 1064 supports in-app patch updates. Earlier public ARM64 versions can use the [optional updater](https://dl.solnext.app/fast/?lang=en#updater) for a direct upgrade. Pause any current download first. Future in-app updates prefer patches. Large changes may require most or all of the APK. Leave space for reconstruction and installation.
 
-旧版公开 ARM64 用户可选择[更新助手](https://dl.solnext.app/fast/?lang=zh#updater)直升最新版。请先暂停已有下载，避免重复消耗流量。后续应用内更新优先下载补丁，大版本更新仍可能需要下载完整包。请预留合成和安装空间。
+ARM64 版 1064 已支持应用内补丁更新。更早的 ARM64 正式版可选择[更新助手](https://dl.solnext.app/fast/?lang=zh#updater)直升最新版。请先暂停已有下载，避免重复消耗流量。后续应用内更新优先下载补丁，大版本更新仍可能需要下载完整包。请预留合成和安装空间。
 
 [Sol Next Mirror for Mac](../mirror-macos/) is an optional companion for Apple Silicon and macOS 14 or later. This release provides the source and [build script](../mirror-macos/script/build_and_run.sh) only. There is no Mac installer in this release.
 

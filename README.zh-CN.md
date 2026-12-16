@@ -25,7 +25,7 @@
 
 codex go 由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
 
-**[ARM64 高速下载](https://dl.solnext.app/fast/)** · **[官网直下 ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk)** · **[旧版通用包 1059 手动下载](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1064](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
+**[ARM64 高速下载](https://dl.solnext.app/fast/)** · **[官网直下 ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk)** · **[旧版通用包 1059 手动下载](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1065](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
@@ -232,20 +232,20 @@ Mac 工作台提供源码和构建脚本，尚无经 Apple 公证的安装包。
 
 | 版本 | 包大小 | 适用设备 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64 · 1064** | 554.7 MiB | 多数 64 位安卓手机 | [高速下载](https://dl.solnext.app/fast/) · [官网直连](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) |
+| **ARM64 · 1065** | 554.7 MiB | 多数 64 位安卓手机 | [高速下载](https://dl.solnext.app/fast/) · [官网直连](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) |
 | **通用包 · 旧版 1059** | 779.7 MiB | ARM64 和 x86_64 基础支持 | [官网手动下载](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
-**v0.3.8 · ARM64 Build 1064**　可以用自然语言安排多屏任务，在悬浮窗里边共享边提问，或让 AI 接打电话。按需在 CC Switch 中配置模型。
+**v0.3.8 · ARM64 Build 1065**　可以用自然语言安排多屏任务，在悬浮窗里边共享边提问，或让 AI 接打电话。按需在 CC Switch 中配置模型。托管模型服务及人工核账目前仅向受邀用户开放试运行。
 
 ARM64 高速下载支持多线程、断点续传和 SHA-256 校验，也可以从官网或 GitHub 直接下载。
 
-**已有正式版？** 保留原应用，直接覆盖安装。旧版 ARM64 用户也可以从[高速下载页](https://dl.solnext.app/fast/?lang=zh#updater)选择独立更新助手，复用手机上的安装包。若旧版已在下载，请先暂停，避免重复消耗流量。升级完成后可以卸载助手。
+**已有正式版？** 保留原应用，直接覆盖安装。ARM64 版 1064 已支持应用内补丁更新。更早的 ARM64 正式版可以从[高速下载页](https://dl.solnext.app/fast/?lang=zh#updater)选择独立更新助手，复用手机上的安装包。若旧版已在下载，请先暂停，避免重复消耗流量。升级完成后可以卸载助手。
 
 **后续更新**　ARM64 版优先下载补丁，改动较大时下载量可能接近完整包，必要时回退到完整包。手机仍需留出合成和安装的空间。自动下载默认支持 Wi-Fi 和移动数据，可能产生流量费。可在设置中关闭自动下载。Android 12 及以上可选择空闲时尝试安装，系统仍可能要求确认。Android 10 和 11 需手动确认。通用包仅支持手动更新。
 
-GitHub 仓库保留已公开至 Build 1043 的 Android 源码。v0.3.8-build.1064 标签未包含 Build 1064 的全部源码，新界面与组件按各自许可发布。
+GitHub 仓库保留已公开至 Build 1043 的 Android 源码。v0.3.8-build.1065 标签未包含 Build 1065 的全部源码，新界面与组件按各自许可发布。
 
-**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)。
+**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065)。
 
 <details>
 <summary>v0.3.0 版本横幅</summary>

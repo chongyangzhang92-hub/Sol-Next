@@ -48,17 +48,17 @@
 
 <p>एक ही चैट में सवाल पूछें, काम सौंपें और काम के दौरान निर्देश बदलें। 17 टूल खोलने के लिए /assist लिखें और खोजने से पहले तस्वीर का हिस्सा चुनकर जाँचने के लिए /circle लिखें। काम बाँटने का सुझाव मिलने पर आप एक स्क्रीन या कई वर्चुअल स्क्रीन चुन सकते हैं।</p>
 
-## डाउनलोड करें · v0.3.8 · ARM64 Build 1064
+## डाउनलोड करें · v0.3.8 · ARM64 Build 1065
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) · [Universal · ARM64 + x86_64 · पुराना संस्करण 1059 · 779.7 MiB · केवल मैन्युअल अपडेट](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · पुराना संस्करण 1059 · 779.7 MiB · केवल मैन्युअल अपडेट](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>मौजूदा वर्शन हटाए बिना उसी पर अपडेट इंस्टॉल करें। कुछ सुविधाओं के लिए अनुमति देनी होती है या एआई मॉडल सेट अप करना होता है।</p>
 
 [![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1064 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[इस वर्शन में बदलाव](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064) · [परीक्षण के नतीजे और सीमाएँ](../guides/v036-verification.md) · [समुदाय](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[इस वर्शन में बदलाव](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [परीक्षण के नतीजे और सीमाएँ](../guides/v036-verification.md) · [समुदाय](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>पुराने वर्शन के डेमो का संग्रह</summary>

@@ -48,17 +48,17 @@
 
 <p>Nella stessa chat puoi fare domande, affidare un compito a Sol e cambiare le istruzioni mentre lavora. Con /assist accedi a 17 strumenti e con /circle selezioni la parte di un’immagine da cercare. Se il dispositivo lo consente, puoi scegliere di usare più schermi virtuali.</p>
 
-## Scarica · v0.3.8 · ARM64 Build 1064
+## Scarica · v0.3.8 · ARM64 Build 1065
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) · [Universal · ARM64 + x86_64 · Versione precedente 1059 · 779.7 MiB · solo aggiornamenti manuali](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · Versione precedente 1059 · 779.7 MiB · solo aggiornamenti manuali](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Installa l’aggiornamento senza disinstallare l’app. Alcune funzioni richiedono autorizzazioni o un modello di IA configurato.</p>
 
 [![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1064 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Note di rilascio](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064) · [Prove e limiti](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Note di rilascio](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [Prove e limiti](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Archivio delle demo precedenti</summary>

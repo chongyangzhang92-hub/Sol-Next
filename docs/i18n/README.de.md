@@ -48,17 +48,17 @@
 
 <p>Im selben Chat kannst du Fragen stellen, Sol Aufgaben übertragen und deine Anweisungen während der Ausführung anpassen. Mit /assist öffnest du 17 Werkzeuge und mit /circle wählst du einen Bildausschnitt für die Suche aus. Auf unterstützten Geräten kannst du bei Bedarf mehrere virtuelle Bildschirme nutzen.</p>
 
-## Herunterladen · v0.3.8 · ARM64 Build 1064
+## Herunterladen · v0.3.8 · ARM64 Build 1065
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) · [Universal · ARM64 + x86_64 · Ältere Version 1059 · 779.7 MiB · nur manuelle Updates](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · Ältere Version 1059 · 779.7 MiB · nur manuelle Updates](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Installiere das Update, ohne die App zu deinstallieren. Für einige Funktionen musst du Berechtigungen erteilen oder ein KI-Modell einrichten.</p>
 
 [![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1064 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Versionshinweise](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064) · [Tests und Einschränkungen](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Versionshinweise](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [Tests und Einschränkungen](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Demos früherer Versionen</summary>

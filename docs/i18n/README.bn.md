@@ -48,17 +48,17 @@
 
 <p>একই চ্যাটে প্রশ্ন করুন, কাজ দিন আর কাজ চলাকালেই নির্দেশ বদলান। 17টি টুল খুলতে /assist লিখুন আর ছবির কোনো অংশ বেছে নিয়ে যাচাই করে খুঁজতে /circle লিখুন। কাজ ভাগ করার প্রস্তাব এলে একটি স্ক্রিন বা একাধিক ভার্চুয়াল স্ক্রিন বেছে নিতে পারেন।</p>
 
-## ডাউনলোড · v0.3.8 · ARM64 Build 1064
+## ডাউনলোড · v0.3.8 · ARM64 Build 1065
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) · [Universal · ARM64 + x86_64 · পুরনো সংস্করণ 1059 · 779.7 MiB · শুধু ম্যানুয়াল আপডেট](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · পুরনো সংস্করণ 1059 · 779.7 MiB · শুধু ম্যানুয়াল আপডেট](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>আগের সংস্করণ না মুছে তার ওপরই আপডেট ইনস্টল করুন। কিছু সুবিধা ব্যবহার করতে অনুমতি দিতে বা এআই মডেল সেট আপ করতে হয়।</p>
 
 [![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1064 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[এই সংস্করণে যা বদলেছে](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064) · [পরীক্ষার ফল ও সীমাবদ্ধতা](../guides/v036-verification.md) · [কমিউনিটি](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[এই সংস্করণে যা বদলেছে](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [পরীক্ষার ফল ও সীমাবদ্ধতা](../guides/v036-verification.md) · [কমিউনিটি](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>আগের সংস্করণগুলোর ডেমো সংগ্রহ</summary>

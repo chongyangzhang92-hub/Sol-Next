@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.8 (Build 1065) — 2026-12-16
+
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065)
+
+- 新增模型服务试用入口，目前仅限受邀账号。开通后可在 CC Switch 查看余额、用量和 Sub2 用户编号。充值需人工核账，不会自动续费。未受邀账号可继续使用自己的模型配置。
+- 正式版 1064 优先使用补丁更新，下载约 8.1 MiB。补丁无法使用时会回退到完整安装包。直接覆盖升级，无需卸载。
+- 更早的正式版可通过 dl.solnext.app/fast/ 的更新助手尝试补丁升级。支持 Wi-Fi 和移动数据，可能产生流量费用。系统要求确认安装时请按提示操作。
+
+codex go (formerly solnext) adds a limited model service pilot. Invited users can check their credit, usage and Sub2 ID in CC Switch. Top-ups require manual verification. No automatic renewal. Your own model settings remain available. Build 1064 prefers a patch of about 8.1 MiB. A full APK may be needed if patching fails. Install over the existing app. Older versions can use the optional updater. Mobile data charges may apply.
+
 ## v0.3.8 (Build 1064) — 2026-12-16
 
 [Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)
