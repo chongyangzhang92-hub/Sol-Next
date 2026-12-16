@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>DeepSeek V4.1 Flash pricing · codex go</title>
-<meta name="description" content="Compare all-day codex go token prices with DeepSeek V4.1 Flash’s public CNY rates and calculate your cost. 比较人民币 Token 单价，按用量估算费用。">
+<title>DeepSeek V4.1 Flash pricing · 1214 vs 1017 benchmarks · codex go</title>
+<meta name="description" content="Compare DeepSeek V4.1 Flash 1214 and 1017 benchmark scores and estimate your cost at codex go and official CNY rates. 查看 1214 和 1017 的基准分数，比较人民币 Token 单价，按用量估算费用。">
 <link rel="canonical" href="https://solnext.app/model-pricing.html">
 <link rel="icon" href="./media/codex-go.png">
 <script>
@@ -50,6 +50,7 @@ p,.savings,footer{color:var(--muted)}
 .hero{margin:clamp(26px,5vw,55px) 0 30px}
 .hero p{margin-top:10px;font-size:clamp(1rem,1.75vw,1.19rem);text-wrap:pretty}
 .hero b{color:var(--accent)}
+.hero a{display:inline-block;margin-top:10px;font-size:.94rem}
 .columns{display:grid;grid-template-columns:1.06fr 1fr;align-items:start;gap:clamp(24px,4vw,54px)}
 .columns>*{min-width:0}
 .savings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:34px;font-size:.95rem}
@@ -84,6 +85,17 @@ input[aria-invalid=true]{border-color:var(--error)}
 .bar::before{content:"";display:block;height:100%;width:var(--width);border-radius:inherit;background:var(--bar)}
 .result:first-child+.bar::before{background:var(--accent)}
 .note{margin-top:14px}
+#benchmarks{margin-top:32px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:12px}
+#benchmark-title span{font-size:.85em;font-weight:550;color:var(--muted);white-space:nowrap}
+#benchmarks time{white-space:nowrap}
+#benchmarks thead th:first-child{width:51%}
+#benchmarks td{white-space:nowrap}
+#benchmarks td:last-child{font-weight:600}
+.method h3{margin:0;font-size:1rem}
+.method ul{margin:10px 0;padding-left:1.25em;color:var(--muted);font-size:.94rem}
+.method li+li{margin-top:6px}
+.method p+p{margin-top:9px}
+.method strong{color:var(--ink);font-weight:600}
 .start{margin-top:32px;padding-top:26px;border-top:1px solid var(--line);gap:22px}
 .start p{margin-top:6px}
 .download{border-radius:12px;background:var(--accent);color:var(--on);padding:12px 20px;text-align:center;white-space:nowrap;font-weight:650;text-decoration:none}
@@ -93,6 +105,7 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
   header,main,footer{max-width:590px}
   .columns{display:block}
   #calculator{margin-top:24px}
+  .method{margin-top:20px}
   .start{align-items:stretch;flex-direction:column;gap:16px}
   .savings{margin-bottom:24px;font-size:.88rem}
   .hero{margin-bottom:18px}
@@ -114,6 +127,7 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
   .savings{gap:10px}
   table{font-size:.83rem}
   thead th{font-size:.69rem}
+  #benchmarks thead th:first-child{width:48%}
 }
 </style>
 </head>
@@ -127,6 +141,7 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
     <h1>DeepSeek V4.1 Flash</h1>
     <p lang="en">Pay <b>¥0.75 per million uncached input tokens</b> on codex go, even at peak times.</p>
     <p lang="zh-CN">codex go 每百万普通输入 Token <b>¥0.75</b>，高峰时段也同价。</p>
+    <a href="#benchmarks"><span lang="en">Compare Flash 1214 and 1017 scores</span><span lang="zh-CN">查看 Flash 1214 与 1017 的基准对比</span> <span aria-hidden="true">↓</span></a>
   </section>
   <div class="columns">
     <section aria-labelledby="rates">
@@ -145,7 +160,7 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
       <h2 id="rates"><span lang="en">CNY per million tokens</span><span lang="zh-CN">每百万 Token 人民币单价</span></h2>
       <p class="terms" lang="en">All three comparisons use DeepSeek’s official CNY rates for the same model.</p>
       <p class="terms" lang="zh-CN">三项单价均对比 DeepSeek 同款模型的官方人民币价格。</p>
-      <table aria-labelledby="rates">
+      <table id="prices" aria-labelledby="rates">
         <thead>
           <tr>
             <th scope="col"><span lang="en">Token type</span><span lang="zh-CN">计费项</span></th>
@@ -202,6 +217,46 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
       <p class="note" lang="zh-CN">按相同用量估算 Token 费用，不含单独计费的工具费用。实际账单取决于用量。</p>
     </section>
   </div>
+  <section id="benchmarks" class="columns" aria-labelledby="benchmark-title">
+    <div>
+      <h2 id="benchmark-title">DeepSeek V4.1-Flash-1214 <span lang="en">vs 1017</span><span lang="zh-CN">与 1017</span></h2>
+      <p class="terms" lang="zh-CN">五项基准的分数均有提升。差值为 1214 得分减去 1017 得分。</p>
+      <p class="terms" lang="en">Scores rose on all five benchmarks. Gains are measured in points over 1017.</p>
+      <table aria-labelledby="benchmark-title">
+        <thead>
+          <tr>
+            <th scope="col"><span lang="en">Benchmark</span><span lang="zh-CN">基准测试</span></th>
+            <th scope="col">1214</th><th scope="col">1017</th>
+            <th scope="col"><span lang="en">Gain</span><span lang="zh-CN">分差</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Terminal Bench 4.1</th><td>61.1</td><td>38.9</td><td>+22.2</td></tr>
+          <tr><th scope="row">Terminal Bench Science 0.1</th><td>46.5</td><td>11.3</td><td>+35.2</td></tr>
+          <tr><th scope="row">SWE-sweep</th><td>13.1</td><td>4.9</td><td>+8.2</td></tr>
+          <tr><th scope="row">OSWorld V2.1</th><td>83.3</td><td>74.9</td><td>+8.4</td></tr>
+          <tr><th scope="row">THU-ResearchMath</th><td>65.7</td><td>42.7</td><td>+23.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="method">
+      <h3><span lang="en">How to read the scores</span><span lang="zh-CN">如何理解这些分数</span></h3>
+      <p class="terms" lang="zh-CN"><strong>这些分数衡量模型能力，不代表 codex go 手机实测结果或任务成功率。</strong></p>
+      <p class="terms" lang="en"><strong>These model scores do not measure codex go performance or task success rates on a phone.</strong></p>
+      <ul lang="zh-CN">
+        <li>1214 的编程智能体测试使用 Claude Code 框架。</li>
+        <li>1214 的 OSWorld V2.1 测试使用官方离线子集，共 82 题。</li>
+        <li>THU-ResearchMath 是清华大学的私有测试集，包含 65 道研究级数学题。</li>
+      </ul>
+      <ul lang="en">
+        <li>DeepSeek used the Claude Code framework to test the 1214 coding agent.</li>
+        <li>For OSWorld V2.1, DeepSeek tested 1214 on the official offline subset of 82 tasks.</li>
+        <li>THU-ResearchMath is a private set of 65 research-level math problems from Tsinghua University.</li>
+      </ul>
+      <p class="terms" lang="zh-CN">1214 分数见 <a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer">DeepSeek 官方更新日志（<time datetime="2026-12-14">2026-12-14</time>）</a>。1017 分数来自 codex go 项目方提供的对照截图。</p>
+      <p class="terms" lang="en">The 1214 scores come from <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener noreferrer">DeepSeek’s December 14, 2026 change log</a>. The 1017 scores come from a comparison screenshot supplied by the codex go team.</p>
+    </div>
+  </section>
   <section class="start">
     <div>
       <h2><span lang="en">Sign in to use the model in codex go</span><span lang="zh-CN">登录 codex go 即可使用模型服务</span></h2>
@@ -223,7 +278,7 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
   const language = document.getElementById('language');
   function displayLanguage(zh) {
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
-    document.title = 'DeepSeek V4.1 Flash ' + (zh ? '价格对比' : 'pricing') + ' · codex go';
+    document.title = 'DeepSeek V4.1 Flash ' + (zh ? '价格与 1214、1017 基准对比' : 'pricing · 1214 vs 1017 benchmarks') + ' · codex go';
     language.textContent = zh ? 'English' : '中文';
     document.querySelector('.download').search = zh ? '?lang=zh' : '?lang=en';
   }
@@ -241,7 +296,7 @@ footer{padding-block:25px calc(26px + env(safe-area-inset-bottom))}
 
   // Keep prices and totals integral in billionths of a yuan per token.
   // Read the displayed per-million rates so the table and estimator stay in sync.
-  const prices = [...document.querySelectorAll('tbody tr')].map(row =>
+  const prices = [...document.querySelectorAll('#prices tbody tr')].map(row =>
     [...row.querySelectorAll('td')].map(cell => Math.round(Number(cell.textContent.slice(1)) * 1000))
   );
   const fields = [...document.querySelectorAll('.fields input')];
