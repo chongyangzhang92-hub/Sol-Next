@@ -12,6 +12,22 @@ Ask a question in your own words. When the answer depends on what is in an app, 
 
 **已安装旧版的用户**　更新后请认准新名称 codex go 和 Codex 图标。签名、包名和官网域名不变，直接更新即可，无需卸载。CLI 和虚拟屏均在手机上运行，无需连接电脑。所选模型可能需要联网和 API 密钥。本项目由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
 
+## DeepSeek V4.1 Flash · Token pricing · Token 单价
+
+For 1 million uncached input tokens, 1 million cached input tokens and 100,000 output tokens, the estimated token cost on codex go is **¥1.065** at any hour. At [DeepSeek’s published CNY rates](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) on 16 December 2026, the same usage costs **¥1.42 off-peak** or **¥2.84 at peak**. [Calculate your own example](https://solnext.app/model-pricing.html?lang=en).
+
+假设有 100 万普通输入 Token、100 万缓存命中输入 Token 和 10 万输出 Token，codex go 全天预估 Token 费用均为 **¥1.065**。按 2026 年 12 月 16 日的 [DeepSeek 官方人民币价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，相同用量在空闲时段为 **¥1.42**，高峰时段为 **¥2.84**。[按你的用量算一算](https://solnext.app/model-pricing.html?lang=zh)。
+
+| CNY per million tokens · 每百万 Token 人民币价格 | codex go · 全天 | DeepSeek off-peak · 空闲 | DeepSeek peak · 高峰 |
+| --- | ---: | ---: | ---: |
+| Uncached input · 普通输入（缓存未命中） | ¥0.75 | ¥1 | ¥2 |
+| Cached input · 缓存命中输入 | ¥0.015 | ¥0.02 | ¥0.04 |
+| Output · 输出 | ¥3 | ¥4 | ¥8 |
+
+For all three token types, codex go charges **0.75× the official off-peak rate (25% less)** or **0.375× the official peak rate (62.5% less)** for the same model. The comparison excludes separate tool fees. Actual bills depend on usage. Sign in to use the optional model service. For domestic CNY top-ups, each ¥1 adds US$0.14 in service credit after manual verification. There is no auto-renewal.
+
+按同款模型的人民币价格比较，三项 Token 单价均为 **0.75× 官方空闲价（省 25%）** 或 **0.375× 官方高峰价（省 62.5%）**。对比不含单独计费的工具费用，实际账单取决于用量。登录应用后可按需使用模型服务。国内人民币充值每 ¥1 兑换 US$0.14 站内额度，人工核账后到账，自愿充值，不自动续费。
+
 ## Watch an earlier version · 旧版实录
 
 [Watch the Taobao price comparison · 28 seconds](https://solnext.app/media/v030/demo-v030-taobao.mp4) · [All six recordings with English and Chinese notes](https://solnext.app/press.html#demos)

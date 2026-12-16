@@ -333,6 +333,14 @@ html[data-theme="dark"] .vp-foot.done{color:#6fd3a3}
 .dl-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(24px,4vw,52px);padding:clamp(28px,4.2vw,52px)}
 .dl h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.03;letter-spacing:-.04em;font-weight:770}
 .dl h2 em{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:500}
+.model-rates{margin-top:18px;padding:14px 16px;border-inline-start:3px solid var(--accent);background:var(--wash)}
+.model-rates h3{font-size:1rem;letter-spacing:normal}
+.model-rates dl{margin-block:7px;font-size:.92rem}
+.model-rates dl div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;padding-block:3px}
+.model-rates dd{white-space:nowrap}
+.model-rates strong{color:var(--accent);font-size:1rem}
+.model-rates p{color:var(--muted);font-size:.84rem}
+.model-rates a{display:inline-block;margin-top:6px;font-size:.9rem;font-weight:650}
 .dl-meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:7px}
 .dl-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dl-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 17px;border-radius:17px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink);transition:.2s}
@@ -632,6 +640,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
           <a href="#download"><svg class="icon sm" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="heroAllDl">All downloads &amp; checksums</span></a>
           <a href="#obtainium"><svg class="icon sm" aria-hidden="true"><use href="#i-refresh"/></svg>Obtainium</a>
           <a href="#demos"><svg class="icon sm" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="navDemos">Watch demos</span></a>
+          <a href="/model-pricing.html" data-model-pricing><svg class="icon sm" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="modelPricingLink">Model pricing</span></a>
         </div>
       </div>
       <section id="demos" class="films" aria-labelledby="demosTitle">
@@ -946,6 +955,15 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
           <p class="lede" style="margin-top:18px" data-i18n="dlLede">Android 10 or later. Choose ARM64 for most phones. If you have ARM64 Build 1064 or later, update in the app. The legacy Universal APK also supports x86_64.</p>
           <p class="lede" data-i18n="pointerNote">Describe the task. codex go runs Codex CLI on your phone and opens a virtual screen when it needs to use an app. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen.</p>
           <p class="lede" data-i18n="modelNote">New and existing accounts can opt into hosted models. Top-ups are verified manually, with no automatic renewal. You can also use your own models through CC Switch.</p>
+          <aside class="model-rates" aria-labelledby="modelRatesTitle">
+            <h3 id="modelRatesTitle"><bdi dir="ltr">DeepSeek V4.1 Flash</bdi></h3>
+            <dl>
+              <div><dt data-i18n="modelOffPeak">Vs. official off-peak rate</dt><dd><strong dir="ltr">0.75×</strong> <span data-i18n="modelOffSavings">(25% less)</span></dd></div>
+              <div><dt data-i18n="modelPeak">Vs. official peak rate</dt><dd><strong dir="ltr">0.375×</strong> <span data-i18n="modelPeakSavings">(62.5% less)</span></dd></div>
+            </dl>
+            <p data-i18n="modelBasis">Based on CNY top-ups and DeepSeek’s three published CNY rates per million tokens for this model as of 16 December 2026.</p>
+            <a href="/model-pricing.html" data-model-pricing><span data-i18n="modelPricingLink">Model pricing</span></a>
+          </aside>
           <div class="dl-meta">
             <span class="chip">v0.3.8 · Build 1066</span>
             <span class="chip">ai.sol.next</span>
@@ -1175,6 +1193,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     en: {
       pointerNote:"Describe the task. codex go runs Codex CLI on your phone and opens a virtual screen when it needs to use an app. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen.",
       modelNote:"New and existing accounts can opt into hosted models. Top-ups are verified manually, with no automatic renewal. You can also use your own models through CC Switch.",
+      modelPricingLink:"Model pricing",
+      modelOffPeak:"Vs. official off-peak rate",
+      modelOffSavings:"(25% less)",
+      modelPeak:"Vs. official peak rate",
+      modelPeakSavings:"(62.5% less)",
+      modelBasis:"Based on CNY top-ups and DeepSeek’s three published CNY rates per million tokens for this model as of 16 December 2026.",
       archive:"Earlier Android recordings",
       clip1:"Taobao · RTX 5090 prices",
       clip2:"Douyin · Video search",
@@ -1298,6 +1322,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     zh: {
       pointerNote:"直接用自然语言说出需求，codex go 会自行判断调用 CLI 或者虚拟屏。你可以让 AI 接打电话，也可以在共享屏幕时通过悬浮窗提问。",
       modelNote:"新老账号登录后均可开通托管模型服务。充值由人工核账，不自动续费。你也可以在 CC Switch 中自行配置模型。",
+      modelPricingLink:"模型价格",
+      modelOffPeak:"对比官方空闲价",
+      modelOffSavings:"（省 25%）",
+      modelPeak:"对比官方高峰价",
+      modelPeakSavings:"（省 62.5%）",
+      modelBasis:"按人民币充值折算，对比 2026-12-16 DeepSeek 官方公布的同模型每百万 Token 三项人民币单价。",
       archive:"往期 Android 录屏",
       clip1:"淘宝 · 5090 显卡比价",
       clip2:"抖音 · 搜索并播放",
@@ -1421,6 +1451,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     ja: {
       pointerNote:"やりたいことをいつもの言葉で伝えると、codex go が仮想画面を使う必要があるかどうかを判断します。AI で電話をかけたり受けたり、画面共有中にフローティングウィンドウから質問したりできます。",
       modelNote:"新規・既存のアカウントでホスト型モデルを利用できます。チャージは手動で確認し、自動更新はありません。CC Switch で独自のモデルも設定できます。",
+      modelPricingLink:"モデル料金（英語）",
+      modelOffPeak:"公式の閑散時料金比",
+      modelOffSavings:"（25% 割安）",
+      modelPeak:"公式のピーク時料金比",
+      modelPeakSavings:"（62.5% 割安）",
+      modelBasis:"人民元でのチャージ額を基に、同じモデルの100万トークンあたりの3つの単価を DeepSeek の公表価格（人民元、2026年12月16日時点）と比較しています。",
       archive:"過去の Android 録画",
       clip1:"淘宝 · 5090 価格比較",
       clip2:"抖音 · 動画検索",
@@ -1544,6 +1580,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     ko: {
       pointerNote:"원하는 작업을 평소처럼 말하면 codex go가 가상 화면이 필요한지 판단합니다. AI로 전화를 걸고 받거나 화면을 공유하면서 플로팅 창에서 질문할 수 있습니다.",
       modelNote:"신규 및 기존 계정 모두 호스팅 모델을 신청할 수 있습니다. 충전은 담당자가 확인하며 자동 갱신되지 않습니다. CC Switch에서 직접 모델을 설정할 수도 있습니다.",
+      modelPricingLink:"모델 요금(영어)",
+      modelOffPeak:"공식 비혼잡 시간대 요금 대비",
+      modelOffSavings:"(25% 절약)",
+      modelPeak:"공식 혼잡 시간대 요금 대비",
+      modelPeakSavings:"(62.5% 절약)",
+      modelBasis:"위안화 충전액을 환산해 2026년 12월 16일 기준 DeepSeek이 공개한 동일 모델의 100만 토큰당 위안화 단가 세 가지와 비교했습니다.",
       archive:"이전 Android 녹화 영상",
       clip1:"타오바오 · 5090 가격 비교",
       clip2:"더우인 · 동영상 검색",
@@ -1667,6 +1709,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     ar: {
       pointerNote:"أخبر codex go بما تحتاج إليه بكلماتك، وسيقرّر ما إذا كان يحتاج إلى استخدام شاشة افتراضية. يمكنك إجراء المكالمات والرد عليها بمساعدة الذكاء الاصطناعي، وطرح الأسئلة في نافذة عائمة أثناء مشاركة الشاشة.",
       modelNote:"يمكن للحسابات الجديدة والحالية تفعيل خدمة النماذج المستضافة. تُراجع عمليات الشحن يدويًا ولا يوجد تجديد تلقائي. يمكنك أيضًا إعداد نماذجك عبر CC Switch.",
+      modelPricingLink:"أسعار النموذج (بالإنجليزية)",
+      modelOffPeak:"مقارنة بالسعر الرسمي خارج الذروة",
+      modelOffSavings:"(توفير 25%)",
+      modelPeak:"مقارنة بالسعر الرسمي وقت الذروة",
+      modelPeakSavings:"(توفير 62.5%)",
+      modelBasis:"تستند المقارنة إلى قيمة الشحن باليوان الصيني والأسعار الثلاثة لكل مليون رمز لهذا النموذج التي نشرتها DeepSeek باليوان الصيني حتى 16 ديسمبر 2026.",
       archive:"تسجيلات أندرويد السابقة",
       clip1:"تاوباو · أسعار 5090",
       clip2:"دوين · بحث الفيديو",
@@ -1790,6 +1838,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     es: {
       pointerNote:"Cuéntale a codex go lo que necesitas con tus propias palabras y decidirá si hace falta usar una pantalla virtual. La IA puede hacer y atender llamadas. Haz preguntas en una ventana flotante mientras compartes la pantalla.",
       modelNote:"Las cuentas nuevas y existentes pueden activar modelos alojados. Las recargas se verifican manualmente y no hay renovación automática. También puedes configurar tus propios modelos en CC Switch.",
+      modelPricingLink:"Tarifas del modelo (en inglés)",
+      modelOffPeak:"Frente a la tarifa oficial en horas valle",
+      modelOffSavings:"(25 % menos)",
+      modelPeak:"Frente a la tarifa oficial en horas punta",
+      modelPeakSavings:"(62,5 % menos)",
+      modelBasis:"Comparamos las recargas en yuanes con las tres tarifas oficiales en yuanes por millón de tokens del mismo modelo de DeepSeek vigentes el 16 de diciembre de 2026.",
       archive:"Grabaciones anteriores de Android",
       clip1:"Taobao · Precios 5090",
       clip2:"Douyin · Buscar vídeos",
@@ -1913,6 +1967,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     fr: {
       pointerNote:"Décrivez votre besoin avec vos propres mots. codex go détermine si un écran virtuel est nécessaire. L’IA peut passer des appels et y répondre. Posez des questions dans une fenêtre flottante pendant le partage d’écran.",
       modelNote:"Les comptes nouveaux et existants peuvent activer les modèles hébergés. Chaque recharge est vérifiée manuellement, sans renouvellement automatique. CC Switch permet aussi de configurer vos propres modèles.",
+      modelPricingLink:"Tarifs du modèle (en anglais)",
+      modelOffPeak:"Par rapport au tarif officiel en heures creuses",
+      modelOffSavings:"(25 % de moins)",
+      modelPeak:"Par rapport au tarif officiel en heures pleines",
+      modelPeakSavings:"(62,5 % de moins)",
+      modelBasis:"Comparaison fondée sur les recharges en yuans et les trois tarifs officiels de DeepSeek en yuans par million de tokens pour ce modèle au 16 décembre 2026.",
       archive:"Vidéos des versions précédentes",
       clip1:"Taobao · Prix de la 5090",
       clip2:"Douyin · Chercher une vidéo",
@@ -2036,6 +2096,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     de: {
       pointerNote:"Sag codex go in deinen eigenen Worten, was du brauchst. Die App entscheidet selbst, ob sie dafür einen virtuellen Bildschirm benötigt. Die KI kann Anrufe tätigen und annehmen. Stelle bei der Bildschirmfreigabe Fragen im schwebenden Fenster.",
       modelNote:"Neue und bestehende Konten können gehostete Modelle nutzen. Aufladungen werden manuell geprüft. Es gibt keine automatische Verlängerung. Eigene Modelle lassen sich in CC Switch einrichten.",
+      modelPricingLink:"Modellpreise (Englisch)",
+      modelOffPeak:"Zum offiziellen Nebenzeitpreis",
+      modelOffSavings:"(25 % günstiger)",
+      modelPeak:"Zum offiziellen Spitzenzeitpreis",
+      modelPeakSavings:"(62,5 % günstiger)",
+      modelBasis:"Grundlage sind Aufladungen in Yuan und die drei offiziellen DeepSeek-Preise für dieses Modell pro Million Token in Yuan am 16. Dezember 2026.",
       archive:"Frühere Android-Aufnahmen",
       clip1:"Taobao · 5090-Preise",
       clip2:"Douyin · Videosuche",
@@ -2383,6 +2449,11 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       const url = new URL(link.href);
       url.searchParams.set('lang', lang);
       link.href = url.href;
+    });
+    $$('[data-model-pricing]').forEach(link => {
+      const pageLang = lang === 'zh' ? 'zh' : 'en';
+      link.href = '/model-pricing.html?lang=' + pageLang;
+      link.hreflang = pageLang;
     });
     i18nNodes.forEach(n => {
       const val = msg(n.dataset.i18n);

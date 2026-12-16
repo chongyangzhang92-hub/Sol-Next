@@ -195,6 +195,13 @@
   .copyblock .note { margin-top: 9px; font-size: .73rem; color: var(--muted); }
   .tip { display: flex; gap: 10px; padding: 13px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--surface); font-size: .82rem; color: var(--muted); margin-top: 18px; }
   .tip strong { color: var(--ink); }
+  .model-rates { display: block; margin: 0 0 22px; font-size: .9rem; }
+  .model-rates h3 { color: var(--ink); font-size: 1rem; }
+  .model-rates dl { margin-block: 6px; max-width: 25rem; color: var(--ink); }
+  .model-rates dl div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; padding-block: 3px; }
+  .model-rates dd { white-space: nowrap; }
+  .model-rates strong { color: var(--accent); font-size: 1rem; }
+  .model-rates a { display: inline-block; margin-top: 5px; font-weight: 650; }
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 56px; align-items: start; }
   .contact .mail { display: inline-block; margin: 8px 0 2px; font-size: clamp(1.15rem, 2.2vw, 1.65rem); font-weight: 650; letter-spacing: -.03em; overflow-wrap: anywhere; }
   .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
@@ -398,6 +405,15 @@
     <h2 id="boilerplateTitle"><span data-zh="怎样介绍 codex go">Describe codex go</span></h2>
     <p><span data-zh="中英文简介各有三种长度，可复制为纯文本。">Choose an English or Chinese introduction. Each version copies as plain text.</span></p>
   </div>
+  <aside class="tip model-rates" aria-labelledby="modelRatesTitle">
+    <h3 id="modelRatesTitle">DeepSeek V4.1 Flash</h3>
+    <dl>
+      <div><dt data-zh="对比官方空闲价">Vs. official off-peak rate</dt><dd><strong dir="ltr">0.75×</strong> <span data-zh="（省 25%）">(25% less)</span></dd></div>
+      <div><dt data-zh="对比官方高峰价">Vs. official peak rate</dt><dd><strong dir="ltr">0.375×</strong> <span data-zh="（省 62.5%）">(62.5% less)</span></dd></div>
+    </dl>
+    <p data-zh="按人民币充值折算，对比 2026-12-16 DeepSeek 官方公布的同模型每百万 Token 三项人民币单价。">Based on CNY top-ups and DeepSeek’s three published CNY rates per million tokens for this model as of 16 December 2026.</p>
+    <a id="modelPricingLink" href="/model-pricing.html" data-zh="模型价格">Model pricing</a>
+  </aside>
   <div class="quote-grid">
     <article class="quote">
       <h3 class="tag"><span data-zh="简短定位">In brief</span></h3>
@@ -974,6 +990,7 @@ codex go 的淘宝录像里，搜索 5090 显卡后，销量靠前的三项里�
     function setLanguage(value) {
       const chinese = value === 'zh' || value === 'zh-CN';
       root.lang = chinese ? 'zh-CN' : 'en';
+      document.getElementById('modelPricingLink').href = '/model-pricing.html?lang=' + (chinese ? 'zh' : 'en');
       translations.forEach(([node, english]) => { node.textContent = chinese ? node.dataset.zh : english; });
       namedControls.forEach(([node, english]) => { node.setAttribute('aria-label', chinese ? node.dataset.zhLabel : english); });
       images.forEach(([node, english]) => { node.alt = chinese ? node.dataset.zhAlt : english; });
