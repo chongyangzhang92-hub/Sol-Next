@@ -23,7 +23,7 @@ On a compatible phone, Taobao and JD can run side by side on separate virtual sc
 
 **What runs on the phone?** The CLI and virtual screens run locally without a computer. You choose a model provider, which may require internet access and an API key and may receive relevant text or images. You decide which app permissions to grant.
 
-[**Try a task on your phone**](https://solnext.app/try.html?src=repo) · [中文任务示例](https://solnext.app/try.html?lang=zh&src=repo) · [小红书用户群](https://api.solnext.app/go/community)
+[**Try a task on your phone**](https://solnext.app/try.html?src=repo) · [中文任务示例](https://solnext.app/try.html?lang=zh&src=repo) · [小红书用户群](https://api.solnext.app/go/community) · [QQ 群 1121142613](#qq-group)
 
 Copy a task, save it for next time, or share the exact example. If it helped, give **codex go** a **Star** at the top of this repository.
 
@@ -234,6 +234,18 @@ Real Android 17 captures, exactly as they appear on the device.
 [![Flash Mini-App Studio, a generated mini-app running offline, and the searchable 36-language picker.](docs/media/v030/showcase-workbench-miniapps.png)](docs/media/v030/showcase-workbench-miniapps.png)
 
 **Made in a sentence.** The Flash Mini-App Studio; a generated app running offline with no network at all; and the searchable 36-language picker with full right-to-left support.
+
+<a name="qq-group"></a>
+
+## QQ group · QQ 用户群
+
+Search for **1121142613** in QQ or scan the code below. On a phone, open and save the image, then select it from your album in QQ’s scanner.
+
+在 QQ 里搜索群号 **1121142613**，或点开原图保存，用 QQ 扫一扫从相册识别。
+
+<p align="center">
+  <a href="docs/media/codex-go-qq-1121142613.jpg?raw=true"><img src="docs/media/codex-go-qq-1121142613.jpg" width="280" alt="QR code for codex go QQ group 1121142613"></a>
+</p>
 
 ## Payments, privacy and account access
 

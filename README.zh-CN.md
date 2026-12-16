@@ -23,6 +23,8 @@ Codex CLI 直接在 Android 手机上运行。说出需求，codex go 会判断�
 
 **运行方式**　CLI 和虚拟屏都在手机本机运行，无需连接电脑。所选模型可能需要联网和 API 密钥，相关文字或图片可能发给模型服务商。操作其他应用需要你授权。
 
+[QQ 群 1121142613](#qq-group) · [小红书用户群](https://api.solnext.app/go/community)
+
 **1069 版**　注册或登录后即可使用 codex go。新老账号均可按需开通托管模型服务。国内人民币充值每 ¥1 兑换 US$0.14 站内额度，人工核账后到账，不自动续费。你也可以在 CC Switch 中自行配置模型。[直接覆盖更新](#release)即可保留原有数据。
 
 **DeepSeek V4.1 Flash**　全天同价。每百万 Token 普通输入（缓存未命中）**¥0.75**，缓存命中输入 **¥0.015**，输出 **¥3**。对照 2026 年 12 月 16 日的 [DeepSeek 官方人民币价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，同款模型三项单价均为 **0.75× 官方空闲价（省 25%）** 或 **0.375× 官方高峰价（省 62.5%）**。单独计费的工具费用未计入。[按你的用量算一算](https://solnext.app/model-pricing.html?lang=zh)。
@@ -232,6 +234,16 @@ Mac 工作台提供源码和构建脚本，尚无经 Apple 公证的安装包。
 [![闪应用工坊、离线运行的生成小应用、可搜索的 36 语言选择器。](docs/media/v030/showcase-workbench-miniapps.png)](docs/media/v030/showcase-workbench-miniapps.png)
 
 **一句话做出来的。** 闪应用工坊；一个完全断网也能运行的小应用；以及支持完整从右向左排版的 36 语言搜索选择器。
+
+<a name="qq-group"></a>
+
+## 加入 codex go QQ 群
+
+在 QQ 里搜索群号 **1121142613**，或用 QQ 扫描下方二维码。用手机浏览时，可以点开原图保存，再用 QQ 扫一扫从相册识别。
+
+<p align="center">
+  <a href="docs/media/codex-go-qq-1121142613.jpg?raw=true"><img src="docs/media/codex-go-qq-1121142613.jpg" width="280" alt="codex go QQ 群二维码，群号 1121142613"></a>
+</p>
 
 ## 钱、隐私和账号
 
