@@ -43,17 +43,17 @@
 
 <p>В одном чате можно задавать вопросы, поручать задачи и уточнять инструкции по ходу работы. Команда /assist открывает 17 инструментов, а /circle позволяет выделить часть изображения для поиска. Если устройство поддерживает несколько виртуальных экранов, их можно задействовать по желанию.</p>
 
-## Скачать · v0.3.8 · Build 1059
+## Скачать · v0.3.8 · ARM64 Build 1062
 
-[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) · [Universal · ARM64 + x86_64 · 779.7 MiB · только ручное обновление](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) · [Universal · ARM64 + x86_64 · Предыдущая версия 1059 · 779.7 MiB · только ручное обновление](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Установите обновление поверх текущей версии, не удаляя приложение. Для некоторых функций нужно предоставить разрешения или настроить модель ИИ.</p>
 
 [![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · APK 1059 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · ARM64 APK 1062 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[Что нового](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059) · [Результаты тестов и ограничения](../guides/v036-verification.md) · [Сообщество](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Что нового](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062) · [Результаты тестов и ограничения](../guides/v036-verification.md) · [Сообщество](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Архив демонстраций прошлых версий</summary>

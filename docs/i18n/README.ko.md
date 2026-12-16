@@ -43,17 +43,17 @@
 
 <p>/assist로 도구 17개를 열고 /circle로 검색할 영역을 선택하세요. 독립적인 작업을 여러 가상 화면에서 동시에 처리할지 직접 결정할 수 있습니다.</p>
 
-## 다운로드 · v0.3.8 · Build 1059
+## 다운로드 · v0.3.8 · ARM64 Build 1062
 
-[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) · [Universal · ARM64 + x86_64 · 779.7 MiB · 수동 업데이트 전용](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) · [Universal · ARM64 + x86_64 · 이전 버전 1059 · 779.7 MiB · 수동 업데이트 전용](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>기존 공식 버전을 삭제하지 않은 채 업데이트하세요. 일부 기능에는 권한이나 모델 설정이 필요합니다.</p>
 
 [![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · APK 1059 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · ARM64 APK 1062 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[출시 안내](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059) · [테스트 및 제한 사항](../guides/v036-verification.md) · [커뮤니티](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[출시 안내](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062) · [테스트 및 제한 사항](../guides/v036-verification.md) · [커뮤니티](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>이전 버전 시연</summary>

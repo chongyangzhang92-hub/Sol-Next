@@ -43,17 +43,17 @@
 
 <p dir="rtl">ایک ہی چیٹ میں سوال پوچھیں، کام سونپیں اور کام کے دوران ہدایات بدلیں۔ 17 ٹولز کھولنے کے لیے /assist لکھیں یا تصویر کا کوئی حصہ منتخب کرنے اور تلاش سے پہلے اسے دیکھنے کے لیے /circle لکھیں۔ اگر ایپ کام تقسیم کرنے کی تجویز دے تو آپ ایک اسکرین یا کئی ورچوئل اسکرینیں منتخب کر سکتے ہیں۔</p>
 
-## ڈاؤن لوڈ کریں · v0.3.8 · Build 1059
+## ڈاؤن لوڈ کریں · v0.3.8 · ARM64 Build 1062
 
-[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) · [Universal · ARM64 + x86_64 · 779.7 MiB · صرف دستی اپ ڈیٹ](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) · [Universal · ARM64 + x86_64 · پرانا ورژن 1059 · 779.7 MiB · صرف دستی اپ ڈیٹ](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">موجودہ ورژن کو ہٹائے بغیر اسی پر اپ ڈیٹ انسٹال کریں۔ بعض سہولتوں کے لیے اجازت دینا یا اے آئی ماڈل کی ترتیبات مکمل کرنا ضروری ہے۔</p>
 
 [![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · APK 1059 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · ARM64 APK 1062 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[اس ورژن میں تبدیلیاں](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059) · [آزمائش کے نتائج اور حدود](../guides/v036-verification.md) · [کمیونٹی](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[اس ورژن میں تبدیلیاں](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062) · [آزمائش کے نتائج اور حدود](../guides/v036-verification.md) · [کمیونٹی](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>پرانے ورژنز کے ڈیمو کا ذخیرہ</summary>

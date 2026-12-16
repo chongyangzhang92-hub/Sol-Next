@@ -4,8 +4,8 @@
   "name": "Sol Next",
   "version": "0.3.8",
   "softwareVersion": "0.3.8",
-  "versionCode": 1059,
-  "releaseStage": "v0.3.8 Official Release (Build 1059)",
+  "versionCode": 1062,
+  "releaseStage": "v0.3.8 Official Release (Build 1062)",
   "applicationCategory": "ProductivityApplication",
   "description": "Describe what you need in your own words. solnext decides whether to use a virtual screen. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen. Choose models as needed in CC Switch.",
   "minSdk": 29,
@@ -23,13 +23,13 @@
     "HarmonyOS",
     "iOS"
   ],
-  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059",
+  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062",
   "privacyPolicy": "https://solnext.app/privacy.html",
   "obtainiumConfig": "https://solnext.app/obtainium/sol-next.json",
   "downloadUrl": [
     "https://dl.solnext.app/fast/",
-    "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk",
+    "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk",
+    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk",
     "https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk"
   ],
   "license": "The previously published source code uses Apache-2.0. The new interface and components use their respective licenses.",
@@ -90,22 +90,26 @@
   "apk": {
     "package": "ai.sol.next",
     "versionName": "0.3.8",
-    "versionCode": 1059,
+    "versionCode": 1062,
     "minSdk": 29,
     "signingCertAlias": "solnova",
     "signingCertRotation": "v3/v3.1 rotated",
     "signingCertSha256": "0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4",
     "arm64": {
-      "file": "Sol-Next-v0.3.8-build.1059-arm64.apk",
-      "url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-arm64.apk",
+      "versionCode": 1062,
+      "file": "Sol-Next-v0.3.8-build.1062-arm64.apk",
+      "url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk",
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
-      "sha256": "3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
-      "bytes": 580571116,
-      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk",
+      "sha256": "4fdeb19f3617c975004dd47376574fe30d7523cf0b4a8a53980cc5ac1a8f558d",
+      "bytes": 580648940,
+      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk",
       "fastUrl": "https://dl.solnext.app/fast/",
       "automaticUpdates": true
     },
     "universal": {
+      "versionCode": 1059,
+      "versionName": "0.3.8",
+      "legacy": true,
       "file": "Sol-Next-v0.3.8-build.1059-universal.apk",
       "url": "https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk",
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
@@ -123,13 +127,13 @@
         "file": "sol-bridge-darwin-arm64",
         "platform": "macOS Apple Silicon",
         "sha256": "059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/sol-bridge-darwin-arm64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/sol-bridge-darwin-arm64"
       },
       "linux_x86_64": {
         "file": "sol-bridge-linux-x86_64",
         "platform": "Linux x86_64",
         "sha256": "00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/sol-bridge-linux-x86_64"
+        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/sol-bridge-linux-x86_64"
       }
     }
   },
@@ -245,15 +249,17 @@
     "支持 /hub 插件预览、/handoff 跨应用交接、/assist 17 项个人助手工具与升级后自动完整权限巡检。"
   ],
   "descriptionZh": "直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。你可以让 AI 接打电话，也可以在共享屏幕时通过悬浮窗提问。按需在 CC Switch 中配置模型。",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "discussionUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17",
-  "sourceScope": "GitHub retains the previously published source code under Apache-2.0. The v0.3.8-build.1059 tag does not include all the source code for Build 1059. The new interface and components are distributed under their respective licenses.",
+  "sourceScope": "GitHub retains the previously published source code under Apache-2.0. The v0.3.8-build.1062 tag does not include all the source code for Build 1062. The new interface and components are distributed under their respective licenses.",
   "v038Highlights": [
+    "ARM64 Build 1062. After each virtual screen action, the next frame wakes the task. This update also improves handling of stalled tasks and helps locate controls on crowded pages.",
     "Describe what you need in your own words. solnext decides whether to use a virtual screen. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen. Choose models as needed in CC Switch.",
     "Fast ARM64 downloads use parallel connections, resume after interruptions and verify the SHA-256 checksum.",
     "Only ARM64 receives automatic updates. By default, the app checks for and downloads updates over Wi-Fi and mobile data. Downloads may use your data allowance. You can turn off automatic downloads in Settings. Android asks for confirmation before installation. Update the Universal APK manually from the website."
   ],
   "v038HighlightsZh": [
+    "ARM64 版 1062。虚拟屏操作后，新画面一到就会唤醒任务。本次更新还改进了异常等待处理和复杂页面上的控件定位。",
     "直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。你可以让 AI 接打电话，也可以在共享屏幕时通过悬浮窗提问。按需在 CC Switch 中配置模型。",
     "ARM64 高速下载支持多线程、断点续传和 SHA-256 校验。",
     "仅 ARM64 版支持自动更新。默认在 Wi-Fi 和移动数据下自动检查并下载更新，可能消耗手机流量，可在设置中关闭自动下载。安装前需要你确认。通用包请从官网手动更新。"

@@ -19,10 +19,11 @@ pub const MAIN_ACTIVITY: &str = "ai.sol.next/ai.sol.next.canvas.SolCanvasActivit
 // The tools target the distributed client. The public Android sources have their own baseline.
 macro_rules! release_tag {
     () => {
-        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1059")
+        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1062")
     };
 }
 pub const RELEASE_TAG: &str = release_tag!();
+pub const UNIVERSAL_TAG: &str = "v0.3.8-build.1059";
 pub const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const PROTOCOL_VERSION: &str = "2024-11-05";
 
@@ -56,13 +57,13 @@ pub const ARTIFACTS: &[ArtifactSpec] = &[
         github_url: Some(release_asset!(github, "arm64")),
         ghfast_url: Some(concat!("https://ghfast.top/", release_asset!(github, "arm64"))),
         ghproxy_url: Some(concat!("https://cdn.gh-proxy.org/", release_asset!(github, "arm64"))),
-        sha256: "3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
+        sha256: "4fdeb19f3617c975004dd47376574fe30d7523cf0b4a8a53980cc5ac1a8f558d",
     },
     // Manual installs only. This APK is intentionally absent from GitHub, OTA and Obtainium.
     ArtifactSpec {
         abi: "universal",
-        filename: release_asset!(name, "universal"),
-        china_url: concat!("https://dl.solnext.app/", release_tag!(), "/", release_asset!(name, "universal")),
+        filename: "Sol-Next-v0.3.8-build.1059-universal.apk",
+        china_url: "https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk",
         github_url: None,
         ghfast_url: None,
         ghproxy_url: None,
@@ -971,7 +972,7 @@ pub fn cmd_install(opts: &InstallOptions) -> Result<JsonValue, String> {
         ("permissionsGrantedCount", JsonValue::Int(granted_count)),
         (
             "nextStep",
-            JsonValue::Str(format!("Open Sol Next {RELEASE_TAG} -> sign in or configure your DeepSeek / OpenAI / Sub2API / New API / Ollama provider in Model Studio.")),
+            JsonValue::Str("Open Sol Next -> sign in or configure your DeepSeek / OpenAI / Sub2API / New API / Ollama provider in Model Studio.".to_string()),
         ),
     ]))
 }
@@ -1075,7 +1076,7 @@ pub fn mcp_tools_schema() -> JsonValue {
         ]),
         JsonValue::obj(vec![
             ("name", JsonValue::Str("sol_install_public_apk".to_string())),
-            ("description", JsonValue::Str(format!("Download Sol Next {RELEASE_TAG}, verify SHA-256, install via ADB, and optionally grant runtime permissions. ARM64 is the default. Explicit universal installs always use dl.solnext.app regardless of mirror."))),
+            ("description", JsonValue::Str(format!("Download Sol Next {RELEASE_TAG}, verify SHA-256, install via ADB, and optionally grant runtime permissions. ARM64 is the default. Explicit universal installs use legacy {UNIVERSAL_TAG} from dl.solnext.app regardless of mirror."))),
             ("inputSchema", JsonValue::obj(vec![
                 ("type", JsonValue::Str("object".to_string())),
                 ("properties", JsonValue::obj(vec![
@@ -1322,13 +1323,13 @@ mod tests {
 
     #[test]
     fn public_source_baseline_is_distinct_from_the_distributed_release() {
-        // Separately licensed 1059 binaries are not produced by the public 1043 Android tree.
+        // Separately licensed 1062 binaries are not produced by the public 1043 Android tree.
         let build = include_str!("../app/build.gradle.kts");
         let versions: Vec<_> = build.lines().map(str::trim)
             .filter(|s| s.starts_with("versionCode = ") || s.starts_with("versionName = ")).collect();
         assert_eq!(versions, ["versionCode = 1043", "versionName = \"0.3.7\""]);
         assert_eq!(SERVER_VERSION, "0.3.8");
-        assert_eq!(RELEASE_TAG, "v0.3.8-build.1059");
+        assert_eq!(RELEASE_TAG, "v0.3.8-build.1062");
     }
 
     #[test]
@@ -1342,7 +1343,7 @@ mod tests {
         assert_eq!(arm.download_url("github"), github);
         assert_eq!(arm.download_url("ghfast"), format!("https://ghfast.top/{github}"));
         assert_eq!(arm.download_url("ghproxy"), format!("https://cdn.gh-proxy.org/{github}"));
-        assert_eq!(universal.china_url, format!("https://dl.solnext.app/{RELEASE_TAG}/{}", universal.filename));
+        assert_eq!(universal.china_url, format!("https://dl.solnext.app/{UNIVERSAL_TAG}/{}", universal.filename));
         assert!(universal.github_url.is_none() && universal.ghfast_url.is_none() && universal.ghproxy_url.is_none());
         for source in ["github", "china", "ghproxy", "ghfast", ""] {
             assert_eq!(universal.download_url(source), universal.china_url);
@@ -1352,7 +1353,8 @@ mod tests {
         let controller = include_str!("../skills/sol-next-android-agent/scripts/sol_next_ctl.sh");
         let guide = include_str!("../skills/sol-next-android-agent/references/commands-and-mcp.md");
         for a in ARTIFACTS {
-            assert_eq!(a.filename, format!("Sol-Next-{RELEASE_TAG}-{}.apk", a.abi));
+            let tag = if a.abi == "arm64" { RELEASE_TAG } else { UNIVERSAL_TAG };
+            assert_eq!(a.filename, format!("Sol-Next-{tag}-{}.apk", a.abi));
             assert_eq!(a.sha256.len(), 64);
             assert!(a.sha256.bytes().all(|b| b.is_ascii_hexdigit()));
             assert!(sums.lines().any(|s| s == format!("{}  {}", a.sha256, a.filename)));
@@ -1375,7 +1377,7 @@ mod tests {
         let arm = &ARTIFACTS[0];
         assert_eq!(text("packageName"), PACKAGE_ID);
         assert_eq!(text("versionName"), SERVER_VERSION);
-        assert_eq!(m.get("versionCode"), Some(&JsonValue::Int(1059)));
+        assert_eq!(m.get("versionCode"), Some(&JsonValue::Int(1062)));
         assert_eq!(m.get("version_code"), m.get("versionCode"));
         assert_eq!(text("tag"), RELEASE_TAG);
         assert_eq!(text("tag_name"), RELEASE_TAG);
@@ -1383,9 +1385,9 @@ mod tests {
         assert_eq!(text("html_url"), text("releasePageUrl"));
         let body = text("body");
         assert!(!text("notes").trim().is_empty() && body.starts_with(text("notes")));
-        assert!(body.contains("ai.sol.next · versionCode=1059"));
+        assert!(body.contains("ai.sol.next · versionCode=1062"));
         assert!(body.contains("separately licensed"));
-        assert!(body.contains("do not contain the full 1059 client"));
+        assert!(body.contains("do not contain the full 1062 client"));
         assert!(body.lines().any(|line| line == format!("{} SHA-256 {}", arm.filename, arm.sha256)));
         assert_eq!(m.get("draft"), Some(&JsonValue::Bool(false)));
         assert_eq!(m.get("prerelease"), Some(&JsonValue::Bool(false)));
@@ -1395,7 +1397,7 @@ mod tests {
         assert_eq!(text("arm64Url"), arm.china_url);
         assert_eq!(Some(text("arm64GithubUrl")), arm.github_url);
         assert_eq!(text("arm64Sha256"), arm.sha256);
-        assert_eq!(m.get("arm64SizeBytes"), Some(&JsonValue::Int(580_571_116)));
+        assert_eq!(m.get("arm64SizeBytes"), Some(&JsonValue::Int(580_648_940)));
         let Some(JsonValue::Array(assets)) = m.get("assets") else { panic!("missing OTA assets") };
         let [asset] = assets.as_slice() else { panic!("OTA must only publish ARM64") };
         assert_eq!(asset.get("name").and_then(JsonValue::as_str), Some(arm.filename));
@@ -1426,10 +1428,13 @@ mod tests {
             assert!(page.contains(&format!("href=\"{}\"", a.china_url)));
             assert_eq!(item.get("automaticUpdates"), Some(&JsonValue::Bool(a.abi == "arm64")));
             if a.abi == "arm64" {
+                assert_eq!(item.get("versionCode"), ota.get("versionCode"));
                 assert_eq!(item.get("bytes"), ota.get("arm64SizeBytes"));
                 assert_eq!(item.get("githubUrl"), ota.get("arm64GithubUrl"));
                 assert_eq!(item.get("fastUrl").and_then(JsonValue::as_str), Some("https://dl.solnext.app/fast/"));
             } else {
+                assert_eq!(item.get("versionCode"), Some(&JsonValue::Int(1059)));
+                assert_eq!(item.get("legacy"), Some(&JsonValue::Bool(true)));
                 assert_eq!(item.get("bytes"), Some(&JsonValue::Int(817_590_278)));
                 assert!(item.get("githubUrl").is_none() && item.get("fastUrl").is_none());
             }
@@ -1456,8 +1461,8 @@ mod tests {
         let arm = &ARTIFACTS[0];
         assert!(web.contains("href=\"https://dl.solnext.app/fast/\""));
         assert!(fast.contains("href=\"https://dl.solnext.app/fast/\""));
-        assert!(fast.contains(&format!("ARM64 · {SERVER_VERSION} (1059)")));
-        assert!(fast.contains("<progress max=\"580571116\""));
+        assert!(fast.contains(&format!("ARM64 · {SERVER_VERSION} (1062)")));
+        assert!(fast.contains("<progress max=\"580648940\""));
         assert!(fast.contains(&format!("id=\"hash\">{}</code>", arm.sha256)));
         assert!(fast.contains(&format!("download=\"{}\"", arm.filename)));
         for url in [arm.china_url, arm.github_url.unwrap()] {

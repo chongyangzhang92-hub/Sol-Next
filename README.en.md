@@ -15,7 +15,7 @@
 
 Sol Next opens Android apps, reads the screen and brings the results back to your conversation. Halfway through, you can say “Only include official stores” or ask “Which shop is still pending?” If a shop asks you to sign in, take over that screen while the other search continues.
 
-**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk)** · **[Universal APK (manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1059](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1062](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
@@ -222,18 +222,18 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | 553.7 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1059-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) |
-| **Universal** | 779.7 MiB | ARM64 and basic x86_64 support | [Manual download](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
+| **ARM64 · 1062** | 553.7 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) |
+| **Universal · legacy Build 1059** | 779.7 MiB | ARM64 and basic x86_64 support | [Manual download](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
-**v0.3.8 · Build 1059** Describe what you need in your own words. solnext decides whether to use a virtual screen. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen. Choose models as needed in CC Switch.
+**v0.3.8 · ARM64 Build 1062** After each virtual screen action, the next frame wakes the task. This update also improves handling of stalled tasks and helps locate controls on crowded pages. Describe what you need in your own words. solnext decides whether to use a virtual screen. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen. Choose models as needed in CC Switch.
 
 Fast ARM64 downloads use parallel connections, resume after interruptions and verify the SHA-256 checksum. You can also download the APK directly from the website or GitHub.
 
 Install over your existing official build to keep your data. Only ARM64 receives automatic updates. Use the website to update the Universal APK manually. ARM64 updates download automatically over Wi-Fi and mobile data by default. Downloads may use your data allowance. You can turn off automatic downloads in Settings. Android asks you to confirm installation.
 
-GitHub hosts previously published source code. The v0.3.8-build.1059 tag does not include all source code for Build 1059. The new interface and components have their own licenses.
+GitHub hosts previously published source code. The v0.3.8-build.1062 tag does not include all source code for Build 1062. The new interface and components have their own licenses.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062).
 
 <details>
 <summary>Archived release banner</summary>

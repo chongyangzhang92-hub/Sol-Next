@@ -43,17 +43,17 @@
 
 <p>Tanya soalan, berikan tugasan dan ubah arahan semasa tugas dijalankan dalam perbualan yang sama. Taip /assist untuk membuka 17 alat atau /circle untuk memilih dan menyemak bahagian gambar sebelum membuat carian. Jika aplikasi mencadangkan pembahagian tugas, anda boleh memilih satu skrin atau beberapa skrin maya.</p>
 
-## Muat turun · v0.3.8 · Build 1059
+## Muat turun · v0.3.8 · ARM64 Build 1062
 
-[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) · [Universal · ARM64 + x86_64 · 779.7 MiB · kemas kini manual sahaja](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) · [Universal · ARM64 + x86_64 · Versi lama 1059 · 779.7 MiB · kemas kini manual sahaja](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Pasang kemas kini tanpa membuang versi sedia ada. Sesetengah ciri memerlukan kebenaran atau persediaan model AI.</p>
 
 [![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · APK 1059 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · ARM64 APK 1062 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[Nota keluaran](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059) · [Keputusan ujian dan batasan](../guides/v036-verification.md) · [Komuniti](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Nota keluaran](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062) · [Keputusan ujian dan batasan](../guides/v036-verification.md) · [Komuniti](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Arkib demo versi terdahulu</summary>

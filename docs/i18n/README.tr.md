@@ -43,17 +43,17 @@
 
 <p>Aynı sohbette soru sorabilir, Sol’a görev verebilir ve görev sürerken talimatlarınızı değiştirebilirsiniz. /assist ile 17 araca ulaşabilir, /circle ile görselde aramak istediğiniz alanı seçebilirsiniz. Desteklenen cihazlarda dilerseniz birden fazla sanal ekran kullanabilirsiniz.</p>
 
-## İndir · v0.3.8 · Build 1059
+## İndir · v0.3.8 · ARM64 Build 1062
 
-[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) · [Universal · ARM64 + x86_64 · 779.7 MiB · yalnızca elle güncelleme](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) · [Universal · ARM64 + x86_64 · Önceki sürüm 1059 · 779.7 MiB · yalnızca elle güncelleme](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Uygulamayı kaldırmadan güncellemeyi mevcut sürümün üzerine yükleyin. Bazı özellikler için izin vermeniz veya bir yapay zekâ modeli yapılandırmanız gerekir.</p>
 
 [![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · APK 1059 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · ARM64 APK 1062 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[Sürüm notları](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059) · [Test sonuçları ve sınırlamalar](../guides/v036-verification.md) · [Topluluk](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Sürüm notları](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062) · [Test sonuçları ve sınırlamalar](../guides/v036-verification.md) · [Topluluk](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Önceki sürümlerin demo arşivi</summary>

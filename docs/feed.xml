@@ -3,9 +3,19 @@
   <title>Sol Next Releases — 重阳 (Chongyang)</title>
   <link href="https://solnext.app/feed.xml" rel="self"/>
   <link href="https://solnext.app/"/>
-  <updated>2026-12-15T10:12:09Z</updated>
+  <updated>2026-12-16T01:59:36Z</updated>
   <id>https://chongyangzhang92-hub.github.io/Sol-Next/</id>
   <author><name>重阳 (Chongyang)</name><email>chongyangzhang92@gmail.com</email></author>
+  <entry>
+    <title>Sol Next 0.3.8 for Android · Build 1062 · Virtual screen task recovery</title>
+    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062" />
+    <link rel="related" href="https://dl.solnext.app/fast/" title="Fast ARM64 download" />
+    <link rel="enclosure" type="application/vnd.android.package-archive" href="https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk" length="580648940" title="ARM64 APK" />
+    <link rel="related" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk" title="ARM64 APK on GitHub" />
+    <id>tag:solnext.app,2026-12-16:v0.3.8-build.1062</id>
+    <updated>2026-12-16T01:59:36Z</updated>
+    <summary>After each virtual screen action, the next frame wakes the task. This update also improves handling of stalled tasks and helps locate controls on crowded pages. Only ARM64 receives automatic updates. 虚拟屏操作后，新画面一到就会唤醒任务。本次更新还改进了异常等待处理和复杂页面上的控件定位。仅 ARM64 版支持自动更新。默认在 Wi-Fi 和移动数据下自动检查并下载更新，可在设置中关闭自动下载。安装前需要你确认。 GitHub retains the previously published source code under Apache-2.0. The v0.3.8-build.1062 tag does not include all the source code for Build 1062. The new interface and components are distributed under their respective licenses.</summary>
+  </entry>
   <entry>
     <title>Sol Next 0.3.8 for Android · Build 1059 · Ask in your own words</title>
     <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059" />

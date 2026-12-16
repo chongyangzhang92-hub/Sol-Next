@@ -43,17 +43,17 @@
 
 <p>ถามคำถาม มอบหมายงาน และปรับคำสั่งระหว่างที่งานกำลังดำเนินอยู่ได้ในแชตเดียว พิมพ์ /assist เพื่อเปิดเครื่องมือ 17 รายการ หรือพิมพ์ /circle เพื่อเลือกและตรวจสอบส่วนของภาพก่อนค้นหา เมื่อแอปแนะนำให้แบ่งงาน คุณเลือกได้ว่าจะใช้หน้าจอเดียวหรือหลายหน้าจอเสมือน</p>
 
-## ดาวน์โหลด · v0.3.8 · Build 1059
+## ดาวน์โหลด · v0.3.8 · ARM64 Build 1062
 
-[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-arm64.apk) · [Universal · ARM64 + x86_64 · 779.7 MiB · อัปเดตด้วยตนเองเท่านั้น](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 553.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) · [Universal · ARM64 + x86_64 · รุ่นเก่า 1059 · 779.7 MiB · อัปเดตด้วยตนเองเท่านั้น](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>ติดตั้งเวอร์ชันใหม่ทับเวอร์ชันเดิมโดยไม่ต้องถอนการติดตั้ง บางฟีเจอร์ต้องได้รับสิทธิ์หรือตั้งค่าโมเดล AI ก่อนใช้งาน</p>
 
 [![Sol Next 0.3.7](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · APK 1059 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
+Android 10+ · ARM64 APK 1062 · [Apache-2.0 · Build 1043](../../LICENSE) · [Sol Next](https://solnext.app/)
 
-[สิ่งที่เปลี่ยนแปลงในเวอร์ชันนี้](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059) · [ผลการทดสอบและข้อจำกัด](../guides/v036-verification.md) · [ชุมชน](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[สิ่งที่เปลี่ยนแปลงในเวอร์ชันนี้](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062) · [ผลการทดสอบและข้อจำกัด](../guides/v036-verification.md) · [ชุมชน](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>คลังวิดีโอสาธิตเวอร์ชันก่อนหน้า</summary>
