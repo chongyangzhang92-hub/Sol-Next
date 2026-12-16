@@ -19,15 +19,15 @@ Returns JSON with:
 - `virtual_displays`: active Sol virtual display metadata parsed from `dumpsys display`
 
 ### Verify Official v0.3.8 APK SHA-256 Digest (Offline)
-Use the [resumable ARM64 installer](https://dl.solnext.app/fast/) or the [GitHub release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062). In-app updates deliver ARM64. The [universal installer](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) is available for manual installation. Verify each APK before installing it.
+Use the [resumable ARM64 installer](https://dl.solnext.app/fast/) or the [GitHub release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064). In-app updates deliver ARM64. The [universal installer](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) is available for manual installation. Verify each APK before installing it.
 
 ```bash
-sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.8-build.1062-arm64.apk
+sh scripts/sol_next_ctl.sh verify-sha256 --apk /path/to/Sol-Next-v0.3.8-build.1064-arm64.apk
 ```
 
 Official **Sol Next v0.3.8** SHA-256 digests:
-- **ARM64 APK (`Sol-Next-v0.3.8-build.1062-arm64.apk`, recommended, 553.7 MiB)**:
-  `4fdeb19f3617c975004dd47376574fe30d7523cf0b4a8a53980cc5ac1a8f558d`
+- **ARM64 APK (`Sol-Next-v0.3.8-build.1064-arm64.apk`, recommended, 554.7 MiB)**:
+  `ded0f17e640a05be4389822b3928f6104df6f5c9aaf94ebfe268d136d8de4fee`
 - **Universal APK (legacy Build 1059, manual only, `Sol-Next-v0.3.8-build.1059-universal.apk`, 779.7 MiB)**:
   `7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773`
 
@@ -71,5 +71,5 @@ For users who also want direct MCP tool calls alongside this skill, the official
 
 - **Repository**: `https://github.com/chongyangzhang92-hub/Sol-Next`
 - **Website**: `https://solnext.app/`
-- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062`
+- **Releases**: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064`
 - Sol Next code uses Apache-2.0. Retain applicable copyright, license and NOTICE text. Third-party components retain their respective terms.

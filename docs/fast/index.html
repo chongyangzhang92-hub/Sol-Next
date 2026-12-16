@@ -5,23 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101726" media="(prefers-color-scheme: dark)">
-<title>Sol Next · Android 高速下载</title>
+<title>codex go（原 solnext · Sol Next） · Android 高速下载</title>
+<meta name="description" content="codex go（原 solnext · Sol Next）在手机上运行 Codex CLI，通过虚拟屏执行任务。独立项目，与 OpenAI 无隶属关系。">
 <link rel="canonical" href="https://dl.solnext.app/fast/">
-<link rel="icon" href="./solnext.png">
+<link rel="icon" href="./codex-go.png">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./page.js"></script>
 </head>
 <body>
-<header><a href="https://solnext.app/" class="brand"><img alt="" width="32" height="32" src="./solnext.png">Sol Next</a>
-<nav><a id="notes" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062">更新说明</a><button id="language" type="button" hidden>English</button></nav></header>
+<header><a href="https://solnext.app/" class="brand"><img alt="" width="32" height="32" src="./codex-go.png">codex go</a>
+<nav><a id="notes" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064">更新说明</a><button id="language" type="button" hidden>English</button></nav></header>
 <main>
 <section aria-labelledby="heading">
-  <img class="app" alt="" width="88" height="88" src="./solnext.png">
-  <h1 id="heading">Sol Next 高速下载</h1>
-  <p class="version">Android 10+ · ARM64 · 0.3.8 (1062)</p>
+  <img class="app" alt="" width="88" height="88" src="./codex-go.png">
+  <h1 id="heading">codex go 高速下载</h1>
+  <p class="version" data-lang="zh" lang="zh-CN">原 solnext · Sol Next。新名称、新图标，包名、签名和域名不变。</p>
+  <p class="version" data-lang="en" lang="en" hidden>Formerly solnext · Sol Next. New name and icon. Same package ID, signature and domain.</p>
+  <p class="version">Android 10+ · ARM64 · 0.3.8 (1064)</p>
+  <p class="version">
+    <span lang="zh-CN" data-lang="zh">已装旧版？<a href="#updater">使用补丁更新助手</a></span>
+    <span lang="en" data-lang="en">Earlier version? <a href="#updater">Get the patch updater</a></span>
+  </p>
   <div class="meter">
-    <div class="numbers"><span id="phase" role="status">安装包大小</span><span id="amount">553.7 MiB</span></div>
-    <progress max="580648940" value="0" id="progress" aria-labelledby="phase"></progress>
+    <div class="numbers"><span id="phase" role="status">安装包大小</span><span id="amount">554.7 MiB</span></div>
+    <progress max="581595172" value="0" id="progress" aria-labelledby="phase"></progress>
     <div class="numbers sub" hidden id="telemetry"><span id="rate"></span><span id="eta"></span></div>
   </div>
   <div class="actions">
@@ -30,13 +37,33 @@
         <path id="icon" d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
       </svg><span id="action"></span>
     </button>
-    <a id="save" class="primary" download="Sol-Next-v0.3.8-build.1062-arm64.apk" hidden>保存安装包</a>
-    <a id="direct" class="primary" href="https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk">直接下载</a>
+    <a id="save" class="primary" download="Sol-Next-v0.3.8-build.1064-arm64.apk" hidden>保存安装包</a>
+    <a id="direct" class="primary" href="https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk">直接下载</a>
   </div>
   <p id="hint">支持断点续传。使用移动数据可能产生流量费。</p>
-  <div class="links"><a id="mirror" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk">GitHub 备用下载</a>
+  <div class="links"><a id="mirror" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk">GitHub 备用下载</a>
     <button type="button" id="clear" hidden>清除缓存</button></div>
-  <details><summary>SHA-256</summary><code id="hash">4fdeb19f3617c975004dd47376574fe30d7523cf0b4a8a53980cc5ac1a8f558d</code></details>
+  <details><summary>SHA-256</summary><code id="hash">ded0f17e640a05be4389822b3928f6104df6f5c9aaf94ebfe268d136d8de4fee</code></details>
+  <aside id="updater" aria-labelledby="updater-link">
+    <a class="secondary" id="updater-link" href="https://dl.solnext.app/fast/solnext-updater-1064.apk" download="solnext-updater-1064.apk">
+      <span lang="zh-CN" data-lang="zh">下载更新助手</span>
+      <span lang="en" data-lang="en">Download updater</span>
+    </a>
+    <div class="links">
+      <span lang="zh-CN" data-lang="zh">旧版公开用户可选 · ARM64</span>
+      <span lang="en" data-lang="en">Optional for earlier public builds · ARM64</span>
+    </div>
+    <p class="version" lang="zh-CN" data-lang="zh">先暂停旧版下载，再安装并打开助手。它会复用手机上的安装包，直接升级到最新版。跨版较大时，下载量可能接近完整包。升级后可卸载助手。</p>
+    <p class="version" lang="en" data-lang="en">Pause any existing download, then install and open the updater. It reuses the installed APK to upgrade directly to the latest build. Large changes can require nearly the full download. You can remove the updater afterwards.</p>
+    <details><summary>
+      <span lang="zh-CN" data-lang="zh">更新助手校验值</span>
+      <span lang="en" data-lang="en">Updater checksum</span>
+      · SHA-256</summary><code id="updater-hash">fa451ea8167f0c1bb2c62e435853ea37bb191f0af3e37cf682446970c1642317</code></details>
+    <p class="version" lang="zh-CN" data-lang="zh">从 1064 起，应用内更新优先下载补丁，必要时使用完整包。</p>
+    <p class="version" lang="en" data-lang="en">Build 1064 and later prefer in-app patches and use the full APK when needed.</p>
+  </aside>
+  <p class="version" data-lang="zh" lang="zh-CN">独立发行的安卓应用，与 OpenAI 无隶属关系。</p>
+  <p class="version" data-lang="en" lang="en" hidden>Independently published Android app. No affiliation with OpenAI.</p>
 </section>
 </main>
 </body></html>

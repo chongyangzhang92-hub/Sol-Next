@@ -7,19 +7,29 @@
 
 </details>
 
-# Sol Next
+<img align="right" src="docs/media/codex-go.png" width="68" height="68" alt="codex go">
 
-**全世界人民口袋里的生产力手机智能体。**
+# codex go（原 solnext · Sol Next）
+
+**在 Android 手机上直接运行 Codex CLI，用虚拟屏操作应用。**
+
+直接说出需求。codex go 会判断何时调用命令行工具，何时需要打开手机应用。你可以让它整理一份表格，也可以让它先到两家店里查清楚每个报价到底包含什么。
 
 > 帮我在淘宝和京东找一张 5090，只看全新单卡。把到手价、保修和商品链接列成表，整机和外接显卡坞单列。
 
-Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再把结果带回同一段对话。查到一半，你可以说“只看自营”，也可以直接问“哪家还没查完”。如果一个平台要求登录，你接手那一屏，另一边可以继续查。
+在兼容手机上，淘宝和京东可以分别在两块虚拟屏里同时查询。你能看到每块屏的进度，随时补一句“只看自营”。遇到登录提示时，你可以接管那一屏，另一边继续查。
 
-**[ARM64 高速下载](https://dl.solnext.app/fast/)** · **[官网直下 ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk)** · **[旧版通用包 1059 手动下载](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1062](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
+**运行方式**　CLI 和虚拟屏都在手机本机运行，无需连接电脑。所选模型可能需要联网和 API 密钥，相关文字或图片可能发给模型服务商。操作其他应用需要你授权。
+
+**已安装 solnext？** 更新后，应用会显示新名称 codex go 和 Codex 图标。签名、包名 `ai.sol.next` 和官网域名 `solnext.app` 保持不变，直接更新即可，无需卸载。[旧版更新方法](#release)
+
+codex go 由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
+
+**[ARM64 高速下载](https://dl.solnext.app/fast/)** · **[官网直下 ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk)** · **[旧版通用包 1059 手动下载](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1064](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)** · **[交互官网](https://solnext.app/?lang=zh)** · **[创作者主页](https://solnext.app/creator.html)** · **[全球媒体资料包](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
-<p align="center"><sub>日间、夜间与工作区 · Android 模拟器实测。可搜索工具、置顶会话、按项目整理工作。</sub></p>
+<p align="center"><sub>Sol Next 0.3.5 早期界面 · 日间、夜间与工作区 · Android 模拟器实测。可搜索工具、置顶会话、按项目整理工作。</sub></p>
 
 <a href="https://solnext.app/?lang=zh">
 <picture>
@@ -34,12 +44,12 @@ Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再�
 
 <a name="why-sol-next"></a>
 
-## 一件事要跨好几个应用，Sol 怎么做？
+## 一件事要跨好几个应用，codex go 怎么做？
 
-| 使用场景 | 常见做法 | 交给 Sol Next |
+| 使用场景 | 常见做法 | 交给 codex go |
 | --- | --- | --- |
-| 从聊天里找地址，再查路线 | 让对话助手整理地址，自己复制到地图 | 授权后，Sol 可以读取当前页面，把地址带到地图里查。遇到同名地点，先核对再往下走。 |
-| 反复执行相同流程 | 用脚本重放一组点击 | Sol 会重新读页面。按钮被遮挡或已经失效时先核对，提交后还没收到回执时避免重复点击。 |
+| 从聊天里找地址，再查路线 | 让对话助手整理地址，自己复制到地图 | 授权后，codex go 可以读取当前页面，把地址带到地图里查。遇到同名地点，先核对再往下走。 |
+| 反复执行相同流程 | 用脚本重放一组点击 | codex go 会重新读页面。按钮被遮挡或已经失效时先核对，提交后还没收到回执时避免重复点击。 |
 | 同时查几个平台 | 来回切换应用，或另外租用云手机 | 兼容设备上可开最多四块本机虚拟屏。你可以选择单屏依次查，也可以让互不依赖的任务并行。 |
 | 想换模型，又要保留工作流 | 跟着单一服务商的工具和计费方式走 | 自选兼容服务或私有端点。文字模型也能使用本机提取的画面线索，执行时可以核对模型用量。 |
 
@@ -88,6 +98,8 @@ Sol Next 可以在你的 Android 手机上打开应用、读屏、操作，再�
 <a name="capabilities"></a>
 
 ## 从一句话到拿到结果
+
+以下工作流与命令示例取自 Sol Next 已公开版本，便于对照源码和早期录像。当前界面的入口和可用工具依设备、权限和版本而异。
 
 ### 把任务交给多屏，随时接手其中一块
 
@@ -206,7 +218,7 @@ Mac 工作台提供源码和构建脚本，尚无经 Apple 公证的安装包。
 
 ## 钱、隐私和账号
 
-虚拟屏运行在你的手机上。选择在线模型时，相关任务文字和图片可能交给你配置的服务，具体计费由服务商决定。导入成果中心的文件副本可由同机其他 Sol 账号查看。开启通话、读屏、值守或 Mac 剪贴板同步前，请先核对权限和内容。[隐私说明](PRIVACY_POLICY.md)
+虚拟屏运行在你的手机上。选择在线模型时，相关任务文字和图片可能交给你配置的服务，具体计费由服务商决定。导入成果中心的文件副本可由同机其他 codex go 账号查看。开启通话、读屏、值守或 Mac 剪贴板同步前，请先核对权限和内容。[隐私说明](PRIVACY_POLICY.md)
 
 <a name="grants"></a>
 
@@ -216,22 +228,24 @@ Mac 工作台提供源码和构建脚本，尚无经 Apple 公证的安装包。
 
 <a name="release"></a>
 
-## 下载 Sol Next 安卓版
+## 下载 codex go 安卓版
 
 | 版本 | 包大小 | 适用设备 | 下载 |
 | --- | --- | --- | --- |
-| **ARM64 · 1062** | 553.7 MiB | 多数 64 位安卓手机 | [高速下载](https://dl.solnext.app/fast/) · [官网直连](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) |
+| **ARM64 · 1064** | 554.7 MiB | 多数 64 位安卓手机 | [高速下载](https://dl.solnext.app/fast/) · [官网直连](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) |
 | **通用包 · 旧版 1059** | 779.7 MiB | ARM64 和 x86_64 基础支持 | [官网手动下载](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
-**v0.3.8 · ARM64 Build 1062** 虚拟屏操作后，新画面一到就会唤醒任务。本次更新还改进了异常等待处理和复杂页面上的控件定位。 直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。你可以让 AI 接打电话，也可以在共享屏幕时通过悬浮窗提问。按需在 CC Switch 中配置模型。
+**v0.3.8 · ARM64 Build 1064**　可以用自然语言安排多屏任务，在悬浮窗里边共享边提问，或让 AI 接打电话。按需在 CC Switch 中配置模型。
 
 ARM64 高速下载支持多线程、断点续传和 SHA-256 校验，也可以从官网或 GitHub 直接下载。
 
-已有正式版可直接覆盖安装，保留应用数据。仅 ARM64 版支持自动更新，通用包请从官网手动下载更新。ARM64 版默认在 Wi-Fi 和移动数据下自动检查并下载更新。下载可能消耗手机流量，可在设置中关闭自动下载。安装前需要你确认。
+**已有正式版？** 保留原应用，直接覆盖安装。旧版 ARM64 用户也可以从[高速下载页](https://dl.solnext.app/fast/?lang=zh#updater)选择独立更新助手，复用手机上的安装包。若旧版已在下载，请先暂停，避免重复消耗流量。升级完成后可以卸载助手。
 
-GitHub 仓库保留此前已公开的源码。v0.3.8-build.1062 标签未包含 Build 1062 的全部源码，新界面与组件按各自许可发布。
+**后续更新**　ARM64 版优先下载补丁，改动较大时下载量可能接近完整包，必要时回退到完整包。手机仍需留出合成和安装的空间。自动下载默认支持 Wi-Fi 和移动数据，可能产生流量费。可在设置中关闭自动下载。Android 12 及以上可选择空闲时尝试安装，系统仍可能要求确认。Android 10 和 11 需手动确认。通用包仅支持手动更新。
 
-**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)。
+GitHub 仓库保留已公开至 Build 1043 的 Android 源码。v0.3.8-build.1064 标签未包含 Build 1064 的全部源码，新界面与组件按各自许可发布。
+
+**仅支持 Android 10–17。** HarmonyOS 与 iOS 不受支持。下载后可对照 [SHA256SUMS.txt](SHA256SUMS.txt) 校验，也可以读 [更新日志](CHANGELOG.md) 或前往 [发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)。
 
 <details>
 <summary>v0.3.0 版本横幅</summary>

@@ -14,7 +14,11 @@ const pauseIcon = 'M6 4h4v16H6zM14 4h4v16h-4z';
 const supported = () => state.phase !== 'unsupported';
 function title() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  document.title = el('heading').textContent = t('Sol Next 高速下载','Sol Next for Android');
+  document.title = t('codex go（原 solnext · Sol Next） · 高速下载','codex go (formerly solnext · Sol Next) · Android');
+  el('heading').textContent = t('codex go 高速下载','codex go for Android');
+  document.querySelectorAll('[data-lang]').forEach(node => {
+    node.hidden = node.dataset.lang !== (zh ? 'zh' : 'en');
+  });
   el('notes').textContent = t('更新说明','Release notes');
   el('mirror').textContent = t('GitHub 备用下载','GitHub mirror');
   el('language').textContent = t('English','中文');

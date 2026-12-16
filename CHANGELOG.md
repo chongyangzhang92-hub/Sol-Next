@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.8 (Build 1064) — 2026-12-16
+
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)
+
+- 新名字、新图标，仍由重阳独立发行。保留原包名和签名，无需卸载。Codex CLI 直接运行在手机上，配合虚拟屏在应用里执行任务。模型服务可能需要联网。
+
+- 从本版起优先使用补丁更新，只下载变化的部分。小改动可只需几 MB，跨版较大或补丁不可用时可能需要完整包。
+- 旧版首次在应用内升级仍会下载完整包。想省流量，可先暂停旧版自动下载，在 dl.solnext.app/fast/ 选择「下载更新助手」。正式版 1062 的 ARM64 补丁约 35.8 MiB。
+- 在「权限与连接」允许此来源安装应用。Android 12 及以上默认开启「空闲时自动安装」，熄屏且任务、通话、共享结束后尝试安装。系统要求确认时请点按安装。
+- 支持推理强度的模型默认使用「高」，保留已保存的选择。
+- 直接用自然语言说出需求，codex go 会自行判断调用cli或者虚拟屏。修复双屏任务只开出一块屏的问题，改进预览刷新与按键处理。
+- 自动下载支持 Wi-Fi 和移动数据，可能产生流量费，可在「权限与连接」关闭。
+
+codex go (formerly solnext) runs Codex CLI directly on your phone and works across apps using virtual screens. Published independently by Chongyang. Future updates prefer patches. Small changes may take only a few MB. Large changes or a fallback may need the full APK. Older versions download the full APK once in-app. To save data, pause that download and use the optional updater at dl.solnext.app/fast/. Android 12+ can install updates while idle with permission. Android may still ask for confirmation. Mobile data charges may apply. Reasoning defaults to High on supported models. Saved choices are kept. This release also improves dual-screen tasks, previews and key input.
+
 ## v0.3.8 (Build 1062) — 2026-12-16
 
 [Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)

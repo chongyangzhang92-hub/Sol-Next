@@ -7,19 +7,29 @@
 
 </details>
 
-# Sol Next
+<img align="right" src="docs/media/codex-go.png" width="68" height="68" alt="codex go">
 
-**A mobile productivity agent for everyone, right in your pocket.**
+# codex go (formerly solnext · Sol Next)
+
+**Run Codex CLI on your Android phone and use virtual screens to work in apps.**
+
+Describe what you need in your own words. codex go decides when to use command-line tools and when to open an Android app. Ask it to make a table, or have it check what each shop actually includes in the price first.
 
 > Compare new RTX 5090 cards on Taobao and JD. Put the final price, warranty and link in a table. List complete PCs and external GPU docks separately.
 
-Sol Next opens Android apps, reads the screen and brings the results back to your conversation. Halfway through, you can say “Only include official stores” or ask “Which shop is still pending?” If a shop asks you to sign in, take over that screen while the other search continues.
+On a compatible phone, Taobao and JD can run side by side on separate virtual screens. Watch each search, add “Only include official stores,” or take over one screen to sign in while the other search continues.
 
-**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1062](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**What runs on the phone?** The CLI and virtual screens run locally without a computer. You choose a model provider, which may require internet access and an API key and may receive relevant text or images. You decide which app permissions to grant.
+
+**Already have solnext?** [Update in place](#release) without uninstalling. Look for the new name codex go and the Codex icon. The signing identity, Android package `ai.sol.next` and website `solnext.app` stay the same.
+
+Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
+
+**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1064](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
-<p align="center"><sub>Light, dark and workspace views on an Android emulator. Search tools, pin chats and group conversations by project.</sub></p>
+<p align="center"><sub>Earlier Sol Next 0.3.5 views on an Android emulator. Search tools, pin chats and group conversations by project.</sub></p>
 
 <a href="https://solnext.app/">
 <picture>
@@ -34,12 +44,12 @@ Sol Next opens Android apps, reads the screen and brings the results back to you
 
 <a name="why-sol-next"></a>
 
-## What makes Sol Next useful across apps?
+## What makes codex go useful across apps?
 
-| When you need to… | A common approach | With Sol Next |
+| When you need to… | A common approach | With codex go |
 | --- | --- | --- |
-| Find an address in a chat and check the route | Ask a chatbot for directions and copy the address into Maps. | With permission, Sol can read the address, look it up and flag ambiguous matches. |
-| Repeat a familiar workflow | Replay a sequence of taps with a macro. | Sol can check the page when a button moves or disappears and look for a receipt before repeating a tap. |
+| Find an address in a chat and check the route | Ask a chatbot for directions and copy the address into Maps. | With permission, codex go can read the address, look it up and flag ambiguous matches. |
+| Repeat a familiar workflow | Replay a sequence of taps with a macro. | codex go can check the page when a button moves or disappears and look for a receipt before repeating a tap. |
 | Check several stores | Switch apps or rent a cloud phone. | Use up to four virtual displays on a compatible phone. You choose whether to work in sequence or in parallel. |
 | Change model providers | Stick with the models built into one service. | Connect a compatible endpoint or your own server. Text models can use local visual clues, and you can inspect usage as the task runs. |
 
@@ -84,6 +94,8 @@ Select a preview to watch the original phone recording. These videos show earlie
 <a name="capabilities"></a>
 
 ## From one request to a result you can check
+
+The workflows and commands below document earlier Sol Next releases and the published source. Menus and available tools vary by build, permissions and device.
 
 ### Take over one screen while the others work
 
@@ -202,7 +214,7 @@ Real Android 17 captures, exactly as they appear on the device.
 
 ## Payments, privacy and account access
 
-Virtual screens run on your phone. If you connect a remote model, the provider may receive relevant text and images and charge for requests. Copies imported into Results can be visible to other Sol accounts on the device. Check what you share before enabling screen access, call tools, inbox duty or clipboard sync. [Privacy policy](PRIVACY_POLICY.md)
+Virtual screens run on your phone. If you connect a remote model, the provider may receive relevant text and images and charge for requests. Copies imported into Results can be visible to other codex go accounts on the device. Check what you share before enabling screen access, call tools, inbox duty or clipboard sync. [Privacy policy](PRIVACY_POLICY.md)
 
 <a name="grants"></a>
 
@@ -212,26 +224,28 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 <a name="release"></a>
 
-## Get Sol Next for Android
+## Get codex go for Android
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64 · 1062** | 553.7 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1062-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1062/Sol-Next-v0.3.8-build.1062-arm64.apk) |
+| **ARM64 · 1064** | 554.7 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk) |
 | **Universal · legacy Build 1059** | 779.7 MiB | ARM64 and basic x86_64 support | [Manual download](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
-**v0.3.8 · ARM64 Build 1062** After each virtual screen action, the next frame wakes the task. This update also improves handling of stalled tasks and helps locate controls on crowded pages. Describe what you need in your own words. solnext decides whether to use a virtual screen. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen. Choose models as needed in CC Switch.
+**v0.3.8 · ARM64 Build 1064** Use everyday language to direct tasks across screens, ask questions from a floating window while sharing your screen, or use AI to make and answer calls. Configure your models in CC Switch.
 
 Fast ARM64 downloads use parallel connections, resume after interruptions and verify the SHA-256 checksum. You can also download the APK directly from the website or GitHub.
 
-Install over your existing official build to keep your data. Only ARM64 receives automatic updates. Use the website to update the Universal APK manually. ARM64 updates download automatically over Wi-Fi and mobile data by default. Downloads may use your data allowance. You can turn off automatic downloads in Settings. Android asks you to confirm installation.
+**Already using a public build?** Install over it to keep your data. On ARM64, older builds can also use the optional [patch updater](https://dl.solnext.app/fast/?lang=en#updater). Pause any existing download first. The updater reuses your installed APK and can be removed after the upgrade.
 
-GitHub hosts previously published source code. The v0.3.8-build.1062 tag does not include all source code for Build 1062. The new interface and components have their own licenses.
+**Future updates.** ARM64 builds prefer patches. Large changes can still require most of the APK, and a full download is available if needed. Leave room to rebuild and install the APK. Automatic downloads use Wi-Fi or mobile data by default. Data charges may apply. You can turn off auto-download in Settings. Android 12 and later can try to install when idle, though the system may still ask for confirmation. Android 10 and 11 require confirmation. Universal builds use manual updates.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062).
+GitHub hosts the published Android source through Build 1043. The v0.3.8-build.1064 tag does not include all source code for Build 1064. The new interface and components have their own licenses.
+
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064).
 
 ---
 
-## Use Sol Next as an AI Agent Skill (Open `SKILL.md` & Agensi.io)
+## Use codex go as an AI Agent Skill (Open `SKILL.md` & Agensi.io)
 
 Connect a compatible Android phone to Claude Code, Cursor or another agent that reads `SKILL.md`.
 
@@ -242,10 +256,10 @@ Connect a compatible Android phone to Claude Code, Cursor or another agent that 
 
 ## Contributors & Pull Requests Welcome
 
-Thank you to everyone helping build, test, and improve **Sol Next**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.
+Thank you to everyone helping build, test, and improve **codex go**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.
 
 <a href="https://github.com/chongyangzhang92-hub/Sol-Next/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="Sol Next Contributors" />
+  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="codex go Contributors" />
 </a>
 
 | Contributor | Role & Contributions |

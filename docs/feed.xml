@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Sol Next Releases — 重阳 (Chongyang)</title>
+  <title>codex go (formerly solnext) Releases — 重阳 (Chongyang)</title>
   <link href="https://solnext.app/feed.xml" rel="self"/>
   <link href="https://solnext.app/"/>
-  <updated>2026-12-16T01:59:36Z</updated>
+  <updated>2026-12-16T03:11:18Z</updated>
   <id>https://chongyangzhang92-hub.github.io/Sol-Next/</id>
   <author><name>重阳 (Chongyang)</name><email>chongyangzhang92@gmail.com</email></author>
+  <entry>
+    <title>codex go (formerly solnext) · Android Build 1064 · Codex CLI and virtual screens</title>
+    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064" />
+    <link rel="related" href="https://dl.solnext.app/fast/" title="Fast ARM64 download" />
+    <link rel="enclosure" type="application/vnd.android.package-archive" href="https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1064-arm64.apk" length="581595172" title="ARM64 APK" />
+    <link rel="related" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1064/Sol-Next-v0.3.8-build.1064-arm64.apk" title="ARM64 APK on GitHub" />
+    <id>tag:solnext.app,2026-12-16:v0.3.8-build.1064</id>
+    <updated>2026-12-16T03:11:18Z</updated>
+    <summary>Sol Next is now codex go, independently published by Chongyang. Run Codex CLI on Android and use two virtual screens. Includes patch updates, optional idle installation and High reasoning by default on supported models.</summary>
+  </entry>
   <entry>
     <title>Sol Next 0.3.8 for Android · Build 1062 · Virtual screen task recovery</title>
     <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062" />
