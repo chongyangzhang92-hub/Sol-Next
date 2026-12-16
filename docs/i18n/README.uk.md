@@ -52,21 +52,21 @@
 
 ## Завантажити · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Попередня версія 1059 · 779.7 MiB · лише ручне оновлення](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Попередня версія 1059 · 779.7 MiB · лише ручне оновлення](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Установіть оновлення поверх поточної версії, не видаляючи застосунок. Для деяких функцій потрібно надати дозволи або налаштувати модель ШІ.</p>
 
-[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
-
 Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Що нового у версії](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [Результати тестів і обмеження](../guides/v036-verification.md) · [Спільнота](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Що нового у версії](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [Результати тестів і обмеження](../guides/v036-verification.md) · [Спільнота](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Архів демонстрацій попередніх версій</summary>
 
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+
 [![Android 17 · v0.3.0](../media/v030/demo-v030-walkthrough.gif)](../media/v030/demo-v030-walkthrough.gif)
 
-[Архів демонстрацій попередніх версій · 0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/blob/v0.3.5/docs/i18n/README.uk.md)
+[Архів демонстрацій попередніх версій · 0.3.5](https://github.com/chongyangzhang92-hub/codex-go/blob/v0.3.5/docs/i18n/README.uk.md)
 
 </details>

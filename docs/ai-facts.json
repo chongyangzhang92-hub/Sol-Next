@@ -25,13 +25,13 @@
     "HarmonyOS",
     "iOS"
   ],
-  "releaseNotes": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066",
+  "releaseNotes": "https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066",
   "privacyPolicy": "https://solnext.app/privacy.html",
-  "obtainiumConfig": "https://solnext.app/obtainium/sol-next.json",
+  "obtainiumConfig": "https://solnext.app/obtainium/codex-go.json",
   "downloadUrl": [
     "https://dl.solnext.app/fast/",
     "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk",
-    "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk",
+    "https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk",
     "https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk"
   ],
   "license": "The previously published source code uses Apache-2.0. The new interface and components use their respective licenses.",
@@ -41,7 +41,7 @@
     "email": "chongyangzhang92@gmail.com",
     "url": "https://github.com/chongyangzhang92-hub"
   },
-  "repository": "https://github.com/chongyangzhang92-hub/Sol-Next",
+  "repository": "https://github.com/chongyangzhang92-hub/codex-go",
   "homepage": "https://solnext.app/",
   "corePhilosophy": {
     "privacyFirst": "Virtual phones run directly on your physical Android handset. BYOK API keys stay hardware-encrypted on-device and are never uploaded to codex go servers. Zero ads, zero behavioral tracking, and zero IP logging — only anonymized 2-letter region counters for mirror health. 54+ offline tools use zero model tokens.",
@@ -104,7 +104,7 @@
       "checksums": "https://dl.solnext.app/SHA256SUMS.txt",
       "sha256": "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
       "bytes": 582054092,
-      "githubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk",
+      "githubUrl": "https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk",
       "fastUrl": "https://dl.solnext.app/fast/",
       "automaticUpdates": true
     },
@@ -129,13 +129,13 @@
         "file": "sol-bridge-darwin-arm64",
         "platform": "macOS Apple Silicon",
         "sha256": "059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/sol-bridge-darwin-arm64"
+        "url": "https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/sol-bridge-darwin-arm64"
       },
       "linux_x86_64": {
         "file": "sol-bridge-linux-x86_64",
         "platform": "Linux x86_64",
         "sha256": "00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824",
-        "url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/sol-bridge-linux-x86_64"
+        "url": "https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/sol-bridge-linux-x86_64"
       }
     }
   },
@@ -252,7 +252,7 @@
   ],
   "descriptionZh": "codex go 把 Codex 搬进手机，并加入虚拟屏任务能力。Codex CLI 在安卓手机本机运行，你能看到应用操作过程，随时接手。由重阳独立发行，与 OpenAI 无隶属关系。",
   "dateModified": "2026-12-16",
-  "discussionUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17",
+  "discussionUrl": "https://github.com/chongyangzhang92-hub/codex-go/discussions/19",
   "sourceScope": "GitHub retains the previously published source code under Apache-2.0. The v0.3.8-build.1066 tag does not include all the source code for Build 1066. The new interface and components are distributed under their respective licenses.",
   "v038Highlights": [
     "ARM64 Build 1064 and later prefer in-app patches. Earlier public builds can use the optional updater. A full download may be needed.",

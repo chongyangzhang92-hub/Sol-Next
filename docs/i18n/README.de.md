@@ -52,21 +52,21 @@
 
 ## Herunterladen · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Ältere Version 1059 · 779.7 MiB · nur manuelle Updates](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Ältere Version 1059 · 779.7 MiB · nur manuelle Updates](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Installiere das Update, ohne die App zu deinstallieren. Für einige Funktionen musst du Berechtigungen erteilen oder ein KI-Modell einrichten.</p>
 
-[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
-
 Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Versionshinweise](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [Tests und Einschränkungen](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Versionshinweise](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [Tests und Einschränkungen](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Demos früherer Versionen</summary>
 
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+
 [![Android 17 · v0.3.0](../media/v030/demo-v030-walkthrough.gif)](../media/v030/demo-v030-walkthrough.gif)
 
-[Demos früherer Versionen · 0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/blob/v0.3.5/docs/i18n/README.de.md)
+[Demos früherer Versionen · 0.3.5](https://github.com/chongyangzhang92-hub/codex-go/blob/v0.3.5/docs/i18n/README.de.md)
 
 </details>

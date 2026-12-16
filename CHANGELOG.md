@@ -2,7 +2,7 @@
 
 ## v0.3.8 (Build 1066) — 2026-12-16
 
-[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066)
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066)
 
 - 把 Codex 搬进手机。Codex CLI 在手机本机运行，还能用虚拟屏执行跨应用任务。直接说出需求，codex go 会判断何时使用虚拟屏。
 - 更换桌面图标，统一启动、登录和模型设置界面。所有新老账号登录后均可选择模型服务，也能继续使用自己的模型。体验额度仅显示状态。充值需要人工核账，不自动续费。
@@ -11,11 +11,11 @@
 
 Run Codex CLI on your Android phone. Tell codex go what you need and it can use virtual screens to work across apps. The new icon, sign-in and model settings bring the desktop experience to mobile.
 
-All accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers a 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.
+All accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers an 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.
 
 ## v0.3.8 (Build 1064) — 2026-12-16
 
-[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1064)
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1064)
 
 - 新名字、新图标，仍由重阳独立发行。保留原包名和签名，无需卸载。Codex CLI 直接运行在手机上，配合虚拟屏在应用里执行任务。模型服务可能需要联网。
 
@@ -30,7 +30,7 @@ codex go (formerly solnext) runs Codex CLI directly on your phone and works acro
 
 ## v0.3.8 (Build 1062) — 2026-12-16
 
-[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1062)
 
 - 直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。
 - 优化应用启动和操作后的读屏时机。遇到断连、需要授权或手动接管时，更快显示原因。
@@ -42,7 +42,7 @@ Just say what you need. solnext decides when to use a virtual screen. This updat
 
 ## v0.3.8 (Build 1059) — 2026-12-15
 
-[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059)
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1059)
 
 - 直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。侧边栏可直接打开悬浮窗与共享、内置浏览器、AI 接打电话和模型设置。
 - 修复部分手机浏览器地址栏无法操作和推理强度重启后恢复默认的问题。
@@ -53,7 +53,7 @@ Just say what you need. solnext decides when to use a virtual screen. The sideba
 
 ## v0.3.7 (Build 1043) — 2026-12-14
 
-[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043) · [全球发布讨论 / Discussion #17](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.7-build.1043) · [全球发布讨论 / Discussion #17](https://github.com/chongyangzhang92-hub/codex-go/discussions/17) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
 
 ### 中文
 - **触控与视觉定位全面精校**：修复 Set-of-Mark 编号在紧密列表行向上错位问题，胶囊严格锚定框内四角并附外框 `0..999` 游标刻度尺；剔除 OCR 文本层与父容器伪遮挡，不再把安全点击挤出按钮边缘；高密页面优先保活搜索、关闭、客服与底栏按钮。
@@ -71,7 +71,7 @@ Just say what you need. solnext decides when to use a virtual screen. The sideba
 
 ## v0.3.7 (Build 1036) — 2026-12-13
 
-[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
+[Android 发布页 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.7) · [使用指南](docs/guides/v037.md) · [English guide](docs/guides/v037-en.md)
 
 ### 中文
 
@@ -100,7 +100,7 @@ Android 10 及以上。已有正式版请保存草稿、结束当前任务，再
 
 现有 Sol Next Mirror 源码工作台继续可用。本次发布是 Android 0.3.7，没有承诺新的 Mac 安装包。
 
-1. 准备 Apple 芯片 Mac、macOS 14 或以上与 Swift 6。[下载现有 Mac 工作台源码](https://github.com/chongyangzhang92-hub/Sol-Next/archive/refs/tags/v0.3.6.zip)，在项目根目录运行以下命令。
+1. 准备 Apple 芯片 Mac、macOS 14 或以上与 Swift 6。[下载现有 Mac 工作台源码](https://github.com/chongyangzhang92-hub/codex-go/archive/refs/tags/v0.3.6.zip)，在项目根目录运行以下命令。
 
    ```sh
    cd mirror-macos
@@ -148,7 +148,7 @@ The mirror is supplied as source and a local build script. This release does not
 
 ## v0.3.6 (Build 1035) — 2026-12-13
 
-[Android 发布页 / Android release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.6) · [SHA-256](SHA256SUMS.txt) · [User guide](docs/guides/v036-en.md) · [使用手册](docs/guides/v036.md) · [实测记录](docs/guides/v036-verification.md)
+[Android 发布页 / Android release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.6) · [SHA-256](SHA256SUMS.txt) · [User guide](docs/guides/v036-en.md) · [使用手册](docs/guides/v036.md) · [实测记录](docs/guides/v036-verification.md)
 
 ### 中文
 
@@ -355,7 +355,7 @@ Available results depend on the device, app, permissions and configured model. T
 - **支持 36 种语言与免费体验额度**：界面支持 36 种语言随时搜索切换；新增独立计费的 `¥5.00` 公益体验额度，装好就能直接体验，也可以随时换成你自己的模型账号。全球 16 岁以下困境儿童、教师与学生可联系 [项目维护者](https://solnext.app/creator.html) 申请公益算力资助。
 - **新机适配与一键升级**：支持最新安卓手机，已安装 v0.2.0 的用户在 App 内「设置 → 检查更新」即可直接升级，聊天记录与设置完整保留。
 
-[ARM64 安装包（82.3 MB）](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [通用安装包（142.9 MB）](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0)
+[ARM64 安装包（82.3 MB）](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.0/Sol-Next-v0.3.0-arm64.apk) · [通用安装包（142.9 MB）](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.0/Sol-Next-v0.3.0-universal.apk) · [v0.3.0 发布页](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.0)
 
 ## v0.2.0
 

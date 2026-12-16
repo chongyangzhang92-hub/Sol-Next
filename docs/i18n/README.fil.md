@@ -52,21 +52,21 @@
 
 ## I-download · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Lumang bersyon 1059 · 779.7 MiB · manu-manong pag-update lang](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Lumang bersyon 1059 · 779.7 MiB · manu-manong pag-update lang](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>I-install ang update nang hindi inaalis ang kasalukuyang bersyon. Para sa ilang feature, kailangan mong magbigay ng pahintulot o mag-set up ng AI model.</p>
 
-[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
-
 Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Mga pagbabago sa bersyong ito](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [Mga resulta ng pagsubok at limitasyon](../guides/v036-verification.md) · [Komunidad](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Mga pagbabago sa bersyong ito](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [Mga resulta ng pagsubok at limitasyon](../guides/v036-verification.md) · [Komunidad](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Mga demo ng dating bersyon</summary>
 
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+
 [![Android 17 · v0.3.0](../media/v030/demo-v030-walkthrough.gif)](../media/v030/demo-v030-walkthrough.gif)
 
-[Mga demo ng dating bersyon · 0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/blob/v0.3.5/docs/i18n/README.fil.md)
+[Mga demo ng dating bersyon · 0.3.5](https://github.com/chongyangzhang92-hub/codex-go/blob/v0.3.5/docs/i18n/README.fil.md)
 
 </details>

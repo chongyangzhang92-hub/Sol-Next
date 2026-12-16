@@ -52,21 +52,21 @@
 
 ## ডাউনলোড · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · পুরনো সংস্করণ 1059 · 779.7 MiB · শুধু ম্যানুয়াল আপডেট](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · পুরনো সংস্করণ 1059 · 779.7 MiB · শুধু ম্যানুয়াল আপডেট](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>আগের সংস্করণ না মুছে তার ওপরই আপডেট ইনস্টল করুন। কিছু সুবিধা ব্যবহার করতে অনুমতি দিতে বা এআই মডেল সেট আপ করতে হয়।</p>
 
-[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
-
 Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[এই সংস্করণে যা বদলেছে](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [পরীক্ষার ফল ও সীমাবদ্ধতা](../guides/v036-verification.md) · [কমিউনিটি](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[এই সংস্করণে যা বদলেছে](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [পরীক্ষার ফল ও সীমাবদ্ধতা](../guides/v036-verification.md) · [কমিউনিটি](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>আগের সংস্করণগুলোর ডেমো সংগ্রহ</summary>
 
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+
 [![Android 17 · v0.3.0](../media/v030/demo-v030-walkthrough.gif)](../media/v030/demo-v030-walkthrough.gif)
 
-[আগের সংস্করণগুলোর ডেমো সংগ্রহ · 0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/blob/v0.3.5/docs/i18n/README.bn.md)
+[আগের সংস্করণগুলোর ডেমো সংগ্রহ · 0.3.5](https://github.com/chongyangzhang92-hub/codex-go/blob/v0.3.5/docs/i18n/README.bn.md)
 
 </details>

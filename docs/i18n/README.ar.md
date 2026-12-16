@@ -52,21 +52,21 @@
 
 ## تنزيل · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · إصدار سابق 1059 · 779.7 MiB · تحديث يدوي فقط](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · إصدار سابق 1059 · 779.7 MiB · تحديث يدوي فقط](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">ثبّت التحديث فوق النسخة الحالية من دون إزالتها. تحتاج بعض الميزات إلى أذونات أو إلى إعداد نموذج ذكاء اصطناعي.</p>
 
-[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
-
 Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[ملاحظات الإصدار](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [نتائج الاختبارات والقيود](../guides/v036-verification.md) · [المجتمع](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[ملاحظات الإصدار](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [نتائج الاختبارات والقيود](../guides/v036-verification.md) · [المجتمع](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>أرشيف عروض الإصدارات السابقة</summary>
 
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+
 [![Android 17 · v0.3.0](../media/v030/demo-v030-walkthrough.gif)](../media/v030/demo-v030-walkthrough.gif)
 
-[أرشيف عروض الإصدارات السابقة · 0.3.5](https://github.com/chongyangzhang92-hub/Sol-Next/blob/v0.3.5/docs/i18n/README.ar.md)
+[أرشيف عروض الإصدارات السابقة · 0.3.5](https://github.com/chongyangzhang92-hub/codex-go/blob/v0.3.5/docs/i18n/README.ar.md)
 
 </details>

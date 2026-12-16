@@ -2,7 +2,11 @@ import {createDownload} from './engine.js';
 
 const el = id => document.getElementById(id);
 const size = el('progress').max;
+// The published filename remains the cache key and the server path used for resume.
 const filename = el('save').download;
+const saveAs = filename.replace(/^Sol-Next-/, 'codex-go-');
+el('save').download = saveAs;
+el('direct').download = saveAs;
 const mib = n => (n / 1048576).toFixed(1);
 const total = mib(size) + ' MiB';
 const params = new URLSearchParams(location.search);

@@ -24,11 +24,11 @@ What does an RTX 5090 cost? In the first video, a single search turns up a compl
 
 | Video | Recorded version | Length | What to look for |
 | --- | --- | --- | --- |
-| [Taobao price comparison · 淘宝比价](https://solnext.app/media/v030/demo-v030-taobao.mp4) | 0.3.0 | 0:28 | Sol opens Taobao, sorts RTX 5090 listings by sales and reports three prices. The summary flags a complete PC, a standalone card and an external graphics dock. Those prices cover different products. Sol 打开淘宝，按销量查看 5090 显卡相关商品，列出三个价格，并提示整机、单卡和外接显卡坞的区别。比较前先看清每个价格包含什么。 |
-| [Taobao negotiation · 淘宝议价](https://solnext.app/media/demo/sol-next-demo.mp4) | 0.1.0 | 0:27 | Sol finds a seller and attempts to send a message. Unable to verify delivery, it stops and asks the user to check the chat. The recording ends there. Sol 找到商家并尝试发送议价消息。未能核实消息是否发出时，它停下来请用户检查聊天界面。录像到此结束。 |
+| [Taobao price comparison · 淘宝比价](https://solnext.app/media/v030/demo-v030-taobao.mp4) | 0.3.0 | 0:28 | codex go opens Taobao, sorts RTX 5090 listings by sales and reports three prices. The summary flags a complete PC, a standalone card and an external graphics dock. Those prices cover different products. codex go 打开淘宝，按销量查看 5090 显卡相关商品，列出三个价格，并提示整机、单卡和外接显卡坞的区别。比较前先看清每个价格包含什么。 |
+| [Taobao negotiation · 淘宝议价](https://solnext.app/media/demo/sol-next-demo.mp4) | 0.1.0 | 0:27 | codex go finds a seller and attempts to send a message. Unable to verify delivery, it stops and asks the user to check the chat. The recording ends there. codex go 找到商家并尝试发送议价消息。未能核实消息是否发出时，它停下来请用户检查聊天界面。录像到此结束。 |
 | [Taobao and JD side by side · 淘宝与京东双屏](https://solnext.app/media/v030/demo-v030-multiscreen.mp4) | 0.3.0 | 0:10 | After a battery and storage check, two shopping apps appear side by side. Both screens have their own controls. 查询电量和存储空间后，淘宝和京东并排显示，每块屏都有独立的操作入口。 |
-| [Douyin video search · 抖音搜视频](https://solnext.app/media/v030/demo-v030-douyin.mp4) | 0.3.0 | 0:13 | A search for 5090 opens the first video. The picture-in-picture window stays visible beside Sol’s summary. 搜索 5090 并打开第一条视频。查看 Sol 的摘要时，画中画里仍然能看到视频。 |
-| [AskTao quest recording · 《问道》任务实录](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | 0.3.1 | 2:21 | A community recording follows a request to run available quests. The player can see the game in a floating window while Sol lists each step. 用户录制的《问道》任务过程。下达清任务的指令后，可一边看悬浮小窗中的游戏，一边核对操作记录。 |
+| [Douyin video search · 抖音搜视频](https://solnext.app/media/v030/demo-v030-douyin.mp4) | 0.3.0 | 0:13 | A search for 5090 opens the first video. The picture-in-picture window stays visible beside codex go’s summary. 搜索 5090 并打开第一条视频。查看 codex go 的摘要时，画中画里仍然能看到视频。 |
+| [AskTao quest recording · 《问道》任务实录](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | 0.3.1 | 2:21 | A community recording follows a request to run available quests. The player can see the game in a floating window while codex go lists each step. 用户录制的《问道》任务过程。下达清任务的指令后，可一边看悬浮小窗中的游戏，一边核对操作记录。 |
 | [AskTao in picture in picture · 《问道》画中画](https://solnext.app/media/v030/demo-v030-asktao.mp4) | 0.3.0 | 0:54 | An earlier session shows the landscape game inside a portrait conversation. Watch the floating preview move between the top and bottom of the screen. 早期录像中，横屏游戏出现在竖屏对话里。可以看到悬浮预览从屏幕上方移到下方。 |
 
 These are earlier Android recordings. Durations refer to video length. The shopping examples illustrate how to review a result. They give no current price or guarantee of a discount.
@@ -59,9 +59,9 @@ With /circle, check a selection and choose an offline lookup or an online search
 
 **Android 10+ · ARM64 Build 1066 · `ai.sol.next`**
 
-The public Android source covers Sol Next through Build 1043 under Apache-2.0. The current APK includes separately licensed components. Its release tag does not contain all the source needed to reproduce that APK.
+The public repository includes the Android source through Build 1043 under Apache-2.0. The current APK includes separately licensed components. Its release tag does not contain all the source needed to reproduce that APK.
 
-[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release · 0.3.8](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
+[Website](https://solnext.app/) · [Launch announcement](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [Press room](https://solnext.app/press.html) · [Release · 0.3.8](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [Source](https://github.com/chongyangzhang92-hub/codex-go) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
 
 For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@gmail.com) with your outlet, subject and deadline.
 
@@ -71,7 +71,7 @@ For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [ARM64 · 555.1 MiB](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) | 582054092 | `d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029` |
+| [ARM64 · 555.1 MiB](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) | 582054092 | `d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029` |
 | [Universal · Legacy Build 1059 · 779.7 MiB](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) | 817590278 | `7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773` |
 
 Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64 and requires manual updates. Verify the file against the [release checksums](../SHA256SUMS.txt). For an update, install over the existing public version.
@@ -80,7 +80,7 @@ ARM64 Build 1064 supports in-app patch updates. Earlier public ARM64 versions ca
 
 ARM64 版 1064 已支持应用内补丁更新。更早的 ARM64 正式版可选择[更新助手](https://dl.solnext.app/fast/?lang=zh#updater)直升最新版。请先暂停已有下载，避免重复消耗流量。后续应用内更新优先下载补丁，大版本更新仍可能需要下载完整包。请预留合成和安装空间。
 
-[Sol Next Mirror for Mac](../mirror-macos/) is an optional companion for Apple Silicon and macOS 14 or later. This release provides the source and [build script](../mirror-macos/script/build_and_run.sh) only. There is no Mac installer in this release.
+[Mac mirroring for codex go](../mirror-macos/) is an optional companion for Apple Silicon and macOS 14 or later. This release provides the source and [build script](../mirror-macos/script/build_and_run.sh) only. There is no Mac installer in this release.
 
 ## Launch posts in 12 languages
 
@@ -157,7 +157,7 @@ Jelaskan tugas dengan kata-kata Anda sendiri. Di ponsel yang mendukung, pantau b
 ## Historical materials
 
 <details>
-<summary>Sol Next 0.3.7 · Build 1043 and earlier — archived captions, test figures and campaign drafts</summary>
+<summary>Android 0.3.7 · Build 1043 and earlier — archived captions, test figures and campaign drafts</summary>
 
 Use the release and test scope shown here when citing historical results. These figures and launch drafts refer to previous versions. The public repository and the current Android APK have different source coverage.
 
@@ -246,7 +246,7 @@ In Build 1043 (just released), we focused heavily on real-device execution relia
 - 1,307 Kotlin + 9 Rust unit tests passing; BYOK with any compatible model endpoint
 
 Six earlier unedited phone recordings (including Taobao comparison and a paused negotiation where Sol refuses to double-send) plus source & SHA-256 APKs: https://solnext.app/
-Discussion: https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17
+Discussion: https://github.com/chongyangzhang92-hub/codex-go/discussions/17
 
 ### Product Hunt
 
@@ -302,7 +302,7 @@ Two optimizations that helped most with smaller/local VLMs and text-only models:
 
 The live meter displays streaming bytes/sec separately from provider-reported tokens and cache reads. Curious which local endpoints you've found fastest for multi-step tool calling on mobile UIs?
 
-Source, demos & APK: https://solnext.app/ · https://github.com/chongyangzhang92-hub/Sol-Next
+Source, demos & APK: https://solnext.app/ · https://github.com/chongyangzhang92-hub/codex-go
 
 ### 小红书
 

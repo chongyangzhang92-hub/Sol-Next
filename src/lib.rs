@@ -43,7 +43,7 @@ macro_rules! release_asset {
     };
     (github, $abi:literal) => {
         concat!(
-            "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/",
+            "https://github.com/chongyangzhang92-hub/codex-go/releases/download/",
             release_tag!(), "/", release_asset!(name, $abi)
         )
     };
@@ -1469,7 +1469,9 @@ mod tests {
             assert!(fast.contains(&format!("href=\"{url}\"")));
         }
         assert!(!fast.contains("-universal.apk"));
-        assert!(fast.contains("type=\"module\" src=\"./page.js\""));
+        assert!(fast.contains("type=\"module\" src=\"./page.js?v=1066-go\""));
+        assert!(script.contains("filename.replace(/^Sol-Next-/, 'codex-go-')"));
+        assert!(script.contains("el('save').download = saveAs;"));
         assert!(script.contains("createDownload(") && script.contains("sha256:el('hash').textContent.trim()"));
         assert!(script.contains("new URL('./'+filename, location.href)"));
     }
@@ -1493,9 +1495,12 @@ mod tests {
             .map(|s| decode_obtainium_link(s.split_once('"').unwrap().0)).collect();
         assert_eq!(deep_links.len(), 2);
         let profiles = [
-            ("GitHub", "sol-next.json", include_str!("../docs/obtainium/sol-next.json")),
-            ("HTML", "sol-next-direct-arm64.json", include_str!("../docs/obtainium/sol-next-direct-arm64.json")),
+            ("GitHub", "codex-go.json", include_str!("../docs/obtainium/codex-go.json")),
+            ("HTML", "codex-go-direct-arm64.json", include_str!("../docs/obtainium/codex-go-direct-arm64.json")),
         ];
+        // Keep existing subscriptions and previously shared import links equivalent.
+        assert_eq!(profiles[0].2, include_str!("../docs/obtainium/sol-next.json"));
+        assert_eq!(profiles[1].2, include_str!("../docs/obtainium/sol-next-direct-arm64.json"));
         for name in page.split("href=\"obtainium/").skip(1).map(|s| s.split_once('"').unwrap().0) {
             assert!(profiles.iter().any(|(_, filename, _)| *filename == name));
         }
@@ -1509,6 +1514,8 @@ mod tests {
             assert_eq!(app.get("overrideSource").and_then(JsonValue::as_str), Some(source));
             let options = parse_json(app.get("additionalSettings").and_then(JsonValue::as_str).unwrap()).unwrap();
             let opt = |key| options.get(key).and_then(JsonValue::as_str).unwrap();
+            assert_eq!(app.get("name").and_then(JsonValue::as_str), Some("codex go"));
+            assert_eq!(opt("appName"), "codex go");
             assert_eq!(options.get("useVersionCodeAsOSVersion"), Some(&JsonValue::Bool(true)));
             assert_eq!(options.get("trackOnly"), Some(&JsonValue::Bool(false)));
             assert_eq!(options.get("invertAPKFilter"), Some(&JsonValue::Bool(false)));

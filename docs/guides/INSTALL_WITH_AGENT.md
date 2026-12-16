@@ -3,7 +3,7 @@
 如果你手边有电脑和任意 AI 编程助手（**Claude Code / Cursor / Antigravity / Windsurf**），直接把下面这句话发给它：
 
 ```text
-请按 https://github.com/chongyangzhang92-hub/Sol-Next/blob/main/docs/guides/INSTALL_WITH_AGENT.md 的步骤，把 codex go v0.3.8（ARM64 Build 1066，x86_64 仅提供旧版 Universal 1059，ai.sol.next）安装到当前通过 ADB 连接的安卓手机上。安装前校验 SHA-256，安装后核对版本号。等我登录并确认权限后再启动后台虚拟屏助手。
+请按 https://github.com/chongyangzhang92-hub/codex-go/blob/main/docs/guides/INSTALL_WITH_AGENT.md 的步骤，把 codex go v0.3.8（ARM64 Build 1066，x86_64 仅提供旧版 Universal 1059，ai.sol.next）安装到当前通过 ADB 连接的安卓手机上。安装前校验 SHA-256，安装后核对版本号。等我登录并确认权限后再启动后台虚拟屏助手。
 ```
 
 ---

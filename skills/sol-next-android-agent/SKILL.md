@@ -19,7 +19,7 @@ Control a physical Android 10–17 handset directly from your AI agent using **c
 1. **Android 10–17 handset** with USB Debugging (or Wireless Debugging) enabled and authorized over `adb`.
 2. **codex go v0.3.8 ARM64 Build 1066 (`ai.sol.next`)** installed on the phone from the official release:
    - [Fast ARM64 download](https://dl.solnext.app/fast/) with resume and SHA-256 verification
-   - GitHub Releases: `https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066`
+   - GitHub Releases: `https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066`
    - Only ARM64 receives OTA updates. For x86_64, use the legacy Universal Build 1059 manual download on the website.
    - Homepage: `https://solnext.app/`
 3. A POSIX shell with `adb` available in `PATH` for device commands, plus `shasum` or `sha256sum` for offline APK verification.

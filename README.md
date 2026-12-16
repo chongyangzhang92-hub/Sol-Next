@@ -11,7 +11,7 @@
 
 # codex go
 
-[Download for Android](https://dl.solnext.app/fast/?lang=en) · [Watch demos](https://solnext.app/demo.html) · [Press kit in 8 languages](https://solnext.app/media/codex-go-press.pdf)
+[Download for Android](https://dl.solnext.app/fast/?lang=en) · [Watch demos](https://solnext.app/demo.html) · [Press kit in 8 languages](https://solnext.app/media/codex-go-press.pdf) · [Launch announcement](https://github.com/chongyangzhang92-hub/codex-go/discussions/19)
 
 **Bring Codex to your phone. Run tasks in Android apps on virtual screens.**
 
@@ -27,7 +27,17 @@ On a compatible phone, Taobao and JD can run side by side on separate virtual sc
 
 Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
 
-**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1066](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1066](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066)** · **[Obtainium · ARM64](https://solnext.app/obtainium/codex-go.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+
+<p align="center">
+  <a href="docs/media/codex-go-1066-en.png"><img src="docs/media/codex-go-1066-en.png" width="28%" alt="Build 1066 · Sign in"></a>
+  <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="25%" alt="Taobao prices · 0.3.0"></a>
+  <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="25%" alt="Two virtual screens · 0.3.0"></a>
+</p>
+<p align="center"><sub>From left to right, Build 1066 sign-in, a Taobao comparison and two virtual screens. Both recordings are from 0.3.0. Select a preview to view the original.</sub></p>
+
+<details>
+<summary>Archived interface previews from 0.3.5 and 0.3.0</summary>
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="codex go · home"> <img src="docs/media/v035/night.png" width="29%" alt="codex go · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="codex go · workspace"></p>
 
@@ -40,11 +50,14 @@ Chongyang (重阳) publishes codex go independently. The project is unaffiliated
 </picture>
 </a>
 
-<sub>Android 10–17 · Official domain `solnext.app` · [Watch the demo](#live-demos) · [Compare workflows](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt) · [Mac mirroring](#mac-mirror) · [User guide](docs/guides/v037-en.md)</sub>
+</details>
+
+<sub>Android 10–17 · Official domain `solnext.app` · [Watch the demo](#live-demos) · [Compare workflows](#why-codex-go) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt) · [Mac mirroring](#mac-mirror) · [User guide](docs/guides/v037-en.md)</sub>
 
 ---
 
 <a name="why-sol-next"></a>
+<a name="why-codex-go"></a>
 
 ## What makes codex go useful across apps?
 
@@ -230,7 +243,7 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64 · 1066** | 555.1 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) |
+| **ARM64 · 1066** | 555.1 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) |
 | **Universal · legacy Build 1059** | 779.7 MiB | ARM64 and basic x86_64 support | [Manual download](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
 **v0.3.8 · ARM64 Build 1066** Use everyday language to direct tasks across screens, ask questions from a floating window while sharing your screen, or use AI to make and answer calls.
@@ -243,7 +256,7 @@ Fast ARM64 downloads use parallel connections, resume after interruptions and ve
 
 GitHub hosts the published Android source through Build 1043. The v0.3.8-build.1066 tag does not include all source code for Build 1066. The new interface and components have their own licenses.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066).
 
 ---
 
@@ -260,20 +273,20 @@ Connect a compatible Android phone to Claude Code, Cursor or another agent that 
 
 Thank you to everyone helping build, test, and improve **codex go**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.
 
-<a href="https://github.com/chongyangzhang92-hub/Sol-Next/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="codex go Contributors" />
+<a href="https://github.com/chongyangzhang92-hub/codex-go/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/codex-go" alt="codex go Contributors" />
 </a>
 
 | Contributor | Role & Contributions |
 | --- | --- |
 | [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub) (重阳) | Creator & Core Maintainer |
-| [**@Zockim**](https://github.com/Zockim) | Early Community Bug Reporter ([#7](https://github.com/chongyangzhang92-hub/Sol-Next/issues/7) English localization feedback) |
-| [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/Sol-Next/issues/11)) |
+| [**@Zockim**](https://github.com/Zockim) | Early Community Bug Reporter ([#7](https://github.com/chongyangzhang92-hub/codex-go/issues/7) English localization feedback) |
+| [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/codex-go/issues/11)) |
 | **Community Gamers & Testers** | Real-device **AskTao (`《问道》`)** live gameplay verification & cross-device testing |
 
 **Want your avatar on this wall?**
-- Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) or [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted) issue — OEM Android 10–17 virtual-display fixes, mobile game profiles, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and docs PRs are warmly welcomed.
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) and say hello in [Discussions #13](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/13)!
+- Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/codex-go/labels/good%20first%20issue) or [`help wanted`](https://github.com/chongyangzhang92-hub/codex-go/labels/help%20wanted) issue — OEM Android 10–17 virtual-display fixes, mobile game profiles, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and docs PRs are warmly welcomed.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and say hello in [Discussions #13](https://github.com/chongyangzhang92-hub/codex-go/discussions/13)!
 
 <details>
 <summary>Archived release banner</summary>

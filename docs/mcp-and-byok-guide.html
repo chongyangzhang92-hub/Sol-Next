@@ -20,7 +20,7 @@
 </head>
 <body>
   <main class="wrap">
-    <p><a href="./">← 返回重阳 · codex go官网</a></p>
+    <p><a href="./">← 返回重阳 · codex go 官网</a></p>
     <h1>codex go v0.3.7：BYOK 模型配置与桌面 MCP / CLI 指南</h1>
     <div class="card">
       <p>公开版坚持<strong>零内置密钥、零广告、零追踪</strong>，密钥仅保存在您自己的设备安全存储中。安装后打开「设置 → 模型与 API 服务商」，可自由接入 DeepSeek、OpenAI、Anthropic、Gemini、OpenRouter 或本地/局域网兼容端点（仅支持 Android 10–17，当前不支持鸿蒙系统与 iOS）。</p>
@@ -28,13 +28,13 @@
     </div>
     <div class="card">
       <h3>桌面零依赖 Rust CLI &amp; stdio MCP Server</h3>
-      <pre>git clone https://github.com/chongyangzhang92-hub/Sol-Next.git &amp;&amp; cd Sol-Next
+      <pre>git clone https://github.com/chongyangzhang92-hub/codex-go.git &amp;&amp; cd codex-go
 cargo build --release --bins
 ./target/release/sol-cli status --json</pre>
       <pre>{
   "mcpServers": {
-    "sol-next": {
-      "command": "/absolute/path/to/Sol-Next/target/release/sol-mcp",
+    "codex-go": {
+      "command": "/absolute/path/to/codex-go/target/release/sol-mcp",
       "args": []
     }
   }

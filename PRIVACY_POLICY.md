@@ -8,7 +8,9 @@ Build 1066 requires sign-in. Choose which device permissions to grant and which 
 
 ---
 
-## Archived policy for earlier releases through Build 1043
+<details>
+<summary>Archived policy for earlier releases through Build 1043</summary>
+
 
 **Effective Date:** December 4, 2026  
 **Last Updated:** December 13, 2026<br>
@@ -138,7 +140,7 @@ For privacy questions, security reports, GDPR/APPI/CCPA requests, or deletion as
 
 - **Developer:** 重阳 (Chongyang)
 - **Email:** [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)
-- **Repository:** https://github.com/chongyangzhang92-hub/Sol-Next
+- **Repository:** https://github.com/chongyangzhang92-hub/codex-go
 
 
 ### Optional tools in 0.3.6
@@ -169,3 +171,5 @@ After permission setup, Sol can check injected gestures on its own touch pad and
 Sol can reuse locally verified app entry points and retrieve past task reports for your account. Reports may contain information from your original task. Review the contents before sharing. When intent needs clarification, your configured model provider may receive the request and relevant task context to determine how to handle it.
 
 Opening an online plugin source contacts its host. Calling an installed network tool may send arguments to the endpoint you selected. Review permissions and destinations before installing a tool. When you confirm a handoff, the selected Android app receives the shared text and handles it under its own privacy policy.
+
+</details>

@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://solnext.app/demo.html">
 <meta property="og:type" content="video.other"><meta property="og:title" content="codex go · 虚拟屏任务实录">
 <meta property="og:video" content="https://solnext.app/media/v030/demo-v030-taobao.mp4"><meta property="og:video:type" content="video/mp4">
-<meta property="og:image" content="https://solnext.app/media/v030/demo-v030-taobao-poster.png">
+<meta property="og:image" content="https://solnext.app/media/codex-go.png">
+<meta property="og:site_name" content="codex go"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://solnext.app/media/codex-go.png">
 <style>
 *{box-sizing:border-box}body{--paper:#f5f6f9;--ink:#192744;--blue:#1c4fbc;--sub:#495a78;--card:white;--line:#dbe0ec;margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}main{max-width:1160px;padding:22px clamp(16px,4vw,42px) 48px;margin:auto}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,video:focus-visible{outline:3px solid var(--blue);outline-offset:3px}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding-bottom:17px;border-bottom:1px solid var(--line)}nav a:first-child{font-size:23px;font-weight:700;color:var(--ink);margin-right:auto}nav a{font-size:14px}header{margin:36px 0 24px}h1{font-size:clamp(25px,4vw,43px);letter-spacing:-.03em;line-height:1.22;margin:0 0 6px}header b{font-weight:530;color:var(--blue);font-size:clamp(15px,2vw,22px)}header p{margin:15px 0 0;font-size:14px}p{color:var(--sub)}section{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}article{padding:13px 16px 16px;background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden}video{display:block;width:100%;height:100%;object-fit:contain;background:#111a30}.film{height:clamp(325px,39vw,502px);border-radius:14px;overflow:hidden}.row{font:13px ui-monospace,monospace;color:var(--sub);margin-top:17px}h2{font-size:20px;margin:16px 0 2px}h3{color:var(--blue);font-size:15px;line-height:1.3;margin:0}article p{font-size:14px;margin:10px 0 0}footer{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}footer a{display:inline-block;padding:6px 14px 6px 0}@media(max-width:900px){section{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){section{grid-template-columns:1fr}.film{height:min(62vh,540px)}header{margin-top:24px}nav a{font-size:13px}}@media(prefers-color-scheme:dark){body{--paper:#0b1422;--card:#142138;--blue:#a1c6ff;--ink:#f1f5ff;--sub:#bdcce3;--line:#2b3d58}}
 </style></head>
@@ -43,8 +44,8 @@
 <footer><a href="demo-archive-030.html">旧版图集 · Earlier screenshots</a>
 <a href="media/v030/demo-v030-walkthrough.gif">Android 17 · GIF</a>
 <a href="https://dl.solnext.app/media/demo-v031-asktao-quests.mp4">问道备用播放 · AskTao mirror</a>
-<a href="https://github.com/chongyangzhang92-hub/Sol-Next#why-sol-next">产品对比 · Why codex go</a>
-<a href="https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17">交流 · Community</a></footer></main>
+<a href="https://github.com/chongyangzhang92-hub/codex-go#why-codex-go">产品对比 · Why codex go</a>
+<a href="https://github.com/chongyangzhang92-hub/codex-go/discussions/19">交流 · Community</a></footer></main>
 <script>
 const clips = [...document.querySelectorAll('video')];
 for(const clip of clips)clip.addEventListener('play',()=>{for(const other of clips)if(other!==clip&&!other.paused)other.pause()});

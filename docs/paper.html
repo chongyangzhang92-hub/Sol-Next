@@ -27,9 +27,10 @@
     .notice { background:var(--warn-bg); border:1px solid var(--warn-border); border-left:4px solid var(--warn-border); padding:20px 24px; margin:20px 0; font-size:14.5px; }
     h2 { font-size:17.5px; font-weight:600; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
     .vault-form { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    input[type="password"] { flex:1 1 260px; padding:10px 14px; font-size:14.5px; border:1px solid var(--border); border-radius:4px; background:var(--bg); color:var(--ink); }
+    input[type="password"] { min-width:0; flex:1 1 260px; padding:10px 14px; font-size:14.5px; border:1px solid var(--border); border-radius:4px; background:var(--bg); color:var(--ink); }
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:9px 18px; border-radius:4px; font-size:13.5px; font-weight:500; border:1px solid var(--border); background:var(--card); color:var(--ink); cursor:pointer; }
     .btn-primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+    .links .btn { min-width:0; max-width:100%; overflow-wrap:anywhere; text-align:center; }
     .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
     #status { margin-top:12px; font-size:13.5px; }
     .err { color:var(--err); }
@@ -53,7 +54,7 @@
     <section class="card" id="lockCard">
       <h2 class="sans">🔒 输入原作者授权密码以解密阅读全文（AES-256-GCM 客户端实时解密）</h2>
       <p class="sans" style="font-size:14.5px;color:var(--muted);">
-        为保护归档研究内容与完整学术著作权，本研究论文的所有查看方式（包括本在线阅览室及仓库加密归档 <code>paper/sol-next-paper.enc.json</code>）均已采用 <strong>AES-256-GCM（PBKDF2-HMAC-SHA256 · 600,000 次迭代）</strong>高强度加密，页面与代码仓中不存在任何明文论文内容。请在联系原作者获取授权密码后于下方输入解密（全部解密仅在您的浏览器内存中完成）：
+        为保护归档研究内容与完整学术著作权，本研究论文的所有查看方式（包括本在线阅览室及<a href="https://github.com/chongyangzhang92-hub/codex-go/tree/main/paper">项目仓库中的加密归档</a>）均已采用 <strong>AES-256-GCM（PBKDF2-HMAC-SHA256 · 600,000 次迭代）</strong>高强度加密，页面与代码仓中不存在任何明文论文内容。请在联系原作者获取授权密码后于下方输入解密（全部解密仅在您的浏览器内存中完成）：
       </p>
       <div class="vault-form sans">
         <input type="password" id="pw" placeholder="请输入原作者重阳（Chongyang）提供的授权解密密码..." autocomplete="off" />
@@ -62,8 +63,8 @@
       <div id="status" class="sans"></div>
       <div class="links sans">
         <a class="btn btn-primary" href="mailto:chongyangzhang92@gmail.com">邮件联系原作者（chongyangzhang92@gmail.com）</a>
-        <a class="btn" href="https://github.com/chongyangzhang92-hub/Sol-Next/discussions">GitHub Discussions 申请</a>
-        <a class="btn" href="https://github.com/chongyangzhang92-hub/Sol-Next/issues">GitHub Issue 通道</a>
+        <a class="btn" href="https://github.com/chongyangzhang92-hub/codex-go/discussions">GitHub Discussions 申请</a>
+        <a class="btn" href="https://github.com/chongyangzhang92-hub/codex-go/issues">GitHub Issue 通道</a>
         <a class="btn" href="./">返回项目官网首页</a>
       </div>
     </section>
@@ -90,7 +91,7 @@
     <footer class="sans">
       Copyright © 2026 <strong>重阳 (Chongyang)</strong> · Paper All Rights Reserved (AES-256-GCM Encrypted) · Code Apache License 2.0  + NOTICE ·
       <a href="./">学术主页</a> ·
-      <a href="https://github.com/chongyangzhang92-hub/Sol-Next">codex go仓库</a>
+      <a href="https://github.com/chongyangzhang92-hub/codex-go">codex go仓库</a>
     </footer>
   </main>
 

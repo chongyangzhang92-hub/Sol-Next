@@ -1,14 +1,16 @@
 # Global Distribution & App Store Submission Guide — codex go
 
-Complete, copy-paste operational playbook for shipping **codex go (`ai.sol.next`)** across **Google Play**, **Samsung Galaxy Store**, **Huawei AppGallery**, **CoolApk (酷安)**, **IzzyOnDroid / F-Droid**, and **Obtainium**.
+Distribution notes for **codex go (`ai.sol.next`)** across **Google Play**, **Samsung Galaxy Store**, **Huawei AppGallery**, **CoolApk (酷安)**, **IzzyOnDroid / F-Droid**, and **Obtainium**.
 
 ---
 
 ## 1. Android APK downloads · v0.3.8 (Build 1066)
 
-[Fast ARM64 download](https://dl.solnext.app/fast/) · [SHA-256 checksums](https://dl.solnext.app/SHA256SUMS.txt) · [Release notes](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066)
+[Fast ARM64 download](https://dl.solnext.app/fast/) · [SHA-256 checksums](https://dl.solnext.app/SHA256SUMS.txt) · [Release notes](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066)
 
-The published Android source and earlier store examples cover Build 1043. The official ARM64 Build 1066 APK includes separately licensed components.
+Use **codex go** as the display name in every language. Chongyang distributes this app independently of OpenAI. The published Android source covers Build 1043. The ARM64 Build 1066 APK includes separately licensed components and requires sign-in.
+
+The store examples below concern earlier builds. Review the actual distribution channel and [current privacy notice](https://solnext.app/privacy.html) before preparing a new submission.
 
 | Field | Release Value |
 | :--- | :--- |
@@ -16,20 +18,20 @@ The published Android source and earlier store examples cover Build 1043. The of
 | **ARM64 Version Name / Code** | `0.3.8` / `1066` |
 | **Min / Target SDK** | `minSdk 29` (Android 10–16+) / `targetSdk 36` · 16 KB native page-size ready |
 | **Signing Certificate (`solnova`, v3/v3.1 rotated) SHA-256** | `0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4` |
-| **ARM64 APK** | [Sol-Next-v0.3.8-build.1066-arm64.apk](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · 555.1 MiB · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk)<br>SHA-256 `d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029` |
-| **Universal APK · legacy Build 1059** | [Sol-Next-v0.3.8-build.1059-universal.apk](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · 779.7 MiB · Manual updates only<br>SHA-256 `7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773` |
+| **ARM64 APK** | [codex go · ARM64 1066](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · 555.1 MiB · [GitHub](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk)<br>SHA-256 `d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029` |
+| **Universal APK · legacy Build 1059** | [Universal 1059](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · 779.7 MiB · Manual updates only<br>SHA-256 `7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773` |
 | **Desktop Bridge (`darwin-arm64`)** | `sol-bridge-darwin-arm64`<br>SHA-256: `059650388b85a24e2e7d31f97f13b47a35fa238a88044b6c6d27ad43dd3bacb3` |
 | **Desktop Bridge (`linux-x86_64`)** | `sol-bridge-linux-x86_64`<br>SHA-256: `00de08a706e9ce1e20666b14cc1273fecd5262c39c907f35a14454d8e04ad824` |
 | **Public Privacy Policy URL** | `https://solnext.app/privacy.html` |
 | **Account Deletion URL** | `https://solnext.app/privacy.html#account-deletion` (`DELETE /v1/auth/account`) |
-| **Obtainium Config URL (ARM64)** | `https://solnext.app/obtainium/sol-next.json` |
+| **Obtainium Config URL (ARM64)** | `https://solnext.app/obtainium/codex-go.json` |
 | **Fastlane Metadata Locales (8)** | `en-US`, `zh-CN`, `ja-JP`, `ko-KR`, `ar`, `es-ES`, `de-DE`, `fr-FR` (`fastlane/metadata/android/`) |
 
 ---
 
 ## 2. Google Play Console Submission Playbook
 
-### 2.1 Copy-Paste AccessibilityService API Declaration
+### 2.1 Historical AccessibilityService API example
 
 Navigate to **Play Console → Policy and programmes → App content → Sensitive permissions and APIs → Accessibility API**.
 
@@ -56,7 +58,7 @@ Navigate to **Play Console → Policy and programmes → App content → Sensiti
 
 ---
 
-### 2.2 Google Play Data Safety Form — Exact Answers
+### 2.2 Earlier Data Safety example through Build 1043
 
 Navigate to **Play Console → App content → Data safety**:
 
@@ -150,7 +152,7 @@ CoolApk is a premier channel for Android power users in Mainland China.
 
 ### 6.1 Obtainium
 
-Choose one ARM64 Obtainium profile, [official website](https://solnext.app/obtainium/sol-next-direct-arm64.json) or [GitHub](https://solnext.app/obtainium/sol-next.json). For Universal, use the manual download in section 1.
+Choose one ARM64 Obtainium profile, [official website](https://solnext.app/obtainium/codex-go-direct-arm64.json) or [GitHub](https://solnext.app/obtainium/codex-go.json). For Universal, use the manual download in section 1.
 
 Official Android tags use `vX.Y.Z-build.N`. Retain the monotonic Android build suffix on future releases. Verify that both profiles extract N from the latest tag, accept an installed numeric version code, and select exactly one APK. In the OTA manifest keep `version_code` equal to `versionCode`, and keep each asset’s bare `sha256` consistent with its `digest`. Installers must still validate package identity and Android signing continuity.
 
@@ -160,7 +162,7 @@ IzzyOnDroid automatically ingests `fastlane/metadata/android/` from your GitHub 
 - [ ] Confirm `fastlane/metadata/android/en-US/` and localized folders are pushed to `main` (IzzyOnDroid pulls `title.txt`, `short_description.txt`, `full_description.txt`, and the changelog for the submitted build).
 - [ ] Open a submission issue in `IzzyOnDroid/repo` referencing:
   - Package: `ai.sol.next`
-  - Repo: `https://github.com/chongyangzhang92-hub/Sol-Next`
+  - Repo: `https://github.com/chongyangzhang92-hub/codex-go`
   - Recipe: `fdroid/ai.sol.next.yml`
   - Signing Key SHA-256: `0537c3cdb0bc1b41eb0e32dc047dac8d1e50531eef0d6e0a164c739f701e19a4`
   - **License Note for IzzyOnDroid / F-Droid Main Repo:** F-Droid and IzzyOnDroid strictly require an OSI/FSF-approved FOSS license (such as `Apache-2.0`) on the tagged source release; confirm repository license alignment before submitting an RFP to `fdroiddata` or `IzzyOnDroid`.
