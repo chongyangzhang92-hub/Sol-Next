@@ -1,5 +1,5 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1066</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1067</sub></p>
 
 <p align="center" dir="rtl"><strong>شغّل Codex CLI على هاتف أندرويد مباشرةً</strong></p>
 
@@ -50,15 +50,15 @@
 
 <p dir="rtl">اطرح أسئلتك واطلب تنفيذ المهام وعدّل تعليماتك أثناء العمل في المحادثة نفسها. اكتب /assist لفتح 17 أداة، أو /circle لتحديد جزء من صورة ومراجعة التحديد قبل البحث. إذا اقترح التطبيق تقسيم العمل، يمكنك اختيار شاشة واحدة أو عدة شاشات افتراضية.</p>
 
-## تنزيل · v0.3.8 · ARM64 Build 1066
+## تنزيل · v0.3.8 · ARM64 Build 1067
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · إصدار سابق 1059 · 779.7 MiB · تحديث يدوي فقط](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.3 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk) · [Universal · ARM64 + x86_64 · إصدار سابق 1059 · 779.7 MiB · تحديث يدوي فقط](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">ثبّت التحديث فوق النسخة الحالية من دون إزالتها. تحتاج بعض الميزات إلى أذونات أو إلى إعداد نموذج ذكاء اصطناعي.</p>
 
-Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1067 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[ملاحظات الإصدار](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [نتائج الاختبارات والقيود](../guides/v036-verification.md) · [المجتمع](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[ملاحظات الإصدار](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067) · [نتائج الاختبارات والقيود](../guides/v036-verification.md) · [المجتمع](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>أرشيف عروض الإصدارات السابقة</summary>

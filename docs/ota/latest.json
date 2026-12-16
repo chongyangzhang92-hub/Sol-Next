@@ -1,90 +1,97 @@
 {
   "packageName": "ai.sol.next",
-  "tag": "v0.3.8-build.1066",
+  "tag": "v0.3.8-build.1067",
   "versionName": "0.3.8",
-  "versionCode": 1066,
-  "version_code": 1066,
-  "publishedAt": "2026-12-16T04:41:24Z",
-  "releasePageUrl": "https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066",
-  "notes": "codex go · Android ARM64 · Build 1066\n\n- 把 Codex 搬进手机。Codex CLI 在手机本机运行，还能用虚拟屏执行跨应用任务。直接说出需求，codex go 会判断何时使用虚拟屏。\n- 更换桌面图标，统一启动、登录和模型设置界面。所有新老账号登录后均可选择模型服务，也能继续使用自己的模型。体验额度仅显示状态。充值需要人工核账，不自动续费。\n- 1064 正式版优先使用补丁更新，约 8.8 MiB。若补丁不可用，会回退到完整安装包。直接覆盖升级，无需卸载。\n- 较早版本可从 dl.solnext.app/fast/ 获取更新助手。支持 Wi-Fi 和移动数据，使用移动数据可能产生流量费用。系统要求确认安装时请按提示操作。\n\nRun Codex CLI on your Android phone. Tell codex go what you need and it can use virtual screens to work across apps. The new icon, sign-in and model settings bring the desktop experience to mobile.\n\nAll accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers a 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.",
+  "versionCode": 1067,
+  "version_code": 1067,
+  "publishedAt": "2026-12-16T10:23:02Z",
+  "releasePageUrl": "https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067",
+  "notes": "codex go · Android ARM64 · Build 1067\n\n- 虚拟屏任务中点麦克风，可以说“暂停”“继续”、询问进度或补充要求。交回控制后会先重新看屏。开启实时看屏时，所选虚拟屏画面和语音会发给你配置的实时模型。\n- 减少虚拟屏异常退出后的资源残留。停止自动改动系统调试开关、后台进程上限和全局动画设置。\n- 区分微信和微信分身。无法确认分身身份时暂停操作，避免误用主微信。\n- 无线调试增加手动配对和单独重试连接。配对端口与连接端口分开填写。\n- 优先使用补丁更新，从 1066 正式版升级约需 9.6 MiB。补丁不可用时可下载完整安装包。\n\nTap the microphone on a virtual screen to pause, resume or add instructions. Live screen sharing sends frames from the selected display and your voice to your configured realtime model. Voice features depend on your device and model.\nThe app releases resources after interrupted screen tasks and no longer changes system debugging switches, background process limits or global animations automatically. If the WeChat clone cannot be verified, the task pauses. Wireless debugging now has separate pairing and connection steps.\nThe patch from public Build 1066 is about 9.6 MiB. A full download is available as a fallback.",
   "mirrors": [],
-  "tag_name": "v0.3.8-build.1066",
-  "name": "codex go 0.3.8 · Codex CLI + 虚拟屏任务 · Build 1066",
-  "html_url": "https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066",
-  "published_at": "2026-12-16T04:41:24Z",
+  "tag_name": "v0.3.8-build.1067",
+  "name": "codex go 0.3.8 · 虚拟屏实时语音与稳定性 · Build 1067",
+  "html_url": "https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067",
+  "published_at": "2026-12-16T10:23:02Z",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Sol-Next-v0.3.8-build.1066-arm64.apk",
-      "size": 582054092,
-      "digest": "sha256:d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
-      "sha256": "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
-      "browser_download_url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk",
+      "name": "Sol-Next-v0.3.8-build.1067-arm64.apk",
+      "size": 582325018,
+      "digest": "sha256:c725575b9cfcf9be6b5104837a27acf1594b60d07b289ff096fa73e7dc33687e",
+      "sha256": "c725575b9cfcf9be6b5104837a27acf1594b60d07b289ff096fa73e7dc33687e",
+      "browser_download_url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1067-arm64.apk",
       "content_type": "application/vnd.android.package-archive",
       "state": "uploaded"
     }
   ],
-  "arm64Url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk",
-  "arm64SizeBytes": 582054092,
-  "arm64Sha256": "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
-  "body": "codex go · Android ARM64 · Build 1066\n\n- 把 Codex 搬进手机。Codex CLI 在手机本机运行，还能用虚拟屏执行跨应用任务。直接说出需求，codex go 会判断何时使用虚拟屏。\n- 更换桌面图标，统一启动、登录和模型设置界面。所有新老账号登录后均可选择模型服务，也能继续使用自己的模型。体验额度仅显示状态。充值需要人工核账，不自动续费。\n- 1064 正式版优先使用补丁更新，约 8.8 MiB。若补丁不可用，会回退到完整安装包。直接覆盖升级，无需卸载。\n- 较早版本可从 dl.solnext.app/fast/ 获取更新助手。支持 Wi-Fi 和移动数据，使用移动数据可能产生流量费用。系统要求确认安装时请按提示操作。\n\nRun Codex CLI on your Android phone. Tell codex go what you need and it can use virtual screens to work across apps. The new icon, sign-in and model settings bring the desktop experience to mobile.\n\nAll accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers a 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.\n\nAndroid 10+ · ARM64 · ai.sol.next · versionCode=1066\nCodex and its logo belong to OpenAI. This project is independently distributed and is unaffiliated with OpenAI.\n[旧版更新助手 / Optional updater](https://dl.solnext.app/fast/#updater)\nThe public Android source remains at Build 1043. This APK includes separately licensed components. The automatic GitHub source archives do not contain the full 1066 client.\n\nSol-Next-v0.3.8-build.1066-arm64.apk SHA-256 d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029\n",
-  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk",
+  "arm64Url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1067-arm64.apk",
+  "arm64SizeBytes": 582325018,
+  "arm64Sha256": "c725575b9cfcf9be6b5104837a27acf1594b60d07b289ff096fa73e7dc33687e",
+  "body": "codex go · Android ARM64 · Build 1067\n\n- 虚拟屏任务中点麦克风，可以说“暂停”“继续”、询问进度或补充要求。交回控制后会先重新看屏。开启实时看屏时，所选虚拟屏画面和语音会发给你配置的实时模型。\n- 减少虚拟屏异常退出后的资源残留。停止自动改动系统调试开关、后台进程上限和全局动画设置。\n- 区分微信和微信分身。无法确认分身身份时暂停操作，避免误用主微信。\n- 无线调试增加手动配对和单独重试连接。配对端口与连接端口分开填写。\n- 优先使用补丁更新，从 1066 正式版升级约需 9.6 MiB。补丁不可用时可下载完整安装包。\n\nTap the microphone on a virtual screen to pause, resume or add instructions. Live screen sharing sends frames from the selected display and your voice to your configured realtime model. Voice features depend on your device and model.\nThe app releases resources after interrupted screen tasks and no longer changes system debugging switches, background process limits or global animations automatically. If the WeChat clone cannot be verified, the task pauses. Wireless debugging now has separate pairing and connection steps.\nThe patch from public Build 1066 is about 9.6 MiB. A full download is available as a fallback.\n\n### 使用指南 / Getting started\n\n1. 打开任务预览，点麦克风并选中目标屏，核对共享范围后点「开始语音」。说「汇报进度」「暂停」或「继续执行」。说「结束语音」可关麦并保留任务。手动接管后请在屏幕上点交回。\n2. 未配置语音模型时，可以用手机自带的语音识别。要让模型实时看屏，在 CC Switch 的「语音」中选择支持语音转写和图片输入的 gpt-realtime 兼容服务。实时模型可能产生额外费用，请避免共享敏感内容。\n3. 使用微信分身时请明确说「微信分身」。部分厂商未向系统提供可核实的分身标识。遇到暂停，请手动核对身份后再操作。\n4. 无线调试主页的「IP 地址和端口」用于连接。首次配对要用「使用配对码配对设备」弹窗内的端口和 6 位码。已配对时可用主页端口点「使用现有配对重试连接」。配对码仅在本机输入。\n\nSelect a screen, tap the microphone and review the sharing prompt. Use the phone recognizer for voice commands or choose a compatible gpt-realtime service with transcription and image input under Voice in CC Switch. Live sessions may incur charges. Stop voice to leave the task running. Return control manually after taking over.\nFor wireless debugging, use the port shown in the pairing dialog with its six-digit code. Use the port on the main wireless debugging page to reconnect. Keep the code on your phone.Android 10+ · ARM64 · ai.sol.next · versionCode=1067\n\n[旧版更新助手 / Optional updater](https://dl.solnext.app/fast/#updater)\n\n升级前已有的系统设置将保留。若仍遇到崩溃，请反馈手机型号、系统版本、发生时间和最后一步操作，勿附账号凭证或私人内容。\nPrevious device settings are preserved. If a crash persists, please report your device, Android version, time and last action without including private data.\n\nCodex and its logo belong to OpenAI. This project is independently distributed and is unaffiliated with OpenAI.\n\nThe public Android source remains at Build 1043. This APK includes separately licensed components. The automatic GitHub source archives do not contain the full 1067 client.\n\nSol-Next-v0.3.8-build.1067-arm64.apk SHA-256 c725575b9cfcf9be6b5104837a27acf1594b60d07b289ff096fa73e7dc33687e",
+  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk",
   "patchV1": {
     "index": {
-      "name": "arm64-1066.sidx",
-      "size": 1650868,
-      "sha256": "31f4ecc3bba579266f30b7e57593364f3532b082689a3cae42b596e79b47d913"
+      "name": "arm64-1067.sidx",
+      "size": 1652408,
+      "sha256": "1c6df74eb9a69d1bda9c0fe0f477ddabb2b64e8742ff46ea1531fca9200b8da5"
     },
     "from": [
       {
-        "versionCode": 1064,
-        "baseSha256": "ded0f17e640a05be4389822b3928f6104df6f5c9aaf94ebfe268d136d8de4fee",
-        "name": "arm64-1064-1066.snd.gz",
-        "size": 9201042,
-        "sha256": "e338ba14274cae5354d8c8f1256094abd8e7e31e96c675b18ca216951b9af4a6"
+        "versionCode": 1066,
+        "baseSha256": "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
+        "name": "arm64-1066-1067.snd.gz",
+        "size": 10097398,
+        "sha256": "b9882e4385aeccc1b7594f25831300eda71c44c6497141cdab148719610c7d1a"
       },
       {
         "versionCode": 1065,
         "baseSha256": "4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2",
-        "name": "arm64-1065-1066.snd.gz",
-        "size": 9201056,
-        "sha256": "f9defde4e32f093c7628b58f23e93ca47ea0b6d4ccf851b3a57ec6d2c4e424c0"
+        "name": "arm64-1065-1067.snd.gz",
+        "size": 10620919,
+        "sha256": "80b6898fd2959f2c3779dbd97cf22c9dc0124e887085c6f3dafc4cfd9078deb6"
+      },
+      {
+        "versionCode": 1064,
+        "baseSha256": "ded0f17e640a05be4389822b3928f6104df6f5c9aaf94ebfe268d136d8de4fee",
+        "name": "arm64-1064-1067.snd.gz",
+        "size": 10671160,
+        "sha256": "8a338224fe297aaf7bc720e53ed7cf4d9e197c7e530976c4b8c5906dc91b4d3a"
       },
       {
         "versionCode": 1062,
         "baseSha256": "4fdeb19f3617c975004dd47376574fe30d7523cf0b4a8a53980cc5ac1a8f558d",
-        "name": "arm64-1062-1066.snd.gz",
-        "size": 38049680,
-        "sha256": "bae01fbeadc6771b1544182cfa9c6cf0dc74544aded9e7b00d27133ee4b5084a"
+        "name": "arm64-1062-1067.snd.gz",
+        "size": 38943001,
+        "sha256": "06cfd295db11234586bf2be5258e953a1abd7117368b4bc905039547a01028f3"
       },
       {
         "versionCode": 1059,
         "baseSha256": "3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
-        "name": "arm64-1059-1066.snd.gz",
-        "size": 38049707,
-        "sha256": "cd54fcfa357e09efb19cbdcc1bc155b0ee164d3960abb6ec6200b930f7b45e08"
+        "name": "arm64-1059-1067.snd.gz",
+        "size": 38942979,
+        "sha256": "7b3e5c1f9fa5fdd5f40e1f1416f230acdea16c83064deb9204927dd460d1fc77"
       },
       {
         "versionCode": 1061,
         "baseSha256": "7fe21cddc5d8976bdc05e37f57b27cc22dce661f5a808921d1f71f4ed6431454",
-        "name": "arm64-1061-1066.snd.gz",
-        "size": 38049722,
-        "sha256": "ffd5868dec3a0d76c2fe2c4efef24b68dd9460371acd6201c35bf8099398bde5"
+        "name": "arm64-1061-1067.snd.gz",
+        "size": 38942963,
+        "sha256": "87213953a20141352398eec401e35436c6d9d0abf7e2e2c591f68f43981c6305"
       },
       {
         "versionCode": 1060,
         "baseSha256": "f9557fe95ef3a9cfadc2e952ba6504405bdbd2b5dc96be3c78b1f34735fed26f",
-        "name": "arm64-1060-1066.snd.gz",
-        "size": 38049707,
-        "sha256": "be93915851090b5a7547d4ff8685e0861a4b69bf1f4b54c8962b323f0005ac2a"
+        "name": "arm64-1060-1067.snd.gz",
+        "size": 38942993,
+        "sha256": "53d50ff64a06a0162e0591aa38fcc7f3334e9b32297ecc51a969ad2e75ffef3b"
       }
     ]
   },
   "legacyUpdater": {
-    "name": "solnext-updater-1066.apk",
+    "name": "solnext-updater-1067.apk",
     "size": 528958,
     "sha256": "d25fb69cc203ec5efa806d751ceba356a0d1cad44c28be73a9060b413281146f",
-    "url": "https://dl.solnext.app/fast/solnext-updater-1066.apk"
+    "url": "https://dl.solnext.app/fast/solnext-updater-1067.apk"
   }
 }

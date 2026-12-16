@@ -1,5 +1,5 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1066</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1067</sub></p>
 
 <p align="center"><strong>直接在 Android 手機上執行 Codex CLI</strong></p>
 
@@ -52,15 +52,15 @@
 
 <p>輸入 /assist 使用 17 項個人助理工具，輸入 /circle 圈選要搜尋的區域。執行期間可補充要求、查看用量和快取命中率。多項獨立工作是否分配到不同螢幕由你決定。</p>
 
-## 下載 · v0.3.8 · ARM64 Build 1066
+## 下載 · v0.3.8 · ARM64 Build 1067
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · 舊版 1059 · 779.7 MiB · 僅手動更新](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.3 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk) · [Universal · ARM64 + x86_64 · 舊版 1059 · 779.7 MiB · 僅手動更新](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>請直接安裝在原本的正式版上。部分功能需要系統權限、服務帳號、語言包或模型設定。</p>
 
-Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1067 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[版本說明](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [實測與限制](../guides/v036-verification.md) · [社群](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[版本說明](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067) · [實測與限制](../guides/v036-verification.md) · [社群](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>歷史版本示範</summary>

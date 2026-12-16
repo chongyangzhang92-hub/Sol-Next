@@ -1,5 +1,5 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1066</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1067</sub></p>
 
 <p align="center"><strong>Codex CLI chạy trực tiếp trên điện thoại Android của bạn</strong></p>
 
@@ -50,15 +50,15 @@
 
 <p>Đặt câu hỏi, giao việc và điều chỉnh yêu cầu ngay khi công việc đang diễn ra trong cùng một cuộc trò chuyện. Nhập /assist để mở 17 công cụ hoặc /circle để chọn và kiểm tra một vùng ảnh trước khi tìm kiếm. Khi ứng dụng đề xuất chia việc, bạn có thể chọn dùng một màn hình hoặc nhiều màn hình ảo.</p>
 
-## Tải xuống · v0.3.8 · ARM64 Build 1066
+## Tải xuống · v0.3.8 · ARM64 Build 1067
 
-[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Bản cũ 1059 · 779.7 MiB · chỉ cập nhật thủ công](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.3 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk) · [Universal · ARM64 + x86_64 · Bản cũ 1059 · 779.7 MiB · chỉ cập nhật thủ công](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Cài bản cập nhật đè lên phiên bản hiện có mà không gỡ ứng dụng. Một số tính năng cần được cấp quyền hoặc cần cấu hình mô hình AI.</p>
 
-Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1067 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Ghi chú phát hành](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066) · [Kết quả kiểm thử và giới hạn](../guides/v036-verification.md) · [Cộng đồng](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Ghi chú phát hành](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067) · [Kết quả kiểm thử và giới hạn](../guides/v036-verification.md) · [Cộng đồng](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Kho video giới thiệu các phiên bản trước</summary>

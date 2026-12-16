@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.3.8 (Build 1067) — 2026-12-16
+
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067)
+
+- 虚拟屏任务中点麦克风，可以说“暂停”“继续”、询问进度或补充要求。交回控制后会先重新看屏。开启实时看屏时，所选虚拟屏画面和语音会发给你配置的实时模型。
+- 减少虚拟屏异常退出后的资源残留。停止自动改动系统调试开关、后台进程上限和全局动画设置。
+- 区分微信和微信分身。无法确认分身身份时暂停操作，避免误用主微信。
+- 无线调试增加手动配对和单独重试连接。配对端口与连接端口分开填写。
+- 优先使用补丁更新，从 1066 正式版升级约需 9.6 MiB。补丁不可用时可下载完整安装包。
+
+Tap the microphone on a virtual screen to pause, resume or add instructions. Live screen sharing sends frames from the selected display and your voice to your configured realtime model. Voice features depend on your device and model.
+The app releases resources after interrupted screen tasks and no longer changes system debugging switches, background process limits or global animations automatically. If the WeChat clone cannot be verified, the task pauses. Wireless debugging now has separate pairing and connection steps.
+The patch from public Build 1066 is about 9.6 MiB. A full download is available as a fallback.
+
+### 使用指南 / Getting started
+
+1. 打开任务预览，点麦克风并选中目标屏，核对共享范围后点「开始语音」。说「汇报进度」「暂停」或「继续执行」。说「结束语音」可关麦并保留任务。手动接管后请在屏幕上点交回。
+2. 未配置语音模型时，可以用手机自带的语音识别。要让模型实时看屏，在 CC Switch 的「语音」中选择支持语音转写和图片输入的 gpt-realtime 兼容服务。实时模型可能产生额外费用，请避免共享敏感内容。
+3. 使用微信分身时请明确说「微信分身」。部分厂商未向系统提供可核实的分身标识。遇到暂停，请手动核对身份后再操作。
+4. 无线调试主页的「IP 地址和端口」用于连接。首次配对要用「使用配对码配对设备」弹窗内的端口和 6 位码。已配对时可用主页端口点「使用现有配对重试连接」。配对码仅在本机输入。
+
+Select a screen, tap the microphone and review the sharing prompt. Use the phone recognizer for voice commands or choose a compatible gpt-realtime service with transcription and image input under Voice in CC Switch. Live sessions may incur charges. Stop voice to leave the task running. Return control manually after taking over.
+For wireless debugging, use the port shown in the pairing dialog with its six-digit code. Use the port on the main wireless debugging page to reconnect. Keep the code on your phone.
+
 ## v0.3.8 (Build 1066) — 2026-12-16
 
 [Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066)
