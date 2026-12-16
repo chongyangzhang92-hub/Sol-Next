@@ -15,6 +15,54 @@
 
 **Bring Codex to your phone. Run tasks in Android apps on virtual screens.**
 
+<a name="live-demos"></a>
+<a name="watch-it-happen-on-a-real-phone"></a>
+
+Tap the first six previews for phone recordings. The last two open as GIFs. Each label identifies the Sol Next version shown.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <strong>Compare GPUs on Taobao</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="204" alt="Compare GPUs on Taobao · v0.3.0"></a>
+    </td>
+    <td align="center">
+      <strong>Run two virtual screens</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="204" alt="Run two virtual screens · v0.3.0"></a>
+    </td>
+    <td align="center">
+      <strong>Search and play on Douyin</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><img src="docs/media/v030/demo-v030-douyin-preview.gif" width="204" alt="Search and play on Douyin · v0.3.0"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>AskTao by voice</strong><br><sub>v0.3.1</sub><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="204" alt="AskTao by voice · v0.3.1"></a>
+    </td>
+    <td align="center">
+      <strong>AskTao in picture-in-picture</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><img src="docs/media/v030/demo-v030-asktao-preview.gif" width="204" alt="AskTao in picture-in-picture · v0.3.0"></a>
+    </td>
+    <td align="center">
+      <strong>Draft a Taobao offer</strong><br><sub>v0.1.0-beta</sub><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><img src="docs/media/demo/sol-next-demo-preview.gif" width="204" alt="Draft a Taobao offer · v0.1.0-beta"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Android 17 screenshots</strong><br><sub>v0.3.0</sub><br>
+      <a href="docs/media/v030/demo-v030-walkthrough.gif"><img src="docs/media/v030/demo-v030-walkthrough.gif" width="204" alt="Android 17 screenshots · v0.3.0"></a>
+    </td>
+    <td align="center" colspan="2">
+      <strong>Early product overview</strong><br><sub>Sol Next 8.0.1 · Build 801</sub><br>
+      <a href="docs/media/sol-next-hero-demo.gif"><img src="docs/media/sol-next-hero-demo.gif" width="436" alt="Early product overview · Sol Next 8.0.1 · Build 801"></a>
+    </td>
+  </tr>
+</table>
+
+[Watch all six recordings](https://solnext.app/demo.html) · [Download the AskTao voice demo (2 min 21 s)](https://dl.solnext.app/media/demo-v031-asktao-quests.mp4)
+
 Codex CLI runs directly on your Android phone. Describe a task and codex go decides when to use the command line and when to open an app on a virtual screen. Try asking it to check what two stores actually include in the price.
 
 > Compare new RTX 5090 cards on Taobao and JD. Put the final price, warranty and link in a table. List complete PCs and external GPU docks separately.
@@ -35,10 +83,8 @@ Chongyang (重阳) publishes codex go independently. The project is unaffiliated
 
 <p align="center">
   <a href="docs/media/codex-go-1066-en.png"><img src="docs/media/codex-go-1066-en.png" width="28%" alt="Build 1066 · Sign in"></a>
-  <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="25%" alt="Taobao prices · 0.3.0"></a>
-  <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="25%" alt="Two virtual screens · 0.3.0"></a>
+  <br><sub>Build 1066 · Sign-in screen</sub>
 </p>
-<p align="center"><sub>From left to right, Build 1066 sign-in, a Taobao comparison and two virtual screens. Both recordings are from 0.3.0. Select a preview to view the original.</sub></p>
 
 <details>
 <summary>Archived interface previews from 0.3.5 and 0.3.0</summary>
@@ -81,40 +127,6 @@ Chongyang (重阳) publishes codex go independently. The project is unaffiliated
 </picture>
 
 </details>
-
-<a name="live-demos"></a>
-
-## Watch it happen on a real phone
-
-Select a preview to watch the original phone recording. These videos show earlier builds. [Watch all six recordings](https://solnext.app/demo.html)
-
-> ### Flagship Real-Phone Gameplay: Autonomous **AskTao (`《问道》`)** Mobile MMORPG
->
-> | Live Background MMORPG Questing & Arena (`AskTao / 《问道》`) | What You Are Seeing (Unaccelerated Real-Phone Recording) |
-> | :---: | :--- |
-> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="New 2m21s real-phone uncut demo: voice command driving 32+ autonomous AskTao quests and ranked Arena battles in background PiP">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | **2m21s Uncut Voice Demo (`去把能做的任务都做了` / "Go do all available quests") → 32+ Autonomous Steps in `AskTao (《问道》)`.**<br><br>• Voice-commanded live on a real phone while `AskTao (《问道》)` stays open in the draggable bottom-right landscape PiP<br>• Runs 32+ consecutive steps autonomously: navigates activity hubs, clears NPC quests, enters the **Arena (`竞技场`)**, and challenges ranked opponents<br>• Main phone screen remains 100% free and responsive throughout the entire 2m21s run<br><br>**[▶ Watch Full 2m21s AskTao (`《问道》`) MP4 (6.2 MB)](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)** · **[China Fast Mirror](https://dl.solnext.app/media/demo-v031-asktao-quests.mp4)** |
-
-| 20 steps in 26.2 seconds | v0.3.0 on Android 17 — the full walkthrough |
-| --- | --- |
-| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: codex go searches Taobao and drafts a price negotiation">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](docs/media/v030/demo-v030-walkthrough.gif) |
-| Unaccelerated v0.1.0 footage: codex go opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. The clip runs 27.36s. v0.3.0 is faster again across 460+ workflows. **[Play the original video](https://solnext.app/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings inside a virtual screen without losing your own, the mini-app studio, and the 36-language picker. **[Open the walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
-
-
-### More real-phone recordings, preserved in full
-
-These recordings show earlier builds.
-
-[<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="AskTao picture-in-picture">](https://solnext.app/media/v030/demo-v030-asktao.mp4)
-[AskTao picture-in-picture](https://solnext.app/media/v030/demo-v030-asktao.mp4)
-
-[<img src="docs/media/v030/demo-v030-douyin-preview.gif" width="240" alt="Douyin search and playback">](https://solnext.app/media/v030/demo-v030-douyin.mp4)
-[Douyin search and playback](https://solnext.app/media/v030/demo-v030-douyin.mp4)
-
-[<img src="docs/media/v030/demo-v030-taobao-preview.gif" width="240" alt="Taobao graphics card comparison">](https://solnext.app/media/v030/demo-v030-taobao.mp4)
-[Taobao graphics card comparison](https://solnext.app/media/v030/demo-v030-taobao.mp4)
-
-[<img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="Work across screens">](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
-[Work across screens](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
 
 <a name="capabilities"></a>
 

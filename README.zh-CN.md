@@ -13,7 +13,55 @@
 
 [下载 Android 版](https://dl.solnext.app/fast/?lang=zh) · [观看演示](https://solnext.app/demo.html) · [八语媒体资料](https://solnext.app/media/codex-go-press.pdf) · [发布公告](https://github.com/chongyangzhang92-hub/codex-go/discussions/19)
 
-**把 Codex 搬进手机，并加入虚拟屏任务能力。**
+**在 Android 手机上运行 Codex，让它在虚拟屏里操作应用。**
+
+<a name="live-demos"></a>
+<a name="真机上眼见为实"></a>
+
+前六张动图可点开看手机录屏，最后两张可放大查看。每张图都标有当时的 Sol Next 版本。
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <strong>淘宝显卡比价</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="204" alt="淘宝显卡比价 · v0.3.0"></a>
+    </td>
+    <td align="center">
+      <strong>双虚拟屏并行操作</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="204" alt="双虚拟屏并行操作 · v0.3.0"></a>
+    </td>
+    <td align="center">
+      <strong>抖音搜索并播放</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><img src="docs/media/v030/demo-v030-douyin-preview.gif" width="204" alt="抖音搜索并播放 · v0.3.0"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>语音指挥《问道》做任务</strong><br><sub>v0.3.1</sub><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="204" alt="语音指挥《问道》做任务 · v0.3.1"></a>
+    </td>
+    <td align="center">
+      <strong>《问道》画中画跑任务</strong><br><sub>v0.3.0</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><img src="docs/media/v030/demo-v030-asktao-preview.gif" width="204" alt="《问道》画中画跑任务 · v0.3.0"></a>
+    </td>
+    <td align="center">
+      <strong>淘宝找商家、拟讲价消息</strong><br><sub>v0.1.0-beta</sub><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><img src="docs/media/demo/sol-next-demo-preview.gif" width="204" alt="淘宝找商家、拟讲价消息 · v0.1.0-beta"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Android 17 界面轮播</strong><br><sub>v0.3.0</sub><br>
+      <a href="docs/media/v030/demo-v030-walkthrough.gif"><img src="docs/media/v030/demo-v030-walkthrough.gif" width="204" alt="Android 17 界面轮播 · v0.3.0"></a>
+    </td>
+    <td align="center" colspan="2">
+      <strong>早期宣传动图</strong><br><sub>Sol Next 8.0.1 · Build 801</sub><br>
+      <a href="docs/media/sol-next-hero-demo.gif"><img src="docs/media/sol-next-hero-demo.gif" width="436" alt="早期宣传动图 · Sol Next 8.0.1 · Build 801"></a>
+    </td>
+  </tr>
+</table>
+
+[观看全部六段原片](https://solnext.app/demo.html) · [下载《问道》语音任务原片（2 分 21 秒）](https://dl.solnext.app/media/demo-v031-asktao-quests.mp4)
 
 Codex CLI 直接在 Android 手机上运行。说出需求，codex go 会判断何时调用命令行工具，何时打开虚拟屏操作应用。试试让它查清楚两家店的报价里到底包含什么。
 
@@ -35,10 +83,8 @@ codex go 由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
 
 <p align="center">
   <a href="docs/media/codex-go-1066-zh.png"><img src="docs/media/codex-go-1066-zh.png" width="28%" alt="1066 · 登录"></a>
-  <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="docs/media/v030/demo-v030-taobao-preview.gif" width="25%" alt="淘宝比价 · 0.3.0"></a>
-  <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="25%" alt="双屏实录 · 0.3.0"></a>
+  <br><sub>Build 1066 · 登录界面</sub>
 </p>
-<p align="center"><sub>从左至右为 1066 登录页、0.3.0 淘宝比价和 0.3.0 双屏实录。点击预览查看原图或录像。</sub></p>
 
 <details>
 <summary>查看 0.3.5 和 0.3.0 的早期界面</summary>
@@ -81,38 +127,6 @@ codex go 由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
 </picture>
 
 </details>
-
-<a name="live-demos"></a>
-
-## 真机上，眼见为实
-
-点击动图播放原片。录像来自不同版本，展示的是当时设备上的实际流程。[看全部六段录像](https://solnext.app/demo.html)
-
-> ### 🔥 真机原速王牌实录：语音指挥后台独立屏全自动玩 **《问道》手游**
->
-> | 后台独立虚拟屏玩《问道》（画中画实时可接管） | 画面实录亮点（未加速、无剪辑真机录屏） |
-> | :---: | :--- |
-> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="最新 2 分 21 秒原速真机实录：语音指挥《问道》清任务与竞技场实战">](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4) | **2 分 21 秒完整实录：一句语音「去把能做的任务都做了」→ 32+ 步连贯清日常与竞技场实战。**<br><br>• 角色已稳稳运行在右下角可拖拽横屏 `● 问道` 画中画，主屏完全不抢、照常操作<br>• 语音下达指令后自动执行 32+ 步：打开活动面板、接 NPC 对话、自动寻路、进入**竞技场**并连续挑战排名对手<br>• 内置游戏充值硬锁，全自动代玩零误充风险<br><br>**[▶ 播放 2 分 21 秒完整原片 MP4 (6.2 MB)](https://solnext.app/media/v031/demo-v031-asktao-quests.mp4)** · **[国内极速直链](https://dl.solnext.app/media/demo-v031-asktao-quests.mp4)** |
-> | [<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="真实用户录屏：三字「去做任务」后台玩《问道》跑剧情打怪">](https://solnext.app/media/v030/demo-v030-asktao.mp4) | **简短指令「去做任务」→ 后台独立虚拟屏自动跑《问道》主线剧情与回合制战斗。**<br><br>**[▶ 播放《问道》实录 MP4 (849 KB)](https://solnext.app/media/v030/demo-v030-asktao.mp4)** |
-
-| 20 步，26.2 秒 | v0.3.0 × Android 17 全程实录 |
-| --- | --- |
-| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="真机实录：codex go 在淘宝筛选商家并拟好讲价消息">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 实录：多屏矩阵、游戏画中画、闪应用工坊">](docs/media/v030/demo-v030-walkthrough.gif) |
-| 未加速的 v0.1.0 原始录像：codex go 打开淘宝，找到 5090 商家，拟好一段讲价消息——26.2 秒，其中包含两次人工确认，原片全长 27.36 秒。v0.3.0 在 460+ 条应用流程上又快了一大截。**[播放原始视频](https://solnext.app/media/demo/sol-next-demo.mp4)** | Android 17 一镜到底：四块虚拟屏同时待命，横屏与竖屏 60 FPS 游戏放大画中画，在虚拟屏里直接操作系统设置而不丢自己的焦点，闪应用工坊，以及 36 语言选择器。**[打开完整实录](docs/media/v030/demo-v030-walkthrough.gif)** |
-
-
-### 更多真机录像，保留原片
-
-以下是往期版本实录。
-
-[<img src="docs/media/v030/demo-v030-douyin-preview.gif" width="240" alt="抖音检索与播放">](https://solnext.app/media/v030/demo-v030-douyin.mp4)
-[抖音检索与播放](https://solnext.app/media/v030/demo-v030-douyin.mp4)
-
-[<img src="docs/media/v030/demo-v030-taobao-preview.gif" width="240" alt="淘宝显卡比价">](https://solnext.app/media/v030/demo-v030-taobao.mp4)
-[淘宝显卡比价](https://solnext.app/media/v030/demo-v030-taobao.mp4)
-
-[<img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="多屏协作">](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
-[多屏协作](https://solnext.app/media/v030/demo-v030-multiscreen.mp4)
 
 <a name="capabilities"></a>
 
