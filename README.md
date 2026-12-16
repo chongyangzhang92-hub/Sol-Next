@@ -23,9 +23,15 @@ On a compatible phone, Taobao and JD can run side by side on separate virtual sc
 
 **What runs on the phone?** The CLI and virtual screens run locally without a computer. You choose a model provider, which may require internet access and an API key and may receive relevant text or images. You decide which app permissions to grant.
 
+[**Try a task on your phone**](https://solnext.app/try.html?src=repo) · [中文任务示例](https://solnext.app/try.html?lang=zh&src=repo) · [小红书用户群](https://api.solnext.app/go/community)
+
+Copy a task, save it for next time, or share the exact example. If it helped, give **codex go** a **Star** at the top of this repository.
+
 **Build 1066**  Sign in with a new or existing account to use codex go. Hosted models are optional. For mainland China top-ups, each ¥1 adds US$0.14 in service credit after manual verification. No automatic renewal. You can also use your own models through CC Switch. [Update in place](#release) to keep your data.
 
 **DeepSeek V4.1 Flash** costs **¥0.75** per million uncached input tokens, **¥0.015** per million cached input tokens and **¥3** per million output tokens, all day. Each rate is **0.75× the official off-peak rate (25% less)** or **0.375× the official peak rate (62.5% less)** for this model, based on [DeepSeek’s CNY price list](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) as of 16 December 2026. Separate tool fees are excluded. [Compare costs for your usage](https://solnext.app/model-pricing.html?lang=en).
+
+After a verified top-up, use **Credit & offers → API access** to connect a compatible Chat Completions client to the same balance. [Set up a separate API key](docs/API.md#english) · [电脑和手机共用额度](docs/API.md).
 
 Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
 

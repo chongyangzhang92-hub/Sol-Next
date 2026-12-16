@@ -11,6 +11,8 @@
 
 <p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://dl.solnext.app/fast/">下載 · Android 0.3.8 · ARM64</a>　·　<a href="https://solnext.app/demo.html">歷史版本示範</a></p>
 
+<p align="center"><a href="https://solnext.app/try.html?src=repo&amp;lang=zh">複製任務試試</a> · <a href="https://api.solnext.app/go/community">小紅書使用者群</a><br><a href="https://github.com/chongyangzhang92-hub/codex-go">如果有幫助，歡迎在 GitHub 點 Star。</a></p>
+
 <table>
   <tr>
     <td width="33%" align="center" valign="top">

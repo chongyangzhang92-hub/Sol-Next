@@ -11,6 +11,8 @@
 
 <p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://dl.solnext.app/fast/">Descargar · Android 0.3.8 · ARM64</a>　·　<a href="https://solnext.app/demo.html">Archivo de demostraciones anteriores</a></p>
 
+<p align="center"><a href="https://solnext.app/try.html?src=repo&amp;lang=es">Copia una tarea y pruébala</a><br><a href="https://github.com/chongyangzhang92-hub/codex-go">Si te sirve, deja una estrella en GitHub.</a></p>
+
 <table>
   <tr>
     <td width="33%" align="center" valign="top">

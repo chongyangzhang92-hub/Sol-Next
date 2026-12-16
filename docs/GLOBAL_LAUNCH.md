@@ -12,6 +12,14 @@ Ask a question in your own words. When the answer depends on what is in an app, 
 
 **已安装旧版的用户**　更新后请认准新名称 codex go 和 Codex 图标。签名、包名和官网域名不变，直接更新即可，无需卸载。CLI 和虚拟屏均在手机上运行，无需连接电脑。所选模型可能需要联网和 API 密钥。本项目由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
 
+## Try a task · 现在试试
+
+[English](https://solnext.app/try.html?lang=en&src=press) · [简体中文](https://solnext.app/try.html?lang=zh&src=press) · [日本語](https://solnext.app/try.html?lang=ja&src=press) · [한국어](https://solnext.app/try.html?lang=ko&src=press) · [Español](https://solnext.app/try.html?lang=es&src=press) · [Português](https://solnext.app/try.html?lang=pt&src=press)
+
+Choose two virtual screens, a shopping comparison, or an on-device calculation. Save a favorite on this device or send a friend a link to that exact task. [Connect a compatible desktop tool](API.md#english) after a verified top-up.
+
+选择双屏协作、商品比价或本机计算，可在本机收藏和分享任务。[加入小红书用户群](https://api.solnext.app/go/community)交流用法。核账后支持[电脑客户端共用余额](API.md)。用着顺手的话，欢迎在 [GitHub 仓库](https://github.com/chongyangzhang92-hub/codex-go) 点亮 Star。
+
 ## DeepSeek V4.1 Flash · Token pricing · Token 单价
 
 For 1 million uncached input tokens, 1 million cached input tokens and 100,000 output tokens, the estimated token cost on codex go is **¥1.065** at any hour. At [DeepSeek’s published CNY rates](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) on 16 December 2026, the same usage costs **¥1.42 off-peak** or **¥2.84 at peak**. [Calculate your own example](https://solnext.app/model-pricing.html?lang=en).

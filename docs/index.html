@@ -634,9 +634,10 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
           <a class="btn primary" href="https://dl.solnext.app/fast/">
             <svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="heroDlArm64">Fast ARM64 download</span><span class="sub">APK</span>
           </a>
-          <a class="btn" href="#assistant"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="assist">Assistant</span> · 17</a>
+          <a class="btn" href="/try.html?src=home" data-first-task><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="firstTask">Try a task</span></a>
         </div>
         <div class="subnav36">
+          <a href="#assistant"><span data-i18n="assist">Ask about codex go</span></a>
           <a href="#download"><svg class="icon sm" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="heroAllDl">All downloads &amp; checksums</span></a>
           <a href="#obtainium"><svg class="icon sm" aria-hidden="true"><use href="#i-refresh"/></svg>Obtainium</a>
           <a href="#demos"><svg class="icon sm" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="navDemos">Watch demos</span></a>
@@ -1080,7 +1081,8 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       </div>
       <div class="foot-col">
         <h4 data-i18n="footComm">Community</h4>
-        <a href="https://github.com/chongyangzhang92-hub/codex-go">GitHub</a>
+        <a href="https://github.com/chongyangzhang92-hub/codex-go" rel="noreferrer">☆ <span data-i18n="starProject">Star on GitHub</span></a>
+        <a href="https://api.solnext.app/go/community" rel="noreferrer" data-community hidden>小红书用户群</a>
         <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1066">v0.3.8 Release</a>
         <a href="https://github.com/chongyangzhang92-hub/codex-go/discussions">Discussions</a>
         <a href="creator.html" data-i18n="navCreator">Creator</a>
@@ -1193,6 +1195,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     en: {
       pointerNote:"Describe the task. codex go runs Codex CLI on your phone and opens a virtual screen when it needs to use an app. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen.",
       modelNote:"New and existing accounts can opt into hosted models. Top-ups are verified manually, with no automatic renewal. You can also use your own models through CC Switch.",
+      firstTask:"Try a task", starProject:"Star on GitHub",
       modelPricingLink:"Model pricing",
       modelOffPeak:"Vs. official off-peak rate",
       modelOffSavings:"(25% less)",
@@ -1322,6 +1325,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     zh: {
       pointerNote:"直接用自然语言说出需求，codex go 会自行判断调用 CLI 或者虚拟屏。你可以让 AI 接打电话，也可以在共享屏幕时通过悬浮窗提问。",
       modelNote:"新老账号登录后均可开通托管模型服务。充值由人工核账，不自动续费。你也可以在 CC Switch 中自行配置模型。",
+      firstTask:"试一个任务", starProject:"到 GitHub 点 Star",
       modelPricingLink:"模型价格",
       modelOffPeak:"对比官方空闲价",
       modelOffSavings:"（省 25%）",
@@ -1451,6 +1455,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     ja: {
       pointerNote:"やりたいことをいつもの言葉で伝えると、codex go が仮想画面を使う必要があるかどうかを判断します。AI で電話をかけたり受けたり、画面共有中にフローティングウィンドウから質問したりできます。",
       modelNote:"新規・既存のアカウントでホスト型モデルを利用できます。チャージは手動で確認し、自動更新はありません。CC Switch で独自のモデルも設定できます。",
+      firstTask:"タスクを試す", starProject:"GitHub でスター",
       modelPricingLink:"モデル料金（英語）",
       modelOffPeak:"公式の閑散時料金比",
       modelOffSavings:"（25% 割安）",
@@ -1580,6 +1585,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     ko: {
       pointerNote:"원하는 작업을 평소처럼 말하면 codex go가 가상 화면이 필요한지 판단합니다. AI로 전화를 걸고 받거나 화면을 공유하면서 플로팅 창에서 질문할 수 있습니다.",
       modelNote:"신규 및 기존 계정 모두 호스팅 모델을 신청할 수 있습니다. 충전은 담당자가 확인하며 자동 갱신되지 않습니다. CC Switch에서 직접 모델을 설정할 수도 있습니다.",
+      firstTask:"작업 체험하기", starProject:"GitHub 스타",
       modelPricingLink:"모델 요금(영어)",
       modelOffPeak:"공식 비혼잡 시간대 요금 대비",
       modelOffSavings:"(25% 절약)",
@@ -1709,6 +1715,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     ar: {
       pointerNote:"أخبر codex go بما تحتاج إليه بكلماتك، وسيقرّر ما إذا كان يحتاج إلى استخدام شاشة افتراضية. يمكنك إجراء المكالمات والرد عليها بمساعدة الذكاء الاصطناعي، وطرح الأسئلة في نافذة عائمة أثناء مشاركة الشاشة.",
       modelNote:"يمكن للحسابات الجديدة والحالية تفعيل خدمة النماذج المستضافة. تُراجع عمليات الشحن يدويًا ولا يوجد تجديد تلقائي. يمكنك أيضًا إعداد نماذجك عبر CC Switch.",
+      firstTask:"جرّب مهمة", starProject:"نجمة على GitHub",
       modelPricingLink:"أسعار النموذج (بالإنجليزية)",
       modelOffPeak:"مقارنة بالسعر الرسمي خارج الذروة",
       modelOffSavings:"(توفير 25%)",
@@ -1838,6 +1845,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     es: {
       pointerNote:"Cuéntale a codex go lo que necesitas con tus propias palabras y decidirá si hace falta usar una pantalla virtual. La IA puede hacer y atender llamadas. Haz preguntas en una ventana flotante mientras compartes la pantalla.",
       modelNote:"Las cuentas nuevas y existentes pueden activar modelos alojados. Las recargas se verifican manualmente y no hay renovación automática. También puedes configurar tus propios modelos en CC Switch.",
+      firstTask:"Prueba una tarea", starProject:"Dale una estrella en GitHub",
       modelPricingLink:"Tarifas del modelo (en inglés)",
       modelOffPeak:"Frente a la tarifa oficial en horas valle",
       modelOffSavings:"(25 % menos)",
@@ -1967,6 +1975,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     fr: {
       pointerNote:"Décrivez votre besoin avec vos propres mots. codex go détermine si un écran virtuel est nécessaire. L’IA peut passer des appels et y répondre. Posez des questions dans une fenêtre flottante pendant le partage d’écran.",
       modelNote:"Les comptes nouveaux et existants peuvent activer les modèles hébergés. Chaque recharge est vérifiée manuellement, sans renouvellement automatique. CC Switch permet aussi de configurer vos propres modèles.",
+      firstTask:"Essayer une tâche", starProject:"Laisser une étoile sur GitHub",
       modelPricingLink:"Tarifs du modèle (en anglais)",
       modelOffPeak:"Par rapport au tarif officiel en heures creuses",
       modelOffSavings:"(25 % de moins)",
@@ -2096,6 +2105,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     de: {
       pointerNote:"Sag codex go in deinen eigenen Worten, was du brauchst. Die App entscheidet selbst, ob sie dafür einen virtuellen Bildschirm benötigt. Die KI kann Anrufe tätigen und annehmen. Stelle bei der Bildschirmfreigabe Fragen im schwebenden Fenster.",
       modelNote:"Neue und bestehende Konten können gehostete Modelle nutzen. Aufladungen werden manuell geprüft. Es gibt keine automatische Verlängerung. Eigene Modelle lassen sich in CC Switch einrichten.",
+      firstTask:"Aufgabe testen", starProject:"Stern auf GitHub geben",
       modelPricingLink:"Modellpreise (Englisch)",
       modelOffPeak:"Zum offiziellen Nebenzeitpreis",
       modelOffSavings:"(25 % günstiger)",
@@ -2450,6 +2460,12 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       url.searchParams.set('lang', lang);
       link.href = url.href;
     });
+    $$('[data-first-task]').forEach(link => {
+      const target = ['en','zh','ja','ko','es','pt'].includes(lang) ? lang : 'en';
+      link.href = '/try.html?src=home&lang=' + target;
+      link.hreflang = target;
+    });
+    $$('[data-community]').forEach(link => { link.hidden = lang !== 'zh'; });
     $$('[data-model-pricing]').forEach(link => {
       const pageLang = lang === 'zh' ? 'zh' : 'en';
       link.href = '/model-pricing.html?lang=' + pageLang;
