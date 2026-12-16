@@ -1,5 +1,5 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1067</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1069</sub></p>
 
 <p align="center"><strong>Codex CLI doğrudan Android telefonunuzda çalışır</strong></p>
 
@@ -50,15 +50,15 @@
 
 <p>Aynı sohbette soru sorabilir, codex go’ya görev verebilir ve görev sürerken talimatlarınızı değiştirebilirsiniz. /assist ile 17 araca ulaşabilir, /circle ile görselde aramak istediğiniz alanı seçebilirsiniz. Desteklenen cihazlarda dilerseniz birden fazla sanal ekran kullanabilirsiniz.</p>
 
-## İndir · v0.3.8 · ARM64 Build 1067
+## İndir · v0.3.8 · ARM64 Build 1069
 
-[ARM64 · 555.3 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk) · [Universal · ARM64 + x86_64 · Önceki sürüm 1059 · 779.7 MiB · yalnızca elle güncelleme](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.4 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1069/Sol-Next-v0.3.8-build.1069-arm64.apk) · [Universal · ARM64 + x86_64 · Önceki sürüm 1059 · 779.7 MiB · yalnızca elle güncelleme](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Uygulamayı kaldırmadan güncellemeyi mevcut sürümün üzerine yükleyin. Bazı özellikler için izin vermeniz veya bir yapay zekâ modeli yapılandırmanız gerekir.</p>
 
-Android 10+ · ARM64 APK 1067 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1069 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Sürüm notları](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067) · [Test sonuçları ve sınırlamalar](../guides/v036-verification.md) · [Topluluk](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Sürüm notları](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1069) · [Test sonuçları ve sınırlamalar](../guides/v036-verification.md) · [Topluluk](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Önceki sürümlerin demo arşivi</summary>

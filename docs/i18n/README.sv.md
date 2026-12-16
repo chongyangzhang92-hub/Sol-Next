@@ -1,5 +1,5 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1067</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1069</sub></p>
 
 <p align="center"><strong>Codex CLI körs direkt på din Android-telefon</strong></p>
 
@@ -50,15 +50,15 @@
 
 <p>I samma chatt kan du ställa frågor, ge codex go en uppgift och ändra instruktionerna under arbetets gång. Med /assist får du tillgång till 17 verktyg och med /circle markerar du den del av en bild som du vill söka efter. På enheter som stöder det kan du välja att använda flera virtuella skärmar.</p>
 
-## Ladda ner · v0.3.8 · ARM64 Build 1067
+## Ladda ner · v0.3.8 · ARM64 Build 1069
 
-[ARM64 · 555.3 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk) · [Universal · ARM64 + x86_64 · Äldre version 1059 · 779.7 MiB · endast manuell uppdatering](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.4 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1069/Sol-Next-v0.3.8-build.1069-arm64.apk) · [Universal · ARM64 + x86_64 · Äldre version 1059 · 779.7 MiB · endast manuell uppdatering](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Installera uppdateringen utan att avinstallera appen. Vissa funktioner kräver behörigheter eller att du konfigurerar en AI-modell.</p>
 
-Android 10+ · ARM64 APK 1067 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1069 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Nytt i versionen](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067) · [Tester och begränsningar](../guides/v036-verification.md) · [Forum](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Nytt i versionen](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1069) · [Tester och begränsningar](../guides/v036-verification.md) · [Forum](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Arkiv med tidigare demonstrationer</summary>

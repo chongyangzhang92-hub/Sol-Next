@@ -1,5 +1,5 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1067</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1069</sub></p>
 
 <p align="center" dir="rtl"><strong>Codex CLI براہِ راست آپ کے اینڈرائیڈ فون پر چلتا ہے</strong></p>
 
@@ -50,15 +50,15 @@
 
 <p dir="rtl">ایک ہی چیٹ میں سوال پوچھیں، کام سونپیں اور کام کے دوران ہدایات بدلیں۔ 17 ٹولز کھولنے کے لیے /assist لکھیں یا تصویر کا کوئی حصہ منتخب کرنے اور تلاش سے پہلے اسے دیکھنے کے لیے /circle لکھیں۔ اگر ایپ کام تقسیم کرنے کی تجویز دے تو آپ ایک اسکرین یا کئی ورچوئل اسکرینیں منتخب کر سکتے ہیں۔</p>
 
-## ڈاؤن لوڈ کریں · v0.3.8 · ARM64 Build 1067
+## ڈاؤن لوڈ کریں · v0.3.8 · ARM64 Build 1069
 
-[ARM64 · 555.3 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1067/Sol-Next-v0.3.8-build.1067-arm64.apk) · [Universal · ARM64 + x86_64 · پرانا ورژن 1059 · 779.7 MiB · صرف دستی اپ ڈیٹ](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.4 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1069/Sol-Next-v0.3.8-build.1069-arm64.apk) · [Universal · ARM64 + x86_64 · پرانا ورژن 1059 · 779.7 MiB · صرف دستی اپ ڈیٹ](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">موجودہ ورژن کو ہٹائے بغیر اسی پر اپ ڈیٹ انسٹال کریں۔ بعض سہولتوں کے لیے اجازت دینا یا اے آئی ماڈل کی ترتیبات مکمل کرنا ضروری ہے۔</p>
 
-Android 10+ · ARM64 APK 1067 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1069 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[اس ورژن میں تبدیلیاں](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1067) · [آزمائش کے نتائج اور حدود](../guides/v036-verification.md) · [کمیونٹی](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[اس ورژن میں تبدیلیاں](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1069) · [آزمائش کے نتائج اور حدود](../guides/v036-verification.md) · [کمیونٹی](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>پرانے ورژنز کے ڈیمو کا ذخیرہ</summary>
