@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.8 (Build 1062) — 2026-12-16
+
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1062)
+
+- 直接用自然语言说出需求，solnext 会自行判断是否需要调用虚拟屏。
+- 优化应用启动和操作后的读屏时机。遇到断连、需要授权或手动接管时，更快显示原因。
+- 改进密集文字和同名按钮识别，减少选错行。聊天右下角的虚拟屏预览会避开输入框和键盘。
+- 支持经你确认的定期只读检查。任务中断或结果不明确时保留待核对状态，减少重复操作。
+- 开启自动下载后，Wi-Fi 和移动数据均可下载，可能产生流量费。可在「权限与连接」关闭。安装时请在 Android 系统界面确认。
+
+Just say what you need. solnext decides when to use a virtual screen. This update improves launch detection, screen reading after actions, matching on crowded pages, and previews around the keyboard. It reports interruptions sooner and supports scheduled read-only checks with your approval. Automatic downloads use Wi-Fi and mobile data. Data charges may apply. You can disable automatic downloads in Permissions & connections. Confirm installation in Android.
+
 ## v0.3.8 (Build 1059) — 2026-12-15
 
 [Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1059)
