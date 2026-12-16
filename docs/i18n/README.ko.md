@@ -3,52 +3,58 @@
 
 <p align="center"><strong>안드로이드 휴대폰에서 직접 실행하는 Codex CLI</strong></p>
 
+<a name="live-demos"></a>
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <strong>타오바오에서 그래픽 카드 가격 비교</strong><br><sub>v0.3.0 · ▶ 0:28</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="../media/v030/demo-v030-taobao-preview.gif" width="204" alt="타오바오에서 그래픽 카드 가격 비교 · v0.3.0 · ▶ 0:28"></a>
+    </td>
+    <td align="center">
+      <strong>가상 화면 두 개 동시 사용</strong><br><sub>v0.3.0 · ▶ 0:10</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="../media/v030/demo-v030-multiscreen-preview.gif" width="204" alt="가상 화면 두 개 동시 사용 · v0.3.0 · ▶ 0:10"></a>
+    </td>
+    <td align="center">
+      <strong>더우인에서 동영상 검색 및 재생</strong><br><sub>v0.3.0 · ▶ 0:13</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><img src="../media/v030/demo-v030-douyin-preview.gif" width="204" alt="더우인에서 동영상 검색 및 재생 · v0.3.0 · ▶ 0:13"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>음성으로 AskTao 조작</strong><br><sub>v0.3.1 · ▶ 2:21</sub><br>
+      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><img src="../media/v031/demo-v031-asktao-quests-preview.gif" width="204" alt="음성으로 AskTao 조작 · v0.3.1 · ▶ 2:21"></a>
+    </td>
+    <td align="center">
+      <strong>화면 속 화면으로 AskTao 플레이</strong><br><sub>v0.3.0 · ▶ 0:54</sub><br>
+      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><img src="../media/v030/demo-v030-asktao-preview.gif" width="204" alt="화면 속 화면으로 AskTao 플레이 · v0.3.0 · ▶ 0:54"></a>
+    </td>
+    <td align="center">
+      <strong>타오바오 가격 협상 메시지 작성</strong><br><sub>v0.1.0-beta · ▶ 0:27</sub><br>
+      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><img src="../media/demo/sol-next-demo-preview.gif" width="204" alt="타오바오 가격 협상 메시지 작성 · v0.1.0-beta · ▶ 0:27"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Android 17 스크린샷</strong><br><sub>v0.3.0 · GIF</sub><br>
+      <a href="../media/v030/demo-v030-walkthrough.gif"><img src="../media/v030/demo-v030-walkthrough.gif" width="204" alt="Android 17 스크린샷 · v0.3.0 · GIF"></a>
+    </td>
+    <td align="center" colspan="2">
+      <strong>초기 제품 소개</strong><br><sub>Sol Next 8.0.1 · Build 801 · GIF</sub><br>
+      <a href="../media/sol-next-hero-demo.gif"><img src="../media/sol-next-hero-demo.gif" width="436" alt="초기 제품 소개 · Sol Next 8.0.1 · Build 801 · GIF"></a>
+    </td>
+  </tr>
+</table>
+
 <p>원하는 작업을 평소 쓰는 말로 알려 주세요. 지원 기기에서는 여러 가상 화면에서 동시에 진행되는 작업을 확인하고 원하는 화면만 직접 조작할 수 있습니다.</p>
 
 <p>신규 및 기존 계정 모두 호스팅 모델을 신청할 수 있습니다. 충전은 담당자가 확인하며 자동 갱신되지 않습니다. CC Switch에서 직접 모델을 설정할 수도 있습니다.</p>
 
 <p><sub>앱 이름이 codex go로 바뀌었고 이제 Codex 아이콘을 사용합니다. 패키지 이름과 서명은 그대로입니다. Chongyang이 독립적으로 배포합니다. OpenAI와 제휴 관계가 없는 독립 프로젝트입니다. 모델에 따라 인터넷 연결이나 API 키가 필요할 수 있습니다.</sub></p>
 
-<p align="center"><a href="https://solnext.app/media/v030/demo-v030-taobao.mp4">▶ Taobao · 0:28</a>　·　<a href="https://dl.solnext.app/fast/">다운로드 · Android 0.3.8 · ARM64</a>　·　<a href="https://solnext.app/demo.html">이전 버전 시연</a></p>
+<p align="center"><a href="https://dl.solnext.app/fast/">다운로드 · Android 0.3.8 · ARM64</a>　·　<a href="https://solnext.app/demo.html">이전 버전 시연</a></p>
 
 <p align="center"><a href="https://solnext.app/try.html?src=repo&amp;lang=ko">작업을 복사해서 시작하기</a><br><a href="https://github.com/chongyangzhang92-hub/codex-go">도움이 되었다면 GitHub에서 Star를 눌러 주세요.</a></p>
-
-<table>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>Taobao · 5090</strong></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><img src="../media/v030/demo-v030-taobao-preview.gif" width="215" alt="Taobao · 5090 · 0:28"></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-taobao.mp4"><strong>▶ 0:28</strong></a>　<sub>v0.3.0</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><strong>Douyin</strong></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><img src="../media/v030/demo-v030-douyin-preview.gif" width="215" alt="Douyin · 0:13"></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-douyin.mp4"><strong>▶ 0:13</strong></a>　<sub>v0.3.0</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><strong>2 × Android</strong></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><img src="../media/v030/demo-v030-multiscreen-preview.gif" width="215" alt="2 × Android · 0:10"></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-multiscreen.mp4"><strong>▶ 0:10</strong></a>　<sub>v0.3.0</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><strong>Taobao · Chat</strong></a><br>
-      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><img src="../media/demo/sol-next-demo-preview.gif" width="215" alt="Taobao · Chat · 0:27"></a><br>
-      <a href="https://solnext.app/media/demo/sol-next-demo.mp4"><strong>▶ 0:27</strong></a>　<sub>v0.1.0</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><strong>AskTao</strong></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><img src="../media/v030/demo-v030-asktao-preview.gif" width="215" alt="AskTao · 0:54"></a><br>
-      <a href="https://solnext.app/media/v030/demo-v030-asktao.mp4"><strong>▶ 0:54</strong></a>　<sub>v0.3.0</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><strong>AskTao · Voice</strong></a><br>
-      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><img src="../media/v031/demo-v031-asktao-quests-preview.gif" width="215" alt="AskTao · Voice · 2:21"></a><br>
-      <a href="https://solnext.app/media/v031/demo-v031-asktao-quests.mp4"><strong>▶ 2:21</strong></a>　<sub>v0.3.1</sub>
-    </td>
-  </tr>
-</table>
 
 <p>/assist로 도구 17개를 열고 /circle로 검색할 영역을 선택하세요. 독립적인 작업을 여러 가상 화면에서 동시에 처리할지 직접 결정할 수 있습니다.</p>
 
@@ -66,8 +72,6 @@ Android 10+ · ARM64 APK 1069 · [Apache-2.0 · Build 1043](../../LICENSE) · [c
 <summary>이전 버전 시연</summary>
 
 [![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
-
-[![Android 17 · v0.3.0](../media/v030/demo-v030-walkthrough.gif)](../media/v030/demo-v030-walkthrough.gif)
 
 [이전 버전 시연 · 0.3.5](https://github.com/chongyangzhang92-hub/codex-go/blob/v0.3.5/docs/i18n/README.ko.md)
 

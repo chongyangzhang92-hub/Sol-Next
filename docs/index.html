@@ -549,6 +549,8 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
     "https://solnext.app/press.html"
   ]
 }</script>
+<link rel="stylesheet" href="assets/demo-strip.css">
+<script defer src="assets/demo-strip.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -622,6 +624,43 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
 </header>
 
 <main id="main">
+<div id="live-demos" class="demo-strip wrap" role="region" aria-labelledby="earlyDemos">
+  <div class="demo-strip-top"><strong id="earlyDemos"><span data-i18n="earlyDemos">Earlier Android demos</span></strong><span class="demo-actions" hidden><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button></span></div>
+  <div class="demo-scroll">
+    <a href="media/v030/demo-v030-taobao.mp4">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/v030/demo-v030-taobao-poster.png"><img alt="" fetchpriority="high" decoding="async" src="media/v030/demo-v030-taobao-preview.gif"></picture>
+      <small dir="ltr">v0.3.0</small><strong><span data-i18n="clip1">Taobao prices</span></strong>
+    </a>
+    <a href="media/v030/demo-v030-multiscreen.mp4">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/v030/demo-v030-multiscreen-poster.png"><img alt="" loading="lazy" decoding="async" src="media/v030/demo-v030-multiscreen-preview.gif"></picture>
+      <small dir="ltr">v0.3.0</small><strong><span data-i18n="clip3">Two screens</span></strong>
+    </a>
+    <a href="media/v030/demo-v030-douyin.mp4">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/v030/demo-v030-douyin-poster.png"><img alt="" loading="lazy" decoding="async" src="media/v030/demo-v030-douyin-preview.gif"></picture>
+      <small dir="ltr">v0.3.0</small><strong><span data-i18n="clip2">Douyin search</span></strong>
+    </a>
+    <a href="media/v031/demo-v031-asktao-quests.mp4">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/v031/demo-v031-asktao-quests-poster.png"><img alt="" loading="lazy" decoding="async" src="media/v031/demo-v031-asktao-quests-preview.gif"></picture>
+      <small dir="ltr">v0.3.1</small><strong><span data-i18n="clip6">AskTao by voice</span></strong>
+    </a>
+    <a href="media/v030/demo-v030-asktao.mp4">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/v030/demo-v030-asktao-poster.png"><img alt="" loading="lazy" decoding="async" src="media/v030/demo-v030-asktao-preview.gif"></picture>
+      <small dir="ltr">v0.3.0</small><strong><span data-i18n="clip5">AskTao in PiP</span></strong>
+    </a>
+    <a href="media/demo/sol-next-demo.mp4">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/demo/sol-next-demo-poster.png"><img alt="" loading="lazy" decoding="async" src="media/demo/sol-next-demo-preview.gif"></picture>
+      <small dir="ltr">v0.1.0-beta</small><strong><span data-i18n="clip4">Taobao offer</span></strong>
+    </a>
+    <a href="media/v030/demo-v030-walkthrough.gif">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/codex-go.png"><img alt="" loading="lazy" decoding="async" src="media/v030/demo-v030-walkthrough.gif"></picture>
+      <small dir="ltr">v0.3.0</small><strong><span data-i18n="clip7">Android 17</span></strong>
+    </a>
+    <a href="media/sol-next-hero-demo.gif" class="wide-demo">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/codex-go.png"><img alt="" loading="lazy" decoding="async" src="media/sol-next-hero-demo.gif"></picture>
+      <small dir="ltr">8.0.1 · Build 801</small><strong><span data-i18n="clip8">Sol Next</span></strong>
+    </a>
+  </div>
+</div>
   <!-- HERO -->
   <section class="hero wrap" aria-labelledby="heroTitle">
     <div class="hero-grid">
@@ -676,7 +715,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
             </a>
             <a href="media/demo/sol-next-demo.mp4" aria-current="false">
               <img src="media/demo/sol-next-demo-poster.png" alt="" width="37" height="51">
-              <span><strong id="clip4" data-i18n="clip4">Taobao · Draft an offer</strong><small dir="ltr">v0.1.0 · 0:27</small></span>
+              <span><strong id="clip4" data-i18n="clip4">Taobao · Draft an offer</strong><small dir="ltr">v0.1.0-beta · 0:27</small></span>
               <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
             </a>
             <a href="media/v030/demo-v030-asktao.mp4" aria-current="false">
@@ -1193,6 +1232,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
 
   const I18N = {
     en: {
+      earlyDemos:"Earlier Android demos", clip7:"Android 17 screenshots", clip8:"Early Sol Next overview",
       pointerNote:"Describe the task. codex go runs Codex CLI on your phone and opens a virtual screen when it needs to use an app. You can also make and answer calls with AI or ask questions from a floating window while sharing your screen.",
       modelNote:"New and existing accounts can opt into hosted models. Top-ups are verified manually, with no automatic renewal. You can also use your own models through CC Switch.",
       firstTask:"Try a task", starProject:"Star on GitHub",
@@ -1323,6 +1363,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"Compare common setups. Permissions, cost and data sharing depend on the model, provider and apps you use."
     },
     zh: {
+      earlyDemos:"往期 Android 演示", clip7:"Android 17 界面轮播", clip8:"早期宣传动图",
       pointerNote:"直接用自然语言说出需求，codex go 会自行判断调用 CLI 或者虚拟屏。你可以让 AI 接打电话，也可以在共享屏幕时通过悬浮窗提问。",
       modelNote:"新老账号登录后均可开通托管模型服务。充值由人工核账，不自动续费。你也可以在 CC Switch 中自行配置模型。",
       firstTask:"试一个任务", starProject:"到 GitHub 点 Star",
@@ -1453,6 +1494,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"对照常见使用方式。权限、费用和数据传输范围取决于所选模型、服务商与应用。"
     },
     ja: {
+      earlyDemos:"過去の Android デモ", clip7:"Android 17 の画面", clip8:"初期の製品紹介",
       pointerNote:"やりたいことをいつもの言葉で伝えると、codex go が仮想画面を使う必要があるかどうかを判断します。AI で電話をかけたり受けたり、画面共有中にフローティングウィンドウから質問したりできます。",
       modelNote:"新規・既存のアカウントでホスト型モデルを利用できます。チャージは手動で確認し、自動更新はありません。CC Switch で独自のモデルも設定できます。",
       firstTask:"タスクを試す", starProject:"GitHub でスター",
@@ -1583,6 +1625,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"一般的な構成の比較です。権限、料金、送信内容はモデル、提供元、アプリで異なります。"
     },
     ko: {
+      earlyDemos:"이전 Android 데모", clip7:"Android 17 화면", clip8:"초기 제품 소개",
       pointerNote:"원하는 작업을 평소처럼 말하면 codex go가 가상 화면이 필요한지 판단합니다. AI로 전화를 걸고 받거나 화면을 공유하면서 플로팅 창에서 질문할 수 있습니다.",
       modelNote:"신규 및 기존 계정 모두 호스팅 모델을 신청할 수 있습니다. 충전은 담당자가 확인하며 자동 갱신되지 않습니다. CC Switch에서 직접 모델을 설정할 수도 있습니다.",
       firstTask:"작업 체험하기", starProject:"GitHub 스타",
@@ -1713,6 +1756,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"일반적인 구성 비교입니다. 권한, 비용, 데이터 공유는 모델과 서비스, 앱에 따라 달라집니다."
     },
     ar: {
+      earlyDemos:"عروض أندرويد السابقة", clip7:"لقطات أندرويد 17", clip8:"عرض تعريفي مبكر",
       pointerNote:"أخبر codex go بما تحتاج إليه بكلماتك، وسيقرّر ما إذا كان يحتاج إلى استخدام شاشة افتراضية. يمكنك إجراء المكالمات والرد عليها بمساعدة الذكاء الاصطناعي، وطرح الأسئلة في نافذة عائمة أثناء مشاركة الشاشة.",
       modelNote:"يمكن للحسابات الجديدة والحالية تفعيل خدمة النماذج المستضافة. تُراجع عمليات الشحن يدويًا ولا يوجد تجديد تلقائي. يمكنك أيضًا إعداد نماذجك عبر CC Switch.",
       firstTask:"جرّب مهمة", starProject:"نجمة على GitHub",
@@ -1843,6 +1887,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"تعتمد الأذونات والتكلفة ومشاركة البيانات على النموذج ومزود الخدمة والتطبيقات."
     },
     es: {
+      earlyDemos:"Demos anteriores de Android", clip7:"Capturas de Android 17", clip8:"Presentación inicial",
       pointerNote:"Cuéntale a codex go lo que necesitas con tus propias palabras y decidirá si hace falta usar una pantalla virtual. La IA puede hacer y atender llamadas. Haz preguntas en una ventana flotante mientras compartes la pantalla.",
       modelNote:"Las cuentas nuevas y existentes pueden activar modelos alojados. Las recargas se verifican manualmente y no hay renovación automática. También puedes configurar tus propios modelos en CC Switch.",
       firstTask:"Prueba una tarea", starProject:"Dale una estrella en GitHub",
@@ -1973,6 +2018,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"Compara configuraciones habituales. Los permisos, el coste y los datos compartidos dependen del modelo, proveedor y apps."
     },
     fr: {
+      earlyDemos:"Anciennes démos Android", clip7:"Écrans Android 17", clip8:"Présentation initiale",
       pointerNote:"Décrivez votre besoin avec vos propres mots. codex go détermine si un écran virtuel est nécessaire. L’IA peut passer des appels et y répondre. Posez des questions dans une fenêtre flottante pendant le partage d’écran.",
       modelNote:"Les comptes nouveaux et existants peuvent activer les modèles hébergés. Chaque recharge est vérifiée manuellement, sans renouvellement automatique. CC Switch permet aussi de configurer vos propres modèles.",
       firstTask:"Essayer une tâche", starProject:"Laisser une étoile sur GitHub",
@@ -2103,6 +2149,7 @@ dialog::backdrop{background:rgba(8,5,9,.5);backdrop-filter:blur(8px)}
       cmpDefaultNote:"Comparez des configurations courantes. Les autorisations, les tarifs et les données partagées dépendent des services choisis."
     },
     de: {
+      earlyDemos:"Frühere Android-Demos", clip7:"Android 17 in Bildern", clip8:"Frühe Produktübersicht",
       pointerNote:"Sag codex go in deinen eigenen Worten, was du brauchst. Die App entscheidet selbst, ob sie dafür einen virtuellen Bildschirm benötigt. Die KI kann Anrufe tätigen und annehmen. Stelle bei der Bildschirmfreigabe Fragen im schwebenden Fenster.",
       modelNote:"Neue und bestehende Konten können gehostete Modelle nutzen. Aufladungen werden manuell geprüft. Es gibt keine automatische Verlängerung. Eigene Modelle lassen sich in CC Switch einrichten.",
       firstTask:"Aufgabe testen", starProject:"Stern auf GitHub geben",
