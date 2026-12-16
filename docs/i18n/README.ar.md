@@ -1,9 +1,11 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>سابقًا solnext · Sol Next</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1066</sub></p>
 
 <p align="center" dir="rtl"><strong>شغّل Codex CLI على هاتف أندرويد مباشرةً</strong></p>
 
 <p dir="rtl">صف ما تحتاج إليه بكلماتك. على الأجهزة المتوافقة يمكنك متابعة مهام متزامنة على شاشات افتراضية منفصلة وتولّي التحكم في أي منها.</p>
+
+<p dir="rtl">يمكن للحسابات الجديدة والحالية تفعيل خدمة النماذج المستضافة. تُراجع عمليات الشحن يدويًا ولا يوجد تجديد تلقائي. يمكنك أيضًا إعداد نماذجك عبر CC Switch.</p>
 
 <p dir="rtl"><sub>أصبح اسم التطبيق codex go وأيقونته أيقونة Codex. لم يتغير اسم الحزمة ولا توقيع التطبيق. يتولى Chongyang نشره بشكل مستقل. مشروع مستقل عن OpenAI. قد يتطلب النموذج اتصالاً بالإنترنت ومفتاح API.</sub></p>
 
@@ -48,17 +50,17 @@
 
 <p dir="rtl">اطرح أسئلتك واطلب تنفيذ المهام وعدّل تعليماتك أثناء العمل في المحادثة نفسها. اكتب /assist لفتح 17 أداة، أو /circle لتحديد جزء من صورة ومراجعة التحديد قبل البحث. إذا اقترح التطبيق تقسيم العمل، يمكنك اختيار شاشة واحدة أو عدة شاشات افتراضية.</p>
 
-## تنزيل · v0.3.8 · ARM64 Build 1065
+## تنزيل · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · إصدار سابق 1059 · 779.7 MiB · تحديث يدوي فقط](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · إصدار سابق 1059 · 779.7 MiB · تحديث يدوي فقط](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">ثبّت التحديث فوق النسخة الحالية من دون إزالتها. تحتاج بعض الميزات إلى أذونات أو إلى إعداد نموذج ذكاء اصطناعي.</p>
 
-[![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[ملاحظات الإصدار](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [نتائج الاختبارات والقيود](../guides/v036-verification.md) · [المجتمع](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[ملاحظات الإصدار](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [نتائج الاختبارات والقيود](../guides/v036-verification.md) · [المجتمع](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>أرشيف عروض الإصدارات السابقة</summary>

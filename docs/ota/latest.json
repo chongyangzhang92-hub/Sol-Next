@@ -1,83 +1,90 @@
 {
   "packageName": "ai.sol.next",
-  "tag": "v0.3.8-build.1065",
+  "tag": "v0.3.8-build.1066",
   "versionName": "0.3.8",
-  "versionCode": 1065,
-  "version_code": 1065,
-  "publishedAt": "2026-12-16T04:22:37Z",
-  "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065",
-  "notes": "codex go（原 solnext · Sol Next）0.3.8 · Build 1065\n\n- 新增模型服务试用入口，目前仅限受邀账号。开通后可在 CC Switch 查看余额、用量和 Sub2 用户编号。充值需人工核账，不会自动续费。未受邀账号可继续使用自己的模型配置。\n- 正式版 1064 优先使用补丁更新，下载约 8.1 MiB。补丁无法使用时会回退到完整安装包。直接覆盖升级，无需卸载。\n- 更早的正式版可通过 dl.solnext.app/fast/ 的更新助手尝试补丁升级。支持 Wi-Fi 和移动数据，可能产生流量费用。系统要求确认安装时请按提示操作。\n\ncodex go (formerly solnext) adds a limited model service pilot. Invited users can check their credit, usage and Sub2 ID in CC Switch. Top-ups require manual verification. No automatic renewal. Your own model settings remain available. Build 1064 prefers a patch of about 8.1 MiB. A full APK may be needed if patching fails. Install over the existing app. Older versions can use the optional updater. Mobile data charges may apply.",
+  "versionCode": 1066,
+  "version_code": 1066,
+  "publishedAt": "2026-12-16T04:41:24Z",
+  "releasePageUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066",
+  "notes": "codex go · Android ARM64 · Build 1066\n\n- 把 Codex 搬进手机。Codex CLI 在手机本机运行，还能用虚拟屏执行跨应用任务。直接说出需求，codex go 会判断何时使用虚拟屏。\n- 更换桌面图标，统一启动、登录和模型设置界面。所有新老账号登录后均可选择模型服务，也能继续使用自己的模型。体验额度仅显示状态。充值需要人工核账，不自动续费。\n- 1064 正式版优先使用补丁更新，约 8.8 MiB。若补丁不可用，会回退到完整安装包。直接覆盖升级，无需卸载。\n- 较早版本可从 dl.solnext.app/fast/ 获取更新助手。支持 Wi-Fi 和移动数据，使用移动数据可能产生流量费用。系统要求确认安装时请按提示操作。\n\nRun Codex CLI on your Android phone. Tell codex go what you need and it can use virtual screens to work across apps. The new icon, sign-in and model settings bring the desktop experience to mobile.\n\nAll accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers a 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.",
   "mirrors": [],
-  "tag_name": "v0.3.8-build.1065",
-  "name": "codex go（原 solnext）0.3.8 · ARM64 补丁更新 · Build 1065",
-  "html_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065",
-  "published_at": "2026-12-16T04:22:37Z",
+  "tag_name": "v0.3.8-build.1066",
+  "name": "codex go 0.3.8 · Codex CLI + 虚拟屏任务 · Build 1066",
+  "html_url": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066",
+  "published_at": "2026-12-16T04:41:24Z",
   "draft": false,
   "prerelease": false,
   "assets": [
     {
-      "name": "Sol-Next-v0.3.8-build.1065-arm64.apk",
-      "size": 581623844,
-      "digest": "sha256:4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2",
-      "sha256": "4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2",
-      "browser_download_url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk",
+      "name": "Sol-Next-v0.3.8-build.1066-arm64.apk",
+      "size": 582054092,
+      "digest": "sha256:d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
+      "sha256": "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
+      "browser_download_url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk",
       "content_type": "application/vnd.android.package-archive",
       "state": "uploaded"
     }
   ],
-  "arm64Url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk",
-  "arm64SizeBytes": 581623844,
-  "arm64Sha256": "4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2",
-  "body": "codex go（原 solnext · Sol Next）0.3.8 · Build 1065\n\n- 新增模型服务试用入口，目前仅限受邀账号。开通后可在 CC Switch 查看余额、用量和 Sub2 用户编号。充值需人工核账，不会自动续费。未受邀账号可继续使用自己的模型配置。\n- 正式版 1064 优先使用补丁更新，下载约 8.1 MiB。补丁无法使用时会回退到完整安装包。直接覆盖升级，无需卸载。\n- 更早的正式版可通过 dl.solnext.app/fast/ 的更新助手尝试补丁升级。支持 Wi-Fi 和移动数据，可能产生流量费用。系统要求确认安装时请按提示操作。\n\ncodex go (formerly solnext) adds a limited model service pilot. Invited users can check their credit, usage and Sub2 ID in CC Switch. Top-ups require manual verification. No automatic renewal. Your own model settings remain available. Build 1064 prefers a patch of about 8.1 MiB. A full APK may be needed if patching fails. Install over the existing app. Older versions can use the optional updater. Mobile data charges may apply.\n\nAndroid 10+ · ARM64 · ai.sol.next · versionCode=1065\nCodex and its logo belong to OpenAI. This project is independently distributed and is unaffiliated with OpenAI.\n[旧版更新助手 / Optional updater](https://dl.solnext.app/fast/#updater)\nThe public Android source remains at Build 1043. This APK includes separately licensed components. The automatic GitHub source archives do not contain the full 1065 client.\n\nSol-Next-v0.3.8-build.1065-arm64.apk SHA-256 4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2\n",
-  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk",
+  "arm64Url": "https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk",
+  "arm64SizeBytes": 582054092,
+  "arm64Sha256": "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
+  "body": "codex go · Android ARM64 · Build 1066\n\n- 把 Codex 搬进手机。Codex CLI 在手机本机运行，还能用虚拟屏执行跨应用任务。直接说出需求，codex go 会判断何时使用虚拟屏。\n- 更换桌面图标，统一启动、登录和模型设置界面。所有新老账号登录后均可选择模型服务，也能继续使用自己的模型。体验额度仅显示状态。充值需要人工核账，不自动续费。\n- 1064 正式版优先使用补丁更新，约 8.8 MiB。若补丁不可用，会回退到完整安装包。直接覆盖升级，无需卸载。\n- 较早版本可从 dl.solnext.app/fast/ 获取更新助手。支持 Wi-Fi 和移动数据，使用移动数据可能产生流量费用。系统要求确认安装时请按提示操作。\n\nRun Codex CLI on your Android phone. Tell codex go what you need and it can use virtual screens to work across apps. The new icon, sign-in and model settings bring the desktop experience to mobile.\n\nAll accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers a 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.\n\nAndroid 10+ · ARM64 · ai.sol.next · versionCode=1066\nCodex and its logo belong to OpenAI. This project is independently distributed and is unaffiliated with OpenAI.\n[旧版更新助手 / Optional updater](https://dl.solnext.app/fast/#updater)\nThe public Android source remains at Build 1043. This APK includes separately licensed components. The automatic GitHub source archives do not contain the full 1066 client.\n\nSol-Next-v0.3.8-build.1066-arm64.apk SHA-256 d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029\n",
+  "arm64GithubUrl": "https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk",
   "patchV1": {
     "index": {
-      "name": "arm64-1065.sidx",
-      "size": 1649368,
-      "sha256": "deab4322c07f5800a84795b52fa461cc0b9aec1882085717a77b1e91936bce18"
+      "name": "arm64-1066.sidx",
+      "size": 1650868,
+      "sha256": "31f4ecc3bba579266f30b7e57593364f3532b082689a3cae42b596e79b47d913"
     },
     "from": [
       {
         "versionCode": 1064,
         "baseSha256": "ded0f17e640a05be4389822b3928f6104df6f5c9aaf94ebfe268d136d8de4fee",
-        "name": "arm64-1064-1065.snd.gz",
-        "size": 8500798,
-        "sha256": "0e61057e06837b2f26ff2ebe3a46b5b730188ee98867ca1102050f89a5dec6a9"
+        "name": "arm64-1064-1066.snd.gz",
+        "size": 9201042,
+        "sha256": "e338ba14274cae5354d8c8f1256094abd8e7e31e96c675b18ca216951b9af4a6"
+      },
+      {
+        "versionCode": 1065,
+        "baseSha256": "4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2",
+        "name": "arm64-1065-1066.snd.gz",
+        "size": 9201056,
+        "sha256": "f9defde4e32f093c7628b58f23e93ca47ea0b6d4ccf851b3a57ec6d2c4e424c0"
       },
       {
         "versionCode": 1062,
         "baseSha256": "4fdeb19f3617c975004dd47376574fe30d7523cf0b4a8a53980cc5ac1a8f558d",
-        "name": "arm64-1062-1065.snd.gz",
-        "size": 37548061,
-        "sha256": "7497a55ff64b3161c659074da3ffc04269f9f640f831878720c441ddbed1df5f"
+        "name": "arm64-1062-1066.snd.gz",
+        "size": 38049680,
+        "sha256": "bae01fbeadc6771b1544182cfa9c6cf0dc74544aded9e7b00d27133ee4b5084a"
       },
       {
         "versionCode": 1059,
         "baseSha256": "3041ee5fc36d879c43886e0411e64f0926f4db2f8bc474536127e8cd6a53506c",
-        "name": "arm64-1059-1065.snd.gz",
-        "size": 37547389,
-        "sha256": "3592a7ef4d8412800a66375d3666ada619ae5c74ac89ffc6e571b7b28bb87ca7"
+        "name": "arm64-1059-1066.snd.gz",
+        "size": 38049707,
+        "sha256": "cd54fcfa357e09efb19cbdcc1bc155b0ee164d3960abb6ec6200b930f7b45e08"
       },
       {
         "versionCode": 1061,
         "baseSha256": "7fe21cddc5d8976bdc05e37f57b27cc22dce661f5a808921d1f71f4ed6431454",
-        "name": "arm64-1061-1065.snd.gz",
-        "size": 37548102,
-        "sha256": "501175610511bf814a45132fb9256c6483781fc43ceca49ef962fe57d9b9d81f"
+        "name": "arm64-1061-1066.snd.gz",
+        "size": 38049722,
+        "sha256": "ffd5868dec3a0d76c2fe2c4efef24b68dd9460371acd6201c35bf8099398bde5"
       },
       {
         "versionCode": 1060,
         "baseSha256": "f9557fe95ef3a9cfadc2e952ba6504405bdbd2b5dc96be3c78b1f34735fed26f",
-        "name": "arm64-1060-1065.snd.gz",
-        "size": 37548066,
-        "sha256": "8388e9c78da38bc0ae828137424ae57460b4ceca827bec4b62ac1314759208de"
+        "name": "arm64-1060-1066.snd.gz",
+        "size": 38049707,
+        "sha256": "be93915851090b5a7547d4ff8685e0861a4b69bf1f4b54c8962b323f0005ac2a"
       }
     ]
   },
   "legacyUpdater": {
-    "name": "solnext-updater-1064.apk",
+    "name": "solnext-updater-1066.apk",
     "size": 528958,
-    "sha256": "fa451ea8167f0c1bb2c62e435853ea37bb191f0af3e37cf682446970c1642317",
-    "url": "https://dl.solnext.app/fast/solnext-updater-1064.apk"
+    "sha256": "d25fb69cc203ec5efa806d751ceba356a0d1cad44c28be73a9060b413281146f",
+    "url": "https://dl.solnext.app/fast/solnext-updater-1066.apk"
   }
 }

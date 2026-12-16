@@ -1,14 +1,17 @@
 # Changelog
 
-## v0.3.8 (Build 1065) — 2026-12-16
+## v0.3.8 (Build 1066) — 2026-12-16
 
-[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065)
+[Android 下载与校验 / Release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066)
 
-- 新增模型服务试用入口，目前仅限受邀账号。开通后可在 CC Switch 查看余额、用量和 Sub2 用户编号。充值需人工核账，不会自动续费。未受邀账号可继续使用自己的模型配置。
-- 正式版 1064 优先使用补丁更新，下载约 8.1 MiB。补丁无法使用时会回退到完整安装包。直接覆盖升级，无需卸载。
-- 更早的正式版可通过 dl.solnext.app/fast/ 的更新助手尝试补丁升级。支持 Wi-Fi 和移动数据，可能产生流量费用。系统要求确认安装时请按提示操作。
+- 把 Codex 搬进手机。Codex CLI 在手机本机运行，还能用虚拟屏执行跨应用任务。直接说出需求，codex go 会判断何时使用虚拟屏。
+- 更换桌面图标，统一启动、登录和模型设置界面。所有新老账号登录后均可选择模型服务，也能继续使用自己的模型。体验额度仅显示状态。充值需要人工核账，不自动续费。
+- 1064 正式版优先使用补丁更新，约 8.8 MiB。若补丁不可用，会回退到完整安装包。直接覆盖升级，无需卸载。
+- 较早版本可从 dl.solnext.app/fast/ 获取更新助手。支持 Wi-Fi 和移动数据，使用移动数据可能产生流量费用。系统要求确认安装时请按提示操作。
 
-codex go (formerly solnext) adds a limited model service pilot. Invited users can check their credit, usage and Sub2 ID in CC Switch. Top-ups require manual verification. No automatic renewal. Your own model settings remain available. Build 1064 prefers a patch of about 8.1 MiB. A full APK may be needed if patching fails. Install over the existing app. Older versions can use the optional updater. Mobile data charges may apply.
+Run Codex CLI on your Android phone. Tell codex go what you need and it can use virtual screens to work across apps. The new icon, sign-in and model settings bring the desktop experience to mobile.
+
+All accounts can opt in to the model service or keep their own provider. Trial credit is shown as a status. Top-ups are manually verified and never renew automatically. Build 1064 prefers a 8.8 MiB patch. If needed, the app downloads the full APK. Install over the current app. Older versions can use the optional updater. Mobile data charges may apply.
 
 ## v0.3.8 (Build 1064) — 2026-12-16
 

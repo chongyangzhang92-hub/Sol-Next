@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
-# Sol Next Android Agent Controller (Zero-Dependency POSIX Shell Edition)
-# Deterministic local ADB control over Android 10-17 devices running Sol Next (ai.sol.next).
+# codex go Android Agent Controller (Zero-Dependency POSIX Shell Edition)
+# Deterministic local ADB control over Android 10-17 devices running codex go (ai.sol.next).
 set -eu
 
 PACKAGE_ID="ai.sol.next"
 MAIN_ACTIVITY="ai.sol.next/ai.sol.next.canvas.SolCanvasActivity"
-ARM64_SHA="4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2"
+ARM64_SHA="d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029"
 UNIV_SHA="7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773"
 
 SERIAL=""

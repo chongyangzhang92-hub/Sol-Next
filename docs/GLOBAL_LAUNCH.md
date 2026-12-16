@@ -1,16 +1,16 @@
-# codex go (formerly solnext · Sol Next)
+# codex go
 
-**Run Codex CLI on your Android phone. Follow the work on virtual screens.**
+**Bring Codex to your phone. Run Codex CLI locally and watch it use Android apps on virtual screens.**
 
-**codex go（原 solnext · Sol Next）在安卓手机本机运行 Codex CLI，用虚拟屏操作应用。**
+**把 Codex 搬进手机。codex go 在安卓手机本机运行 Codex CLI，用虚拟屏操作应用。**
 
 Ask a question in your own words. When the answer depends on what is in an app, codex go can open it with your permission. On compatible phones, independent tasks can run in parallel on different virtual screens. Follow each one or take control of a screen to sign in.
 
 直接说出需求，codex go 会判断何时使用命令行工具，何时需要打开手机应用。兼容设备可以在不同虚拟屏上并行执行独立任务。你能核对每一屏的进度，也可以单独接管某一屏。
 
-**For existing users** — Update solnext in place. Look for the new name codex go and the Codex icon. The signing identity, package `ai.sol.next` and domain `solnext.app` stay the same. The CLI and virtual screens run on the phone without a computer. Your model may need an internet connection and API key. Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
+**For existing users** — Install the update over your current version. Look for codex go and the Codex icon. The signing identity, package `ai.sol.next` and domain `solnext.app` stay the same. The CLI and virtual screens run on the phone without a computer. Your model may need an internet connection and API key. Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
 
-**已安装 solnext 的用户**　更新后请认准新名称 codex go 和 Codex 图标。签名、包名和官网域名不变，直接更新即可，无需卸载。CLI 和虚拟屏均在手机上运行，无需连接电脑。所选模型可能需要联网和 API 密钥。本项目由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
+**已安装旧版的用户**　更新后请认准新名称 codex go 和 Codex 图标。签名、包名和官网域名不变，直接更新即可，无需卸载。CLI 和虚拟屏均在手机上运行，无需连接电脑。所选模型可能需要联网和 API 密钥。本项目由重阳（Chongyang）独立发行，与 OpenAI 无隶属关系。
 
 ## Watch an earlier version · 旧版实录
 
@@ -55,21 +55,23 @@ With /circle, check a selection and choose an offline lookup or an online search
 
 ## codex go 0.3.8 · Global press kit
 
-**Android 10+ · ARM64 Build 1065 · `ai.sol.next`**
+[Eight-language media kit](https://solnext.app/media/codex-go-media.zip) · [Read the press brief](https://solnext.app/media/codex-go-press.pdf) · [Build 1066 on Android](https://solnext.app/media/codex-go-1066-en.png)
+
+**Android 10+ · ARM64 Build 1066 · `ai.sol.next`**
 
 The public Android source covers Sol Next through Build 1043 under Apache-2.0. The current APK includes separately licensed components. Its release tag does not contain all the source needed to reproduce that APK.
 
-[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release · 0.3.8](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
+[Website](https://solnext.app/) · [Press room](https://solnext.app/press.html) · [Release · 0.3.8](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [Source](https://github.com/chongyangzhang92-hub/Sol-Next) · [English guide](guides/v037-en.md) · [中文指南](guides/v037.md)
 
 For interviews and original assets, contact [Chongyang](mailto:chongyangzhang92@gmail.com) with your outlet, subject and deadline.
 
-## Distribution · Android 0.3.8 (Build 1065)
+## Distribution · Android 0.3.8 (Build 1066)
 
 [Fast ARM64 download](https://dl.solnext.app/fast/)
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [ARM64 · 554.7 MiB](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) | 581623844 | `4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2` |
+| [ARM64 · 555.1 MiB](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) | 582054092 | `d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029` |
 | [Universal · Legacy Build 1059 · 779.7 MiB](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) | 817590278 | `7509a4567662a25f058bf5f80a72295fbb98cb792aa29a550bf79e202ffbd773` |
 
 Choose ARM64 for most recent Android phones. Universal includes ARM64 and x86_64 and requires manual updates. Verify the file against the [release checksums](../SHA256SUMS.txt). For an update, install over the existing public version.
@@ -86,69 +88,69 @@ Choose a channel, disclose your connection to the project and label earlier reco
 
 ### English
 
-“Check both stores. Which price is for the graphics card alone?” codex go, formerly solnext, runs Codex CLI on Android. On compatible phones you can watch both searches on separate virtual screens, add a condition or take over one to sign in. Look for the new Codex icon. Chongyang publishes the app independently of OpenAI. Model access may require internet and an API key.
+“Check both stores. Which price is for the graphics card alone?” codex go runs Codex CLI on Android. On compatible phones you can watch both searches on separate virtual screens, add a condition or take over one to sign in. Look for the new Codex icon. Chongyang publishes the app independently of OpenAI. Model access may require internet and an API key.
 
 ### 简体中文
 
-“帮我查两家店，分清单卡价和整机价。” codex go（原 solnext）在安卓手机本机运行 Codex CLI。兼容手机上可以在两块虚拟屏里同时查，随时补充条件或接手登录。更新后请认准 Codex 图标，原用户无需卸载。重阳独立发行，与 OpenAI 无隶属关系。模型可能需要联网和 API 密钥。
+“帮我查两家店，分清单卡价和整机价。” codex go 在安卓手机本机运行 Codex CLI。兼容手机上可以在两块虚拟屏里同时查，随时补充条件或接手登录。更新后请认准 Codex 图标，原用户无需卸载。重阳独立发行，与 OpenAI 无隶属关系。模型可能需要联网和 API 密钥。
 
 ### 日本語
 
-**codex go (旧称 solnext)** · Android スマートフォン本体で Codex CLI を実行
+**codex go** · Android スマートフォン本体で Codex CLI を実行
 
 やりたいことを普段の言葉で伝えてください。対応機種では、複数の仮想画面で並行して進む作業を確認し、必要な画面だけ自分で操作できます。 重阳（Chongyang）が独自に配布しており、OpenAI との提携関係はありません。モデルによってはインターネット接続や API キーが必要です。 [↗ 日本語](i18n/README.ja.md)
 
 ### 한국어
 
-**codex go (이전 이름 solnext)** · 안드로이드 휴대폰에서 직접 실행하는 Codex CLI
+**codex go** · 안드로이드 휴대폰에서 직접 실행하는 Codex CLI
 
 원하는 작업을 평소 쓰는 말로 알려 주세요. 지원 기기에서는 여러 가상 화면에서 동시에 진행되는 작업을 확인하고 원하는 화면만 직접 조작할 수 있습니다. Chongyang이 독립적으로 배포하며 OpenAI와 제휴 관계가 없습니다. 모델에 따라 인터넷 연결이나 API 키가 필요할 수 있습니다. [↗ 한국어](i18n/README.ko.md)
 
 ### Español
 
-**codex go (antes solnext)** · Codex CLI se ejecuta directamente en tu teléfono Android
+**codex go** · Codex CLI se ejecuta directamente en tu teléfono Android
 
 Describe la tarea con tus propias palabras. En teléfonos compatibles, puedes seguir varias tareas a la vez en pantallas virtuales separadas y tomar el control de cualquiera de ellas. Chongyang publica la aplicación de forma independiente, sin afiliación a OpenAI. El modelo puede requerir conexión a internet y una clave de API. [↗ Español](i18n/README.es.md)
 
 ### Deutsch
 
-**codex go (früher solnext)** · Codex CLI läuft direkt auf deinem Android-Smartphone
+**codex go** · Codex CLI läuft direkt auf deinem Android-Smartphone
 
 Beschreibe die Aufgabe in deinen eigenen Worten. Auf kompatiblen Geräten kannst du mehrere Aufgaben parallel auf virtuellen Bildschirmen verfolgen und jederzeit selbst eingreifen. Chongyang veröffentlicht die App unabhängig von OpenAI. Je nach Modell brauchst du Internetzugang und einen API-Schlüssel. [↗ Deutsch](i18n/README.de.md)
 
 ### Français
 
-**codex go (anciennement solnext)** · Codex CLI s’exécute directement sur votre téléphone Android
+**codex go** · Codex CLI s’exécute directement sur votre téléphone Android
 
 Décrivez votre demande avec vos propres mots. Sur les appareils compatibles, suivez plusieurs tâches en parallèle sur des écrans virtuels distincts et reprenez la main sur celui de votre choix. Chongyang publie l’application de façon indépendante, sans affiliation à OpenAI. Selon le modèle, une connexion Internet et une clé API peuvent être nécessaires. [↗ Français](i18n/README.fr.md)
 
 ### العربية
 
-**codex go (سابقًا solnext)** · شغّل Codex CLI على هاتف أندرويد مباشرةً
+**codex go** · شغّل Codex CLI على هاتف أندرويد مباشرةً
 
 صف ما تحتاج إليه بكلماتك. على الأجهزة المتوافقة يمكنك متابعة مهام متزامنة على شاشات افتراضية منفصلة وتولّي التحكم في أي منها. ينشره Chongyang بشكل مستقل عن OpenAI. قد يتطلب النموذج اتصالاً بالإنترنت ومفتاح API. [↗ العربية](i18n/README.ar.md)
 
 ### Русский
 
-**codex go (ранее solnext)** · Codex CLI работает прямо на вашем Android-смартфоне
+**codex go** · Codex CLI работает прямо на вашем Android-смартфоне
 
 Опишите задачу своими словами. На совместимых устройствах можно следить за несколькими задачами на отдельных виртуальных экранах одновременно и в любой момент взять управление нужным экраном на себя. Независимый издатель Chongyang не связан с OpenAI. Для работы модели могут понадобиться интернет и ключ API. [↗ Русский](i18n/README.ru.md)
 
 ### Português
 
-**codex go (antes solnext)** · O Codex CLI roda diretamente no seu celular Android
+**codex go** · O Codex CLI roda diretamente no seu celular Android
 
 Descreva a tarefa com suas palavras. Em aparelhos compatíveis, acompanhe várias tarefas ao mesmo tempo em telas virtuais separadas e assuma o controle de qualquer uma delas. Chongyang publica o aplicativo de forma independente, sem vínculo com a OpenAI. O modelo pode exigir acesso à internet e uma chave de API. [↗ Português](i18n/README.pt.md)
 
 ### Bahasa Indonesia
 
-**codex go (sebelumnya solnext)** · Codex CLI berjalan langsung di ponsel Android Anda
+**codex go** · Codex CLI berjalan langsung di ponsel Android Anda
 
 Jelaskan tugas dengan kata-kata Anda sendiri. Di ponsel yang mendukung, pantau beberapa tugas sekaligus di layar virtual terpisah dan ambil alih layar mana pun saat dibutuhkan. Chongyang menerbitkannya secara independen tanpa afiliasi dengan OpenAI. Model mungkin memerlukan internet dan kunci API. [↗ Bahasa Indonesia](i18n/README.id.md)
 
 ### हिन्दी
 
-**codex go (पहले solnext)** · Codex CLI सीधे आपके Android फ़ोन पर चलता है
+**codex go** · Codex CLI सीधे आपके Android फ़ोन पर चलता है
 
 अपने शब्दों में बताइए कि आप क्या करना चाहते हैं। संगत फ़ोन पर अलग-अलग वर्चुअल स्क्रीन में कई काम एक साथ होते देखिए और ज़रूरत पड़ने पर किसी भी स्क्रीन का नियंत्रण अपने हाथ में लीजिए। Chongyang इसे OpenAI से स्वतंत्र रूप से प्रकाशित करते हैं। मॉडल के लिए इंटरनेट और API कुंजी की ज़रूरत पड़ सकती है। [↗ हिन्दी](i18n/README.hi.md)
 
@@ -427,4 +429,4 @@ Harga itu untuk kartu grafis saja atau satu PC lengkap? Dalam video Taobao, Sol 
 
 ## Credits
 
-codex go (formerly solnext · Sol Next) © 2026 重阳 (Chongyang). See the [Apache-2.0 license](../LICENSE) and [NOTICE](../NOTICE). Third-party components and the research manuscript retain their own terms.
+codex go © 2026 重阳 (Chongyang). See the [Apache-2.0 license](../LICENSE) and [NOTICE](../NOTICE). Third-party components and the research manuscript retain their own terms.

@@ -1,9 +1,11 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>dating solnext · Sol Next</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1066</sub></p>
 
 <p align="center"><strong>Direktang tumatakbo ang Codex CLI sa Android phone mo</strong></p>
 
 <p>Sabihin sa sarili mong salita ang gusto mong gawin. Sa mga suportadong phone, puwede mong subaybayan ang sabay-sabay na gawain sa magkakahiwalay na virtual screen at kontrolin ang alinman sa mga ito.</p>
+
+<p>Puwedeng i-activate ng bago at dati nang account ang mga naka-host na modelo. Manu-manong sinusuri ang bawat top-up. Walang awtomatikong pag-renew. Puwede ring magtakda ng sariling modelo sa CC Switch.</p>
 
 <p><sub>Ang bagong pangalan ng app ay codex go at ang gamit nito ay ang icon ng Codex. Pareho pa rin ang pangalan ng package at ang lagda. Independiyente itong inilalathala ni Chongyang. Independiyenteng proyekto ito na walang kaugnayan sa OpenAI. Maaaring kailanganin ng modelo ang internet at API key.</sub></p>
 
@@ -48,17 +50,17 @@
 
 <p>Magtanong, magpagawa at baguhin ang mga tagubilin habang tumatakbo ang gawain sa iisang chat. I-type ang /assist para sa 17 kasangkapan o ang /circle para pumili at magsuri ng bahagi ng larawan bago maghanap. Kapag iminungkahing hatiin ang gawain, ikaw ang pipili kung isa o higit pang virtual na screen ang gagamitin.</p>
 
-## I-download · v0.3.8 · ARM64 Build 1065
+## I-download · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · Lumang bersyon 1059 · 779.7 MiB · manu-manong pag-update lang](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · Lumang bersyon 1059 · 779.7 MiB · manu-manong pag-update lang](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>I-install ang update nang hindi inaalis ang kasalukuyang bersyon. Para sa ilang feature, kailangan mong magbigay ng pahintulot o mag-set up ng AI model.</p>
 
-[![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Mga pagbabago sa bersyong ito](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [Mga resulta ng pagsubok at limitasyon](../guides/v036-verification.md) · [Komunidad](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Mga pagbabago sa bersyong ito](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [Mga resulta ng pagsubok at limitasyon](../guides/v036-verification.md) · [Komunidad](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Mga demo ng dating bersyon</summary>

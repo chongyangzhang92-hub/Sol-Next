@@ -1,4 +1,14 @@
-# Sol Next Privacy Policy
+# codex go privacy notice
+
+[Read the current privacy notice for codex go on Android](https://solnext.app/privacy.html) · [查看当前版本的中文隐私说明](https://solnext.app/privacy.html?lang=zh)
+
+Build 1066 requires sign-in. Choose which device permissions to grant and which model service to use. See the current notice above for details on account data, model requests and manual top-ups.
+
+1066 版需要先登录。你可以按需授予设备权限，并选择自己的模型或应用内模型服务。账号、模型请求及人工核账的数据处理方式见上方当前版本说明。
+
+---
+
+## Archived policy for earlier releases through Build 1043
 
 **Effective Date:** December 4, 2026  
 **Last Updated:** December 13, 2026<br>

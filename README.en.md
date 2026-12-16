@@ -9,11 +9,13 @@
 
 <img align="right" src="docs/media/codex-go.png" width="68" height="68" alt="codex go">
 
-# codex go (formerly solnext · Sol Next)
+# codex go
 
-**Run Codex CLI on your Android phone and use virtual screens to work in apps.**
+[Download for Android](https://dl.solnext.app/fast/?lang=en) · [Watch demos](https://solnext.app/demo.html) · [Press kit in 8 languages](https://solnext.app/media/codex-go-press.pdf)
 
-Describe what you need in your own words. codex go decides when to use command-line tools and when to open an Android app. Ask it to make a table, or have it check what each shop actually includes in the price first.
+**Bring Codex to your phone. Run tasks in Android apps on virtual screens.**
+
+Codex CLI runs directly on your Android phone. Describe a task and codex go decides when to use the command line and when to open an app on a virtual screen. Try asking it to check what two stores actually include in the price.
 
 > Compare new RTX 5090 cards on Taobao and JD. Put the final price, warranty and link in a table. List complete PCs and external GPU docks separately.
 
@@ -21,20 +23,20 @@ On a compatible phone, Taobao and JD can run side by side on separate virtual sc
 
 **What runs on the phone?** The CLI and virtual screens run locally without a computer. You choose a model provider, which may require internet access and an API key and may receive relevant text or images. You decide which app permissions to grant.
 
-**Already have solnext?** [Update in place](#release) without uninstalling. Look for the new name codex go and the Codex icon. The signing identity, Android package `ai.sol.next` and website `solnext.app` stay the same.
+**Build 1066**  Sign in with a new or existing account to use codex go. Hosted models are optional. Top-ups are verified manually, with no automatic renewal. You can also use your own models through CC Switch. [Update in place](#release) to keep your data.
 
 Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
 
-**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1065](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1066](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
-<p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
+<p align="center"><img src="docs/media/v035/home.png" width="29%" alt="codex go · home"> <img src="docs/media/v035/night.png" width="29%" alt="codex go · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="codex go · workspace"></p>
 
-<p align="center"><sub>Earlier Sol Next 0.3.5 views on an Android emulator. Search tools, pin chats and group conversations by project.</sub></p>
+<p align="center"><sub>Earlier codex go 0.3.5 views on an Android emulator. Search tools, pin chats and group conversations by project.</sub></p>
 
 <a href="https://solnext.app/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/hero-v030-dark.png">
-  <img src="docs/media/v030/hero-v030-light.png" width="100%" alt="Sol Next v0.3.0 — four private 1080p virtual phones running on Android 10–17">
+  <img src="docs/media/v030/hero-v030-light.png" width="100%" alt="codex go v0.3.0 — four private 1080p virtual phones running on Android 10–17">
 </picture>
 </a>
 
@@ -58,7 +60,7 @@ Chongyang (重阳) publishes codex go independently. The project is unaffiliated
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/sol-next-v030-advantages-en-dark.png">
-  <img src="docs/media/v030/sol-next-v030-advantages-en-light.png" width="100%" alt="Six core daily-driver advantages of Sol Next v0.3.0">
+  <img src="docs/media/v030/sol-next-v030-advantages-en-light.png" width="100%" alt="Six core daily-driver advantages of codex go v0.3.0">
 </picture>
 
 </details>
@@ -77,8 +79,8 @@ Select a preview to watch the original phone recording. These videos show earlie
 
 | 20 steps in 26.2 seconds | v0.3.0 on Android 17 — the full walkthrough |
 | --- | --- |
-| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: Sol searches Taobao and drafts a price negotiation">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](docs/media/v030/demo-v030-walkthrough.gif) |
-| Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. The clip runs 27.36s. v0.3.0 is faster again across 460+ workflows. **[Play the original video](https://solnext.app/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings inside a virtual screen without losing your own, the mini-app studio, and the 36-language picker. **[Open the walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
+| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: codex go searches Taobao and drafts a price negotiation">](https://solnext.app/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](docs/media/v030/demo-v030-walkthrough.gif) |
+| Unaccelerated v0.1.0 footage: codex go opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. The clip runs 27.36s. v0.3.0 is faster again across 460+ workflows. **[Play the original video](https://solnext.app/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live control of Settings inside a virtual screen without losing your own, the mini-app studio, and the 36-language picker. **[Open the walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
 
 
 ### More real-phone recordings, preserved in full
@@ -101,11 +103,11 @@ These recordings show earlier builds.
 
 ## From one request to a result you can check
 
-The workflows and commands below document earlier Sol Next releases and the published source. Menus and available tools vary by build, permissions and device.
+The workflows and commands below document earlier codex go releases and the published source. Menus and available tools vary by build, permissions and device.
 
 ### Take over one screen while the others work
 
-For the shopping request above, Sol shows which searches can run independently and proposes a job for each screen. Choose one screen, approve parallel work or cancel. If you leave the prompt unanswered for 30 seconds, Sol uses one screen. You can switch the remaining queue back to a single screen.
+For the shopping request above, codex go shows which searches can run independently and proposes a job for each screen. Choose one screen, approve parallel work or cancel. If you leave the prompt unanswered for 30 seconds, codex go uses one screen. You can switch the remaining queue back to a single screen.
 
 - Open `/screens` to enlarge a preview, reconnect it, pause one task or take control of a display.
 - Check `/status` for verified results, unanswered questions and blocked steps. Keep successful work and retry eligible unfinished searches.
@@ -119,13 +121,13 @@ Use `/hub` to find work tools, `/handoff` to review task handoffs and `/recall` 
 
 Choose **圈搜** (Circle search) in a photo preview or hold **截屏** (Screenshot) on the floating panel. If two trees match, tap the one you mean. You can draw a circle or adjust a rectangle before searching.
 
-With `/circle`, the phone extracts clues locally. Once you confirm the crop, Sol can search with text keywords, give a text-only model the extracted evidence or send the crop to a vision model. Ask for “local only” to keep the lookup on the phone. A colour match alone cannot establish a species.
+With `/circle`, the phone extracts clues locally. Once you confirm the crop, codex go can search with text keywords, give a text-only model the extracted evidence or send the crop to a vision model. Ask for “local only” to keep the lookup on the phone. A colour match alone cannot establish a species.
 
 <p align="center"><a href="docs/media/v036/circle.png"><img src="docs/media/v036/circle.png" width="29%" alt="Pick the tree on the right"></a> <a href="docs/media/v036/assist.png"><img src="docs/media/v036/assist.png" width="29%" alt="Personal assistant tools"></a> <a href="docs/media/v036/wall.png"><img src="docs/media/v036/wall.png" width="29%" alt="Individual results for four displays"></a></p>
 
 <p align="center"><sub>Emulator views of a synthetic selection, the assistant and four tasks. The fourth task is marked unfinished.</sub></p>
 
-Attach **one to six images** in a single message. Put order screenshots in sequence, crop them, cover personal details and draw arrows before asking Sol to compare model numbers, prices and dates.
+Attach **one to six images** in a single message. Put order screenshots in sequence, crop them, cover personal details and draw arrows before asking codex go to compare model numbers, prices and dates.
 
 ### Change one trip leg, then reconcile the receipts
 
@@ -142,7 +144,7 @@ Open **＋ → Personal assistant** or type `/assist` to choose a tool.
 | Before heading out | Open `/brief` to review reminders, tasks and replies that need attention. Include today’s remaining calendar events and tomorrow’s plans with permission. |
 | On the road | Translate a conversation or photograph a menu. On phones with a compatible call audio path, follow the other party’s transcript and translation. |
 | After a meeting | Import the recording, correct names, extract the main points and send them to Notes. Translate a slide from a screenshot and draft a follow-up email. |
-| Reading and replying | Listen to a web summary, read a selected passage aloud or ask Sol to check clipboard text. Write a social post or draft a review from your own experience. |
+| Reading and replying | Listen to a web summary, read a selected passage aloud or ask codex go to check clipboard text. Write a social post or draft a review from your own experience. |
 | Editing media | Move or erase a subject, apply a cartoon or oil-paint effect, turn a sketch into artwork, make a wallpaper or reduce background noise in a recording. |
 
 [Explore the 17 tools and their requirements](docs/guides/assistant-036.md) · [Workspace guide](docs/guides/v037-en.md)
@@ -155,13 +157,13 @@ In `/duty`, test two sets of inbox rules against up to 200 samples locally. Revi
 
 ### Teach a workflow once, change the inputs next time
 
-Start a weekly price report from one of [12 skill templates](https://solnext.app/recipes/) or teach Sol your own sequence. Use `/plan` to break down the goal, `/steps` to check dependencies and `/automate` to set a schedule or event trigger. Editing a future step preserves earlier verified results.
+Start a weekly price report from one of [12 skill templates](https://solnext.app/recipes/) or teach codex go your own sequence. Use `/plan` to break down the goal, `/steps` to check dependencies and `/automate` to set a schedule or event trigger. Editing a future step preserves earlier verified results.
 
-If you already picked an ordinary preference, Sol can reuse it when the same question and options recur in that task. Change your instructions and the old choice expires. Signing in, granting access, sending a message, deleting data or paying can still require you.
+If you already picked an ordinary preference, codex go can reuse it when the same question and options recur in that task. Change your instructions and the old choice expires. Signing in, granting access, sending a message, deleting data or paying can still require you.
 
 ### Play in a floating window and take the controls
 
-Enlarge a landscape game to take over the joystick or hand the controls back to Sol. Timed gestures support up to five fingers, dragging, long presses and rotation calibration. The pointer shows where Sol acted. Use the touch diagnostic to check placement. The AskTao videos show specific examples. Results vary by game, screen layout and device.
+Enlarge a landscape game to take over the joystick or hand the controls back to codex go. Timed gestures support up to five fingers, dragging, long presses and rotation calibration. The pointer shows where codex go acted. Use the touch diagnostic to check placement. The AskTao videos show specific examples. Results vary by game, screen layout and device.
 
 ### A mini-app studio in your pocket
 
@@ -171,7 +173,7 @@ Describe a focus timer, an expense tracker or a flashcard deck. Try the mini-app
 
 ### Use your Android phone from a Mac
 
-**[Sol Next Mirror](mirror-macos/README.en.md)** opens the authorized phone’s main screen in a window you can control with a keyboard and mouse. Connect several phones or watch and record individual virtual screens side by side. To take over a virtual screen, open **多屏工作台** on the mirrored main screen.
+**[Android screen mirroring](mirror-macos/README.en.md)** opens the authorized phone’s main screen in a window you can control with a keyboard and mouse. Connect several phones or watch and record individual virtual screens side by side. To take over a virtual screen, open **多屏工作台** on the mirrored main screen.
 
 1. On an Apple silicon Mac with macOS 14 or later and Swift 6, download and extract the repository. In Terminal, enter `mirror-macos` and run `./script/build_and_run.sh --verify`.
 2. Enable USB debugging on your Android phone, connect a data cable and authorize the Mac on the phone. For wireless debugging, pair on a trusted network, then connect using the port on the main wireless debugging screen.
@@ -183,7 +185,7 @@ Mirror ships here as source and a local build script. There is no notarized Mac 
 
 Search tools, pin chats and organize conversations by project in the light or dark workspace. The integrated Codex CLI supports planning and conversation history. Review branches and withdraw queued requests. Use `/skills` and `/plugins` to check dependencies. Some tools require their own account, Git or a computer.
 
-The conversation shows **throughput, cache reuse, tokens used and measured reductions in history text**. During streaming, Sol counts incoming text bytes per second. Complete usage receipts enable average output tokens per second. Cache hits and text reductions count separately. A dash means the figure is unavailable. [How to read the counters](docs/guides/meter-036.md) · [Test scope](docs/guides/v036-verification.md)
+The conversation shows **throughput, cache reuse, tokens used and measured reductions in history text**. During streaming, codex go counts incoming text bytes per second. Complete usage receipts enable average output tokens per second. Cache hits and text reductions count separately. A dash means the figure is unavailable. [How to read the counters](docs/guides/meter-036.md) · [Test scope](docs/guides/v036-verification.md)
 
 <details>
 <summary>More ways to work and useful shortcuts</summary>
@@ -234,33 +236,33 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64 · 1065** | 554.7 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) |
+| **ARM64 · 1066** | 555.1 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) |
 | **Universal · legacy Build 1059** | 779.7 MiB | ARM64 and basic x86_64 support | [Manual download](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
-**v0.3.8 · ARM64 Build 1065** Use everyday language to direct tasks across screens, ask questions from a floating window while sharing your screen, or use AI to make and answer calls. Configure your models in CC Switch. The optional hosted model service and manual payment verification are available by invitation only.
+**v0.3.8 · ARM64 Build 1066** Use everyday language to direct tasks across screens, ask questions from a floating window while sharing your screen, or use AI to make and answer calls.
 
 Fast ARM64 downloads use parallel connections, resume after interruptions and verify the SHA-256 checksum. You can also download the APK directly from the website or GitHub.
 
-**Already using a public build?** Install over it to keep your data. ARM64 Build 1064 supports in-app patch updates. For earlier public builds, you can use the optional [patch updater](https://dl.solnext.app/fast/?lang=en#updater). Pause any existing download first. The updater reuses your installed APK and can be removed after the upgrade.
+**Already using a public build?** Install over it to keep your data. ARM64 Build 1064 and later support in-app patch updates. For earlier public builds, you can use the optional [patch updater](https://dl.solnext.app/fast/?lang=en#updater). Pause any existing download first. The updater reuses your installed APK and can be removed after the upgrade.
 
 **Future updates.** ARM64 builds prefer patches. Large changes can still require most of the APK, and a full download is available if needed. Leave room to rebuild and install the APK. Automatic downloads use Wi-Fi or mobile data by default. Data charges may apply. You can turn off auto-download in Settings. Android 12 and later can try to install when idle, though the system may still ask for confirmation. Android 10 and 11 require confirmation. Universal builds use manual updates.
 
-GitHub hosts the published Android source through Build 1043. The v0.3.8-build.1065 tag does not include all source code for Build 1065. The new interface and components have their own licenses.
+GitHub hosts the published Android source through Build 1043. The v0.3.8-build.1066 tag does not include all source code for Build 1066. The new interface and components have their own licenses.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066).
 
 <details>
 <summary>Archived release banner</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/sol-next-v030-banner-en-dark.png">
-  <img src="docs/media/v030/sol-next-v030-banner-en-light.png" width="100%" alt="Sol Next Archived release banner">
+  <img src="docs/media/v030/sol-next-v030-banner-en-light.png" width="100%" alt="codex go Archived release banner">
 </picture>
 
 </details>
 
 ## License and research
 
-© 2026 重阳 (Chongyang). The published Sol Next source code is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](LICENSE) · [Notice](NOTICE)
+© 2026 重阳 (Chongyang). The published codex go source code is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](LICENSE) · [Notice](NOTICE)
 
 For technical and academic questions, request access to the AES-256-GCM encrypted companion paper. [Encrypted reader](https://solnext.app/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

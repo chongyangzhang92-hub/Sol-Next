@@ -20,7 +20,9 @@ main{display:grid;justify-items:center;align-items:center;padding:clamp(22px,5vh
 section{width:min(100%,460px);min-width:0;text-align:center}
 h1{margin:22px 0 4px;font-size:clamp(1.72rem,5.3vw,2.4rem);letter-spacing:-.045em;line-height:1.24}
 p{margin:0;color:var(--muted)}
-.version{font-size:.94rem}
+.version{font-size:.94rem;text-wrap:pretty;overflow-wrap:anywhere}
+section>.version:last-of-type,section>.version:nth-last-of-type(2){margin-top:16px;line-height:1.65}
+#updater{scroll-margin-top:16px}
 .meter{margin:36px 0 21px;line-height:1.45;text-align:left}
 .numbers{gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-weight:570;font-size:.94rem}
 .numbers.sub{font-weight:450;font-size:.84rem;color:var(--muted);margin-top:8px}

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
 // Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 
-//! Sol Next Public Edition (`ai.sol.next`) — Zero-Dependency Rust 2024 CLI & Stdio MCP Core.
+//! codex go (`ai.sol.next`) — Zero-Dependency Rust 2024 CLI & Stdio MCP Core.
 //!
 //! Provides deterministic `--json` ADB automation, FIPS 180-4 SHA-256 APK verification,
 //! 1:1 Background VirtualDisplay alignment inspection, and an in-process Model Context
@@ -19,7 +19,7 @@ pub const MAIN_ACTIVITY: &str = "ai.sol.next/ai.sol.next.canvas.SolCanvasActivit
 // The tools target the distributed client. The public Android sources have their own baseline.
 macro_rules! release_tag {
     () => {
-        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1065")
+        concat!("v", env!("CARGO_PKG_VERSION"), "-build.1066")
     };
 }
 pub const RELEASE_TAG: &str = release_tag!();
@@ -57,7 +57,7 @@ pub const ARTIFACTS: &[ArtifactSpec] = &[
         github_url: Some(release_asset!(github, "arm64")),
         ghfast_url: Some(concat!("https://ghfast.top/", release_asset!(github, "arm64"))),
         ghproxy_url: Some(concat!("https://cdn.gh-proxy.org/", release_asset!(github, "arm64"))),
-        sha256: "4c3f1ad9589333249858b35771d6f6ae43fe7d03e844ee08f42a5e226cd51ea2",
+        sha256: "d1cdfa1bce281f77baed876a43ffb662f1520da2993a649b768de764324d0029",
     },
     // Manual installs only. This APK is intentionally absent from GitHub, OTA and Obtainium.
     ArtifactSpec {
@@ -972,7 +972,7 @@ pub fn cmd_install(opts: &InstallOptions) -> Result<JsonValue, String> {
         ("permissionsGrantedCount", JsonValue::Int(granted_count)),
         (
             "nextStep",
-            JsonValue::Str("Open Sol Next -> sign in or configure your DeepSeek / OpenAI / Sub2API / New API / Ollama provider in Model Studio.".to_string()),
+            JsonValue::Str("Open codex go, sign in and review permissions. In Models, choose the optional service or add a provider.".to_string()),
         ),
     ]))
 }
@@ -1063,7 +1063,7 @@ pub fn mcp_tools_schema() -> JsonValue {
     JsonValue::Array(vec![
         JsonValue::obj(vec![
             ("name", JsonValue::Str("sol_device_status".to_string())),
-            ("description", JsonValue::Str("Inspect connected ADB Android devices, check whether Sol Next Public Edition (ai.sol.next) is installed, and verify 1:1 VirtualDisplay alignment.".to_string())),
+            ("description", JsonValue::Str("Inspect connected ADB Android devices, check whether codex go (ai.sol.next) is installed, and verify 1:1 VirtualDisplay alignment.".to_string())),
             ("inputSchema", JsonValue::obj(vec![
                 ("type", JsonValue::Str("object".to_string())),
                 ("properties", JsonValue::obj(vec![
@@ -1076,7 +1076,7 @@ pub fn mcp_tools_schema() -> JsonValue {
         ]),
         JsonValue::obj(vec![
             ("name", JsonValue::Str("sol_install_public_apk".to_string())),
-            ("description", JsonValue::Str(format!("Download Sol Next {RELEASE_TAG}, verify SHA-256, install via ADB, and optionally grant runtime permissions. ARM64 is the default. Explicit universal installs use legacy {UNIVERSAL_TAG} from dl.solnext.app regardless of mirror."))),
+            ("description", JsonValue::Str(format!("Download codex go {RELEASE_TAG}, verify SHA-256, install via ADB, and optionally grant runtime permissions. ARM64 is the default. Explicit universal installs use legacy {UNIVERSAL_TAG} from dl.solnext.app regardless of mirror."))),
             ("inputSchema", JsonValue::obj(vec![
                 ("type", JsonValue::Str("object".to_string())),
                 ("properties", JsonValue::obj(vec![
@@ -1116,7 +1116,7 @@ pub fn mcp_tools_schema() -> JsonValue {
         ]),
         JsonValue::obj(vec![
             ("name", JsonValue::Str("sol_run_phone_task".to_string())),
-            ("description", JsonValue::Str("Dispatch a natural-language task intent to Sol Next (ai.sol.next) running on the connected Android phone.".to_string())),
+            ("description", JsonValue::Str("Dispatch a natural-language task intent to codex go (ai.sol.next) running on the connected Android phone.".to_string())),
             ("inputSchema", JsonValue::obj(vec![
                 ("type", JsonValue::Str("object".to_string())),
                 ("required", JsonValue::Array(vec![JsonValue::Str("intent".to_string())])),
@@ -1323,13 +1323,13 @@ mod tests {
 
     #[test]
     fn public_source_baseline_is_distinct_from_the_distributed_release() {
-        // Separately licensed 1065 binaries are not produced by the public 1043 Android tree.
+        // Separately licensed 1066 binaries are not produced by the public 1043 Android tree.
         let build = include_str!("../app/build.gradle.kts");
         let versions: Vec<_> = build.lines().map(str::trim)
             .filter(|s| s.starts_with("versionCode = ") || s.starts_with("versionName = ")).collect();
         assert_eq!(versions, ["versionCode = 1043", "versionName = \"0.3.7\""]);
         assert_eq!(SERVER_VERSION, "0.3.8");
-        assert_eq!(RELEASE_TAG, "v0.3.8-build.1065");
+        assert_eq!(RELEASE_TAG, "v0.3.8-build.1066");
     }
 
     #[test]
@@ -1377,7 +1377,7 @@ mod tests {
         let arm = &ARTIFACTS[0];
         assert_eq!(text("packageName"), PACKAGE_ID);
         assert_eq!(text("versionName"), SERVER_VERSION);
-        assert_eq!(m.get("versionCode"), Some(&JsonValue::Int(1065)));
+        assert_eq!(m.get("versionCode"), Some(&JsonValue::Int(1066)));
         assert_eq!(m.get("version_code"), m.get("versionCode"));
         assert_eq!(text("tag"), RELEASE_TAG);
         assert_eq!(text("tag_name"), RELEASE_TAG);
@@ -1385,9 +1385,9 @@ mod tests {
         assert_eq!(text("html_url"), text("releasePageUrl"));
         let body = text("body");
         assert!(!text("notes").trim().is_empty() && body.starts_with(text("notes")));
-        assert!(body.contains("ai.sol.next · versionCode=1065"));
+        assert!(body.contains("ai.sol.next · versionCode=1066"));
         assert!(body.contains("separately licensed"));
-        assert!(body.contains("do not contain the full 1065 client"));
+        assert!(body.contains("do not contain the full 1066 client"));
         assert!(body.lines().any(|line| line == format!("{} SHA-256 {}", arm.filename, arm.sha256)));
         assert_eq!(m.get("draft"), Some(&JsonValue::Bool(false)));
         assert_eq!(m.get("prerelease"), Some(&JsonValue::Bool(false)));
@@ -1397,7 +1397,7 @@ mod tests {
         assert_eq!(text("arm64Url"), arm.china_url);
         assert_eq!(Some(text("arm64GithubUrl")), arm.github_url);
         assert_eq!(text("arm64Sha256"), arm.sha256);
-        assert_eq!(m.get("arm64SizeBytes"), Some(&JsonValue::Int(581_623_844)));
+        assert_eq!(m.get("arm64SizeBytes"), Some(&JsonValue::Int(582_054_092)));
         let Some(JsonValue::Array(assets)) = m.get("assets") else { panic!("missing OTA assets") };
         let [asset] = assets.as_slice() else { panic!("OTA must only publish ARM64") };
         assert_eq!(asset.get("name").and_then(JsonValue::as_str), Some(arm.filename));
@@ -1461,8 +1461,8 @@ mod tests {
         let arm = &ARTIFACTS[0];
         assert!(web.contains("href=\"https://dl.solnext.app/fast/\""));
         assert!(fast.contains("href=\"https://dl.solnext.app/fast/\""));
-        assert!(fast.contains(&format!("ARM64 · {SERVER_VERSION} (1065)")));
-        assert!(fast.contains("<progress max=\"581623844\""));
+        assert!(fast.contains(&format!("ARM64 · {SERVER_VERSION} (1066)")));
+        assert!(fast.contains("<progress max=\"582054092\""));
         assert!(fast.contains(&format!("id=\"hash\">{}</code>", arm.sha256)));
         assert!(fast.contains(&format!("download=\"{}\"", arm.filename)));
         for url in [arm.china_url, arm.github_url.unwrap()] {

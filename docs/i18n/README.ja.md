@@ -1,9 +1,11 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>旧称 solnext · Sol Next</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1066</sub></p>
 
 <p align="center"><strong>Android スマートフォン本体で Codex CLI を実行</strong></p>
 
 <p>やりたいことを普段の言葉で伝えてください。対応機種では、複数の仮想画面で並行して進む作業を確認し、必要な画面だけ自分で操作できます。</p>
+
+<p>新規・既存のアカウントでホスト型モデルを利用できます。チャージは手動で確認し、自動更新はありません。CC Switch で独自のモデルも設定できます。</p>
 
 <p><sub>アプリ名が codex go に変わり、Codex のアイコンを採用しました。パッケージ名と署名は従来のままです。重阳（Chongyang）が独自に配布しています。 OpenAI とは無関係の独立プロジェクトです。モデルによってはインターネット接続や API キーが必要です。</sub></p>
 
@@ -48,17 +50,17 @@
 
 <p>/assist で 17 種類のツールを開き、/circle で調べたい範囲を選択できます。独立した作業を複数の仮想画面に分けて進めるかどうかは自分で選べます。</p>
 
-## ダウンロード · v0.3.8 · ARM64 Build 1065
+## ダウンロード · v0.3.8 · ARM64 Build 1066
 
-[ARM64 · 554.7 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk) · [Universal · ARM64 + x86_64 · 旧版 1059 · 779.7 MiB · 手動更新のみ](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 555.1 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk) · [Universal · ARM64 + x86_64 · 旧版 1059 · 779.7 MiB · 手動更新のみ](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>公式版をアンインストールせずに上書きしてください。機能によっては権限やモデルの設定が必要です。</p>
 
-[![Sol Next 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
+[![codex go 0.3.6](../media/v036/overview.png)](../media/v036/overview.png)
 
-Android 10+ · ARM64 APK 1065 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1066 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[リリースノート](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065) · [検証結果と制限](../guides/v036-verification.md) · [コミュニティ](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[リリースノート](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066) · [検証結果と制限](../guides/v036-verification.md) · [コミュニティ](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/17) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>過去のデモ</summary>

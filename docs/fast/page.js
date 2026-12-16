@@ -14,7 +14,7 @@ const pauseIcon = 'M6 4h4v16H6zM14 4h4v16h-4z';
 const supported = () => state.phase !== 'unsupported';
 function title() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  document.title = t('codex go（原 solnext · Sol Next） · 高速下载','codex go (formerly solnext · Sol Next) · Android');
+  document.title = t('codex go · 高速下载','codex go · Android');
   el('heading').textContent = t('codex go 高速下载','codex go for Android');
   document.querySelectorAll('[data-lang]').forEach(node => {
     node.hidden = node.dataset.lang !== (zh ? 'zh' : 'en');
@@ -109,7 +109,7 @@ function init() {
   };
 }
 if (location.hostname === 'solnext.app' || location.hostname.endsWith('.github.io')) {
-  location.replace('https://dl.solnext.app/fast/'+location.search);
+  location.replace('https://dl.solnext.app/fast/'+location.search+location.hash);
 } else {
   init();
 }

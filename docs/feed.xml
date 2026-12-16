@@ -3,18 +3,18 @@
   <title>codex go (formerly solnext) Releases — 重阳 (Chongyang)</title>
   <link href="https://solnext.app/feed.xml" rel="self"/>
   <link href="https://solnext.app/"/>
-  <updated>2026-12-16T04:22:37Z</updated>
+  <updated>2026-12-16T04:41:24Z</updated>
   <id>https://chongyangzhang92-hub.github.io/Sol-Next/</id>
   <author><name>重阳 (Chongyang)</name><email>chongyangzhang92@gmail.com</email></author>
   <entry>
-    <title>codex go (formerly solnext) · Android Build 1065 · ARM64</title>
-    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1065" />
+    <title>codex go · Android Build 1066 · ARM64</title>
+    <link href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.8-build.1066" />
     <link rel="related" href="https://dl.solnext.app/fast/" title="Fast ARM64 download" />
-    <link rel="enclosure" type="application/vnd.android.package-archive" href="https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1065-arm64.apk" length="581623844" title="ARM64 APK" />
-    <link rel="related" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1065/Sol-Next-v0.3.8-build.1065-arm64.apk" title="ARM64 APK on GitHub" />
-    <id>tag:solnext.app,2026-12-16:v0.3.8-build.1065</id>
-    <updated>2026-12-16T04:22:37Z</updated>
-    <summary>Update from Build 1064 with an approximately 8.1 MiB patch. The managed model service pilot is limited to invited accounts. Existing model configurations remain available.</summary>
+    <link rel="enclosure" type="application/vnd.android.package-archive" href="https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1066-arm64.apk" length="582054092" title="ARM64 APK" />
+    <link rel="related" href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.8-build.1066/Sol-Next-v0.3.8-build.1066-arm64.apk" title="ARM64 APK on GitHub" />
+    <id>tag:solnext.app,2026-12-16:v0.3.8-build.1066</id>
+    <updated>2026-12-16T04:41:24Z</updated>
+    <summary>Update from Build 1064 with an approximately 8.8 MiB patch. Run Codex CLI on your phone with virtual screens for app tasks. All accounts can choose the optional model service or keep an existing provider.</summary>
   </entry>
   <entry>
     <title>codex go (formerly solnext) · Android Build 1064 · Codex CLI and virtual screens</title>
