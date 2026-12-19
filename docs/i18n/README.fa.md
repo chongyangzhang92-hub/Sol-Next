@@ -1,9 +1,16 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1069</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1081</sub></p>
 
 <p align="center" dir="rtl"><strong>اجرای مستقیم Codex CLI روی گوشی اندرویدی شما</strong></p>
 
 <a name="live-demos"></a>
+
+<p align="center">
+  <strong>Pinned Demo · Live Taobao RTX 5090 Bargaining on Background Virtual Screen (v0.3.8 · Build 1081 · 0:32)</strong><br>
+  <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4"><img src="../media/v038/demo-v038-taobao-5090-bargain-preview.gif" width="300" alt="Live Taobao RTX 5090 bargaining on background virtual screen · codex go v0.3.8 Build 1081"></a><br>
+  <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">▶ Watch Full HD Video (MP4 · 0:32)</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">Fast Mirror</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/demo-v038-taobao-5090-bargain.mp4">GitHub Direct MP4</a>
+</p>
+
 
 <table align="center">
   <tr>
@@ -56,15 +63,15 @@
 
 <p dir="rtl">در همان گفت‌وگو سؤال بپرسید، کار بسپارید و در حین انجام کار دستورهایتان را تغییر دهید. با /assist به 17 ابزار دسترسی دارید و با /circle می‌توانید بخشی از عکس را انتخاب کنید و پیش از جست‌وجو آن را بررسی کنید. اگر برنامه تقسیم کار را پیشنهاد داد، انتخاب با شماست که از یک صفحه استفاده کنید یا چند صفحهٔ مجازی.</p>
 
-## دانلود · v0.3.8 · ARM64 Build 1069
+## دانلود · v0.3.8 · ARM64 Build 1081
 
-[ARM64 · 555.4 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1069/Sol-Next-v0.3.8-build.1069-arm64.apk) · [Universal · ARM64 + x86_64 · نسخه پیشین 1059 · 779.7 MiB · فقط به‌روزرسانی دستی](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 565.2 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/Sol-Next-v0.3.8-build.1081-arm64.apk) · [Universal · ARM64 + x86_64 · نسخه پیشین 1059 · 779.7 MiB · فقط به‌روزرسانی دستی](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p dir="rtl">به‌روزرسانی را بدون حذف نسخهٔ فعلی روی آن نصب کنید. برخی قابلیت‌ها به مجوز یا پیکربندی مدل هوش مصنوعی نیاز دارند.</p>
 
-Android 10+ · ARM64 APK 1069 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1081 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[تغییرات این نسخه](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1069) · [نتایج آزمون‌ها و محدودیت‌ها](../guides/v036-verification.md) · [انجمن کاربران](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[تغییرات این نسخه](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1081) · [نتایج آزمون‌ها و محدودیت‌ها](../guides/v036-verification.md) · [انجمن کاربران](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>آرشیو ویدیوهای معرفی نسخه‌های پیشین</summary>

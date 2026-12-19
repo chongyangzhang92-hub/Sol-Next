@@ -1,9 +1,16 @@
 <h1 align="center">codex go</h1>
-<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1069</sub></p>
+<p align="center"><sub>Android · ARM64 · 0.3.8 · Build 1081</sub></p>
 
 <p align="center"><strong>Codex CLI draait rechtstreeks op je Android-telefoon</strong></p>
 
 <a name="live-demos"></a>
+
+<p align="center">
+  <strong>Pinned Demo · Live Taobao RTX 5090 Bargaining on Background Virtual Screen (v0.3.8 · Build 1081 · 0:32)</strong><br>
+  <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4"><img src="../media/v038/demo-v038-taobao-5090-bargain-preview.gif" width="300" alt="Live Taobao RTX 5090 bargaining on background virtual screen · codex go v0.3.8 Build 1081"></a><br>
+  <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">▶ Watch Full HD Video (MP4 · 0:32)</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">Fast Mirror</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/demo-v038-taobao-5090-bargain.mp4">GitHub Direct MP4</a>
+</p>
+
 
 <table align="center">
   <tr>
@@ -56,15 +63,15 @@
 
 <p>In hetzelfde gesprek kun je vragen stellen, codex go een opdracht geven en die tussendoor aanpassen. Met /assist open je 17 hulpmiddelen en met /circle selecteer je een deel van een afbeelding om ernaar te zoeken. Op ondersteunde apparaten kun je kiezen voor meerdere virtuele schermen.</p>
 
-## Downloaden · v0.3.8 · ARM64 Build 1069
+## Downloaden · v0.3.8 · ARM64 Build 1081
 
-[ARM64 · 555.4 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1069/Sol-Next-v0.3.8-build.1069-arm64.apk) · [Universal · ARM64 + x86_64 · Oudere versie 1059 · 779.7 MiB · alleen handmatig bijwerken](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
+[ARM64 · 565.2 MiB](https://dl.solnext.app/fast/) · [GitHub · ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/Sol-Next-v0.3.8-build.1081-arm64.apk) · [Universal · ARM64 + x86_64 · Oudere versie 1059 · 779.7 MiB · alleen handmatig bijwerken](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) · [SHA-256](../../SHA256SUMS.txt)
 
 <p>Installeer de update zonder de app te verwijderen. Voor sommige functies moet je toestemming geven of een AI-model instellen.</p>
 
-Android 10+ · ARM64 APK 1069 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
+Android 10+ · ARM64 APK 1081 · [Apache-2.0 · Build 1043](../../LICENSE) · [codex go](https://solnext.app/)
 
-[Versienotities](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1069) · [Tests en beperkingen](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
+[Versienotities](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1081) · [Tests en beperkingen](../guides/v036-verification.md) · [Community](https://github.com/chongyangzhang92-hub/codex-go/discussions/19) · [English](../../README.md) · [中文](../../README.zh-CN.md)
 
 <details>
 <summary>Eerdere demo’s</summary>
